@@ -12,3 +12,5 @@ deployment:
     - /bin/cp -R veri/. ${DEPLOYPATH}veri/
     # Menuye "Blog" baglantisi ekler (bir kez; yedek ~/yedek-menu-TARIH klasorune alinir).
     - /bin/bash menu-calistir.sh
+    # Mobil uygulama (/app/) menusune "Blog" ekler (bir kez; yedek ~/yedek-app-TARIH).
+    - /bin/bash app-calistir.sh
