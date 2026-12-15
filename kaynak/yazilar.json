@@ -1,0 +1,54 @@
+{
+  "site": "https://antalyaairportvip.com",
+  "kategoriler": [
+    {"slug": "ulasim",
+     "ad": {"tr": "Ulaşım", "en": "Transport", "de": "Transport", "ru": "Транспорт"},
+     "aciklama": {
+       "tr": "Havalimanı, otel ve bölgeler arası mesafe, süre ve ulaşım bilgileri.",
+       "en": "Distances, travel times and transport information between the airport, hotels and regions.",
+       "de": "Entfernungen, Fahrzeiten und Transportinfos zwischen Flughafen, Hotels und Regionen.",
+       "ru": "Расстояния, время в пути и информация о транспорте между аэропортом, отелями и районами."}}
+  ],
+  "yazilar": [
+    {
+      "id": "otel-mesafe",
+      "kategori": "ulasim",
+      "tarih": "2026-12-09",
+      "csv": "/veri/antalya-otel-havalimani-mesafe.csv",
+      "diller": {
+        "tr": {"slug": "antalya-otelleri-havalimana-uzaklik",
+               "baslik": "Antalya Otelleri Havalimanına Kaç Km?",
+               "ozet": "1.867 otelin Antalya Havalimanı'na yol mesafesi ve tahmini süresi. İlçeye göre tablo ve CSV indirme.",
+               "title": "Antalya Otelleri Havalimanına Uzaklık 2026 – Km ve Süre Tablosu",
+               "aciklama": "Antalya'daki 1.800'den fazla otelin Antalya Havalimanı'na yol mesafesi (km) ve tahmini süresi. İlçe ve bölgeye göre tablo, CSV indirme.",
+               "lead": "Antalya Havalimanı (AYT) ile 1.867 otel arasındaki yol mesafesi ve tahmini süre. İlçeyi seçin, otelinizi bulun. Tüm liste CSV olarak da indirilebilir.",
+               "dataset": "Antalya otelleri – Antalya Havalimanı yol mesafesi ve süresi",
+               "govde": "govde/otel-mesafe.tr.html"},
+        "en": {"slug": "antalya-hotels-distance-to-airport",
+               "baslik": "How Far Are Antalya Hotels from the Airport?",
+               "ozet": "Road distance and travel time from Antalya Airport to 1,867 hotels. Tables by district and CSV download.",
+               "title": "Antalya Hotels Distance to Airport 2026 – Km and Travel Time Table",
+               "aciklama": "Road distance (km) and estimated travel time from Antalya Airport to more than 1,800 hotels. Tables by district, CSV download.",
+               "lead": "Road distance and estimated travel time between Antalya Airport (AYT) and 1,867 hotels. Pick your district, find your hotel. The full list is also available as a CSV download.",
+               "dataset": "Antalya hotels – road distance and travel time to Antalya Airport",
+               "govde": "govde/otel-mesafe.en.html"},
+        "de": {"slug": "hotels-antalya-entfernung-zum-flughafen",
+               "baslik": "Wie weit sind die Hotels in Antalya vom Flughafen entfernt?",
+               "ozet": "Straßenentfernung und Fahrzeit vom Flughafen Antalya zu 1.867 Hotels. Tabellen nach Bezirk und CSV-Download.",
+               "title": "Hotels in Antalya – Entfernung zum Flughafen 2026: Kilometer- und Zeittabelle",
+               "aciklama": "Straßenentfernung (km) und geschätzte Fahrzeit vom Flughafen Antalya zu mehr als 1.800 Hotels. Tabellen nach Bezirk, CSV-Download.",
+               "lead": "Straßenentfernung und geschätzte Fahrzeit zwischen dem Flughafen Antalya (AYT) und 1.867 Hotels. Wählen Sie den Bezirk und finden Sie Ihr Hotel. Die gesamte Liste gibt es auch als CSV-Download.",
+               "dataset": "Hotels in Antalya – Straßenentfernung und Fahrzeit zum Flughafen Antalya",
+               "govde": "govde/otel-mesafe.de.html"},
+        "ru": {"slug": "otely-antalii-rasstoyanie-do-aeroporta",
+               "baslik": "Как далеко отели Анталии от аэропорта?",
+               "ozet": "Расстояние по дорогам и время в пути от аэропорта Анталии до 1867 отелей. Таблицы по районам и скачивание CSV.",
+               "title": "Отели Анталии: расстояние до аэропорта 2026 – таблица км и времени",
+               "aciklama": "Расстояние по дорогам (км) и ориентировочное время в пути от аэропорта Анталии до более чем 1800 отелей. Таблицы по районам, скачать CSV.",
+               "lead": "Расстояние по дорогам и ориентировочное время в пути между аэропортом Анталии (AYT) и 1867 отелями. Выберите район и найдите свой отель. Весь список можно скачать в формате CSV.",
+               "dataset": "Отели Анталии – расстояние по дорогам и время в пути до аэропорта Анталии",
+               "govde": "govde/otel-mesafe.ru.html"}
+      }
+    }
+  ]
+}

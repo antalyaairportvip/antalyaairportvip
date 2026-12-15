@@ -1,0 +1,12 @@
+---
+deployment:
+  tasks:
+    # Yalnızca YENİ blog klasörlerini kopyalar. Mevcut sayfalara dokunmaz.
+    # Alan adınızın kök klasörü public_html değilse, aşağıdaki tek satırı değiştirin.
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p ${DEPLOYPATH}blog ${DEPLOYPATH}en/blog ${DEPLOYPATH}de/blog ${DEPLOYPATH}ru/blog ${DEPLOYPATH}veri
+    - /bin/cp -R blog/. ${DEPLOYPATH}blog/
+    - /bin/cp -R en/blog/. ${DEPLOYPATH}en/blog/
+    - /bin/cp -R de/blog/. ${DEPLOYPATH}de/blog/
+    - /bin/cp -R ru/blog/. ${DEPLOYPATH}ru/blog/
+    - /bin/cp -R veri/. ${DEPLOYPATH}veri/
