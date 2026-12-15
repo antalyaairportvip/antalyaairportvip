@@ -9,6 +9,8 @@ BAK="$HOME/yedek-menu-$STAMP"
 echo "=== $STAMP ROOT=$ROOT HOME=$HOME"
 echo "root gercek yol: $(readlink -f "$ROOT")  perl: $(command -v perl || echo YOK)"
 total=0; changed=0; has=0; nomatch=0
+LIST="$HOME/.blog-menu-liste.$$"
+find -L "$ROOT" -name '*.html' -type f > "$LIST"
 while IFS= read -r f; do
   total=$((total+1))
   case "$f" in "$ROOT"/blog/*|"$ROOT"/en/blog/*|"$ROOT"/de/blog/*|"$ROOT"/ru/blog/*|"$ROOT"/veri/*|"$ROOT"/veri-harita/*) continue;; esac
@@ -20,7 +22,8 @@ while IFS= read -r f; do
       my ($sp,$p,$cr) = ($1, $2 // "", $3); my $t = ($p eq "ru/") ? "Блог" : "Blog";
       $_ .= "${sp}<a href=\"/${p}blog/\">$t</a>${cr}\n";
     }' "$f" && changed=$((changed+1))
-done < <(find -L "$ROOT" -name '*.html' -type f)
+done < "$LIST"
+rm -f "$LIST"
 echo "bulunan html: $total, eklendi: $changed, zaten var: $has, menu satiri bulunamadi: $nomatch, yedek: $BAK"
 echo "$changed" > "$HOME/.blog-menu-sayi"
 } >> "$LOG" 2>&1
