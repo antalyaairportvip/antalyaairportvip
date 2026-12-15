@@ -1,54 +1,1503 @@
 {
-  "site": "https://antalyaairportvip.com",
-  "kategoriler": [
-    {"slug": "ulasim",
-     "ad": {"tr": "Ulaşım", "en": "Transport", "de": "Transport", "ru": "Транспорт"},
-     "aciklama": {
-       "tr": "Havalimanı, otel ve bölgeler arası mesafe, süre ve ulaşım bilgileri.",
-       "en": "Distances, travel times and transport information between the airport, hotels and regions.",
-       "de": "Entfernungen, Fahrzeiten und Transportinfos zwischen Flughafen, Hotels und Regionen.",
-       "ru": "Расстояния, время в пути и информация о транспорте между аэропортом, отелями и районами."}}
-  ],
-  "yazilar": [
-    {
-      "id": "otel-mesafe",
-      "kategori": "ulasim",
-      "tarih": "2026-12-09",
-      "csv": "/veri/antalya-otel-havalimani-mesafe.csv",
-      "diller": {
-        "tr": {"slug": "antalya-otelleri-havalimana-uzaklik",
-               "baslik": "Antalya Otelleri Havalimanına Kaç Km?",
-               "ozet": "1.867 otelin Antalya Havalimanı'na yol mesafesi ve tahmini süresi. İlçeye göre tablo ve CSV indirme.",
-               "title": "Antalya Otelleri Havalimanına Uzaklık 2026 – Km ve Süre Tablosu",
-               "aciklama": "Antalya'daki 1.800'den fazla otelin Antalya Havalimanı'na yol mesafesi (km) ve tahmini süresi. İlçe ve bölgeye göre tablo, CSV indirme.",
-               "lead": "Antalya Havalimanı (AYT) ile 1.867 otel arasındaki yol mesafesi ve tahmini süre. İlçeyi seçin, otelinizi bulun. Tüm liste CSV olarak da indirilebilir.",
-               "dataset": "Antalya otelleri – Antalya Havalimanı yol mesafesi ve süresi",
-               "govde": "govde/otel-mesafe.tr.html"},
-        "en": {"slug": "antalya-hotels-distance-to-airport",
-               "baslik": "How Far Are Antalya Hotels from the Airport?",
-               "ozet": "Road distance and travel time from Antalya Airport to 1,867 hotels. Tables by district and CSV download.",
-               "title": "Antalya Hotels Distance to Airport 2026 – Km and Travel Time Table",
-               "aciklama": "Road distance (km) and estimated travel time from Antalya Airport to more than 1,800 hotels. Tables by district, CSV download.",
-               "lead": "Road distance and estimated travel time between Antalya Airport (AYT) and 1,867 hotels. Pick your district, find your hotel. The full list is also available as a CSV download.",
-               "dataset": "Antalya hotels – road distance and travel time to Antalya Airport",
-               "govde": "govde/otel-mesafe.en.html"},
-        "de": {"slug": "hotels-antalya-entfernung-zum-flughafen",
-               "baslik": "Wie weit sind die Hotels in Antalya vom Flughafen entfernt?",
-               "ozet": "Straßenentfernung und Fahrzeit vom Flughafen Antalya zu 1.867 Hotels. Tabellen nach Bezirk und CSV-Download.",
-               "title": "Hotels in Antalya – Entfernung zum Flughafen 2026: Kilometer- und Zeittabelle",
-               "aciklama": "Straßenentfernung (km) und geschätzte Fahrzeit vom Flughafen Antalya zu mehr als 1.800 Hotels. Tabellen nach Bezirk, CSV-Download.",
-               "lead": "Straßenentfernung und geschätzte Fahrzeit zwischen dem Flughafen Antalya (AYT) und 1.867 Hotels. Wählen Sie den Bezirk und finden Sie Ihr Hotel. Die gesamte Liste gibt es auch als CSV-Download.",
-               "dataset": "Hotels in Antalya – Straßenentfernung und Fahrzeit zum Flughafen Antalya",
-               "govde": "govde/otel-mesafe.de.html"},
-        "ru": {"slug": "otely-antalii-rasstoyanie-do-aeroporta",
-               "baslik": "Как далеко отели Анталии от аэропорта?",
-               "ozet": "Расстояние по дорогам и время в пути от аэропорта Анталии до 1867 отелей. Таблицы по районам и скачивание CSV.",
-               "title": "Отели Анталии: расстояние до аэропорта 2026 – таблица км и времени",
-               "aciklama": "Расстояние по дорогам (км) и ориентировочное время в пути от аэропорта Анталии до более чем 1800 отелей. Таблицы по районам, скачать CSV.",
-               "lead": "Расстояние по дорогам и ориентировочное время в пути между аэропортом Анталии (AYT) и 1867 отелями. Выберите район и найдите свой отель. Весь список можно скачать в формате CSV.",
-               "dataset": "Отели Анталии – расстояние по дорогам и время в пути до аэропорта Анталии",
-               "govde": "govde/otel-mesafe.ru.html"}
-      }
+ "site": "https://antalyaairportvip.com",
+ "kategoriler": [
+  {
+   "slug": "ulasim",
+   "ad": {
+    "tr": "Ulaşım",
+    "en": "Transport",
+    "de": "Transport",
+    "ru": "Транспорт"
+   },
+   "aciklama": {
+    "tr": "Havalimanı, otel ve bölgeler arası mesafe, süre ve ulaşım bilgileri.",
+    "en": "Distances, travel times and transport information between the airport, hotels and regions.",
+    "de": "Entfernungen, Fahrzeiten und Transportinfos zwischen Flughafen, Hotels und Regionen.",
+    "ru": "Расстояния, время в пути и информация о транспорте между аэропортом, отелями и районами."
+   }
+  },
+  {
+   "slug": "bolgeler",
+   "ad": {
+    "tr": "Bölgeler ve Oteller",
+    "en": "Areas and Hotels",
+    "de": "Gebiete und Hotels",
+    "ru": "Районы и отели"
+   },
+   "aciklama": {
+    "tr": "Transfer bölgelerine göre havalimanı mesafesi, süre ve otel listeleri.",
+    "en": "Airport distance, travel time and hotel lists by transfer area.",
+    "de": "Flughafenentfernung, Fahrzeit und Hotellisten nach Transfergebiet.",
+    "ru": "Расстояние от аэропорта, время в пути и списки отелей по районам трансфера."
+   }
+  },
+  {
+   "slug": "rehber",
+   "ad": {
+    "tr": "Rehberler ve Veri",
+    "en": "Guides and Data",
+    "de": "Ratgeber und Daten",
+    "ru": "Руководства и данные"
+   },
+   "aciklama": {
+    "tr": "Alıntılanabilir tablolar, veri dosyaları ve pratik transfer rehberleri.",
+    "en": "Citable tables, data files and practical transfer guides.",
+    "de": "Zitierfähige Tabellen, Datendateien und praktische Transfer-Ratgeber.",
+    "ru": "Таблицы для цитирования, файлы данных и практические руководства по трансферу."
+   }
+  }
+ ],
+ "yazilar": [
+  {
+   "id": "otel-mesafe",
+   "kategori": "ulasim",
+   "tarih": "2026-12-09",
+   "csv": "/veri/antalya-otel-havalimani-mesafe.csv",
+   "diller": {
+    "tr": {
+     "slug": "antalya-otelleri-havalimana-uzaklik",
+     "baslik": "Antalya Otelleri Havalimanına Kaç Km?",
+     "ozet": "1.867 otelin Antalya Havalimanı'na yol mesafesi ve tahmini süresi. İlçeye göre tablo ve CSV indirme.",
+     "title": "Antalya Otelleri Havalimanına Uzaklık 2026 – Km ve Süre Tablosu",
+     "aciklama": "Antalya'daki 1.800'den fazla otelin Antalya Havalimanı'na yol mesafesi (km) ve tahmini süresi. İlçe ve bölgeye göre tablo, CSV indirme.",
+     "lead": "Antalya Havalimanı (AYT) ile 1.867 otel arasındaki yol mesafesi ve tahmini süre. İlçeyi seçin, otelinizi bulun. Tüm liste CSV olarak da indirilebilir.",
+     "dataset": "Antalya otelleri – Antalya Havalimanı yol mesafesi ve süresi",
+     "govde": "govde/otel-mesafe.tr.html"
+    },
+    "en": {
+     "slug": "antalya-hotels-distance-to-airport",
+     "baslik": "How Far Are Antalya Hotels from the Airport?",
+     "ozet": "Road distance and travel time from Antalya Airport to 1,867 hotels. Tables by district and CSV download.",
+     "title": "Antalya Hotels Distance to Airport 2026 – Km and Travel Time Table",
+     "aciklama": "Road distance (km) and estimated travel time from Antalya Airport to more than 1,800 hotels. Tables by district, CSV download.",
+     "lead": "Road distance and estimated travel time between Antalya Airport (AYT) and 1,867 hotels. Pick your district, find your hotel. The full list is also available as a CSV download.",
+     "dataset": "Antalya hotels – road distance and travel time to Antalya Airport",
+     "govde": "govde/otel-mesafe.en.html"
+    },
+    "de": {
+     "slug": "hotels-antalya-entfernung-zum-flughafen",
+     "baslik": "Wie weit sind die Hotels in Antalya vom Flughafen entfernt?",
+     "ozet": "Straßenentfernung und Fahrzeit vom Flughafen Antalya zu 1.867 Hotels. Tabellen nach Bezirk und CSV-Download.",
+     "title": "Hotels in Antalya – Entfernung zum Flughafen 2026: Kilometer- und Zeittabelle",
+     "aciklama": "Straßenentfernung (km) und geschätzte Fahrzeit vom Flughafen Antalya zu mehr als 1.800 Hotels. Tabellen nach Bezirk, CSV-Download.",
+     "lead": "Straßenentfernung und geschätzte Fahrzeit zwischen dem Flughafen Antalya (AYT) und 1.867 Hotels. Wählen Sie den Bezirk und finden Sie Ihr Hotel. Die gesamte Liste gibt es auch als CSV-Download.",
+     "dataset": "Hotels in Antalya – Straßenentfernung und Fahrzeit zum Flughafen Antalya",
+     "govde": "govde/otel-mesafe.de.html"
+    },
+    "ru": {
+     "slug": "otely-antalii-rasstoyanie-do-aeroporta",
+     "baslik": "Как далеко отели Анталии от аэропорта?",
+     "ozet": "Расстояние по дорогам и время в пути от аэропорта Анталии до 1867 отелей. Таблицы по районам и скачивание CSV.",
+     "title": "Отели Анталии: расстояние до аэропорта 2026 – таблица км и времени",
+     "aciklama": "Расстояние по дорогам (км) и ориентировочное время в пути от аэропорта Анталии до более чем 1800 отелей. Таблицы по районам, скачать CSV.",
+     "lead": "Расстояние по дорогам и ориентировочное время в пути между аэропортом Анталии (AYT) и 1867 отелями. Выберите район и найдите свой отель. Весь список можно скачать в формате CSV.",
+     "dataset": "Отели Анталии – расстояние по дорогам и время в пути до аэропорта Анталии",
+     "govde": "govde/otel-mesafe.ru.html"
     }
-  ]
+   }
+  },
+  {
+   "id": "bolge-antalya",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "antalya-sehir-merkezi-otelleri-havalimana-mesafe",
+     "baslik": "Antalya Şehir Merkezi Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Şehir merkezi, Lara, Kundu ve Konyaaltı otellerinin havalimanına mesafesi, süresi ve otel listesi.",
+     "title": "Antalya Şehir Merkezi Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Antalya şehir merkezi, Lara, Kundu ve Konyaaltı otelleri: havalimanına mesafe, süre ve otel listesi. Özel araçlı VIP transfer bilgileri.",
+     "lead": "Antalya Havalimanı'na en yakın konaklama bölgeleri: şehir merkezi, Lara, Kundu, Konyaaltı ve çevresi. Mesafe, süre ve otel listesi tek sayfada.",
+     "govde": "govde/bolge-antalya.tr.html",
+     "og": "/img/blog/havalimani-tr.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Şehir İçi (Antalya Merkez) bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Şehir İçi (Antalya Merkez) arasındaki yol yaklaşık 15,5 km, tahmini süre yaklaşık 16 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Antalya'da gece varışlarında ek ücret var mı?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hayır. Gece varışlarında ek ücret alınmaz; uçuşunuz gecikirse bekleme de ücretsizdir."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "antalya-city-hotels-airport-distance",
+     "baslik": "Antalya City Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and hotel list for the city centre, Lara, Kundu and Konyaalti.",
+     "title": "Antalya City Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Hotels in Antalya city centre, Lara, Kundu and Konyaalti: distance and travel time from the airport, hotel list and private VIP transfer information.",
+     "lead": "The accommodation areas closest to Antalya Airport: city centre, Lara, Kundu, Konyaalti and surroundings. Distance, travel time and hotel list on one page.",
+     "govde": "govde/bolge-antalya.en.html",
+     "og": "/img/blog/havalimani-en.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Antalya City Centre?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Antalya City Centre is about 15.5 km, with an estimated travel time of about 16 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Is there a night-time surcharge for late arrivals in Antalya?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. There is no surcharge for night arrivals, and if your flight is delayed the waiting time is free."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "antalya-stadt-hotels-entfernung-flughafen",
+     "baslik": "Hotels Antalya Stadt – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Hotelliste für Stadtzentrum, Lara, Kundu und Konyaaltı.",
+     "title": "Hotels Antalya Stadt – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Hotels in Antalya Stadtzentrum, Lara, Kundu und Konyaaltı: Entfernung und Fahrzeit ab Flughafen, Hotelliste und Infos zum privaten VIP-Transfer.",
+     "lead": "Die Unterkunftsgebiete mit der kürzesten Fahrt vom Flughafen Antalya: Stadtzentrum, Lara, Kundu, Konyaaltı und Umgebung. Entfernung, Fahrzeit und Hotelliste auf einer Seite.",
+     "govde": "govde/bolge-antalya.de.html",
+     "og": "/img/blog/havalimani-de.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Antalya Stadtzentrum?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Antalya Stadtzentrum beträgt etwa 15,5 km, die geschätzte Fahrzeit etwa 16 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Gibt es bei nächtlicher Ankunft in Antalya einen Zuschlag?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Für nächtliche Ankünfte wird kein Zuschlag berechnet, und bei Flugverspätung ist die Wartezeit kostenlos."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "otely-antalii-ot-aeroporta",
+     "baslik": "Отели Анталии: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и список отелей центра, Лары, Кунду и Коньяалты.",
+     "title": "Отели Анталии: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Отели центра Анталии, Лары, Кунду и Коньяалты: расстояние и время в пути от аэропорта, список отелей и информация о частном VIP-трансфере.",
+     "lead": "Районы, ближайшие к аэропорту Анталии: центр города, Лара, Кунду, Коньяалты и окрестности. Расстояние, время в пути и список отелей на одной странице.",
+     "govde": "govde/bolge-antalya.ru.html",
+     "og": "/img/blog/havalimani-ru.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Анталья (центр)?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Анталья (центр) около 15,5 км, ориентировочное время в пути – около 16 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Есть ли ночная доплата при прилёте в Анталию?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. За ночной прилёт доплата не взимается, а при задержке рейса ожидание бесплатное."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bolge-belek",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "belek-serik-otelleri-havalimana-mesafe",
+     "baslik": "Belek ve Serik Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Belek, Boğazkent ve Serik otellerinin havalimanına mesafesi, süresi ve otel listesi.",
+     "title": "Belek ve Serik Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Belek, Boğazkent ve Serik otelleri: Antalya Havalimanı'na mesafe, süre ve otel listesi. Golf ve resort bölgesi için özel araçlı VIP transfer.",
+     "lead": "Golf sahaları ve her şey dahil resort otelleriyle bilinen Belek ve çevresi: havalimanına mesafe, süre ve otel listesi.",
+     "govde": "govde/bolge-belek.tr.html",
+     "og": "/img/blog/belek-tr.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Belek bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Belek arasındaki yol yaklaşık 33,8 km, tahmini süre yaklaşık 34 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Belek transferinde uçuşum gecikirse ne olur?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Uçuşunuz gecikirse bekleme ücretsizdir; aracınız yalnızca size ayrılır, paylaşımlı değildir."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "belek-serik-hotels-airport-distance",
+     "baslik": "Belek and Serik Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and hotel list for Belek, Bogazkent and Serik.",
+     "title": "Belek and Serik Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Hotels in Belek, Bogazkent and Serik: distance and travel time from Antalya Airport, hotel list and private VIP transfer for the golf and resort area.",
+     "lead": "Belek and its surroundings, known for golf courses and all-inclusive resorts: distance from the airport, travel time and hotel list.",
+     "govde": "govde/bolge-belek.en.html",
+     "og": "/img/blog/belek-en.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Belek?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Belek is about 33.8 km, with an estimated travel time of about 34 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "What happens to my Belek transfer if my flight is delayed?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your flight is delayed, waiting time is free. Your vehicle is reserved for you alone and is not shared."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "belek-serik-hotels-entfernung-flughafen",
+     "baslik": "Hotels Belek und Serik – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Hotelliste für Belek, Boğazkent und Serik.",
+     "title": "Hotels Belek und Serik – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Hotels in Belek, Boğazkent und Serik: Entfernung und Fahrzeit ab Flughafen Antalya, Hotelliste und privater VIP-Transfer für die Golf- und Resortregion.",
+     "lead": "Belek und Umgebung, bekannt für Golfplätze und All-inclusive-Resorts: Entfernung vom Flughafen, Fahrzeit und Hotelliste.",
+     "govde": "govde/bolge-belek.de.html",
+     "og": "/img/blog/belek-de.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Belek?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Belek beträgt etwa 33,8 km, die geschätzte Fahrzeit etwa 34 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Was passiert bei Flugverspätung auf der Strecke nach Belek?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bei Verspätung Ihres Fluges ist die Wartezeit kostenlos. Ihr Fahrzeug ist nur für Sie reserviert und wird nicht geteilt."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "otely-belek-serik-ot-aeroporta",
+     "baslik": "Отели Белека и Серика: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и список отелей Белека, Богазкента и Серика.",
+     "title": "Отели Белека и Серика: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Отели Белека, Богазкента и Серика: расстояние и время в пути от аэропорта Анталии, список отелей и частный VIP-трансфер в гольф- и курортный район.",
+     "lead": "Белек и окрестности, известные гольф-полями и курортами «всё включено»: расстояние от аэропорта, время в пути и список отелей.",
+     "govde": "govde/bolge-belek.ru.html",
+     "og": "/img/blog/belek-ru.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Белек?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Белек около 33,8 км, ориентировочное время в пути – около 34 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Что будет с трансфером в Белек, если рейс задержится?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Если рейс задержится, ожидание бесплатное. Автомобиль закреплён только за вами и не является сборным."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bolge-kemer",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "kemer-otelleri-havalimana-mesafe",
+     "baslik": "Kemer Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Beldibi'nden Çıralı'ya Kemer bölgesi otellerinin havalimanına mesafesi, süresi ve otel listesi.",
+     "title": "Kemer Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Kemer, Beldibi, Göynük, Çamyuva, Tekirova ve Çıralı otelleri: havalimanına mesafe, süre ve otel listesi. Özel araçlı VIP transfer.",
+     "lead": "Çam ormanları ve Toros dağlarıyla çevrili Kemer kıyı şeridi: Beldibi'nden Çıralı'ya havalimanı mesafeleri ve otel listesi.",
+     "govde": "govde/bolge-kemer.tr.html",
+     "og": "/img/blog/kemer-tr.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Kemer bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Kemer arasındaki yol yaklaşık 61,2 km, tahmini süre yaklaşık 51 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Kemer transferinde ödeme nasıl yapılır?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ödeme her transferde araçta sürücüye yapılır; fiyat rezervasyon sırasında net olarak belirlenir."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "kemer-hotels-airport-distance",
+     "baslik": "Kemer Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and hotel list for the Kemer area, from Beldibi to Cirali.",
+     "title": "Kemer Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Hotels in Kemer, Beldibi, Goynuk, Camyuva, Tekirova and Cirali: distance and travel time from the airport, hotel list and private VIP transfer.",
+     "lead": "The Kemer coast, framed by pine forests and the Taurus Mountains: airport distances and hotel list from Beldibi to Cirali.",
+     "govde": "govde/bolge-kemer.en.html",
+     "og": "/img/blog/kemer-en.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Kemer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Kemer is about 61.2 km, with an estimated travel time of about 51 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How do I pay for my Kemer transfer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payment is made to the driver in the vehicle for each transfer; the price is fixed when you book."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "kemer-hotels-entfernung-flughafen",
+     "baslik": "Hotels Kemer – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Hotelliste für die Region Kemer von Beldibi bis Çıralı.",
+     "title": "Hotels Kemer – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Hotels in Kemer, Beldibi, Göynük, Çamyuva, Tekirova und Çıralı: Entfernung und Fahrzeit ab Flughafen, Hotelliste und privater VIP-Transfer.",
+     "lead": "Die Küste von Kemer zwischen Pinienwäldern und Taurusgebirge: Entfernungen ab Flughafen und Hotelliste von Beldibi bis Çıralı.",
+     "govde": "govde/bolge-kemer.de.html",
+     "og": "/img/blog/kemer-de.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Kemer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Kemer beträgt etwa 61,2 km, die geschätzte Fahrzeit etwa 51 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie bezahle ich den Transfer nach Kemer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Zahlung erfolgt bei jedem Transfer im Fahrzeug an den Fahrer; der Preis wird bei der Buchung festgelegt."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "otely-kemera-ot-aeroporta",
+     "baslik": "Отели Кемера: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и список отелей района Кемер – от Бельдиби до Чирали.",
+     "title": "Отели Кемера: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Отели Кемера, Бельдиби, Гёйнюка, Чамьювы, Текировы и Чирали: расстояние и время в пути от аэропорта, список отелей, частный VIP-трансфер.",
+     "lead": "Побережье Кемера между сосновыми лесами и горами Тавр: расстояния от аэропорта и список отелей от Бельдиби до Чирали.",
+     "govde": "govde/bolge-kemer.ru.html",
+     "og": "/img/blog/kemer-ru.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Кемер?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Кемер около 61,2 км, ориентировочное время в пути – около 51 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как оплачивается трансфер в Кемер?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Оплата производится водителю в автомобиле при каждом трансфере; цена фиксируется при бронировании."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bolge-side",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "side-manavgat-otelleri-havalimana-mesafe",
+     "baslik": "Side ve Manavgat Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Side, Manavgat ve çevre beldelerin havalimanına mesafesi, süresi ve otel listesi.",
+     "title": "Side ve Manavgat Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Side, Manavgat, Evrenseki, Kumköy, Sorgun, Titreyengöl, Kızılağaç ve Kızılot otelleri: havalimanına mesafe, süre ve otel listesi.",
+     "lead": "Antik kent Side'den Manavgat ve Kızılot'a uzanan kıyı: havalimanına mesafe, süre ve otel listesi.",
+     "govde": "govde/bolge-side.tr.html",
+     "og": "/img/blog/side-tr.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Side bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Side arasındaki yol yaklaşık 68,7 km, tahmini süre yaklaşık 57 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Side transferinde araç paylaşımlı mı?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hayır. Aracınız yalnızca size ayrılır; paylaşımlı değildir ve fiyat net olarak belirlenir."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "side-manavgat-hotels-airport-distance",
+     "baslik": "Side and Manavgat Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and hotel list for Side, Manavgat and nearby resorts.",
+     "title": "Side and Manavgat Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Hotels in Side, Manavgat, Evrenseki, Kumkoy, Sorgun, Titreyengol, Kizilagac and Kizilot: distance and travel time from the airport, and hotel list.",
+     "lead": "The coast from the ancient town of Side to Manavgat and Kizilot: distance from the airport, travel time and hotel list.",
+     "govde": "govde/bolge-side.en.html",
+     "og": "/img/blog/side-en.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Side?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Side is about 68.7 km, with an estimated travel time of about 57 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Is the vehicle shared on a Side transfer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your vehicle is reserved for you alone and is not shared, and the price is fixed."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "side-manavgat-hotels-entfernung-flughafen",
+     "baslik": "Hotels Side und Manavgat – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Hotelliste für Side, Manavgat und die Orte der Umgebung.",
+     "title": "Hotels Side und Manavgat – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Hotels in Side, Manavgat, Evrenseki, Kumköy, Sorgun, Titreyengöl, Kızılağaç und Kızılot: Entfernung und Fahrzeit ab Flughafen sowie Hotelliste.",
+     "lead": "Die Küste von der antiken Stadt Side bis Manavgat und Kızılot: Entfernung vom Flughafen, Fahrzeit und Hotelliste.",
+     "govde": "govde/bolge-side.de.html",
+     "og": "/img/blog/side-de.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Side?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Side beträgt etwa 68,7 km, die geschätzte Fahrzeit etwa 57 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wird das Fahrzeug beim Transfer nach Side geteilt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Ihr Fahrzeug ist nur für Sie reserviert und wird nicht geteilt; der Preis steht fest."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "otely-side-manavgat-ot-aeroporta",
+     "baslik": "Отели Сиде и Манавгата: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и список отелей Сиде, Манавгата и ближайших курортов.",
+     "title": "Отели Сиде и Манавгата: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Отели Сиде, Манавгата, Эвренсеки, Кумкёя, Соргуна, Титрейенгёля, Кызылагача и Кызылота: расстояние и время в пути от аэропорта, список отелей.",
+     "lead": "Побережье от античного города Сиде до Манавгата и Кызылота: расстояние от аэропорта, время в пути и список отелей.",
+     "govde": "govde/bolge-side.ru.html",
+     "og": "/img/blog/side-ru.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Сиде?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Сиде около 68,7 км, ориентировочное время в пути – около 57 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Является ли трансфер в Сиде сборным?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. Автомобиль закреплён только за вами и не является сборным, цена фиксированная."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bolge-alanya",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "alanya-otelleri-havalimana-mesafe",
+     "baslik": "Alanya Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Alanya ve çevre beldelerin havalimanına mesafesi, süresi ve otel listesi.",
+     "title": "Alanya Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Alanya, Okurcalar, Avsallar, Türkler, Konaklı, Mahmutlar ve çevre otelleri: havalimanına mesafe, süre ve otel listesi. VIP transfer.",
+     "lead": "Alanya Kalesi'nden Mahmutlar'a uzanan Alanya kıyısı: havalimanına mesafe, süre ve otel listesi.",
+     "govde": "govde/bolge-alanya.tr.html",
+     "og": "/img/blog/alanya-tr.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Alanya bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Alanya arasındaki yol yaklaşık 128 km, tahmini süre yaklaşık 100 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Alanya transferinde uçuşum gecikirse ne olur?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Uçuşunuz gecikirse bekleme ücretsizdir; gece varışlarında da ek ücret alınmaz."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "alanya-hotels-airport-distance",
+     "baslik": "Alanya Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and hotel list for Alanya and nearby resorts.",
+     "title": "Alanya Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Hotels in Alanya, Okurcalar, Avsallar, Turkler, Konakli, Mahmutlar and nearby: distance and travel time from the airport, hotel list and VIP transfer.",
+     "lead": "The Alanya coast from Alanya Castle to Mahmutlar: distance from the airport, travel time and hotel list.",
+     "govde": "govde/bolge-alanya.en.html",
+     "og": "/img/blog/alanya-en.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Alanya?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Alanya is about 128 km, with an estimated travel time of about 100 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "What if my flight to Alanya is delayed?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your flight is delayed, waiting is free, and there is no surcharge for night arrivals either."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "alanya-hotels-entfernung-flughafen",
+     "baslik": "Hotels Alanya – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Hotelliste für Alanya und die Orte der Umgebung.",
+     "title": "Hotels Alanya – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Hotels in Alanya, Okurcalar, Avsallar, Türkler, Konaklı, Mahmutlar und Umgebung: Entfernung und Fahrzeit ab Flughafen, Hotelliste und VIP-Transfer.",
+     "lead": "Die Küste von Alanya von der Burg bis Mahmutlar: Entfernung vom Flughafen, Fahrzeit und Hotelliste.",
+     "govde": "govde/bolge-alanya.de.html",
+     "og": "/img/blog/alanya-de.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Alanya?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Alanya beträgt etwa 128 km, die geschätzte Fahrzeit etwa 100 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Was gilt bei Flugverspätung auf dem Weg nach Alanya?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bei Verspätung Ihres Fluges ist die Wartezeit kostenlos, und für nächtliche Ankünfte fällt kein Zuschlag an."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "otely-alanii-ot-aeroporta",
+     "baslik": "Отели Аланьи: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и список отелей Аланьи и ближайших курортов.",
+     "title": "Отели Аланьи: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Отели Аланьи, Окурджалара, Авсаллара, Тюркелера, Конаклы, Махмутлара и окрестностей: расстояние и время в пути от аэропорта, список отелей.",
+     "lead": "Побережье Аланьи от крепости до Махмутлара: расстояние от аэропорта, время в пути и список отелей.",
+     "govde": "govde/bolge-alanya.ru.html",
+     "og": "/img/blog/alanya-ru.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Аланья?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Аланья около 128 км, ориентировочное время в пути – около 100 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Что, если рейс в Аланью задержится?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Если рейс задержится, ожидание бесплатное; ночная доплата за прилёт также не взимается."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bolge-likya",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "likya-kiyisi-otelleri-havalimana-mesafe",
+     "baslik": "Likya Kıyısı Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Olimpos'tan Kalkan'a Likya kıyısı otellerinin havalimanına mesafesi, süresi ve otel listesi.",
+     "title": "Likya Kıyısı Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Olimpos, Adrasan, Kumluca, Finike, Demre, Kaş ve Kalkan otelleri: havalimanına mesafe, süre ve otel listesi. Uzun mesafe özel transfer.",
+     "lead": "Likya kıyısı boyunca Olimpos'tan Kalkan'a: havalimanından uzun mesafe transferleri, süreler ve otel listesi.",
+     "govde": "govde/bolge-likya.tr.html",
+     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Kaş bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Kaş arasındaki yol yaklaşık 204 km, tahmini süre yaklaşık 157 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Uzun mesafe transferlerinde fiyat nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır; ödeme araçta sürücüye yapılır."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "lycian-coast-hotels-airport-distance",
+     "baslik": "Lycian Coast Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and hotel list for the Lycian coast from Olimpos to Kalkan.",
+     "title": "Lycian Coast Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Hotels in Olimpos, Adrasan, Kumluca, Finike, Demre, Kas and Kalkan: distance and travel time from the airport, hotel list and long-distance private transfer.",
+     "lead": "Along the Lycian coast from Olimpos to Kalkan: long-distance airport transfers, travel times and hotel list.",
+     "govde": "govde/bolge-likya.en.html",
+     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Kas?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Kas is about 204 km, with an estimated travel time of about 157 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the price set for long-distance transfers?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the exact location of your address; payment is made to the driver in the vehicle."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "lykische-kueste-hotels-entfernung-flughafen",
+     "baslik": "Hotels Lykische Küste – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Hotelliste für die Lykische Küste von Olimpos bis Kalkan.",
+     "title": "Hotels Lykische Küste – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Hotels in Olimpos, Adrasan, Kumluca, Finike, Demre, Kaş und Kalkan: Entfernung und Fahrzeit ab Flughafen, Hotelliste und privater Langstreckentransfer.",
+     "lead": "Entlang der Lykischen Küste von Olimpos bis Kalkan: Langstrecken-Flughafentransfers, Fahrzeiten und Hotelliste.",
+     "govde": "govde/bolge-likya.de.html",
+     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Kaş?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Kaş beträgt etwa 204 km, die geschätzte Fahrzeit etwa 157 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Preis bei Langstreckentransfers festgelegt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach dem genauen Standort Ihrer Adresse berechnet; die Zahlung erfolgt im Fahrzeug an den Fahrer."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "otely-likiyskogo-poberezhya-ot-aeroporta",
+     "baslik": "Отели Ликийского побережья: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и список отелей Ликийского побережья от Олимпоса до Калкана.",
+     "title": "Отели Ликийского побережья: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Отели Олимпоса, Адрасана, Кумлуджи, Финике, Демре, Каша и Калкана: расстояние и время в пути от аэропорта, список отелей, частный трансфер на дальние расстояния.",
+     "lead": "Вдоль Ликийского побережья от Олимпоса до Калкана: дальние трансферы из аэропорта, время в пути и список отелей.",
+     "govde": "govde/bolge-likya.ru.html",
+     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Каш?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Каш около 204 км, ориентировочное время в пути – около 157 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена дальних трансферов?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по точному местоположению вашего адреса; оплата производится водителю в автомобиле."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bolge-toroslar",
+   "kategori": "bolgeler",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "korkuteli-elmali-akseki-havalimana-mesafe",
+     "baslik": "Korkuteli, Elmalı ve Akseki Otelleri – Havalimanına Uzaklık ve Süre",
+     "ozet": "Korkuteli, Elmalı ve Akseki'nin havalimanına mesafesi, süresi ve konaklama bilgisi.",
+     "title": "Korkuteli, Elmalı ve Akseki Otelleri – Havalimanına Mesafe ve Süre 2026",
+     "aciklama": "Korkuteli, Elmalı ve Akseki: Antalya Havalimanı'ndan Toroslar'daki yayla ilçelerine mesafe, süre ve özel araçlı transfer bilgileri.",
+     "lead": "Toroslar'ın yayla ilçeleri Korkuteli, Elmalı ve Akseki için havalimanından mesafe, süre ve konaklama bilgisi.",
+     "govde": "govde/bolge-toroslar.tr.html",
+     "og": "/img/blog/havalimani-filo.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Antalya Havalimanı'ndan Korkuteli bölgesine ne kadar sürer?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antalya Havalimanı ile Korkuteli arasındaki yol yaklaşık 75,6 km, tahmini süre yaklaşık 62 dakikadır. Süre; trafik, sezon ve hava koşullarına göre değişebilir."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Transfer fiyatı nasıl belirlenir?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat, araç türüne ve adresinizin tam konumuna göre rezervasyon formunda net olarak hesaplanır. Ayrıntılı fiyatlar için bölge sayfasına bakabilirsiniz."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Yayla ilçelerinde otelim listede yoksa ne yapmalıyım?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formda Nereye alanına otelinizin ya da adresinizin adını yazmanız yeterlidir; fiyat konuma göre net olarak hesaplanır."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "en": {
+     "slug": "korkuteli-elmali-akseki-airport-distance",
+     "baslik": "Korkuteli, Elmali and Akseki Hotels – Distance and Time from the Airport",
+     "ozet": "Distance, travel time and accommodation information for Korkuteli, Elmali and Akseki.",
+     "title": "Korkuteli, Elmali and Akseki Hotels – Airport Distance and Travel Time 2026",
+     "aciklama": "Korkuteli, Elmali and Akseki: distance, travel time and private transfer information from Antalya Airport to the highland districts of the Taurus Mountains.",
+     "lead": "Distance, travel time and accommodation information from the airport for the Taurus highland districts of Korkuteli, Elmali and Akseki.",
+     "govde": "govde/bolge-toroslar.en.html",
+     "og": "/img/blog/havalimani-filo.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "How long does it take from Antalya Airport to Korkuteli?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The road between Antalya Airport and Korkuteli is about 75.6 km, with an estimated travel time of about 62 minutes. The time can vary with traffic, season and weather."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "How is the transfer price determined?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The price is calculated in the booking form according to the vehicle type and the exact location of your address. See the area page for detailed prices."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "What if my hotel in the highland districts is not on the list?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Just write the name of your hotel or your address in the destination field of the form; the price is calculated exactly for the location."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "de": {
+     "slug": "korkuteli-elmali-akseki-entfernung-flughafen",
+     "baslik": "Hotels Korkuteli, Elmalı und Akseki – Entfernung und Fahrzeit ab Flughafen",
+     "ozet": "Entfernung, Fahrzeit und Unterkunftsinfos für Korkuteli, Elmalı und Akseki.",
+     "title": "Hotels Korkuteli, Elmalı und Akseki – Entfernung zum Flughafen Antalya 2026",
+     "aciklama": "Korkuteli, Elmalı und Akseki: Entfernung, Fahrzeit und Infos zum privaten Transfer vom Flughafen Antalya in die Hochland-Bezirke des Taurusgebirges.",
+     "lead": "Entfernung, Fahrzeit und Unterkunftsinfos ab Flughafen für die Taurus-Hochland-Bezirke Korkuteli, Elmalı und Akseki.",
+     "govde": "govde/bolge-toroslar.de.html",
+     "og": "/img/blog/havalimani-filo.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Wie lange dauert die Fahrt vom Flughafen Antalya nach Korkuteli?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Strecke zwischen dem Flughafen Antalya und Korkuteli beträgt etwa 75,6 km, die geschätzte Fahrzeit etwa 62 Minuten. Die Zeit kann je nach Verkehr, Saison und Wetter variieren."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Wie wird der Transferpreis bestimmt?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Preis wird im Buchungsformular nach Fahrzeugtyp und genauem Standort Ihrer Adresse berechnet. Detaillierte Preise finden Sie auf der Gebietsseite."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Was tun, wenn mein Hotel im Hochland nicht in der Liste steht?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tragen Sie einfach den Namen Ihres Hotels oder Ihre Adresse im Feld „Nach“ des Formulars ein; der Preis wird für den Standort genau berechnet."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "ru": {
+     "slug": "korkuteli-elmaly-akseki-ot-aeroporta",
+     "baslik": "Отели Коркутели, Эльмалы и Аксеки: расстояние и время в пути от аэропорта",
+     "ozet": "Расстояние, время в пути и информация о проживании: Коркутели, Эльмалы и Аксеки.",
+     "title": "Отели Коркутели, Эльмалы и Аксеки: расстояние от аэропорта Анталии 2026",
+     "aciklama": "Коркутели, Эльмалы и Аксеки: расстояние, время в пути и информация о частном трансфере из аэропорта Анталии в горные районы Тавра.",
+     "lead": "Расстояние, время в пути и информация о проживании от аэропорта до горных районов Тавра – Коркутели, Эльмалы и Аксеки.",
+     "govde": "govde/bolge-toroslar.ru.html",
+     "og": "/img/blog/havalimani-filo.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Сколько ехать от аэропорта Анталии до района Коркутели?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "От аэропорта Анталии до района Коркутели около 75,6 км, ориентировочное время в пути – около 62 минут. Время зависит от трафика, сезона и погоды."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Как определяется цена трансфера?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Цена рассчитывается в форме бронирования по типу автомобиля и точному местоположению вашего адреса. Подробные цены смотрите на странице района."
+         }
+        },
+        {
+         "@type": "Question",
+         "name": "Что делать, если моего отеля в горных районах нет в списке?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Просто укажите название отеля или адрес в поле «Куда» формы; цена рассчитывается точно по местоположению."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mesafe-tablosu",
+   "kategori": "rehber",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "antalya-havalimani-bolge-mesafe-sure-tablosu",
+     "baslik": "Antalya Havalimanı'ndan 48 Bölgeye Mesafe ve Süre Tablosu",
+     "ozet": "Havalimanından Lara, Belek, Kemer, Side, Alanya, Kaş dahil 48 bölgeye yol mesafesi ve tahmini süre. CSV indirilebilir.",
+     "title": "Antalya Havalimanı Mesafe Tablosu – 48 Bölgeye Km ve Süre (CSV)",
+     "aciklama": "Antalya Havalimanı'ndan Lara, Belek, Kemer, Side, Alanya, Kaş dahil 48 bölgeye yol mesafesi ve süre tablosu. CSV indirilebilir.",
+     "lead": "Antalya Havalimanı'ndan 48 transfer bölgesine yol mesafesi (km) ve tahmini süre (dk). Tablo kaynak gösterilerek kullanılabilir; CSV olarak indirilebilir.",
+     "govde": "govde/mesafe-tablosu.tr.html",
+     "og": "/img/blog/havalimani-filo-2.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "Dataset",
+       "name": "Antalya Havalimanı – bölge mesafe ve süre tablosu",
+       "description": "Antalya Havalimanı'ndan Lara, Belek, Kemer, Side, Alanya, Kaş dahil 48 bölgeye yol mesafesi ve süre tablosu. CSV indirilebilir.",
+       "url": "https://antalyaairportvip.com/blog/antalya-havalimani-bolge-mesafe-sure-tablosu.html",
+       "dateModified": "2026-12-15",
+       "inLanguage": "tr",
+       "creator": {
+        "@type": "Organization",
+        "name": "Antalya Airport VIP",
+        "url": "https://antalyaairportvip.com/"
+       },
+       "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://antalyaairportvip.com/veri/antalya-havalimani-bolge-mesafe.csv"
+       }
+      }
+     ]
+    },
+    "en": {
+     "slug": "antalya-airport-distance-travel-time-table-48-areas",
+     "baslik": "Antalya Airport Distance and Travel Time Table for 48 Areas",
+     "ozet": "Road distance and estimated travel time from the airport to 48 areas including Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
+     "title": "Antalya Airport Distance Table 2026 – Km and Time to 48 Areas (CSV)",
+     "aciklama": "Road distance and travel time from Antalya Airport to 48 areas incl. Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
+     "lead": "Road distance (km) and estimated travel time (min) from Antalya Airport to 48 transfer areas. Free to use with attribution; available as a CSV download.",
+     "govde": "govde/mesafe-tablosu.en.html",
+     "og": "/img/blog/havalimani-filo-2.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "Dataset",
+       "name": "Antalya Airport – distance and travel time to areas",
+       "description": "Road distance and travel time from Antalya Airport to 48 areas incl. Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
+       "url": "https://antalyaairportvip.com/en/blog/antalya-airport-distance-travel-time-table-48-areas.html",
+       "dateModified": "2026-12-15",
+       "inLanguage": "en",
+       "creator": {
+        "@type": "Organization",
+        "name": "Antalya Airport VIP",
+        "url": "https://antalyaairportvip.com/"
+       },
+       "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://antalyaairportvip.com/veri/antalya-havalimani-bolge-mesafe.csv"
+       }
+      }
+     ]
+    },
+    "de": {
+     "slug": "flughafen-antalya-entfernung-fahrzeit-tabelle-48-gebiete",
+     "baslik": "Flughafen Antalya: Entfernungs- und Fahrzeittabelle für 48 Gebiete",
+     "ozet": "Straßenentfernung und geschätzte Fahrzeit vom Flughafen zu 48 Gebieten, u. a. Lara, Belek, Kemer, Side, Alanya und Kaş. CSV-Download.",
+     "title": "Flughafen Antalya: Entfernung und Zeit zu 48 Gebieten (CSV)",
+     "aciklama": "Straßenentfernung und Fahrzeit vom Flughafen Antalya zu 48 Gebieten, u. a. Lara, Belek, Kemer, Side, Alanya und Kaş. CSV-Download.",
+     "lead": "Straßenentfernung (km) und geschätzte Fahrzeit (Min.) vom Flughafen Antalya zu 48 Transfergebieten. Mit Quellenangabe frei nutzbar; als CSV herunterladbar.",
+     "govde": "govde/mesafe-tablosu.de.html",
+     "og": "/img/blog/havalimani-filo-2.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "Dataset",
+       "name": "Flughafen Antalya – Entfernung und Fahrzeit zu Gebieten",
+       "description": "Straßenentfernung und Fahrzeit vom Flughafen Antalya zu 48 Gebieten, u. a. Lara, Belek, Kemer, Side, Alanya und Kaş. CSV-Download.",
+       "url": "https://antalyaairportvip.com/de/blog/flughafen-antalya-entfernung-fahrzeit-tabelle-48-gebiete.html",
+       "dateModified": "2026-12-15",
+       "inLanguage": "de",
+       "creator": {
+        "@type": "Organization",
+        "name": "Antalya Airport VIP",
+        "url": "https://antalyaairportvip.com/"
+       },
+       "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://antalyaairportvip.com/veri/antalya-havalimani-bolge-mesafe.csv"
+       }
+      }
+     ]
+    },
+    "ru": {
+     "slug": "aeroport-antalii-tablica-rasstoyaniy-48-rayonov",
+     "baslik": "Аэропорт Анталии: таблица расстояний и времени в пути до 48 районов",
+     "ozet": "Расстояние по дорогам и время в пути от аэропорта до 48 районов, включая Лару, Белек, Кемер, Сиде, Аланью и Каш. Скачать CSV.",
+     "title": "Аэропорт Анталии: расстояния до 48 районов (км, мин, CSV)",
+     "aciklama": "Расстояние и время в пути от аэропорта Анталии до 48 районов, включая Лару, Белек, Кемер, Сиде и Аланью. Скачать CSV.",
+     "lead": "Расстояние по дорогам (км) и ориентировочное время в пути (мин) от аэропорта Анталии до 48 районов трансфера. Можно использовать со ссылкой на источник; доступен CSV.",
+     "govde": "govde/mesafe-tablosu.ru.html",
+     "og": "/img/blog/havalimani-filo-2.webp",
+     "ld_extra": [
+      {
+       "@context": "https://schema.org",
+       "@type": "Dataset",
+       "name": "Аэропорт Анталии – расстояние и время в пути до районов",
+       "description": "Расстояние и время в пути от аэропорта Анталии до 48 районов, включая Лару, Белек, Кемер, Сиде и Аланью. Скачать CSV.",
+       "url": "https://antalyaairportvip.com/ru/blog/aeroport-antalii-tablica-rasstoyaniy-48-rayonov.html",
+       "dateModified": "2026-12-15",
+       "inLanguage": "ru",
+       "creator": {
+        "@type": "Organization",
+        "name": "Antalya Airport VIP",
+        "url": "https://antalyaairportvip.com/"
+       },
+       "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://antalyaairportvip.com/veri/antalya-havalimani-bolge-mesafe.csv"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kontrol-listesi",
+   "kategori": "rehber",
+   "tarih": "2026-12-15",
+   "diller": {
+    "tr": {
+     "slug": "antalya-havalimani-transfer-oncesi-kontrol-listesi",
+     "baslik": "Antalya Havalimanı Transfer Öncesi Kontrol Listesi",
+     "ozet": "Havalimanı transferi rezervasyonu yapmadan önce hazırlamanız gereken bilgiler ve sık yapılan hatalar.",
+     "title": "Antalya Havalimanı Transfer Kontrol Listesi – Rezervasyon Öncesi",
+     "aciklama": "Antalya Havalimanı transferi rezervasyonu öncesi kontrol listesi: uçuş bilgisi, otel adresi, yolcu ve bagaj sayısı, araç seçimi ve ödeme hakkında kısa rehber.",
+     "lead": "Havalimanı transferini sorunsuz geçirmek için rezervasyon öncesi hazırlayacağınız bilgiler. Kısa, kopyalanabilir kontrol listesi.",
+     "govde": "govde/kontrol-listesi.tr.html",
+     "og": "/img/blog/otel-filo.webp"
+    },
+    "en": {
+     "slug": "antalya-airport-transfer-checklist",
+     "baslik": "Antalya Airport Transfer Checklist",
+     "ozet": "The details to prepare before booking an airport transfer, and common mistakes to avoid.",
+     "title": "Antalya Airport Transfer Checklist – What to Prepare Before You Book",
+     "aciklama": "Checklist before booking an Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment, in a short guide.",
+     "lead": "The information to prepare before booking so your airport transfer runs smoothly. A short checklist you can copy.",
+     "govde": "govde/kontrol-listesi.en.html",
+     "og": "/img/blog/otel-filo.webp"
+    },
+    "de": {
+     "slug": "flughafen-antalya-transfer-checkliste",
+     "baslik": "Flughafen Antalya: Checkliste vor dem Transfer",
+     "ozet": "Angaben, die Sie vor der Buchung eines Flughafentransfers bereithalten sollten, und häufige Fehler.",
+     "title": "Flughafen Antalya Transfer-Checkliste vor der Buchung",
+     "aciklama": "Checkliste vor der Buchung eines Transfers ab Flughafen Antalya: Flug, Hoteladresse, Personen- und Gepäckzahl, Fahrzeugwahl, Zahlung.",
+     "lead": "Die Angaben, die Sie vor der Buchung bereithalten sollten, damit Ihr Flughafentransfer reibungslos klappt. Eine kurze, kopierbare Checkliste.",
+     "govde": "govde/kontrol-listesi.de.html",
+     "og": "/img/blog/otel-filo.webp"
+    },
+    "ru": {
+     "slug": "aeroport-antalii-transfer-chek-list",
+     "baslik": "Аэропорт Анталии: чек-лист перед трансфером",
+     "ozet": "Что подготовить перед бронированием трансфера из аэропорта и каких ошибок избегать.",
+     "title": "Чек-лист трансфера из аэропорта Анталии перед бронированием",
+     "aciklama": "Чек-лист перед бронированием трансфера из аэропорта Анталии: рейс, адрес отеля, пассажиры и багаж, выбор автомобиля, оплата.",
+     "lead": "Что подготовить перед бронированием, чтобы трансфер из аэропорта прошёл без проблем. Краткий чек-лист, который можно скопировать.",
+     "govde": "govde/kontrol-listesi.ru.html",
+     "og": "/img/blog/otel-filo.webp"
+    }
+   }
+  }
+ ]
 }

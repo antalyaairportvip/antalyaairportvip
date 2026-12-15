@@ -24,7 +24,7 @@ UI = {
 CSS = ('<style>.dt{width:100%;border-collapse:collapse;font-size:15px}.dt th,.dt td{padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left}'
        '.dt td.n,.dt th.n{text-align:right;white-space:nowrap}details.dg{display:block!important;margin:10px 0;border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:6px 14px}'
        'details.dg>summary{display:block!important;width:100%;cursor:pointer;font-weight:700;padding:8px 0}.dtw{display:block;width:100%;overflow-x:auto}'
-       '.bl a{display:block;color:inherit;padding:10px 0;border-top:1px solid rgba(0,0,0,.08);text-decoration:none}.bl a:first-child{border-top:0}.bl b{display:block}.bl small{display:block;opacity:.8}</style>\n')
+       '.bl a{display:block;color:inherit;padding:10px 0;border-top:1px solid rgba(0,0,0,.08);text-decoration:none}.bl a:first-child{border-top:0}.bl b{display:block}.bl small{display:block;opacity:.8}.fg{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.fg figure{margin:0;flex:1 1 220px;max-width:340px}.fg img{width:100%;height:auto;border-radius:14px;display:block}.cite{border:1px dashed rgba(0,0,0,.25);border-radius:12px;padding:12px 14px;margin:16px 0}.cite code{display:block;white-space:pre-wrap;word-break:break-all;font-size:13px;margin-top:6px}</style>\n')
 esc = lambda s: html.escape(s, True)
 T = {l: open(f"sablon/pop-{l}.html", encoding="utf-8").read() for l in LANGS}
 HEAD = {l: T[l][:T[l].index('<main id="main">')] for l in LANGS}
@@ -34,7 +34,11 @@ BAND = {l: re.search(r'<div class="band">.*?</div>\n?', T[l][T[l].index('<main i
 def urls_for(kind, y=None):
     return {l: PFX[l] + ("/blog/" if kind == "index" else f'/blog/{y["diller"][l]["slug"]}.html') for l in LANGS}
 
-def head(l, title, desc, urls, ld):
+CA = ' aria-current="page"'
+TP = {"tr": "/turlar/", "en": "/en/tours/", "de": "/de/touren/", "ru": "/ru/tury/"}
+TL = {"tr": "Turlar", "en": "Tours", "de": "Touren", "ru": "Туры"}
+
+def head(l, title, desc, urls, ld, og=None, cur="blog"):
     h = HEAD[l]
     h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', h, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', h)
@@ -51,7 +55,8 @@ def head(l, title, desc, urls, ld):
         h = re.sub(rf'(<a class="lg" data-l="{x}" href=")[^"]*"', lambda m, x=x: m.group(1) + urls[x] + '"', h)
     # menü: Blog bağlantısı yalnızca bu yeni sayfalarda, son menü öğesinin (İletişim) önüne eklenir
     a = h.index('<nav class="nav"'); b = h.index('</nav>', a); i = h.rfind('<a ', a, b)
-    h = h[:i] + f'<a href="{PFX[l]}/blog/" aria-current="page">{UI[l]["blog"]}</a>\n      ' + h[i:]
+    h = h[:i] + f'<a href="{PFX[l]}/blog/"{CA if cur == "blog" else ""}>{UI[l]["blog"]}</a>\n      <a href="{TP[l]}"{CA if cur == "tur" else ""}>{TL[l]}</a>\n      ' + h[i:]
+    if og: h = re.sub(r'(<meta property="og:image" content=")[^"]*"', lambda m: m.group(1) + SITE + og + '"', h)
     ldh = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>\n' for x in ld)
     return h.replace('</head>', ldh + CSS + '</head>', 1)
 
@@ -79,11 +84,12 @@ for y in cfg["yazilar"]:
             ld.append({"@context": "https://schema.org", "@type": "Article", "headline": d["baslik"], "description": d["aciklama"], "dateModified": y["tarih"],
                        "inLanguage": l, "mainEntityOfPage": SITE + url, "author": {"@type": "Organization", "name": "Antalya Airport VIP"},
                        "publisher": {"@type": "Organization", "name": "Antalya Airport VIP"}})
+        ld.extend(d.get("ld_extra", []))
         body = open(d["govde"], encoding="utf-8").read()
         main = (f'<main id="main">\n<div class="ph"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="{PFX[l]}/">{u["home"]}</a><i>›</i><a href="{PFX[l]}/blog/">{u["blog"]}</a><i>›</i>'
                 f'<a href="{PFX[l]}/blog/#{k["slug"]}">{esc(k["ad"][l])}</a><i>›</i><span aria-current="page">{esc(d["baslik"])}</span></nav>\n'
                 f'<h1>{esc(d["baslik"])}</h1>\n<p class="lead">{esc(d["lead"])}</p></div></div>\n<section><div class="wrap">\n{body}\n</div></section>\n{BAND[l]}')
-        open(f'cikti{url}', "w", encoding="utf-8").write(head(l, d["title"], d["aciklama"], U, ld) + main + TAIL[l])
+        open(f'cikti{url}', "w", encoding="utf-8").write(head(l, d["title"], d["aciklama"], U, ld, d.get("og")) + main + TAIL[l])
         sm.append((url, y["tarih"]))
     if y.get("csv"):
         os.makedirs(os.path.dirname("cikti" + y["csv"]), exist_ok=True)
@@ -105,6 +111,10 @@ for l in LANGS:
     open(f'cikti{U[l]}index.html', "w", encoding="utf-8").write(head(l, u["t"], u["d"], U, ld) + main + TAIL[l])
     sm.insert(0, (U[l], last))
 
+for f in os.listdir("veri"):
+    os.makedirs("cikti/veri", exist_ok=True); shutil.copy("veri/" + f, "cikti/veri/" + f)
+if os.path.isdir("img"):
+    shutil.rmtree("cikti/img", ignore_errors=True); shutil.copytree("img", "cikti/img", ignore=shutil.ignore_patterns("*.json"))
 open("cikti/sitemap-eklenecek.txt", "w").write("".join(f'<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in sm))
 with zipfile.ZipFile("blog-yukle.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for r, _, fs in os.walk("cikti"):

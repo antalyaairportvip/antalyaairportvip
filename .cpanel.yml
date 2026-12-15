@@ -1,16 +1,26 @@
 ---
 deployment:
   tasks:
-    # Yalnızca YENİ blog klasörlerini kopyalar. Mevcut sayfalara dokunmaz.
-    # Alan adınızın kök klasörü public_html değilse, aşağıdaki tek satırı değiştirin.
+    # YENI klasorleri kopyalar (blog, turlar, gorseller, veri). Yalnizca eski blog dosyalarinin (4 ana sayfa + 4 yazi + 1 CSV) uzerine yazar; once yedegini alir.
+    # Alan adinizin kok klasoru public_html degilse, asagidaki tek satiri degistirin.
     - export DEPLOYPATH=$HOME/public_html/
+    - /bin/bash blog-yedek.sh
     - /bin/mkdir -p ${DEPLOYPATH}blog ${DEPLOYPATH}en/blog ${DEPLOYPATH}de/blog ${DEPLOYPATH}ru/blog ${DEPLOYPATH}veri
+    - /bin/mkdir -p ${DEPLOYPATH}turlar ${DEPLOYPATH}en/tours ${DEPLOYPATH}de/touren ${DEPLOYPATH}ru/tury ${DEPLOYPATH}img/blog ${DEPLOYPATH}img/turlar
     - /bin/cp -R blog/. ${DEPLOYPATH}blog/
     - /bin/cp -R en/blog/. ${DEPLOYPATH}en/blog/
     - /bin/cp -R de/blog/. ${DEPLOYPATH}de/blog/
     - /bin/cp -R ru/blog/. ${DEPLOYPATH}ru/blog/
+    - /bin/cp -R turlar/. ${DEPLOYPATH}turlar/
+    - /bin/cp -R en/tours/. ${DEPLOYPATH}en/tours/
+    - /bin/cp -R de/touren/. ${DEPLOYPATH}de/touren/
+    - /bin/cp -R ru/tury/. ${DEPLOYPATH}ru/tury/
+    - /bin/cp -R img/blog/. ${DEPLOYPATH}img/blog/
+    - /bin/cp -R img/turlar/. ${DEPLOYPATH}img/turlar/
     - /bin/cp -R veri/. ${DEPLOYPATH}veri/
-    # Menuye "Blog" baglantisi ekler (bir kez; yedek ~/yedek-menu-TARIH klasorune alinir).
-    - /bin/bash menu-calistir.sh
-    # Mobil uygulama (/app/) menusune "Blog" ekler (bir kez; yedek ~/yedek-app-TARIH).
-    - /bin/bash app-calistir.sh
+    # Asagidakiler VAR OLAN dosyalara dokunur; her biri bir kez calisir, yedek alir:
+    # menuye "Turlar" baglantisi (yedek ~/yedek-turlar-menu-TARIH), mobil uygulama menusu (~/yedek-app-turlar-TARIH),
+    # sitemap.xml (yeni adresler + yanlis yere konmus satirlarin duzeltilmesi; ~/yedek-sitemap-TARIH.xml)
+    - /bin/bash turlar-calistir.sh
+    - /bin/bash app-turlar-calistir.sh
+    - /bin/bash sitemap-calistir.sh
