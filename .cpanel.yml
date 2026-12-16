@@ -34,3 +34,12 @@ deployment:
     - /bin/mkdir -p ${DEPLOYPATH}img/app
     - /bin/cp -R img/app/. ${DEPLOYPATH}img/app/
     - /bin/bash app-hiz-calistir.sh
+    # masaustu baslik CLS yamasi (PageSpeed masaustu CLS 0,54): assets/style.css sonuna + 4 dil ana sayfasinin satir ici <style>'ina ayni CSS blogu
+    # (baslik >=1024px'te tek satir; yazi tipi gec gelince dil dugmeleri alt satirdan ust satira ziplamaz; Rusca menu 14px).
+    # Bir kez calisir, yedekli (~/yedek-cls-baslik-TARIH); tekrar icin ~/.cls-baslik-eklendi silinir. Mobil uygulama (/app/) bu basligi kullanmaz, degismez.
+    - /bin/bash cls-baslik-calistir.sh
+    # HER deploy'da: sayfalardaki style.css?v= anahtarini style.css'in gercek icerigine esitler (blok dogrulandiysa 20261215b -> 20261216a,
+    # degilse 20261216a -> 20261215b geri). Depodaki sayfalar eski anahtarla gelir; yamasiz CSS hicbir an yeni anahtarla sunulmaz. Yedek: ~/yedek-stil-surum-TARIH
+    - /bin/bash stil-surum.sh
+    # /tr ve /tr/ (404 veriyordu) -> / 301 yonlendirmesi: .htaccess sonuna BEGIN/END blogu, bir kez, yedekli (~/yedek-htaccess-tr-TARIH)
+    - /bin/bash tr-yonlendir-calistir.sh
