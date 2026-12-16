@@ -14,10 +14,10 @@ UI = {
  "en": dict(home="Home", blog="Blog", t="Blog – Antalya Airport Transport Guides | Antalya Airport VIP",
             d="Guides to Antalya Airport transport, distances between hotels and regions, and how to get there.",
             lead="Guides on getting to and from Antalya Airport, distances between regions and how to get there. Open a category and pick an article."),
- "de": dict(home="Startseite", blog="Blog", t="Blog – Ratgeber zum Transport ab Flughafen Antalya | Antalya Airport VIP",
+ "de": dict(home="Startseite", blog="Blog", t="Blog – Ratgeber Flughafen Antalya | Antalya Airport VIP",
             d="Ratgeber zu Transport ab Flughafen Antalya, Entfernungen zwischen Hotels und Regionen und zur Anfahrt.",
             lead="Ratgeber zur An- und Abreise am Flughafen Antalya, zu Entfernungen zwischen den Regionen und zur Anfahrt. Kategorie öffnen, Artikel auswählen."),
- "ru": dict(home="Главная", blog="Блог", t="Блог – руководства по транспорту из аэропорта Анталии | Antalya Airport VIP",
+ "ru": dict(home="Главная", blog="Блог", t="Блог – транспорт из аэропорта Анталии | Antalya Airport VIP",
             d="Руководства по транспорту из аэропорта Анталии, расстояния между отелями и районами, как добраться.",
             lead="Руководства по поездке в аэропорт Анталии и обратно, расстояния между районами и как добраться. Откройте категорию и выберите статью."),
 }

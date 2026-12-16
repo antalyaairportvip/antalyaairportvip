@@ -64,6 +64,8 @@ HP = {"tr": ("{n} Otelleri – Havalimanına Uzaklık ve Süre", "{n} Otelleri �
       "en": ("{n} Hotels – Distance and Time from the Airport", "{n} Hotels – Airport Distance and Travel Time 2026"),
       "de": ("Hotels {n} – Entfernung und Fahrzeit ab Flughafen", "Hotels {n} – Entfernung zum Flughafen Antalya 2026"),
       "ru": ("Отели {n}: расстояние и время в пути от аэропорта", "Отели {n}: расстояние от аэропорта Анталии 2026")}
+KT = {"tr": "Korkuteli, Elmalı, Akseki Otelleri – Havalimanına Mesafe", "en": "Korkuteli, Elmali, Akseki Hotels – Airport Distance",
+      "de": "Hotels Korkuteli, Elmalı, Akseki – Flughafen-Entfernung", "ru": "Отели Коркутели, Эльмалы, Аксеки – от аэропорта"}
 ILL = {"tr": "temsili görsel", "en": "illustration", "de": "Illustration", "ru": "иллюстрация"}
 FIGCAP = {"tr": "Antalya Airport VIP – özel araçlı transfer", "en": "Antalya Airport VIP – private vehicle transfer",
           "de": "Antalya Airport VIP – privater Fahrzeugtransfer", "ru": "Antalya Airport VIP – частный трансфер"}
@@ -115,6 +117,7 @@ for gid, g in GRUPLAR.items():
         u_km, u_dk = UNIT[l]
         gn = HTN[gid][l]
         m = dict(m); m["baslik"] = HP[l][0].format(n=gn); m["title"] = HP[l][1].format(n=gn)
+        if gid == "toroslar": m["title"] = KT[l]
         about = "".join(f"<p>{esc(p.format(km=km, dk=dk))}</p>" for p in m["about"])
         alt2 = [f'{m["alt"]} ({ILL[l]})', f'{FIGCAP[l]} – {g["alt_ad"][l]} ({ILL[l]})']
         fg, og = figs(g["img"], l, alt2)
@@ -155,7 +158,7 @@ T2 = {
    intro="Aşağıdaki tablo, Antalya Havalimanı (AYT) ile 48 transfer bölgesinin merkezi arasındaki yol mesafesini ve tahmini süreyi gösterir. Değerler, Antalya Airport VIP'in bölge sayfalarında yayımlanan bilgilerdir; süre trafik, sezon ve hava koşullarına göre değişebilir.",
    csv="CSV indir (48 bölge)", grp="Grup", dn="Antalya Havalimanı – bölge mesafe ve süre tablosu"),
  "en": dict(slug="antalya-airport-distance-travel-time-table-48-areas", baslik="Antalya Airport Distance and Travel Time Table for 48 Areas",
-   title="Antalya Airport Distance Table 2026 – Km and Time to 48 Areas (CSV)", ozet="Road distance and estimated travel time from the airport to 48 areas including Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
+   title="Antalya Airport Distance Table – 48 Areas, Km and Time", ozet="Road distance and estimated travel time from the airport to 48 areas including Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
    aciklama="Road distance and travel time from Antalya Airport to 48 areas incl. Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
    lead="Road distance (km) and estimated travel time (min) from Antalya Airport to 48 transfer areas. Free to use with attribution; available as a CSV download.",
    intro="The table below shows the road distance and estimated travel time between Antalya Airport (AYT) and the centre of 48 transfer areas. The values are the figures published on Antalya Airport VIP's area pages; travel time can vary with traffic, season and weather.",
@@ -205,7 +208,7 @@ T3 = {
    c=["Araç yalnızca size ayrılır; paylaşımlı değildir.", "Uçuşunuz gecikirse bekleme ücretsizdir; gece varışlarında ek ücret yoktur.", "Ödeme transfer sırasında araçta sürücüye yapılır.", "Fiyat rezervasyon sırasında, adresinizin konumuna göre net olarak hesaplanır."],
    go="Fiyat ve rezervasyon için bölge listesi"),
  "en": dict(slug="antalya-airport-transfer-checklist", baslik="Antalya Airport Transfer Checklist",
-   title="Antalya Airport Transfer Checklist – What to Prepare Before You Book", ozet="The details to prepare before booking an airport transfer, and common mistakes to avoid.",
+   title="Antalya Airport Transfer Checklist – Before You Book", ozet="The details to prepare before booking an airport transfer, and common mistakes to avoid.",
    aciklama="Checklist before booking an Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment, in a short guide.",
    lead="The information to prepare before booking so your airport transfer runs smoothly. A short checklist you can copy.",
    h=["Prepare before you book", "Choosing the vehicle", "What to know on arrival"],
