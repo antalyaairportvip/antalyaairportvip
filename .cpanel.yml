@@ -29,3 +29,8 @@ deployment:
     - /bin/bash hata404-calistir.sh
     # araç kartı görsellerindeki doldurulmamış alt metinleri (@@VA0@@...) düzeltir (yedek ~/yedek-alt-TARIH)
     - /bin/bash alt-calistir.sh
+    # mobil uygulama (/app/) hiz yamasi: yeni WebP/AVIF logolar img/app/ altina kopyalanir; betik bunlari SW kapsami icin app/img/ altina da kopyalar,
+    # index.html (CLS: varsayilan metin, betikler head+defer+blocking=render, <picture>), style.css (+3 kural), sw.js (surum+1) bir kez, yedekli (~/yedek-app-hiz-TARIH)
+    - /bin/mkdir -p ${DEPLOYPATH}img/app
+    - /bin/cp -R img/app/. ${DEPLOYPATH}img/app/
+    - /bin/bash app-hiz-calistir.sh
