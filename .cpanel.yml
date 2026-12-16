@@ -24,3 +24,8 @@ deployment:
     - /bin/bash turlar-calistir.sh
     - /bin/bash app-turlar-calistir.sh
     - /bin/bash sitemap-calistir.sh
+    # 404 sayfasi (varsa uzerine yazmaz) + .htaccess'e ErrorDocument satiri (bir kez, yedekli; ~/yedek-htaccess-TARIH)
+    - /bin/cp -n 404.html ${DEPLOYPATH}404.html
+    - /bin/bash hata404-calistir.sh
+    # araç kartı görsellerindeki doldurulmamış alt metinleri (@@VA0@@...) düzeltir (yedek ~/yedek-alt-TARIH)
+    - /bin/bash alt-calistir.sh
