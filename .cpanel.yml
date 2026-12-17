@@ -43,3 +43,6 @@ deployment:
     - /bin/bash stil-surum.sh
     # /tr ve /tr/ (404 veriyordu) -> / 301 yonlendirmesi: .htaccess sonuna BEGIN/END blogu, bir kez, yedekli (~/yedek-htaccess-tr-TARIH)
     - /bin/bash tr-yonlendir-calistir.sh
+    # Google Ads donusum etiketleri: assets/data.js icindeki bos "wa", "tg", "tel" etiketlerini doldurur (WhatsApp, Telegram, Telefon tiklamasi).
+    # Baska satira dokunmaz; bir kez calisir, yedekli (~/yedek-ads-etiket-TARIH); tekrar icin ~/.ads-etiket-eklendi silinir.
+    - /bin/bash ads-etiket-calistir.sh
