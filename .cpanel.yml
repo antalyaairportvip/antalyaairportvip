@@ -76,3 +76,11 @@ deployment:
     # ayri satirda ve kalin. Gecici dosya public_html disinda, php -l denetimli, yedekli (~/yedek-yonetim-mesaj-TARIH/yonetim.php).
     # Beklenen yapi yoksa dokunmaz. Bir kez; tekrar icin ~/.yonetim-mesaj-eklendi silinir. Sonuc: ~/blog-menu-gunluk.txt
     - /bin/bash yonetim-mesaj-calistir.sh
+    # Otomatik dil Turkce ic sayfalarda da (sahibin istegi 2026-12-17): telefonu Almanca/Ingilizce/Rusca (diger diller Ingilizce) misafir Turkce ic sayfaya
+    # (transfer, blog, tur, hakkimizda...) gelince o dildeki karsiligina (<link rel="alternate" hreflang>) gecer; karsiligi olmayan sayfada gecmez.
+    # Ana adres (/), oturumda tek sefer, bot istisnasi ayni; dil dugmesine basilinca secim (lg2) artik kalici kaydedilir. assets/app.js'te dil-oto/eski.txt -> yeni.txt bir kez, yedekli
+    # (~/yedek-dil-oto-TARIH); tekrar icin ~/.dil-oto-eklendi silinir.
+    - /bin/bash dil-oto-calistir.sh
+    # HER deploy'da, menu-kaydir-surum.sh'tan ve dil-oto-calistir.sh'tan SONRA: menu-kaydir + dil-oto dogrulanmissa sayfalardaki app.js?v=20261217b -> 20261217c
+    # (degilse geri). Yedek: ~/yedek-dil-oto-surum-TARIH
+    - /bin/bash dil-oto-surum.sh
