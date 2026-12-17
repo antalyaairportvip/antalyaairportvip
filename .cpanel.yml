@@ -85,6 +85,6 @@ deployment:
     # (degilse geri). Yedek: ~/yedek-dil-oto-surum-TARIH
     - /bin/bash dil-oto-surum.sh
     # Panel yamasi (sahibin istegi 2026-12-17): misafir doviz sectiyse WhatsApp onay mesajinda TL tutar yazilmaz (yonetim.php);
-    # sofor linkinde "Misafir birakildi" sonrasi "Odeme alindi/Odeme yok" kapanir (sofor.php). Her dosya bir kez, yedekli (~/yedek-panel-pb-TARIH);
-    # tekrar icin ~/.panel-pb-yonetim-eklendi / ~/.panel-pb-sofor-eklendi silinir.
+    # sofor linkinde "Misafir birakildi" sonrasi "Odeme alindi/Odeme yok" kapanir (sofor.php); onay e-postasi/PDF'te dovizde TL yok (rezervasyon.php).
+    # Her dosya bir kez, yedekli (~/yedek-panel-pb-TARIH); tekrar icin ~/.panel-pb-AD-eklendi silinir.
     - /bin/bash panel-pb-calistir.sh

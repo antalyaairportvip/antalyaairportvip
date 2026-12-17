@@ -3,6 +3,7 @@
 #  yonetim.php: misafir EUR/USD/GBP sectiyse WhatsApp onay mesajinda TL "Transfer ucreti" ve TL ekstra fiyatlari yazilmaz; kayit duzenleme
 #               ozetinde TL rezervasyon toplami yerine misafirin para birimindeki tutarlar (panel-pb/yonetim.kural.php)
 #  sofor.php:   "Misafir birakildi" sonrasinda "Odeme alindi"/"Odeme yok" kapanir; sunucu da degisikligi reddeder (panel-pb/sofor.kural.php)
+#  rezervasyon.php: misafir doviz sectiyse onay e-postasi ve PDF voucher'da TL tutar yazilmaz, yalniz secilen para birimi (panel-pb/rezervasyon.kural.php)
 # Her dosya ayri: gecici dosya public_html DISINDA (~/.panel-pb-yeni.AD.PID), once/sonra "php -l", yedek ~/yedek-panel-pb-TARIH/, izinler korunur.
 # Beklenen metin TAM 1 kez bulunmazsa o dosyaya DOKUNULMAZ. Isaret: ~/.panel-pb-AD-eklendi (tekrar icin silin). Her durumda cikis 0.
 # Gunluk: ~/blog-menu-gunluk.txt   Geri alma: ~/yedek-panel-pb-TARIH/AD.php dosyasini public_html/ altina geri koyun.
@@ -13,7 +14,7 @@ PHP=""; for p in "$(command -v php 2>/dev/null)" /usr/local/bin/php /usr/bin/php
   [ -n "$p" ] && [ -x "$p" ] && "$p" -r 'exit(0);' >/dev/null 2>&1 && { PHP="$p"; break; }; done
 [ -n "$PHP" ] || { say "HATA: php komutu bulunamadi; dokunulmadi"; exit 0; }
 BAK="$HOME/yedek-panel-pb-$(date +%Y%m%d-%H%M%S)"
-for AD in yonetim sofor; do
+for AD in yonetim sofor rezervasyon; do
   MARK="$HOME/.panel-pb-$AD-eklendi"; F="$HOME/public_html/$AD.php"; K="panel-pb/$AD.kural.php"
   if [ -f "$MARK" ]; then echo "panel-pb $AD zaten yapildi, atlandi."; continue; fi
   [ -f "$F" ] && [ ! -L "$F" ] && [ -r "$F" ] && [ -w "$F" ] || { say "HATA: $F yok/okunamiyor/yazilamiyor/symlink; dokunulmadi"; continue; }
