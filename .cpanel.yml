@@ -64,3 +64,11 @@ deployment:
     # app-sayac-calistir.sh app/app.js'e sayac blogunu ekler ve app/sw.js surumunu +1 yapar. Bir kez, yedekli (~/yedek-app-sayac-TARIH).
     - /bin/cp app-sayac/say.php ${DEPLOYPATH}app/say.php
     - /bin/bash app-sayac-calistir.sh
+    # Ana menu: "Populer Transferler" acilir listesi sayfa kaydirilinca kapanir (yalnizca genis ekran duzeni >=960px; tablette liste acik kalip icerigi kapatiyordu).
+    # assets/app.js'e menu-kaydir/blok.txt satiri bir kez eklenir, yedekli (~/yedek-menu-kaydir-TARIH); tekrar icin ~/.menu-kaydir-eklendi silinir.
+    - /bin/bash menu-kaydir-calistir.sh
+    # HER deploy'da, appjs-surum.sh'tan SONRA: blok dogrulanmissa sayfalardaki app.js?v=20261217a -> 20261217b (degilse geri). Yedek: ~/yedek-menu-kaydir-surum-TARIH
+    - /bin/bash menu-kaydir-surum.sh
+    # Search Console "kullanici tarafindan secilen standart sayfa olmadan kopya" (/app/?yukle=1): app/index.html'e canonical satiri
+    # (https://antalyaairportvip.com/app/) ve app/sw.js surumu +1. Bir kez, yedekli (~/yedek-app-canonical-TARIH); tekrar icin ~/.app-canonical-eklendi silinir.
+    - /bin/bash app-canonical-calistir.sh

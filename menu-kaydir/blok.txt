@@ -1,0 +1,1 @@
+  window.addEventListener("scroll",function(){if(WD.matches&&!hov&&dd.classList.contains("open"))setDD(false)},{passive:true}); /* menu-kaydir v1: sayfa kaydirilinca acik liste kapanir */

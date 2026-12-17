@@ -1,0 +1,1 @@
+  document.addEventListener("click",function(e){if(!e.target.closest(".dd"))setDD(false);if(!e.target.closest("header"))setM(false)});
