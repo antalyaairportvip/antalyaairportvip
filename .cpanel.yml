@@ -60,3 +60,7 @@ deployment:
     - /bin/bash cerez-v2-calistir.sh
     # HER deploy'da: sayfalardaki app.js?v= anahtarini app.js'in gercek icerigine esitler (cerez-v2 dogrulandiysa 20261215b -> 20261217a, degilse geri).
     - /bin/bash appjs-surum.sh
+    # Mobil uygulama yukleme sayaci (isimsiz): app/say.php kopyalanir (sayim public_html DISINDA ~/uygulama-sayac/ozet.txt),
+    # app-sayac-calistir.sh app/app.js'e sayac blogunu ekler ve app/sw.js surumunu +1 yapar. Bir kez, yedekli (~/yedek-app-sayac-TARIH).
+    - /bin/cp app-sayac/say.php ${DEPLOYPATH}app/say.php
+    - /bin/bash app-sayac-calistir.sh

@@ -1,0 +1,2 @@
+function sayac(){if(!standalone())return;var u=navigator.userAgent||"",p=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"diger",g=new Date().toISOString().slice(0,10),q=[];if(!ls("aavkur"))q.push("kur");if(ls("aavgun")!==g)q.push("ac");q.forEach(function(k){try{if(navigator.sendBeacon&&navigator.sendBeacon("say.php",new Blob([JSON.stringify({t:k,p:p})],{type:"text/plain"})))ls(k==="kur"?"aavkur":"aavgun",k==="kur"?"1":g)}catch(e){}})}/* app-sayac v1: yuklu uygulama sayaci (isimsiz) */
+sayac();
