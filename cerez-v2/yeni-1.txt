@@ -1,0 +1,2 @@
+   cerez-v2 (gelismis Consent Mode v2, 2026-12-17, sahibin karari): Google etiketi her ziyarette yuklenir; varsayilan izin "denied".
+   "Kabul et" -> granted (reklam cerezleri). Izin yokken Google cerez yazmaz, yalnizca cerezsiz sinyal gider (ads_data_redaction acik). */

@@ -1,0 +1,1 @@
+  if(!a||!adsLd||a.closest("#ok,.pv"))return;

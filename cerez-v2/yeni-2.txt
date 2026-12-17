@@ -1,0 +1,14 @@
+function adsLoad(g0){
+  if(adsLd||!ADS.id)return;
+  window.dataLayer=window.dataLayer||[];if(!window.gtag)window.gtag=function(){dataLayer.push(arguments)};
+  var d=g0?"granted":"denied";
+  gtag("consent","default",{ad_storage:d,ad_user_data:d,ad_personalization:d,analytics_storage:"denied"});
+  gtag("set","ads_data_redaction",true);
+  gtag("js",new Date());gtag("config",ADS.id);
+  var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ADS.id);document.head.appendChild(sc);adsLd=true}
+function adsGrant(g){
+  if(!ADS.id)return;
+  adsLoad(g);
+  var s=g?"granted":"denied";
+  gtag("consent","update",{ad_storage:s,ad_user_data:s,ad_personalization:s});
+  adsOn=g;if(!g)ckWipe()}

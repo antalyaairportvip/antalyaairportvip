@@ -1,0 +1,9 @@
+function adsGrant(g){
+  if(!ADS.id)return;
+  window.dataLayer=window.dataLayer||[];if(!window.gtag)window.gtag=function(){dataLayer.push(arguments)};
+  var s=g?"granted":"denied";
+  if(!adsLd){if(!g)return;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"})}
+  gtag("consent","update",{ad_storage:s,ad_user_data:s,ad_personalization:s});
+  if(g&&!adsLd){gtag("js",new Date());gtag("config",ADS.id);
+    var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ADS.id);document.head.appendChild(sc);adsLd=true}
+  adsOn=g;if(!g)ckWipe()}

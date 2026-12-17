@@ -1,0 +1,2 @@
+  var s=ckGet();
+  if(s===null){if(b)b.hidden=false}else adsGrant(s===1)})();

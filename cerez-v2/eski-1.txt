@@ -1,0 +1,1 @@
+   Google etiketi YALNIZCA ziyaretçi "Kabul et" derse yüklenir; "Reddet" ya da hiç seçim yoksa Google'a istek gitmez. */

@@ -46,3 +46,17 @@ deployment:
     # Google Ads donusum etiketleri: assets/data.js icindeki bos "wa", "tg", "tel" etiketlerini doldurur (WhatsApp, Telegram, Telefon tiklamasi).
     # Baska satira dokunmaz; bir kez calisir, yedekli (~/yedek-ads-etiket-TARIH); tekrar icin ~/.ads-etiket-eklendi silinir.
     - /bin/bash ads-etiket-calistir.sh
+    # Yeni site simgesi (favicon): mor zemin + altin minibus/VIP. Dosyalar img/logo/ altina kopyalanir; favicon-calistir.sh 292+ sayfadaki
+    # eski "A" harfli satir ici simgeyi yenisiyle degistirir ve /favicon.ico'yu yeniler. Bir kez calisir, yedekli (~/yedek-favicon-TARIH);
+    # tekrar icin ~/.favicon-eklendi silinir. Mobil uygulama (/app/) degismez (sahibin karari: uygulamada mor logo kalir).
+    - /bin/mkdir -p ${DEPLOYPATH}img/logo
+    - /bin/cp -R img/logo/. ${DEPLOYPATH}img/logo/
+    - /bin/bash favicon-calistir.sh
+    # data.js onbellek anahtari: sayfalardaki /assets/data.js?v=20261215b -> 20261217a (eski ziyaretcilerin tarayicisi WhatsApp/Telegram/Telefon
+    # etiketli yeni data.js'i indirsin). Yalnizca data.js'te uc etiket varsa; bir kez, yedekli (~/yedek-datajs-surum-TARIH); tekrar icin ~/.datajs-surum-eklendi silinir.
+    - /bin/bash datajs-surum-calistir.sh
+    # Gelismis Google Consent Mode v2 (sahibin karari 2026-12-17): assets/app.js'te 5 blok (cerez-v2/eski-N.txt -> yeni-N.txt) degisir;
+    # Google etiketi her ziyarette "denied" varsayilaniyla yuklenir, "Kabul et" -> granted. Bir kez, yedekli (~/yedek-cerez-v2-TARIH); tekrar icin ~/.cerez-v2-eklendi silinir.
+    - /bin/bash cerez-v2-calistir.sh
+    # HER deploy'da: sayfalardaki app.js?v= anahtarini app.js'in gercek icerigine esitler (cerez-v2 dogrulandiysa 20261215b -> 20261217a, degilse geri).
+    - /bin/bash appjs-surum.sh
