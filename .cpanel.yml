@@ -72,3 +72,7 @@ deployment:
     # Search Console "kullanici tarafindan secilen standart sayfa olmadan kopya" (/app/?yukle=1): app/index.html'e canonical satiri
     # (https://antalyaairportvip.com/app/) ve app/sw.js surumu +1. Bir kez, yedekli (~/yedek-app-canonical-TARIH); tekrar icin ~/.app-canonical-eklendi silinir.
     - /bin/bash app-canonical-calistir.sh
+    # yonetim.php "Onay" WhatsApp mesaji (sahibin istegi 2026-12-17): $O dizisine her dil icin 'tr1'/'sa1'; transfer dongusunde tarih ve alinis saati
+    # ayri satirda ve kalin. Gecici dosya public_html disinda, php -l denetimli, yedekli (~/yedek-yonetim-mesaj-TARIH/yonetim.php).
+    # Beklenen yapi yoksa dokunmaz. Bir kez; tekrar icin ~/.yonetim-mesaj-eklendi silinir. Sonuc: ~/blog-menu-gunluk.txt
+    - /bin/bash yonetim-mesaj-calistir.sh
