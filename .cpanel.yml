@@ -88,3 +88,5 @@ deployment:
     # sofor linkinde "Misafir birakildi" sonrasi "Odeme alindi/Odeme yok" kapanir (sofor.php); onay e-postasi/PDF'te dovizde TL yok (rezervasyon.php).
     # Her dosya bir kez, yedekli (~/yedek-panel-pb-TARIH); tekrar icin ~/.panel-pb-AD-eklendi silinir.
     - /bin/bash panel-pb-calistir.sh
+    # TURSAB dogrulama logosu + alt bilgi e-posta/harita/telif (2026-12-18); her deploy guvenle calisir
+    - /bin/bash tursab-dds-calistir.sh
