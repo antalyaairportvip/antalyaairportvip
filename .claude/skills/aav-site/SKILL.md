@@ -45,6 +45,9 @@ description: antalyaairportvip.com sitesinde (statik HTML 4 dil + PHP paneller +
 - 404 sayfası bilerek `noindex` + 404 döner; PageSpeed'de olmayan bir adres (ör. `/du`) ölçülürse SEO 54 çıkar — hata değildir.
 - Search Console "yönlendirmeli sayfa" (www/http → https) doğru 301'lerdir; düzeltme gerekmez. `/app/` canonical'ı eklendi.
 
+## 0. ÖNCE OKU: "web sitemiz" kesinleşmiş hali
+`kaynak/SITE-DURUMU.md` (2026-12-18, deploy 5598cd6) sitenin ve uygulamanın dondurulmuş halidir (KURALLAR 13). Bir işe başlamadan `bash kaynak/canli-karsilastir.sh` ile canlının bu halde olduğunu doğrula; farklıysa sahibe sor (sahibin cPanel'den yaptığı bir değişiklik olabilir). Onaylı değişiklikten sonra SITE-DURUMU.md + yeni `canli-durum-TARİH.tsv` üret.
+
 ## 5. Güncel durum (2026-12-18 02:04 deploy, HEAD 2615d11) — canlıda
 - Menü kaydırınca kapanır + `/app/` canonical (421469f)
 - yonetim.php WhatsApp onay: Tarih ve Alınış saati ayrı satır, kalın (fb09bcb)

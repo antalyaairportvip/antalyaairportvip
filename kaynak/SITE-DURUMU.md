@@ -1,0 +1,52 @@
+# "WEB SİTEMİZ" — KESİNLEŞMİŞ HAL (2026-12-18)
+
+Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... bir sonraki değişikliğe kadar web sitemiz bu şekilde kalacak. Sana web sitemiz dediğimde şimdiki halini bil, tanı ve hatırla."* Ayrıca: *"Bu kurallar ve işlemler mobil uygulamamız için de geçerli."*
+
+**Kural:** Sahip "web sitemiz" ya da "uygulamamız" dediğinde kastedilen, bu dosyada anlatılan **antalyaairportvip.com + mobil uygulama `/app/`** halidir (deploy: GitHub `main` 5598cd6, 2026-12-18). Sahip açıkça yeni bir değişiklik isteyip onaylayana kadar hiçbir şey değiştirilmez, "iyileştirilmez", yeniden tasarlanmaz. Her yeni değişiklik sitede ve uygulamada birlikte yapılır (KURALLAR madde 10), önce kopyada denenir, onayla gönderilir, canlıya yalnız sahibin Deploy düğmesiyle çıkar. Yeni değişiklik canlıya çıkınca bu dosya ve `canli-durum-*.tsv` parmak izi yenilenir.
+
+## 1. Sitede görünenler
+- **Diller:** TR (kök), `/en/`, `/de/`, `/ru/` — 4 dilde 73'er sayfa = **292 sayfa** (sitemap). Telefon dili DE/EN/RU (diğerleri EN) ise TR iç sayfalarda da otomatik dil; dil düğmesi seçimi kalıcı.
+- **Üst bant:** "TÜRSAB No: 13848", net fiyat, 1–6 kişilik araç, ödeme araçta sürücüye, Instagram/Facebook. **Logo altı küçük yazı: yalnız "TÜRSAB No: 13848"** ("Adinden Turizm" görünür yerlerde YOK; JSON-LD, Gizlilik ve Hakkımızda metinlerinde resmi firma adı olarak duruyor).
+- **Menü:** kaydırınca kapanır. Blog ve Turlar menüde.
+- **Alt bilgi (footer):**
+  - Antalya Airport VIP / TÜRSAB No: 13848 / Muratpaşa, Antalya, sosyal ikonlar.
+  - **TÜRSAB Dijital Doğrulama logosu** — genişlik 130 px; TR sayfalarda Türkçe (`/img/tursab-dds-tr*`), EN/DE/RU'da İngilizce (`/img/tursab-dds-en*`); bağlantı `https://www.tursab.org.tr/tr/ddsv`, `target="_blank" rel="noopener nofollow" referrerpolicy="origin"` (TÜRSAB talimatı: `noreferrer` YASAK). Eski `tursab-dogrulama*` resmi kullanılmaz.
+  - Sayfalar, Transfer Bölgeleri, Popüler Aramalar/Güzergâhlar.
+  - **İletişim:** WhatsApp +90 543 344 20 72, altında **info@antalyaairportvip.com** (mailto), altında **Antalya Havalimanı (AYT) Google Haritalar** gömmesi (`class="fmap"`, lazy).
+  - OpenStreetMap atfı, en altta **telif satırı** (`class="osm hak"`): "© 2026 Antalya Airport VIP · Davut Şahin. Bu web sitesinin tasarımı ve tüm hakları Davut Şahin'e aittir; izinsiz kopyalanamaz ve kullanılamaz." (EN/DE/RU çevirileri).
+- **Çerez izni:** Gelişmiş Consent Mode v2 (KURALLAR 12). **Logo/favicon:** mor zemin, altın minibüs (KURALLAR 11).
+- **404:** bilerek noindex + 404.
+
+## 2. Mobil uygulamada (`/app/`, PWA) görünenler
+- Kendi mor/altın logosu (istisna, KURALLAR 11). Menü `app/app.js` PG, etiketler `app/i18n2.js`, 10+ dil.
+- **Alt kısım:** solda TÜRSAB doğrulama logosu (dil TR ise Türkçe, diğer dillerde İngilizce; 76 px yükseklik), sağda araba logosu (88 px), ikisi **ortalı, eşit boşluklu** (`.logos{justify-content:space-evenly}`). Altında "Antalya Airport VIP / TÜRSAB No: 13848" (`i18n.js` `ft`), **info@antalyaairportvip.com**, **Antalya Havalimanı haritası**, dile göre **telif satırı (Davut Şahin)**.
+- Güvenlik başlığı (CSP): yalnız `frame-src https://maps.google.com https://www.google.com` eklendi; başka gevşetme yok. `<meta name="referrer" content="no-referrer">` durur, TÜRSAB bağlantısı `referrerpolicy="origin"` ile doğrular.
+- Service worker önbelleği **`aav-shell-v16`**.
+
+## 3. Rezervasyon, döviz ve paneller (PHP, yalnız sunucuda)
+- `rezervasyon.php`: form → e-posta + PDF voucher + kayıt. Misafir EUR/USD/GBP seçerse e-posta/PDF/WhatsApp onayında **yalnız seçilen para birimi** (TL yok). Kur TCMB (`av_kurlar`), 5'in katına yukarı.
+- `yonetim.php` (panel), `muhasebe.php` (AAV_MUH), `sofor.php` (sürücü linki), `surucu.php` (sürücü paneli), `harita.php` (`?islem=ara|fiyat|kur|uzak|ayar|liste|guncelle`), `aav-harita.php`, `aav-ortak.php` (AV_HASH, IBAN — public depoya ASLA), `aav-excel.php`, `aav-uetds.php`, `aav-yedek.php` (cron), `mail-ayar.php` (SMTP şifresi — ASLA isteme/yayımlama).
+- WhatsApp onayı: Tarih ve Alınış saati ayrı, kalın satır.
+- Sürücü akışı: Misafir alındı → Ödeme alındı / Ödeme yok seçilmeden "Misafir bırakıldı" basılamaz → bırakıldıktan sonra ödeme düğmeleri kilitli → muhasebede "Hesap görüldü" ile link kapanır (410).
+- Veri: `/home/antaly62/aav-veri` (public_html dışı).
+
+## 4. Teknik anahtarlar (bu halin imzası)
+| Şey | Değer |
+|---|---|
+| `assets/app.js?v=` | `20261217c` |
+| `assets/style.css?v=` | `20261216a` |
+| `assets/data.js?v=` | `20261217a` |
+| Uygulama SW | `aav-shell-v16` |
+| Parmak izi | `kaynak/canli-durum-2026-12-18.tsv` (her sayfa/dosya: HTTP kodu, md5, bayt, adres) |
+| Karşılaştırma | `bash kaynak/canli-karsilastir.sh` → canlı, parmak iziyle aynı mı? |
+
+## 5. Yedekler
+1. **Tek dosya TAM yedek (sunucuda):** `~/yedek-TAM-site-2026-12-18.tar.gz` — public_html'in tamamı (292 sayfa, blog, turlar, uygulama, stil/js, resimler, TÜM PHP panelleri) + `aav-veri` (ayarlar, tarifeler, kayıtlar) + bu dosya. `site-tam-yedek-calistir.sh` deploy'da bir kez üretir; günlükte `site-tam-yedek: tamam`. İçinde şifre/IBAN/müşteri bilgisi var: sahip bilgisayarına/Drive'ına indirir, kimseyle paylaşmaz, GitHub'a konmaz.
+2. Her değişikliğin kendi yedeği: `~/yedek-<ad>-<TARİH>/` (değişmeden önceki dosyalar).
+3. Panel verisi: `aav-yedek.php` cron yedeği.
+4. Bu depo (GitHub `antalyaairportvip/antalyaairportvip`): deploy betikleri, blog/tur üreticisi, kurallar, beceriler.
+
+## 6. Geri dönüş (bir şey bozulursa)
+- Tek dosya, tek sayfa: ilgili `~/yedek-<ad>-<TARİH>/<göreli yol>` dosyasını `public_html/` altına geri kopyala.
+- Tamamı: cPanel Dosya Yöneticisi'nde `yedek-TAM-site-2026-12-18.tar.gz` → Extract (ana klasöre) → `public_html` ve `aav-veri` bu hale döner. Bunu yalnız sahip, Claude'un adım adım tarifiyle yapar; önce o anki hal de yedeklenir.
+- **ESKİ ZIP'LER (`public_html-TAM.zip`, `sadece-php.zip`, `antalyaairportvip-site-TAM-2026-12-18.zip`) bu halden ESKİDİR, asla yüklenmez.** Doğru tam yedek yalnızca yukarıdaki `yedek-TAM-site-2026-12-18.tar.gz`'dir.

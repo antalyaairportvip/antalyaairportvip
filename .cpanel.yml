@@ -90,3 +90,5 @@ deployment:
     - /bin/bash panel-pb-calistir.sh
     # TURSAB dogrulama logosu + alt bilgi e-posta/harita/telif (2026-12-18); her deploy guvenle calisir
     - /bin/bash tursab-dds-calistir.sh
+    # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
+    - /bin/bash site-tam-yedek-calistir.sh
