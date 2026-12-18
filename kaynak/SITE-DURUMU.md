@@ -33,9 +33,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 4. Teknik anahtarlar (bu halin imzası)
 | Şey | Değer |
 |---|---|
-| `assets/app.js?v=` | `20261217c` |
+| `assets/app.js?v=` | `20261219a` (GA4, KURALLAR 14) |
 | `assets/style.css?v=` | `20261216a` |
-| `assets/data.js?v=` | `20261217a` |
+| `assets/data.js?v=` | `20261219a` (GA4, KURALLAR 14) |
 | Uygulama SW | `aav-shell-v16` |
 | Parmak izi | `kaynak/canli-durum-2026-12-18.tsv` (her sayfa/dosya: HTTP kodu, md5, bayt, adres) |
 | Karşılaştırma | `bash kaynak/canli-karsilastir.sh` → canlı, parmak iziyle aynı mı? |

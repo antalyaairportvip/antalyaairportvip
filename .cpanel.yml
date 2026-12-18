@@ -90,5 +90,10 @@ deployment:
     - /bin/bash panel-pb-calistir.sh
     # TURSAB dogrulama logosu + alt bilgi e-posta/harita/telif (2026-12-18); her deploy guvenle calisir
     - /bin/bash tursab-dds-calistir.sh
+    # Google Analytics 4 (sahibin istegi 2026-12-19, G-2TH6YSXYTF): HER deploy'da, dil-oto-surum.sh'tan SONRA. data.js'e ADS.ga + 4 dilde cerez metni (ck2),
+    # app.js'e ga4/blok.js (cerez-v2 bloklarina dokunmaz, onlari sarar; "Kabul et" -> analytics granted, "Reddet" -> denied), sayfalarda ck2 metni,
+    # gizlilik sayfalarina Analytics paragrafi, anahtarlar app.js 20261217c->20261219a / data.js 20261217a->20261219a (dogrulanmazsa geri).
+    # /app/ (mobil uygulama) BILEREK degismez (sahibin karari). Yedek: ~/yedek-ga4-TARIH. Sonuc: ~/blog-menu-gunluk.txt "ga4:" satiri
+    - /bin/bash ga4-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
