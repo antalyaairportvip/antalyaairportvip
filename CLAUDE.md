@@ -10,7 +10,7 @@ Bu depo antalyaairportvip.com sitesinin **dağıtım deposudur** (herkese açık
 - Şifre/token sohbete yazdırılmaz. cPanel API token özelliği hosting'de kapalı; cPanel'e doğrudan erişimin YOK.
 
 ## "Web sitemiz" = kesinleşmiş hal (2026-12-18)
-Sahip "web sitemiz" ya da "uygulamamız" dediğinde **`kaynak/SITE-DURUMU.md`** dosyasındaki hali kasteder (site + `/app/` mobil uygulama, deploy 5598cd6). Bir sonraki onaylı değişikliğe kadar hiçbir şey değiştirilmez; her değişiklik sitede ve uygulamada birlikte yapılır. Canlıyı bu halle karşılaştırmak için: `bash kaynak/canli-karsilastir.sh`. Tek dosya tam yedek sunucuda: `~/yedek-TAM-site-2026-12-18.tar.gz` (eski zip'ler YASAK).
+Sahip "web sitemiz" ya da "uygulamamız" dediğinde **`kaynak/SITE-DURUMU.md`** dosyasındaki hali kasteder (site + `/app/` mobil uygulama, deploy 5598cd6; son onaylı değişiklik GA4 72d49a4, 2026-12-19). Bir sonraki onaylı değişikliğe kadar hiçbir şey değiştirilmez; her değişiklik sitede ve uygulamada birlikte yapılır. Canlıyı bu halle karşılaştırmak için: `bash kaynak/canli-karsilastir.sh`. Tek dosya tam yedek sunucuda: `~/yedek-TAM-site-2026-12-18.tar.gz` (eski zip'ler YASAK).
 
 ## Ayrıntılar
 - Site yapısı, deploy düzeni, önbellek anahtarları, güncel durum, yasaklar: `.claude/skills/aav-site/SKILL.md`

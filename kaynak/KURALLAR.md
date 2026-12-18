@@ -33,3 +33,4 @@ Bu dosya, sitenin sahibi tarafından verilen kalıcı kuralları içerir. Claude
     - Anahtarlar: `app.js?v=20261219a`, `data.js?v=20261219a` (`ga4-calistir.sh` her deploy'da `dil-oto-surum.sh`'tan sonra; doğrulanmazsa 20261217c / 20261217a'ya geri alır).
     - **Mobil uygulama (/app/) İSTİSNASI:** sahibin kararıyla uygulamaya GA4 eklenmez (madde 10'un bu iş için istisnası).
     - "Reddet"e basan ziyaretçiyi Analytics çerezleriyle izlemek YAPILMAZ (bant ve politika vaadine, KVKK/GDPR'ye aykırı); sahibine açıklandı. Gerekirse çerezsiz, kimliksiz kendi sayaç (`app/say.php` benzeri) yalnız sahibi isterse yapılır.
+    - Canlıya çıktı 2026-12-19 02:05 (günlük: `ga4: değişen 294, sayfa 292, app.js tamam, data.js tamam (kod 0)`); canlıda 4 dilde G-2TH6YSXYTF doğrulandı, /app/ değişmedi. Yeni parmak izi `kaynak/canli-durum-2026-12-19.tsv`.

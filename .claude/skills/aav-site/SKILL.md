@@ -46,7 +46,7 @@ description: antalyaairportvip.com sitesinde (statik HTML 4 dil + PHP paneller +
 - Search Console "yönlendirmeli sayfa" (www/http → https) doğru 301'lerdir; düzeltme gerekmez. `/app/` canonical'ı eklendi.
 
 ## 0. ÖNCE OKU: "web sitemiz" kesinleşmiş hali
-`kaynak/SITE-DURUMU.md` (2026-12-18, deploy 5598cd6) sitenin ve uygulamanın dondurulmuş halidir (KURALLAR 13). Bir işe başlamadan `bash kaynak/canli-karsilastir.sh` ile canlının bu halde olduğunu doğrula; farklıysa sahibe sor (sahibin cPanel'den yaptığı bir değişiklik olabilir). Onaylı değişiklikten sonra SITE-DURUMU.md + yeni `canli-durum-TARİH.tsv` üret.
+`kaynak/SITE-DURUMU.md` (2026-12-18, deploy 5598cd6; + GA4 72d49a4, 2026-12-19; parmak izi `canli-durum-2026-12-19.tsv`) sitenin ve uygulamanın dondurulmuş halidir (KURALLAR 13). Bir işe başlamadan `bash kaynak/canli-karsilastir.sh` ile canlının bu halde olduğunu doğrula; farklıysa sahibe sor (sahibin cPanel'den yaptığı bir değişiklik olabilir). Onaylı değişiklikten sonra SITE-DURUMU.md + yeni `canli-durum-TARİH.tsv` üret.
 
 ## 5. Güncel durum (2026-12-18 02:04 deploy, HEAD 2615d11) — canlıda
 - Menü kaydırınca kapanır + `/app/` canonical (421469f)
