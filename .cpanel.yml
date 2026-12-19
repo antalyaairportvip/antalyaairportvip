@@ -95,5 +95,10 @@ deployment:
     # gizlilik sayfalarina Analytics paragrafi, anahtarlar app.js 20261217c->20261219a / data.js 20261217a->20261219a (dogrulanmazsa geri).
     # /app/ (mobil uygulama) BILEREK degismez (sahibin karari). Yedek: ~/yedek-ga4-TARIH. Sonuc: ~/blog-menu-gunluk.txt "ga4:" satiri
     - /bin/bash ga4-calistir.sh
+    # Cerez seridi (sahibin istegi 2026-12-19): HER deploy'da, ga4-calistir.sh'tan SONRA. Cerez penceresi ince serit olur; telefonda WhatsApp/Telegram/
+    # Ara/Uygulama cubugu, bilgisayarda sagdaki dugmeler seridin ustune kayar, hicbiri kapanmaz. "Kabul et" ve "Reddet" ayni boyda. Izin mantigi,
+    # data.js, sayfa metinleri ve /app/ DEGISMEZ. app.js'in sonuna cerez-serit/blok.js bir kez eklenir; sayfalarda app.js?v=20261219a -> 20261220a
+    # (ga4 + serit dogrulanmazsa geri). Yedek: ~/yedek-cerez-serit-TARIH. Sonuc: ~/blog-menu-gunluk.txt "cerez-serit:" satiri
+    - /bin/bash cerez-serit-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
