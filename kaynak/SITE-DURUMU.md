@@ -1,8 +1,8 @@
-# "WEB SİTEMİZ" — KESİNLEŞMİŞ HAL (2026-12-18; güncelleme 2026-12-19: GA4)
+# "WEB SİTEMİZ" — KESİNLEŞMİŞ HAL (2026-12-18; güncelleme 2026-12-19: GA4; 2026-12-20: çerez şeridi)
 
 Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... bir sonraki değişikliğe kadar web sitemiz bu şekilde kalacak. Sana web sitemiz dediğimde şimdiki halini bil, tanı ve hatırla."* Ayrıca: *"Bu kurallar ve işlemler mobil uygulamamız için de geçerli."*
 
-**Kural:** Sahip "web sitemiz" ya da "uygulamamız" dediğinde kastedilen, bu dosyada anlatılan **antalyaairportvip.com + mobil uygulama `/app/`** halidir (deploy: GitHub `main` 5598cd6, 2026-12-18; son onaylı değişiklik: GA4 ölçümü, `main` 72d49a4, canlıya çıkış 2026-12-19 02:05, KURALLAR 14). Sahip açıkça yeni bir değişiklik isteyip onaylayana kadar hiçbir şey değiştirilmez, "iyileştirilmez", yeniden tasarlanmaz. Her yeni değişiklik sitede ve uygulamada birlikte yapılır (KURALLAR madde 10), önce kopyada denenir, onayla gönderilir, canlıya yalnız sahibin Deploy düğmesiyle çıkar. Yeni değişiklik canlıya çıkınca bu dosya ve `canli-durum-*.tsv` parmak izi yenilenir.
+**Kural:** Sahip "web sitemiz" ya da "uygulamamız" dediğinde kastedilen, bu dosyada anlatılan **antalyaairportvip.com + mobil uygulama `/app/`** halidir (deploy: GitHub `main` 5598cd6, 2026-12-18; onaylı değişiklikler: GA4 ölçümü, `main` 72d49a4, canlıya çıkış 2026-12-19 02:05, KURALLAR 14; **son onaylı değişiklik: çerez penceresi ince şerit, `main` 621d95b, canlıya çıkış 2026-12-20 00:15, KURALLAR 15**). Sahip açıkça yeni bir değişiklik isteyip onaylayana kadar hiçbir şey değiştirilmez, "iyileştirilmez", yeniden tasarlanmaz. Her yeni değişiklik sitede ve uygulamada birlikte yapılır (KURALLAR madde 10), önce kopyada denenir, onayla gönderilir, canlıya yalnız sahibin Deploy düğmesiyle çıkar. Yeni değişiklik canlıya çıkınca bu dosya ve `canli-durum-*.tsv` parmak izi yenilenir.
 
 ## 1. Sitede görünenler
 - **Diller:** TR (kök), `/en/`, `/de/`, `/ru/` — 4 dilde 73'er sayfa = **292 sayfa** (sitemap). Telefon dili DE/EN/RU (diğerleri EN) ise TR iç sayfalarda da otomatik dil; dil düğmesi seçimi kalıcı.
@@ -14,7 +14,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
   - Sayfalar, Transfer Bölgeleri, Popüler Aramalar/Güzergâhlar.
   - **İletişim:** WhatsApp +90 543 344 20 72, altında **info@antalyaairportvip.com** (mailto), altında **Antalya Havalimanı (AYT) Google Haritalar** gömmesi (`class="fmap"`, lazy).
   - OpenStreetMap atfı, en altta **telif satırı** (`class="osm hak"`): "© 2026 Antalya Airport VIP · Davut Şahin. Bu web sitesinin tasarımı ve tüm hakları Davut Şahin'e aittir; izinsiz kopyalanamaz ve kullanılamaz." (EN/DE/RU çevirileri).
-- **Çerez izni:** Gelişmiş Consent Mode v2 (KURALLAR 12). **Logo/favicon:** mor zemin, altın minibüs (KURALLAR 11).
+- **Çerez izni:** Gelişmiş Consent Mode v2 (KURALLAR 12). Pencere **ince şerit** (KURALLAR 15): telefonda ~88 px, "Kabul et" üstte / "Reddet" altta, eşit boy; tablet ve bilgisayarda yan yana, "Reddet" solda. Alttaki WhatsApp/Telegram/Ara/Uygulama çubuğu (bilgisayarda sağdaki düğmeler) şeridin üstüne kayar, karar verilince yerine iner. Kısa cümle 4 dilde. **Logo/favicon:** mor zemin, altın minibüs (KURALLAR 11).
 - **404:** bilerek noindex + 404.
 
 ## 2. Mobil uygulamada (`/app/`, PWA) görünenler
@@ -33,11 +33,11 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 4. Teknik anahtarlar (bu halin imzası)
 | Şey | Değer |
 |---|---|
-| `assets/app.js?v=` | `20261219a` (GA4, KURALLAR 14) |
+| `assets/app.js?v=` | `20261220a` (çerez şeridi, KURALLAR 15; önceki 20261219a GA4) |
 | `assets/style.css?v=` | `20261216a` |
 | `assets/data.js?v=` | `20261219a` (GA4, KURALLAR 14) |
 | Uygulama SW | `aav-shell-v16` |
-| Parmak izi | `kaynak/canli-durum-2026-12-19.tsv` (GA4 sonrası; her sayfa/dosya: HTTP kodu, md5, bayt, adres). Önceki: `canli-durum-2026-12-18.tsv` (GA4 öncesi, geçmiş kaydı) |
+| Parmak izi | `kaynak/canli-durum-2026-12-20.tsv` (çerez şeridi sonrası; her sayfa/dosya: HTTP kodu, md5, bayt, adres). Önceki: `canli-durum-2026-12-19.tsv` (GA4 sonrası), `canli-durum-2026-12-18.tsv` (GA4 öncesi) — geçmiş kaydı |
 | Karşılaştırma | `bash kaynak/canli-karsilastir.sh` → canlı, parmak iziyle aynı mı? |
 
 ## 5. Yedekler
