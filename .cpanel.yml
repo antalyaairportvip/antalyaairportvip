@@ -18,6 +18,14 @@ deployment:
     - /bin/cp -R img/blog/. ${DEPLOYPATH}img/blog/
     - /bin/cp -R img/turlar/. ${DEPLOYPATH}img/turlar/
     - /bin/cp -R veri/. ${DEPLOYPATH}veri/
+    # YENI DUZEN alt sayfalari (2026-12-21): yalniz YENI klasorler; var olan hicbir dosyanin uzerine yazmaz. Blog alt klasorleri (oteller/hotels/oteli) yukaridaki blog kopyasiyla gelir.
+    - /bin/mkdir -p ${DEPLOYPATH}yd ${DEPLOYPATH}hakkimizda ${DEPLOYPATH}en/about-us ${DEPLOYPATH}de/ueber-uns ${DEPLOYPATH}ru/o-nas
+    - /bin/cp -R yd/. ${DEPLOYPATH}yd/
+    - /bin/cp -R hakkimizda/. ${DEPLOYPATH}hakkimizda/
+    - /bin/cp -R en/about-us/. ${DEPLOYPATH}en/about-us/
+    - /bin/cp -R de/ueber-uns/. ${DEPLOYPATH}de/ueber-uns/
+    - /bin/cp -R ru/o-nas/. ${DEPLOYPATH}ru/o-nas/
+    - /bin/bash sitemap-yd-calistir.sh
     # Asagidakiler VAR OLAN dosyalara dokunur; her biri bir kez calisir, yedek alir:
     # menuye "Turlar" baglantisi (yedek ~/yedek-turlar-menu-TARIH), mobil uygulama menusu (~/yedek-app-turlar-TARIH),
     # sitemap.xml (yeni adresler + yanlis yere konmus satirlarin duzeltilmesi; ~/yedek-sitemap-TARIH.xml)
