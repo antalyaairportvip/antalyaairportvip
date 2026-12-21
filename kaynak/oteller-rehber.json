@@ -1,0 +1,284 @@
+{
+ "ad": {
+  "tr": "Otel Rehberi: Bölgelere Göre Antalya Otelleri",
+  "en": "Hotel Guide: Antalya Hotels by Region",
+  "de": "Hotelführer: Antalya-Hotels nach Region",
+  "ru": "Гид по отелям: отели Антальи по районам"
+ },
+ "aciklama": {
+  "tr": "12 bölgedeki otellerin havalimanına mesafesi, yol süresi ve araç başı transfer fiyatı.",
+  "en": "Airport distance, driving time and per-vehicle transfer price for hotels in 12 regions.",
+  "de": "Entfernung zum Flughafen, Fahrzeit und Transferpreis pro Fahrzeug für Hotels in 12 Regionen.",
+  "ru": "Расстояние до аэропорта, время в пути и цена трансфера за автомобиль для отелей в 12 районах."
+ },
+ "sayfalar": {
+  "tr": [
+   {
+    "url": "/blog/oteller/",
+    "baslik": "Antalya Otelleri ve Havalimanı VIP Transfer",
+    "ozet": "Lara, Belek, Kemer, Side ve Alanya dahil 12 bölgedeki otellerin Antalya Havalimanı’na mesafesi, yol süresi ve araç başı transfer fiyatı."
+   },
+   {
+    "url": "/blog/oteller/alanya-otelleri.html",
+    "baslik": "Alanya Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Alanya bölgesine 127,7 km, yaklaşık 100 dakika. Alanya ve çevresi otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/avsallar-otelleri.html",
+    "baslik": "Avsallar Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Avsallar bölgesine 103,4 km, yaklaşık 81 dakika. Avsallar ve çevresi otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/beldibi-otelleri.html",
+    "baslik": "Beldibi Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Beldibi’ne 45,5 km, yaklaşık 38 dakika. Beldibi otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/belek-otelleri.html",
+    "baslik": "Belek Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Belek’e 33,8 km, yaklaşık 34 dakika. Belek, Kadriye ve Boğazkent otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/kemer-otelleri.html",
+    "baslik": "Kemer Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Kemer bölgesine 61,2 km, yaklaşık 51 dakika. Kemer ve çevresi otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/konyaalti-otelleri.html",
+    "baslik": "Konyaaltı Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Konyaaltı’na 23,5 km, yaklaşık 22 dakika. Konyaaltı otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/kundu-otelleri.html",
+    "baslik": "Kundu Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Kundu’ya 16,6 km, yaklaşık 21 dakika. Kundu ve Kemerağzı otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/lara-otelleri.html",
+    "baslik": "Lara Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Lara’ya 14,3 km, yaklaşık 17 dakika. Lara otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/mahmutlar-otelleri.html",
+    "baslik": "Mahmutlar Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Mahmutlar’a 140,8 km, yaklaşık 109 dakika. Mahmutlar ve Kestel otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/manavgat-otelleri.html",
+    "baslik": "Manavgat Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Manavgat bölgesine 67,3 km, yaklaşık 55 dakika. Manavgat ve çevresi otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/side-otelleri.html",
+    "baslik": "Side Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Side bölgesine 68,7 km, yaklaşık 57 dakika. Side ve çevresi otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   },
+   {
+    "url": "/blog/oteller/tekirova-otelleri.html",
+    "baslik": "Tekirova Otelleri ve Antalya Havalimanı VIP Transfer",
+    "ozet": "Antalya Havalimanı’ndan Tekirova’ya 75,6 km, yaklaşık 62 dakika. Tekirova otelleri için araç başı net fiyat ve ücretsiz karşılama."
+   }
+  ],
+  "en": [
+   {
+    "url": "/en/blog/hotels/",
+    "baslik": "Antalya Hotels and Airport VIP Transfer",
+    "ozet": "Airport distance, travel time and per-vehicle transfer price for hotels in 12 areas around Antalya, including Lara, Belek, Kemer, Side and Alanya."
+   },
+   {
+    "url": "/en/blog/hotels/alanya-hotels.html",
+    "baslik": "Alanya Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Alanya: about 127.7 km, around 100 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Alanya and nearby."
+   },
+   {
+    "url": "/en/blog/hotels/avsallar-hotels.html",
+    "baslik": "Avsallar Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Avsallar: about 103.4 km, around 81 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Avsallar and nearby."
+   },
+   {
+    "url": "/en/blog/hotels/beldibi-hotels.html",
+    "baslik": "Beldibi Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Beldibi: about 45.5 km, around 38 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Beldibi."
+   },
+   {
+    "url": "/en/blog/hotels/belek-hotels.html",
+    "baslik": "Belek Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Belek: about 33.8 km, around 34 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Belek, Kadriye and Boğazkent."
+   },
+   {
+    "url": "/en/blog/hotels/kemer-hotels.html",
+    "baslik": "Kemer Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Kemer: about 61.2 km, around 51 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Kemer and nearby."
+   },
+   {
+    "url": "/en/blog/hotels/konyaalti-hotels.html",
+    "baslik": "Konyaaltı Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Konyaaltı: about 23.5 km, around 22 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Konyaaltı."
+   },
+   {
+    "url": "/en/blog/hotels/kundu-hotels.html",
+    "baslik": "Kundu Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Kundu: about 16.6 km, around 21 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Kundu and Kemerağzı."
+   },
+   {
+    "url": "/en/blog/hotels/lara-hotels.html",
+    "baslik": "Lara Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Lara: about 14.3 km, around 17 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Lara."
+   },
+   {
+    "url": "/en/blog/hotels/mahmutlar-hotels.html",
+    "baslik": "Mahmutlar Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Mahmutlar: about 140.8 km, around 109 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Mahmutlar and Kestel."
+   },
+   {
+    "url": "/en/blog/hotels/manavgat-hotels.html",
+    "baslik": "Manavgat Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Manavgat: about 67.3 km, around 55 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Manavgat and nearby."
+   },
+   {
+    "url": "/en/blog/hotels/side-hotels.html",
+    "baslik": "Side Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Side: about 68.7 km, around 57 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Side and nearby."
+   },
+   {
+    "url": "/en/blog/hotels/tekirova-hotels.html",
+    "baslik": "Tekirova Hotels and Antalya Airport VIP Transfer",
+    "ozet": "Antalya Airport to Tekirova: about 75.6 km, around 62 minutes. Fixed price per vehicle and free meet &amp; greet for hotels in Tekirova."
+   }
+  ],
+  "de": [
+   {
+    "url": "/de/blog/hotels/",
+    "baslik": "Hotels in Antalya und VIP-Flughafentransfer",
+    "ozet": "Entfernung zum Flughafen, Fahrzeit und Transferpreis pro Fahrzeug für Hotels in 12 Regionen um Antalya, darunter Lara, Belek, Kemer, Side und Alanya."
+   },
+   {
+    "url": "/de/blog/hotels/alanya-hotels.html",
+    "baslik": "Hotels in Alanya und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Alanya: ca. 127,7 km, etwa 100 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Alanya und Umgebung."
+   },
+   {
+    "url": "/de/blog/hotels/avsallar-hotels.html",
+    "baslik": "Hotels in Avsallar und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Avsallar: ca. 103,4 km, etwa 81 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Avsallar und Umgebung."
+   },
+   {
+    "url": "/de/blog/hotels/beldibi-hotels.html",
+    "baslik": "Hotels in Beldibi und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Beldibi: ca. 45,5 km, etwa 38 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Beldibi."
+   },
+   {
+    "url": "/de/blog/hotels/belek-hotels.html",
+    "baslik": "Hotels in Belek und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Belek: ca. 33,8 km, etwa 34 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Belek, Kadriye und Boğazkent."
+   },
+   {
+    "url": "/de/blog/hotels/kemer-hotels.html",
+    "baslik": "Hotels in Kemer und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Kemer: ca. 61,2 km, etwa 51 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Kemer und Umgebung."
+   },
+   {
+    "url": "/de/blog/hotels/konyaalti-hotels.html",
+    "baslik": "Hotels in Konyaaltı und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Konyaaltı: ca. 23,5 km, etwa 22 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Konyaaltı."
+   },
+   {
+    "url": "/de/blog/hotels/kundu-hotels.html",
+    "baslik": "Hotels in Kundu und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Kundu: ca. 16,6 km, etwa 21 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Kundu und Kemerağzı."
+   },
+   {
+    "url": "/de/blog/hotels/lara-hotels.html",
+    "baslik": "Hotels in Lara und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Lara: ca. 14,3 km, etwa 17 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Lara."
+   },
+   {
+    "url": "/de/blog/hotels/mahmutlar-hotels.html",
+    "baslik": "Hotels in Mahmutlar und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Mahmutlar: ca. 140,8 km, etwa 109 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Mahmutlar und Kestel."
+   },
+   {
+    "url": "/de/blog/hotels/manavgat-hotels.html",
+    "baslik": "Hotels in Manavgat und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Manavgat: ca. 67,3 km, etwa 55 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Manavgat und Umgebung."
+   },
+   {
+    "url": "/de/blog/hotels/side-hotels.html",
+    "baslik": "Hotels in Side und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Side: ca. 68,7 km, etwa 57 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Side und Umgebung."
+   },
+   {
+    "url": "/de/blog/hotels/tekirova-hotels.html",
+    "baslik": "Hotels in Tekirova und VIP-Transfer vom Flughafen Antalya",
+    "ozet": "Flughafen Antalya – Tekirova: ca. 75,6 km, etwa 62 Minuten. Festpreis pro Fahrzeug und kostenloser Empfang für Hotels in Tekirova."
+   }
+  ],
+  "ru": [
+   {
+    "url": "/ru/blog/oteli/",
+    "baslik": "Отели Анталии и VIP-трансфер из аэропорта",
+    "ozet": "Расстояние до аэропорта, время в пути и цена трансфера за автомобиль для отелей в 12 районах Анталии: Лара, Белек, Кемер, Сиде, Аланья и другие."
+   },
+   {
+    "url": "/ru/blog/oteli/alanya-oteli.html",
+    "baslik": "Отели Аланьи и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Аланья: около 127,7 км, примерно 100 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Аланья и окрестности."
+   },
+   {
+    "url": "/ru/blog/oteli/avsallar-oteli.html",
+    "baslik": "Отели Авсаллара и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Авсаллар: около 103,4 км, примерно 81 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Авсаллар и окрестности."
+   },
+   {
+    "url": "/ru/blog/oteli/beldibi-oteli.html",
+    "baslik": "Отели Бельдиби и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Бельдиби: около 45,5 км, примерно 38 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Бельдиби."
+   },
+   {
+    "url": "/ru/blog/oteli/belek-oteli.html",
+    "baslik": "Отели Белека и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Белек: около 33,8 км, примерно 34 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Белек, Кадрие и Богазкент."
+   },
+   {
+    "url": "/ru/blog/oteli/kemer-oteli.html",
+    "baslik": "Отели Кемера и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Кемер: около 61,2 км, примерно 51 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Кемер и окрестности."
+   },
+   {
+    "url": "/ru/blog/oteli/konyaalty-oteli.html",
+    "baslik": "Отели Коньяалты и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Коньяалты: около 23,5 км, примерно 22 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Коньяалты."
+   },
+   {
+    "url": "/ru/blog/oteli/kundu-oteli.html",
+    "baslik": "Отели Кунду и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Кунду: около 16,6 км, примерно 21 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Кунду и Кемерагзы."
+   },
+   {
+    "url": "/ru/blog/oteli/lara-oteli.html",
+    "baslik": "Отели Лары и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Лара: около 14,3 км, примерно 17 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Лара."
+   },
+   {
+    "url": "/ru/blog/oteli/mahmutlar-oteli.html",
+    "baslik": "Отели Махмутлара и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Махмутлар: около 140,8 км, примерно 109 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Махмутлар и Кестель."
+   },
+   {
+    "url": "/ru/blog/oteli/manavgat-oteli.html",
+    "baslik": "Отели Манавгата и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Манавгат: около 67,3 км, примерно 55 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Манавгат и окрестности."
+   },
+   {
+    "url": "/ru/blog/oteli/side-oteli.html",
+    "baslik": "Отели Сиде и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Сиде: около 68,7 км, примерно 57 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Сиде и окрестности."
+   },
+   {
+    "url": "/ru/blog/oteli/tekirova-oteli.html",
+    "baslik": "Отели Текировы и VIP-трансфер из аэропорта Анталии",
+    "ozet": "Аэропорт Анталии — Текирова: около 75,6 км, примерно 62 минут. Фиксированная цена за автомобиль и бесплатная встреча. Отели: Текирова."
+   }
+  ]
+ }
+}

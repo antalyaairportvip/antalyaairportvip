@@ -104,6 +104,11 @@ for l in LANGS:
         cards = "".join(f'<a href="{PFX[l]}/blog/{y["diller"][l]["slug"]}.html"><b>{esc(y["diller"][l]["baslik"])}</b><small>{esc(y["diller"][l]["ozet"])}</small></a>' for y in ys)
         secs += (f'<details class="dg" id="{k["slug"]}"{" open" if i == 0 else ""}><summary>{esc(k["ad"][l])} ({len(ys)})</summary>'
                  f'<p>{esc(k["aciklama"][l])}</p><div class="bl">{cards}</div></details>\n')
+    if os.path.exists("oteller-rehber.json"):  # Rehber > Oteller (yeni duzen sayfalari) bolumu
+        orh = json.load(open("oteller-rehber.json", encoding="utf-8")); ps = orh["sayfalar"][l]
+        cards = "".join(f'<a href="{p["url"]}"><b>{esc(p["baslik"])}</b><small>{esc(p["ozet"])}</small></a>' for p in ps)
+        secs += (f'<details class="dg" id="oteller"><summary>{esc(orh["ad"][l])} ({len(ps)})</summary>'
+                 f'<p>{esc(orh["aciklama"][l])}</p><div class="bl">{cards}</div></details>\n')
     ld = [bc(l, [(u["home"], PFX[l] + "/"), (u["blog"], PFX[l] + "/blog/")]),
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Antalya Airport VIP " + u["blog"], "url": SITE + U[l], "inLanguage": l}]
     main = (f'<main id="main">\n<div class="ph"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="{PFX[l]}/">{u["home"]}</a><i>›</i><span aria-current="page">{u["blog"]}</span></nav>\n'

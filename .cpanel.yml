@@ -26,6 +26,8 @@ deployment:
     - /bin/cp -R de/ueber-uns/. ${DEPLOYPATH}de/ueber-uns/
     - /bin/cp -R ru/o-nas/. ${DEPLOYPATH}ru/o-nas/
     - /bin/bash sitemap-yd-calistir.sh
+    # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
+    - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
     # Asagidakiler VAR OLAN dosyalara dokunur; her biri bir kez calisir, yedek alir:
     # menuye "Turlar" baglantisi (yedek ~/yedek-turlar-menu-TARIH), mobil uygulama menusu (~/yedek-app-turlar-TARIH),
     # sitemap.xml (yeni adresler + yanlis yere konmus satirlarin duzeltilmesi; ~/yedek-sitemap-TARIH.xml)
@@ -108,5 +110,10 @@ deployment:
     # data.js, sayfa metinleri ve /app/ DEGISMEZ. app.js'in sonuna cerez-serit/blok.js bir kez eklenir; sayfalarda app.js?v=20261219a -> 20261220a
     # (ga4 + serit dogrulanmazsa geri). Yedek: ~/yedek-cerez-serit-TARIH. Sonuc: ~/blog-menu-gunluk.txt "cerez-serit:" satiri
     - /bin/bash cerez-serit-calistir.sh
+    # Yeni duzen baglantilari (sahibin onayi 2026-12-21), her biri bir kez, yedekli, dogrulamali:
+    # Hakkimizda (4 dil): rezervasyon bandindan once 6 alt sayfa + Antalya Otelleri dugmeleri (~/yedek-hak-baglanti-TARIH; tekrar icin ~/.hak-baglanti-eklendi silinir)
+    - /bin/bash hak-baglanti-calistir.sh
+    # Mobil uygulama menusu: 7. madde "Antalya Otelleri" (app.js PG + i18n2.js mn7 10 dil + sw.js +1) (~/yedek-app-oteller-TARIH; tekrar icin ~/.app-oteller-eklendi silinir)
+    - /bin/bash app-oteller-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh

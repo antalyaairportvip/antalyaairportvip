@@ -118,7 +118,7 @@ $APP = [
     ['ft:"Adinden Turizm · ', 'ft:"', '', true],
   ],
   'app/sw.js' => [
-    ['var SHELL = "aav-shell-v15";', 'var SHELL = "aav-shell-v16";', 'aav-shell-v16'],
+    ['var SHELL = "aav-shell-v15";', 'var SHELL = "aav-shell-v16";', 'aav-shell-v16', true], // v15 yoksa gecer (sonraki surumler v17+ hata sayilmaz)
     ['"img/tursab.png", ', '"img/tursab-dds-en.png", "img/tursab-dds-tr.png", ', 'img/tursab-dds-en.png'],
     ['"img/tursab-290.webp", ', '"img/tursab-dds-en-290.webp", "img/tursab-dds-tr-290.webp", ', 'img/tursab-dds-tr-290.webp'],
   ],
