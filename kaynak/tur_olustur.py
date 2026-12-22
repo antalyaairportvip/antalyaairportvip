@@ -14,7 +14,7 @@ def turl(t, l): return f'{TDIR[l]}/{T[t][l]["slug"]}.html'
 def imgtag(t, l, alt, eager=False, w=None, hub=False, fp=False):
     key = f"turlar/{t}-{l}"; W, H = SZ[key]
     # hiz-2026-12-21: turlar ana sayfasi kartlari (hub=True) 640w ara boyutu + gercek kart genisligine gore sizes (tek sutun: 100vw-62px, 2+ sutun: <=280px);
-    # ilk kart (LCP) eager + fetchpriority="high" (fp=True), digerleri lazy kalir. Tur detay sayfalari (hub=False) DEGISMEZ.
+    # ilk kart (LCP) eager + fetchpriority="high" (fp=True), digerleri lazy kalir. Tur detay sayfalarinda (hub=False) boyutlar ayni; ust resim (LCP) fetchpriority="high" (tema 2026-12-22).
     ss, sz = (f"/img/{key}-480.webp 480w, /img/{key}-640.webp 640w, /img/{key}.webp {W}w", "(min-width:440px) 280px, calc(100vw - 62px)") if hub else \
              (f"/img/{key}-480.webp 480w, /img/{key}.webp {W}w", "(min-width:700px) 380px, 92vw")
     return (f'<img src="/img/{key}.webp" srcset="{ss}" sizes="{sz}" width="{W}" height="{H}" '
@@ -39,7 +39,7 @@ for l in LANGS:
         faq = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
         others = "".join(f'<a href="{turl(o, l)}"><b>{esc(T[o][l]["baslik"])}</b><small>{esc(T[o][l]["ozet"])}</small></a>' for o in TURLAR if o != t)
         alt = d["ozet"] + " (" + {"tr": "temsili görsel", "en": "illustration", "de": "Illustration", "ru": "иллюстрация"}[l] + ")"
-        body = (f'<div class="tw2"><figure>{imgtag(t, l, alt, True)}<figcaption><small>{u["note"]}</small></figcaption></figure><div class="tx">'
+        body = (f'<div class="tw2"><figure>{imgtag(t, l, alt, True, fp=True)}<figcaption><small>{u["note"]}</small></figcaption></figure><div class="tx">'
                 f'<h2>{u["sec"]["about"]}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in d["p"]) +
                 f'<h2>{u["sec"]["see"]}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in d["see"]) + '</ul></div></div>\n'
                 f'<h2>{u["sec"]["plan"]}</h2><p>{esc(plan)}</p>\n<h2>{u["sec"]["why"]}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in u["why"]) + '</ul>\n'
