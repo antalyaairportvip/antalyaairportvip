@@ -133,5 +133,10 @@ deployment:
     # (yd/tema.css), 4 ana sayfa tema/ana/*.html (yalniz canli md5 tutarsa), /app/ renkleri + altin logo + sw.js +1. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
     # Bir kez (~/.tema-20261222-eklendi; yedek ~/yedek-tema-TARIH). hiz-calistir.sh'tan SONRA olmali.
     - /bin/bash tema-calistir.sh
+    # Rezervasyon formu JS duzeltmesi (2026-12-22): canli assets/app.js ve app/app.js -> tema/form-js/app.js, app-app.js (form id/name ve POST verisi DEGISMEZ).
+    # Ya ikisi birden ya hicbiri: yalniz ikisinin md5'i de tema/form-js/md5.txt'teki canli md5 ise; + app/sw.js SHELL +1. Bir kez (~/.form-js-20261222-eklendi;
+    # yedek ~/yedek-form-js-TARIH). HER deploy'da: sayfalarda assets/app.js?v= -> yeni app.js md5'inin ilk 10 hanesi (diskte dogrulanmissa; degilse geri 20261221a).
+    # tema-calistir.sh'tan ve tum app.js?v= halkalarindan SONRA olmali.
+    - /bin/bash form-js-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
