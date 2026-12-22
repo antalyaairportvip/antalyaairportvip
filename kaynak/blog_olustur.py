@@ -51,7 +51,7 @@ def head(l, title, desc, urls, ld, og=None, cur="blog"):
     h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', h, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', h)
     h = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{SITE}{urls[l]}">', h)
-    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{urls[x]}">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{urls["en"]}">\n'
+    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{urls[x]}">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{urls["tr"]}">\n'
     h = re.sub(r'<link rel="alternate" hreflang[^>]*>\n?', '', h)
     h = h.replace('<meta name="robots"', alts + '<meta name="robots"', 1)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', h)

@@ -17,6 +17,8 @@
 //     (tam 1'er kez) -> yeni altin logo + theme-color, app/sw.js SHELL +1 ve yeni 2 logo dosyasi cevrimdisi listeye; app/manifest.webmanifest theme_color #5b2a86 -> #542A7D (meta ile ayni); logolar app/img/ altina (YENI ad).
 //     Uygulamada ya hepsi ya hicbiri. Favicon/ikonlar DEGISMEZ.
 //  4) 404.html: canli md5 (tema/veri/404-md5.txt 1. sutun) tutarsa depodaki 404.html (yeni duzen) ile degisir; yeni md5'teyse "zaten". .htaccess DEGISMEZ.
+//  5) sitemap.xml + sitemap-yeni-duzen.xml: her <url>'deki xhtml:link x-default -> ayni <url>'deki tr adresi (her <url>'de TAM 1'er kez; degilse dosyaya dokunulmaz).
+//  Ayrica 1) ve 2)'de: <link rel="alternate" hreflang="x-default"> -> sayfanin hreflang="tr" adresi (sahibin karari 2026-12-22; TAM 1'er kez, degilse sayfaya dokunulmaz).
 // Gecici dosya hedefin yaninda (<dosya>.tema-yeni.PID), izinler korunur, rename ile yerine konur, diskte md5 ile dogrulanir.
 // Yedek: YEDEK_DIZINI/<goreli yol>. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
 if ($argc < 3) { fwrite(STDERR, "kullanim: php uygula.php PUB BAK\n"); exit(3); }
@@ -64,6 +66,14 @@ function adinden($s, $cs) {
   return gorunur_adinden($s) === 0 ? $s : null;
 }
 
+// hreflang x-default -> sayfanin TR karsiligi (sahibin karari 2026-12-22: "Turkce olsun"). Python karsiligi tema/tools/lib.py xdef().
+// x-default ve hreflang="tr" <link> etiketleri TAM 1'er kez olmali; degilse null (sayfaya dokunulmaz). Baska hreflang satirina dokunulmaz.
+function xdef($s) {
+  if (preg_match_all('/<link rel="alternate" hreflang="x-default" href="([^"]*)">/', $s, $x) !== 1 || preg_match_all('/<link rel="alternate" hreflang="tr" href="([^"]*)">/', $s, $t) !== 1) return null;
+  $eski = '<link rel="alternate" hreflang="x-default" href="' . $x[1][0] . '">';
+  if (substr_count($s, $eski) !== 1) return null;
+  return str_replace($eski, '<link rel="alternate" hreflang="x-default" href="' . $t[1][0] . '">', $s);
+}
 // ---- 1) ic sayfalar: python karsiligi tema/tools/chrome.py apply()
 function donustur($s, &$neden) {
   global $D, $CSS, $TC, $JS, $ARAC, $LANGS, $GS;
@@ -103,6 +113,7 @@ foreach ($liste as $rel) {
   if (oku($f) === false) { $hata[] = "$rel yazilamiyor"; continue; }
   $neden = ''; $y = donustur($s, $neden);
   if ($y === null) { $hata[] = "$rel: $neden; dokunulmadi"; continue; }
+  $y = xdef($y); if ($y === null) { $hata[] = "$rel: x-default/tr hreflang baglantisi tam 1 kez degil; dokunulmadi"; continue; }
   if (isset($OT[$rel])) { $y = ciftler($y, $OT[$rel]); if ($y === null) { $hata[] = "$rel: otel listesi capasi tam 1 kez degil; dokunulmadi"; continue; } }
   if (isset($AD[$rel])) { $y = adinden($y, $AD[$rel]); if ($y === null) { $hata[] = "$rel: Adinden capasi tam 1 kez degil ya da gorunur metin kaldi; dokunulmadi"; continue; } }
   elseif (gorunur_adinden($y) !== 0) { $hata[] = "$rel: listede olmayan gorunur Adinden metni; dokunulmadi"; continue; }
@@ -182,7 +193,32 @@ elseif ($s4 === false) $hata[] = '404.html yok/okunamiyor/yazilamiyor';
 elseif (md5($s4) === $M4[1]) $e404 = 'zaten';
 elseif (md5($s4) !== $M4[0]) $hata[] = '404.html beklenen canli halde degil (md5 farkli); dokunulmadi';
 else { $e = yaz($f4, $y4, '404.html'); if ($e) $hata[] = "404.html: $e"; else { $deg++; $e404 = 'degisti'; } }
-$ozet = "yama: ic sayfa degisen $ic, zaten $icz; ana sayfa degisen $ana, zaten $anaz; uygulama " . ($app ?: ($appz ?: 'degismedi')) . "; 404 $e404";
+// ---- 5) site haritalari (sahibin karari 2026-12-22, x-default "Turkce olsun"): her <url> icindeki xhtml:link x-default -> ayni <url>'deki hreflang="tr" adresi.
+// x-default iceren her <url>'de x-default ve tr TAM 1'er kez olmali; bir <url> bile uymazsa O DOSYAYA DOKUNULMAZ, HATA. Baska satira dokunulmaz. Python karsiligi tema/tools/smxdef.py
+function xdef_sm($s, &$n) {
+  $n = 0; $bad = false; $say = 0;
+  $r = preg_replace_callback('#<url>.*?</url>#s', function ($m) use (&$n, &$bad, &$say) {
+    $u = $m[0]; if (strpos($u, 'x-default') === false) return $u;
+    $say++;
+    $cx = preg_match_all('#<xhtml:link rel="alternate" hreflang="x-default" href="([^"]*)"/>#', $u, $x);
+    $ct = preg_match_all('#<xhtml:link rel="alternate" hreflang="tr" href="([^"]*)"/>#', $u, $t);
+    if ($cx !== 1 || $ct !== 1 || substr_count($u, 'x-default') !== 1) { $bad = true; return $u; }
+    if ($x[1][0] === $t[1][0]) return $u;
+    $n++; return str_replace($x[0][0], '<xhtml:link rel="alternate" hreflang="x-default" href="' . $t[1][0] . '"/>', $u);
+  }, $s);
+  if ($r === null || $bad || substr_count($s, 'x-default') !== $say) return null;
+  return $r;
+}
+$esm = [];
+foreach (['sitemap.xml', 'sitemap-yeni-duzen.xml'] as $sm) {
+  $f = "$PUB/$sm"; if (!is_file($f)) { $esm[] = "$sm yok"; continue; }
+  $s = oku($f); if ($s === false) { $hata[] = "$sm okunamiyor/yazilamiyor"; continue; }
+  $n = 0; $y = xdef_sm($s, $n);
+  if ($y === null) { $hata[] = "$sm: x-default/tr satiri bir <url> icinde tam 1 kez degil; dokunulmadi"; continue; }
+  if ($n === 0) { $esm[] = "$sm zaten"; continue; }
+  $e = yaz($f, $y, $sm); if ($e) $hata[] = "$sm: $e"; else { $deg++; $esm[] = "$sm $n adres"; }
+}
+$ozet = "yama: ic sayfa degisen $ic, zaten $icz; ana sayfa degisen $ana, zaten $anaz; uygulama " . ($app ?: ($appz ?: 'degismedi')) . "; 404 $e404; site haritasi x-default " . implode(", ", $esm);
 if ($hata) $ozet .= ', HATA ' . count($hata) . ': ' . implode(' | ', array_slice($hata, 0, 8));
 echo "$ozet\n";
 exit($hata ? 2 : 0);
