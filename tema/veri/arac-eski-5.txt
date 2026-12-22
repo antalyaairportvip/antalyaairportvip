@@ -1,0 +1,1 @@
+<img src="/img/arac-vito-kart-320.webp?v=49bc8356" srcset="/img/arac-vito-kart-200.webp?v=35e75670 200w, /img/arac-vito-kart-320.webp?v=49bc8356 320w, /img/arac-vito-kart-400.webp?v=2a581080 400w" sizes="(min-width:900px) 124px, (min-width:600px) 26vw, 22vw" width="400" height="250" alt="Mercedes Vito" loading="lazy" decoding="async">

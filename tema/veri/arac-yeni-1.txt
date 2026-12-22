@@ -1,0 +1,1 @@
+<img src="/yd/img/arac-midibus-yeni-320.webp?v=20261222a" srcset="/yd/img/arac-midibus-yeni-200.webp?v=20261222a 200w, /yd/img/arac-midibus-yeni-320.webp?v=20261222a 320w, /yd/img/arac-midibus-yeni-480.webp?v=20261222a 480w" sizes="(min-width:900px) 124px, (min-width:600px) 26vw, 22vw" width="480" height="300" alt="Midibus" loading="lazy" decoding="async">

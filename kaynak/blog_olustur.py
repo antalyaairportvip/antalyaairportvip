@@ -60,10 +60,15 @@ def head(l, title, desc, urls, ld, og=None, cur="blog"):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', h, flags=re.S)
     # dil değiştirme bağlantıları bu yazının/sayfanın diğer dillerine gitsin
     for x in LANGS:
-        h = re.sub(rf'(<a class="lg" data-l="{x}" href=")[^"]*"', lambda m, x=x: m.group(1) + urls[x] + '"', h)
-    # menü: Blog bağlantısı yalnızca bu yeni sayfalarda, son menü öğesinin (İletişim) önüne eklenir
-    a = h.index('<nav class="nav"'); b = h.index('</nav>', a); i = h.rfind('<a ', a, b)
-    h = h[:i] + f'<a href="{PFX[l]}/blog/"{CA if cur == "blog" else ""}>{UI[l]["blog"]}</a>\n      <a href="{TP[l]}"{CA if cur == "tur" else ""}>{TL[l]}</a>\n      ' + h[i:]
+        h, n = re.subn(rf'(<a class="lg(?: on)?" data-l="{x}" href=")[^"]*"', lambda m, x=x: m.group(1) + urls[x] + '"', h)
+        assert n == 1, (l, x)
+    # menü (yeni düzen, 2026-12-22): Blog ve Turlar menüde zaten var; bulunulan bölüm işaretlenir
+    if cur == "tur":
+        o = f'<a href="{TP[l]}">{TL[l]}</a>'; assert h.count(o) == 1, l
+        h = h.replace(o, f'<a href="{TP[l]}"{CA}>{TL[l]}</a>')
+    else:
+        o = re.findall(r'<button type="button" aria-expanded="false">[^<]*</button><div class="y-ddm s r">', h); assert len(o) == 1, l
+        h = h.replace(o[0], o[0].replace('<button type="button"', '<button type="button" class="on"'))
     if og: h = re.sub(r'(<meta property="og:image" content=")[^"]*"', lambda m: m.group(1) + SITE + og + '"', h)
     ldh = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>\n' for x in ld)
     return h.replace('</head>', ldh + CSS + '</head>', 1)

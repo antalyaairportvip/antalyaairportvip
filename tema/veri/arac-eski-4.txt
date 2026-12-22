@@ -1,0 +1,1 @@
+<img src="/img/arac-sprinter-kart-320.webp?v=13deff4f" srcset="/img/arac-sprinter-kart-200.webp?v=31685bd8 200w, /img/arac-sprinter-kart-320.webp?v=13deff4f 320w, /img/arac-sprinter-kart-400.webp?v=2e3cc243 400w" sizes="(min-width:900px) 124px, (min-width:600px) 26vw, 22vw" width="400" height="250" alt="Mercedes Sprinter" loading="lazy" decoding="async">

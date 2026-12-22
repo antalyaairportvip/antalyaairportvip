@@ -1,0 +1,1 @@
+<img src="/img/arac-midibus-kart-320.webp?v=5d4e8b1f" srcset="/img/arac-midibus-kart-200.webp?v=85759dbe 200w, /img/arac-midibus-kart-320.webp?v=5d4e8b1f 320w, /img/arac-midibus-kart-400.webp?v=ab1b59a7 400w" sizes="(min-width:900px) 124px, (min-width:600px) 26vw, 22vw" width="400" height="250" alt="Midibus" loading="lazy" decoding="async">

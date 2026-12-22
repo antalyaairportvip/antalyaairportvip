@@ -129,5 +129,9 @@ deployment:
     # HER deploy'da: style.css?v=20261221a -> 20261221b ve yazi tipi preload'lari yeni dosyalara (yalniz diskte dogrulanmissa; degilse geri).
     # mobil-calistir.sh'tan SONRA olmali.
     - /bin/bash hiz-calistir.sh
+    # Yeni duzen temasi (sahibin onayi 2026-12-22: tum site + /app/): ic sayfalarin ust bandi/basligi, alt bilgisi, yuzen dugmeleri ve stili yeni duzene
+    # (yd/tema.css), 4 ana sayfa tema/ana/*.html (yalniz canli md5 tutarsa), /app/ renkleri + altin logo + sw.js +1. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
+    # Bir kez (~/.tema-20261222-eklendi; yedek ~/yedek-tema-TARIH). hiz-calistir.sh'tan SONRA olmali.
+    - /bin/bash tema-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh

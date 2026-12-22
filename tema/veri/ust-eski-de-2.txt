@@ -1,0 +1,21 @@
+<div class="top"><div class="wrap"><span>TÜRSAB No: 13848</span><span data-t="k2">Nettopreis, keine Zusatzkosten</span><span data-t="k3">Fahrzeuge für 1–6 Personen</span><span data-t="dc">Zahlung beim Fahrer im Fahrzeug</span><span class="soc"><a class="sb" data-soc="instagram" href="https://www.instagram.com/antalyaairportv.i.p/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a><a class="sb" data-soc="facebook" href="https://www.facebook.com/antalyaairportviptranfer/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true" focusable="false"><use href="#i-fb"/></svg></a></span></div></div>
+<header id="hdr">
+  <div class="bar">
+    <a class="brand" href="/de/"><span>Antalya Airport VIP</span><small>TÜRSAB No: 13848</small></a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="/de/" data-t="m1">Startseite</a>
+      <div class="dd"><button class="ddb" id="ddb" type="button" aria-expanded="false" aria-controls="ddm" data-t="m2">Beliebte Transfers</button>
+        <div class="ddm" id="ddm"><a class="all" href="/de/beliebte-transfers.html" data-t="mall">Alle beliebten Transfers</a><a href="/de/flughafen-antalya-lara-transfer.html">Lara</a><a href="/de/flughafen-antalya-kundu-transfer.html">Kundu</a><a href="/de/flughafen-antalya-konyaalti-transfer.html">Konyaaltı</a><a href="/de/flughafen-antalya-stadtzentrum-transfer.html">Antalya Stadtzentrum</a><a href="/de/flughafen-antalya-belek-transfer.html">Belek</a><a href="/de/flughafen-antalya-bogazkent-transfer.html">Boğazkent</a><a href="/de/flughafen-antalya-beldibi-transfer.html">Beldibi</a><a href="/de/flughafen-antalya-goynuk-transfer.html">Göynük</a><a href="/de/flughafen-antalya-kemer-transfer.html">Kemer</a><a href="/de/flughafen-antalya-kiris-transfer.html">Kiriş</a><a href="/de/flughafen-antalya-camyuva-transfer.html">Çamyuva</a><a href="/de/flughafen-antalya-tekirova-transfer.html">Tekirova</a><a href="/de/flughafen-antalya-colakli-transfer.html">Çolaklı</a><a href="/de/flughafen-antalya-side-transfer.html">Side</a><a href="/de/flughafen-antalya-manavgat-transfer.html">Manavgat</a><a href="/de/flughafen-antalya-sorgun-transfer.html">Sorgun</a><a href="/de/flughafen-antalya-titreyen-gol-transfer.html">Titreyen Göl</a><a href="/de/flughafen-antalya-kizilagac-transfer.html">Kızılağaç</a><a href="/de/flughafen-antalya-kizilot-transfer.html">Kızılot</a><a href="/de/flughafen-antalya-okurcalar-transfer.html">Okurcalar</a><a href="/de/flughafen-antalya-avsallar-transfer.html">Avsallar</a><a href="/de/flughafen-antalya-turkler-transfer.html">Türkler</a><a href="/de/flughafen-antalya-konakli-transfer.html">Konaklı</a><a href="/de/flughafen-antalya-alanya-transfer.html">Alanya</a><a href="/de/flughafen-antalya-mahmutlar-transfer.html">Mahmutlar</a></div></div>
+      <a href="/de/ueber-uns.html" data-t="m3">Über uns</a>
+      <a href="/de/stornierungsbedingungen.html" data-t="m5">FAQ</a>
+      <a href="/de/kontakt.html" data-t="m4">Kontakt</a>
+      <a href="/de/blog/">Blog</a>
+      <a href="/de/touren/">Touren</a>
+    </nav>
+    <div class="tools">
+      <a class="lg" data-l="tr" href="{L0}" hreflang="tr" lang="tr" title="Türkçe">TR</a><a class="lg" data-l="en" href="{L1}" hreflang="en" lang="en" title="English">EN</a><a class="lg" data-l="de" href="{L2}" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a class="lg" data-l="ru" href="{L3}" hreflang="ru" lang="ru" title="Русский">RU</a>
+      <a class="btn p hcta" href="#rezervasyon" data-t="n3">Buchung</a>
+      <button class="hb" id="hb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü" data-ta="mb"><span></span></button>
+    </div>
+  </div>
+</header>

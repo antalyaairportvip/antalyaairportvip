@@ -1,0 +1,24 @@
+/* --- tema-2026-12-22 (sahibin onayi): yeni duzen renkleri (lila zemin, mor yuzeyler, altin yazilar) ve yeni altin logo. Calisma sekli ayni. --- */
+:root{--bg:#C9A9E6;--card:rgba(81,40,122,.96);--ink:#F5E3B5;--mut:#E3C67F;--gold:#D9B866;--gl:#F2D58C;--line:rgba(227,198,127,.55);--soft:#61348C;--leaf:linear-gradient(135deg,#F2E0B6,#C7A368 48%,#6A4E2C)}
+body{background:radial-gradient(120% 70% at 50% 0,#DCC3F0 0,#C9A9E6 55%,#BC98DF 100%) #C9A9E6}
+.top{background:#542A7D;border-color:rgba(227,198,127,.38)}
+.apptitle{background:linear-gradient(180deg,#5E4100,#3A2700);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:linear-gradient(160deg,#542A7D 0%,#61348C 60%,#462268);color:#F5E3B5;border-color:rgba(227,198,127,.45)}
+.chips span{background:rgba(242,213,140,.12);border-color:rgba(227,198,127,.5);color:#F2D58C}
+.card{border-color:rgba(227,198,127,.38);box-shadow:0 18px 40px rgba(61,26,96,.28)}
+input,select,.seg,.dc,.lgl button,.lgl a,.xl2 li,.lgb,.mnb,.msoc a{background:#61348C}
+select.auto,.note,input[readonly]{background:#4A2370}
+.price{background:linear-gradient(135deg,#4A2370,#3D1A60);border-color:#D9B866}
+#olist,.acl,.lgs{background:#542A7D;border-color:rgba(227,198,127,.6)}
+#olist li.act,#olist li:active,.acl li[aria-selected=true],.acl li:active,.dc:active,.xl2 li.on,.lgl a:active,.lgl a:focus-visible{background:#6E3E9A}
+.btn.g{border-color:#D9B866;color:#F2D58C}
+.card .btn.g,.swp,.xbtn,.xq button,.lgh button{background:#4A2370;border-color:rgba(227,198,127,.6);color:#F2D58C}
+.lgb,.mnb{border-color:rgba(227,198,127,.6);color:#F2D58C}
+.msoc a{border-color:#D9B866;color:#F2D58C}
+.toast{background:#542A7D;color:#F5E3B5;border-color:#D9B866}
+::placeholder{color:rgba(245,227,181,.62)}
+[aria-invalid=true],input.bad,select.bad,.tsec.bad select,.tw.bad input{background:#5A1F4A!important}
+.lgd{background:rgba(42,15,69,.72)}
+footer{max-width:none;background:#462268;color:#E3C67F;border-top:1px solid rgba(227,198,127,.38)}
+footer>*{max-width:604px;margin-left:auto;margin-right:auto}
+@media(max-width:400px){.fab{background:#542A7D;border-top-color:rgba(227,198,127,.5)}}
