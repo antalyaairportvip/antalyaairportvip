@@ -574,14 +574,6 @@
 "km": "126",
 "min": "99",
 "hotels": [
-"Alkan",
-"Hotel Mevre",
-"Marka Otel",
-"Nest Hotel",
-"Piyes Otel",
-"Şehir hotel",
-"Ay Otel 2",
-"Best Western Plus Khan Hotel",
 "Tu-Ba Hotel"
 ]
 },
@@ -1550,7 +1542,14 @@
 "Cicerone Lodge Hotel",
 "City Moonlight Hotel",
 "Doctor Greens",
-"Doğan Hotel"
+"Doğan Hotel",
+"Alkan",
+"Hotel Mevre",
+"Marka Otel",
+"Nest Hotel",
+"Piyes Otel",
+"Şehir hotel",
+"Ay Otel 2"
 ]
 },
 "serik": {
