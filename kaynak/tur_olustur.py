@@ -11,10 +11,14 @@ TDIR = {"tr": "/turlar", "en": "/en/tours", "de": "/de/touren", "ru": "/ru/tury"
 fmt = lambda s, l: s if l != "en" else s.replace(",", ".")
 
 def turl(t, l): return f'{TDIR[l]}/{T[t][l]["slug"]}.html'
-def imgtag(t, l, alt, eager=False, w=None):
+def imgtag(t, l, alt, eager=False, w=None, hub=False, fp=False):
     key = f"turlar/{t}-{l}"; W, H = SZ[key]
-    return (f'<img src="/img/{key}.webp" srcset="/img/{key}-480.webp 480w, /img/{key}.webp {W}w" sizes="(min-width:700px) 380px, 92vw" width="{W}" height="{H}" '
-            f'alt="{esc(alt)}" {"" if eager else "loading=\"lazy\" "}decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">')
+    # hiz-2026-12-21: turlar ana sayfasi kartlari (hub=True) 640w ara boyutu + gercek kart genisligine gore sizes (tek sutun: 100vw-62px, 2+ sutun: <=280px);
+    # ilk kart (LCP) eager + fetchpriority="high" (fp=True), digerleri lazy kalir. Tur detay sayfalari (hub=False) DEGISMEZ.
+    ss, sz = (f"/img/{key}-480.webp 480w, /img/{key}-640.webp 640w, /img/{key}.webp {W}w", "(min-width:440px) 280px, calc(100vw - 62px)") if hub else \
+             (f"/img/{key}-480.webp 480w, /img/{key}.webp {W}w", "(min-width:700px) 380px, 92vw")
+    return (f'<img src="/img/{key}.webp" srcset="{ss}" sizes="{sz}" width="{W}" height="{H}" '
+            f'alt="{esc(alt)}" {"" if eager else "loading=\"lazy\" "}{"fetchpriority=\"high\" " if fp else ""}decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">')
 
 os.makedirs("cikti", exist_ok=True); sm = []
 CSS2 = ('<style>.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:10px}.tg a{display:block;color:inherit;text-decoration:none}'
@@ -56,7 +60,7 @@ for l in LANGS:
     secs = ""
     for i, (ck, (cn, cd)) in enumerate(u["cats"].items()):
         ts = [t for t in TURLAR if KAT[t] == ck]
-        cards = "".join(f'<a href="{turl(t, l)}">{imgtag(t, l, T[t][l]["ozet"])}<b>{esc(T[t][l]["baslik"])}</b><small>{esc(T[t][l]["ozet"])}</small></a>' for t in ts)
+        cards = "".join(f'<a href="{turl(t, l)}">{imgtag(t, l, T[t][l]["ozet"], eager=(i == 0 and j == 0), hub=True, fp=(i == 0 and j == 0))}<b>{esc(T[t][l]["baslik"])}</b><small>{esc(T[t][l]["ozet"])}</small></a>' for j, t in enumerate(ts))
         secs += f'<details class="dg" id="{ck}" open><summary>{esc(cn)} ({len(ts)})</summary><p>{esc(cd)}</p><div class="tg">{cards}</div></details>\n'
     ld = [bc(l, [(u["home"], PFX[l] + "/"), (u["hub"], U_hub[l])]),
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Antalya Airport VIP " + u["hub"], "url": SITE + U_hub[l], "inLanguage": l},

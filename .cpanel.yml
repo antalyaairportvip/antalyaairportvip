@@ -115,5 +115,19 @@ deployment:
     - /bin/bash hak-baglanti-calistir.sh
     # Mobil uygulama menusu: 7. madde "Antalya Otelleri" (app.js PG + i18n2.js mn7 10 dil + sw.js +1) (~/yedek-app-oteller-TARIH; tekrar icin ~/.app-oteller-eklendi silinir)
     - /bin/bash app-oteller-calistir.sh
+    # Mobil duzen (sahibin onayi 2026-12-21), YALNIZ GORUNUM; form mantigi/alanlari, PHP ve paneller DEGISMEZ, masaustu ayni kalir:
+    # style.css + 4 ana sayfa satir ici stil (mobil/site.css), app.js (mobil/blok.js, Rusca cerez seridi), /app/ style.css (mobil/app.css) + sw.js +1.
+    # app.js'ten tarayici diline gore OTOMATIK dil yonlendirmesi de kaldirilir (sahibin onayi; ?lang= ve dil dugmeleri kalir).
+    # HER deploy'da ayrica: sayfalardaki "yenileyince ana sayfaya don" betigine tek ek -> yenileyince ayni sayfada kalinir (yalniz klasor ana sayfalari eskisi gibi).
+    # Depodan yeniden kopyalanan blog/tur sayfalari icin TUM sayfa kopyalama adimlarindan SONRA calismali.
+    # Yama bir kez (~/.mobil-20261221-eklendi; yedek ~/yedek-mobil-TARIH). HER deploy'da: style.css?v=20261216a -> 20261221a, app.js?v=20261220a -> 20261221a
+    # (yalniz bloklar diskte dogrulanmissa; degilse geri). stil-surum.sh, cerez-serit-calistir.sh ve app-oteller-calistir.sh'tan SONRA olmali.
+    - /bin/bash mobil-calistir.sh
+    # Hiz (PageSpeed, 2026-12-21), GORUNUM DEGISMEZ; form, app.js/data.js, GA4/cerez, PHP, paneller, yonlendirmeler ve /app/ DEGISMEZ:
+    # Barlow / Barlow Condensed icin "latin + Turkce" tek dosya (hiz/fonts -> assets/fonts, yeni dosyalar); style.css + 4 ana sayfa satir ici
+    # @font-face kurallari (hiz/yuz-eski.css -> hiz/yuz-yeni.css). Bir kez (~/.hiz-20261221-eklendi; yedek ~/yedek-hiz-TARIH).
+    # HER deploy'da: style.css?v=20261221a -> 20261221b ve yazi tipi preload'lari yeni dosyalara (yalniz diskte dogrulanmissa; degilse geri).
+    # mobil-calistir.sh'tan SONRA olmali.
+    - /bin/bash hiz-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh

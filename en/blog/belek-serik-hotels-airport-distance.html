@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
+<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.pathname!==a&&!/\/index\.html$/.test(location.pathname))return;if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
 <title>Belek and Serik Hotels – Airport Distance and Travel Time 2026</title>
 <meta name="description" content="Hotels in Belek, Bogazkent and Serik: distance and travel time from Antalya Airport, hotel list and private VIP transfer for the golf and resort area.">
 <link rel="canonical" href="https://antalyaairportvip.com/en/blog/belek-serik-hotels-airport-distance.html">

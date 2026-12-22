@@ -24,7 +24,8 @@ blok_var() { local b="$1" a j n
   a=$(head -n 1 "$b" 2>/dev/null); [ -n "$a" ] || return 1; [ "$(kac "$a" "$F")" = 1 ] || return 1
   j=$(grep -boF -- "$a" "$F" | head -n 1 | cut -d: -f1); n=$(bytes "$b")
   tail -c +"$((j + 1))" "$F" | head -c "$n" > "$F.dos-k.$$"; same "$F.dos-k.$$" "$b"; }
-js_ok() { [ -f "$F" ] && [ ! -L "$F" ] && [ -r "$F" ] || return 1; blok_var "$BD/menu-kaydir/blok.txt" && blok_var "$BD/dil-oto/yeni.txt"; }
+# mobil-2026-12-21 (sahibin onayi): otomatik dil yonlendirmesi mobil-calistir.sh ile kaldirilinca dil-oto/yeni.txt yerine mobil/dil-yeni.txt dogrulanir
+js_ok() { [ -f "$F" ] && [ ! -L "$F" ] && [ -r "$F" ] || return 1; blok_var "$BD/menu-kaydir/blok.txt" && { blok_var "$BD/dil-oto/yeni.txt" || blok_var "$BD/mobil/dil-yeni.txt"; }; }
 sayfalar() { find "$ROOT" -maxdepth 1 -type f -name '*.html' 2>/dev/null
   for d in en de ru blog turlar; do [ -d "$ROOT/$d" ] && [ ! -L "$ROOT/$d" ] && find "$ROOT/$d" -type d -name 'yedek-*' -prune -o -type f -name '*.html' -print 2>/dev/null; done; }
 artiklar() { find "$ROOT" -maxdepth 1 -type f -name '*.dos-yeni.*' 2>/dev/null

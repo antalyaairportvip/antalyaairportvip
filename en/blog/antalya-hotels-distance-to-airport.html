@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
+<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.pathname!==a&&!/\/index\.html$/.test(location.pathname))return;if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
 <title>Antalya Hotels Distance to Airport – Km and Time Table</title>
 <meta name="description" content="Road distance (km) and estimated travel time from Antalya Airport to more than 1,800 hotels. Tables by district, CSV download.">
 <link rel="canonical" href="https://antalyaairportvip.com/en/blog/antalya-hotels-distance-to-airport.html">

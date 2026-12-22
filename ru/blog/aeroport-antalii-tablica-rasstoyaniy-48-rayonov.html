@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
+<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.pathname!==a&&!/\/index\.html$/.test(location.pathname))return;if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
 <title>Аэропорт Анталии: расстояния до 48 районов (км, мин, CSV)</title>
 <meta name="description" content="Расстояние и время в пути от аэропорта Анталии до 48 районов, включая Лару, Белек, Кемер, Сиде и Аланью. Скачать CSV.">
 <link rel="canonical" href="https://antalyaairportvip.com/ru/blog/aeroport-antalii-tablica-rasstoyaniy-48-rayonov.html">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
+<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.pathname!==a&&!/\/index\.html$/.test(location.pathname))return;if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
 <title>Antalya Airport Transfer Checklist – Before You Book</title>
 <meta name="description" content="Checklist before booking an Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment, in a short guide.">
 <link rel="canonical" href="https://antalyaairportvip.com/en/blog/antalya-airport-transfer-checklist.html">

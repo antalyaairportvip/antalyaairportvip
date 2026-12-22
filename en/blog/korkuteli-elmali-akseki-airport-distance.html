@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
+<script>/* sayfa yenilenince ana sayfa temiz ve en üstten açılır */(function(){try{var a=location.pathname.replace(/[^\/]*$/,"");if(location.pathname!==a&&!/\/index\.html$/.test(location.pathname))return;if(location.search==="?ana"){history.replaceState(null,"",a);return}var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,y=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(y)location.replace(a+"?ana")}catch(e){}})();</script>
 <title>Korkuteli, Elmali, Akseki Hotels – Airport Distance</title>
 <meta name="description" content="Korkuteli, Elmali and Akseki: distance, travel time and private transfer information from Antalya Airport to the highland districts of the Taurus Mountains.">
 <link rel="canonical" href="https://antalyaairportvip.com/en/blog/korkuteli-elmali-akseki-airport-distance.html">

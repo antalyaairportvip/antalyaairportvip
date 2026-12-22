@@ -29,6 +29,14 @@ esc = lambda s: html.escape(s, True)
 T = {l: open(f"sablon/pop-{l}.html", encoding="utf-8").read() for l in LANGS}
 HEAD = {l: T[l][:T[l].index('<main id="main">')] for l in LANGS}
 TAIL = {l: T[l][T[l].index('</main>'):] for l in LANGS}
+# Sahibin onayı (2026-12-21): blog yazısında sayfa yenilenince ziyaretçi aynı yazıda kalır; yalnız dizin sayfaları yenilenince en üstten açılır.
+# Aynı ekleme canlı sayfalara deploy'da başka betikle yapılır; ekleme zaten varsa tekrar yapılmaz (şablon dosyaları değişmez).
+_ANA_ESKI = r'var a=location.pathname.replace(/[^\/]*$/,"");'
+_ANA_YENI = _ANA_ESKI + r'if(location.pathname!==a&&!/\/index\.html$/.test(location.pathname))return;'
+for l in LANGS:
+    if _ANA_YENI not in HEAD[l]:
+        assert HEAD[l].count(_ANA_ESKI) == 1, l
+        HEAD[l] = HEAD[l].replace(_ANA_ESKI, _ANA_YENI)
 BAND = {l: re.search(r'<div class="band">.*?</div>\n?', T[l][T[l].index('<main id="main">'):], re.S).group(0) for l in LANGS}
 
 def urls_for(kind, y=None):

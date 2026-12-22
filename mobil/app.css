@@ -1,0 +1,8 @@
+/* --- mobil-2026-12-21 (sahibin onayi): dar telefon duzeni. Form alanlarinin id/name, sirasi ve JS mantigi DEGISMEZ (yalniz gorunum). --- */
+@media(max-width:400px){#frm .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:559px){
+.fab{left:0;right:0;bottom:0;flex-direction:row;gap:0;padding-bottom:env(safe-area-inset-bottom);background:#000;border-top:1px solid #5a4812}
+.fab a{flex:1 1 0;width:auto;height:52px;border-radius:0;border:0;box-shadow:none}
+#ind{background:transparent;pointer-events:none}#ind>.lgs{pointer-events:auto;box-shadow:0 -10px 30px rgba(0,0,0,.75)}
+}
+@media(max-width:360px){.top{padding-left:10px;padding-right:10px;gap:6px}.brand{gap:6px}.hr{gap:6px}.lgb{padding:6px 9px;gap:4px}}

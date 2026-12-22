@@ -1,0 +1,16 @@
+/* --- mobil-2026-12-21 (sahibin onayi): telefon duzeni. Yalniz <=1023px; masaustu AYNI kalir. Rezervasyon formunun alanlari, id/name, sirasi ve JS mantigi DEGISMEZ (yalniz gorunum). --- */
+@media(max-width:1023px){
+#hdr.mopen{z-index:61}#hdr.mopen~.fab{visibility:hidden}
+#hdr.mopen .nav{max-height:calc(100vh - 130px - var(--ckh,0px));max-height:calc(100dvh - 130px - var(--ckh,0px))}
+#hdr .dd.open .ddm{max-height:none;overflow:visible}
+#hdr .lg,#hdr .hb,.sb{position:relative}
+#hdr .lg::after,#hdr .hb::after,.sb::after{content:"";position:absolute;top:50%;left:-2px;right:-2px;height:44px;margin-top:-22px}
+#hdr .hb::after{left:-4px;right:-4px}.sb::after{left:-3px;right:-3px}
+footer .fcols a{padding:10px 0}
+dd>a,td>a{display:inline-block;padding:13px 0;margin:-8px 0}
+#frm .chk,#frm .swp{min-height:44px}
+}
+@media(max-width:560px){.fab a span{overflow-wrap:anywhere}html[lang=ru] .fab a svg,html[lang=ru] .fab .app .ai{display:none}html[lang=ru] .fab a{justify-content:center;text-align:center;gap:0;padding:8px 4px;font-size:12px}}
+@media(max-width:430px){.fab a svg,.fab .app .ai{display:none}.fab a{justify-content:center;text-align:center;gap:0;padding:8px 4px;font-size:12px}}
+@media(max-width:400px){#frm .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:359px){#hdr .brand{font-size:15px}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 92px)}html[lang=ru] .fab a{font-size:11.5px;padding:8px 2px}}

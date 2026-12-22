@@ -1,0 +1,3 @@
+  /* mobil-2026-12-21 (sahibin onayi): tarayici/cihaz diline gore OTOMATIK dil yonlendirmesi KALDIRILDI (ana sayfa ve Turkce ic sayfalar); ziyaretci actigi sayfada kalir.
+     Dil yalnizca dil dugmesiyle ya da baglantida acikca ?lang= varsa (ustteki satir) degisir. Dil dugmesi secimi (lg2) eskisi gibi kaydedilir; yonlendirme icin kullanilmaz. */
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.lg[data-l]");if(a&&T[a.dataset.l]){try{localStorage.setItem("lg2",a.dataset.l)}catch(x){}}},true);
