@@ -181,6 +181,20 @@ OT = V['oteller']
 for o in OT:
     o['N'] = temiz(o['ad'])
     o['konak'] = o.get('tip') == 'konaklama'
+# haric tutulan kayitlar (kaynak/otel_haric.txt, satir basina bir id; # ile baslayan satir aciklama):
+# sayfasi olmaz, listede ad duz metin kalir (baglantisiz), site haritasina girmez, komsu baglantilarinda gorunmez.
+HARIC = set()
+if os.path.exists(os.path.join(KOK, 'kaynak/otel_haric.txt')):
+    HARIC = set(x.strip() for x in oku('kaynak/otel_haric.txt').splitlines() if x.strip() and not x.strip().startswith('#'))
+assert not HARIC - set(o['id'] for o in OT), 'otel_haric.txt: bilinmeyen id: %s' % sorted(HARIC - set(o['id'] for o in OT))[:5]
+SAYFALI = [o for o in OT if o['id'] not in HARIC]
+# bolgesi (fiyat bolgesi) olmayan kayitlar icin ilcenin transfer sayfasi (yalniz baglanti/form; fiyat UYDURULMAZ)
+ILCE_SAYFA = {'Kaş': 'kas', 'Kumluca': 'kumluca', 'Manavgat': 'manavgat', 'Kemer': 'kemer', 'Alanya': 'alanya', 'Konyaaltı': 'konyaalti',
+              'Aksu': 'aksu', 'Demre': 'demre', 'Finike': 'finike', 'Serik': 'serik', 'Muratpaşa': 'sehir-ici', 'Kepez': 'kepez',
+              'Döşemealtı': 'dosemealti', 'Elmalı': 'elmali', 'Korkuteli': 'korkuteli', 'Akseki': 'akseki'}
+for o in OT:
+    if o.get('bolge') not in BOL and ILCE_SAYFA.get(o['ilce']) in BOL:
+        o['ilce_bolge'] = ILCE_SAYFA[o['ilce']]
 
 
 def hub_slug(k, dil):
@@ -279,6 +293,14 @@ def stil_koy(s, d):
     return s.replace(ISK[d]['css'], ISK[d]['css'] + STIL, 1)
 
 
+GENEL_SOZ = re.compile(r'(?<![\w])(hotel|otel|oteli|pansiyon|pension|motel|hostel|apart|apartments|resort|suites|residence|butik|boutique)(?![\w])')
+
+
+def bas_harf(nm):
+    """Baslik/H1 icin: adin icindeki kucuk harfli genel sozcuk (hotel, otel, pansiyon...) buyuk harfle baslar. Marka yazimina baska dokunulmaz."""
+    return GENEL_SOZ.sub(lambda m: m.group(1)[0].upper() + m.group(1)[1:], nm)
+
+
 def mah_kisa(o):
     m = o.get('mah') or ''
     return re.sub(r'\s+Mahallesi$', '', m).strip()
@@ -287,8 +309,8 @@ def mah_kisa(o):
 ETIKET = {}
 for d in DILLER:
     say = {}
-    for o in OT:
-        say.setdefault(o['N'].casefold(), []).append(o)
+    for o in SAYFALI:
+        say.setdefault(ad(o, d).casefold(), []).append(o)
     for grup in say.values():
         if len(grup) == 1:
             ETIKET[(grup[0]['id'], d)] = ad(grup[0], d)
@@ -320,7 +342,7 @@ for d in DILLER:
 # komsular (ayni hub, en yakin 4)
 KOMSU = {}
 for k in HUBLER:
-    u = UYE[k]
+    u = [o for o in UYE[k] if o['id'] not in HARIC]
     for o in u:
         KOMSU[o['id']] = [x for _, _, x in sorted((mesafe(o, x), x['id'], x) for x in u if x['id'] != o['id'])[:4]]
 
@@ -448,10 +470,13 @@ def otel_sayfasi(o, d):
         S = yildiz_ok(o)
         v['S_ru'] = ('указана 1 звезда' if S == '1' else 'указано %s %s' % (S, ru_cok(int(S), 'звезда', 'звезды', 'звёзд'))) if S else ''
     urls = {x: otel_url(o, x) for x in DILLER}
+    # baslik ve H1 icin ad: genel sozcuk buyuk harfle (Duruk hotel -> Duruk Hotel)
+    N0, L0 = v['N'], v['L']
+    vb = {kk: (vv.replace(L0, bas_harf(L0)).replace(N0, bas_harf(N0)) if isinstance(vv, str) else vv) for kk, vv in v.items()}
     # baslik, aciklama, H1
     t_idx = h(n, 'title', len(B['title']))
     adaylar = [B['title'][(t_idx + i) % len(B['title'])] for i in range(len(B['title']))] + B['title_kisa']
-    title = sigdir([doldur(x, v, False) for x in adaylar], 60)
+    title = sigdir([doldur(x, vb, False) for x in adaylar], 60)
     core = [doldur(x, v, False) for x in B['d_core']]
     tail = [doldur(x, v, False) for x in (B['d_fiyat'] if fiyat else B['d_yok'])]
     ci, ti = h(n, 'dc', len(core)), h(n, 'dt', len(tail))
@@ -459,13 +484,14 @@ def otel_sayfasi(o, d):
     desc = sigdir(desc_ad, 155)
     if len(desc) > 155:
         desc = desc[:152].rsplit(' ', 1)[0] + '…'
-    h1 = doldur(sec(B['h1'], n, 'h1'), v)
+    h1 = doldur(sec(B['h1'], n, 'h1'), vb)
     lead = doldur(sec(B['lead'], n, 'lead'), v)
     # fiyat kutulari ve CTA
     wa_txt = doldur(sec(B['wa_msg'], n, 'wam'), v, False)
     wa = 'https://wa.me/%s?text=%s' % (WA, quote(wa_txt, safe=''))
     b = o.get('bolge')
-    form = (BOL[b]['url'][d] if b in BOL else ANA[d]) + '#rezervasyon'
+    blk = b if b in BOL else o.get('ilce_bolge')
+    form = (BOL[blk]['url'][d] if blk in BOL else ANA[d]) + '#rezervasyon'
     facts = '<ul class="p-facts"><li><b>%s km</b><small>%s</small></li><li><b>≈%s %s</b><small>%s</small></li>' % (
         v['KM'] if d != 'ru' else v['KM'], B['f_km'], v['DK'], B['dk'], B['f_dk'])
     if d == 'ru':
@@ -548,8 +574,8 @@ def otel_sayfasi(o, d):
     orta = ''.join(bl[i] for i in sira)
     # baglantilar
     lk = ['<a href="%s">%s</a>' % (hub_url(o['hub'], d), doldur(sec(B['b_hub'], n, 'bh'), v))]
-    if b in BOL:
-        lk.append('<a href="%s">%s</a>' % (BOL[b]['url'][d], doldur(sec(B['b_bolge'], n, 'bb'), v)))
+    if blk in BOL:
+        lk.append('<a href="%s">%s</a>' % (BOL[blk]['url'][d], doldur(sec(B['b_bolge'], n, 'bb'), dict(v, B=BOL[blk][d]))))
     else:
         lk.append('<a href="%s">%s</a>' % ('/populer-transferler.html' if d == 'tr' else ANA[d] + ('popular-transfers.html' if d == 'en' else 'beliebte-transfers.html' if d == 'de' else 'populyarnye-transfery.html'), B['b_bolge_yok']))
     lk.append('<a href="%s">%s</a>' % (LP[d], sec(B['b_index'], n, 'bi')))
@@ -596,8 +622,9 @@ def hub_satir(o, d, satir_id=''):
     else:
         f = B['sor']
     kmf_, dkf = SATIR_FMT[d]
-    return '<tr%s><td><a href="%s.html">%s</a></td><td class="hm">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (
-        satir_id, o['id'], esc(ad(o, d)), esc(alt), kmf_ % km_yaz(o['km'], d), dkf % o['dk'], f)
+    ad_ = esc(ad(o, d)) if o['id'] in HARIC else '<a href="%s.html">%s</a>' % (o['id'], esc(ad(o, d)))
+    return '<tr%s><td>%s</td><td class="hm">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (
+        satir_id, ad_, esc(alt), kmf_ % km_yaz(o['km'], d), dkf % o['dk'], f)
 
 
 def sayi_degistir(s, eski, yeni, d):
@@ -834,7 +861,7 @@ def yeni_hub(k, d):
           'dateModified': TARIH, 'isPartOf': {'@type': 'WebSite', 'name': 'Antalya Airport VIP', 'url': SITE + '/'}, 'primaryImageOfPage': SITE + GORSEL_ANA + '-1200.webp',
           'about': {'@type': 'Place', 'name': yer, 'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Antalya'}},
           'mainEntity': {'@type': 'ItemList', 'name': Y['h_l'].format(**deg), 'numberOfItems': nn, 'itemListElement': [
-              {'@type': 'ListItem', 'position': i + 1, 'url': SITE + otel_url(o, d), 'name': ad(o, d)} for i, o in enumerate(uye[:60])]}}
+              {'@type': 'ListItem', 'position': i + 1, 'url': SITE + otel_url(o, d), 'name': ad(o, d)} for i, o in enumerate([x for x in uye if x['id'] not in HARIC][:60])]}}
     jl = [ld(bc_ld(adim)), ld(wp)]
     if altlar:
         bo = BOL[altlar[0]]
@@ -883,6 +910,71 @@ def index_guncelle(d):
 
 
 # ---------------- calistir ----------------
+# ---------------- son hal: HER deploy'daki anahtar adimlarinin kendi kodu ----------------
+# Depodaki sayfalar her deploy'da cp ile gelir; mobil-calistir.sh, form-js-calistir.sh ve sosyal-ikon-calistir.sh "anahtar" adimlari
+# sonra ?v= anahtarlarini yeniden yazar (ve her degisen dosyayi yedekler). Bu sayfalar o adimlarin SONUC halinde uretilir ki canlida
+# "degisen sayfa 0" olsun: adimlarin kendi uygula.php "anahtar" kodu, gecici bir public_html kopyasinda, deploy'daki varliklarla
+# (tema/form-js/md5.txt'teki yeni app.js, yd/yd.css, yd/tema.css) ayni sirayla calistirilir; sonuc depoya yazilir.
+# Birlesmeden (seo-duzelt, form-saat) sonra yeniden uretmek icin: python3 kaynak/otel_olustur.py
+SON_ADIMLAR = ['mobil/uygula.php', 'tema/form-js/uygula.php', 'tema/sosyal-ikon/uygula.php']
+
+
+def son_hal(dosyalar):
+    import hashlib
+    import shutil
+    import subprocess
+    import tempfile
+    php = shutil.which('php')
+    assert php, 'php bulunamadi (son hal adimi icin gerekli)'
+    tmp = tempfile.mkdtemp(prefix='otel-son-')
+    try:
+        pub, bak = os.path.join(tmp, 'public_html'), os.path.join(tmp, 'yedek')
+        for p in dosyalar:
+            os.makedirs(os.path.dirname(os.path.join(pub, p)), exist_ok=True)
+            shutil.copyfile(os.path.join(KOK, p), os.path.join(pub, p))
+        md = {}
+        for sat in oku('tema/form-js/md5.txt').split('\n'):
+            x = sat.split()
+            if len(x) == 4:
+                md[x[0]] = x
+        yol = os.path.join(KOK, 'tema/form-js', md['assets/app.js'][3])
+        assert hashlib.md5(open(yol, 'rb').read()).hexdigest() == md['assets/app.js'][2], 'tema/form-js: yeni app.js md5 tutmuyor'
+        os.makedirs(os.path.join(pub, 'assets'))
+        shutil.copyfile(yol, os.path.join(pub, 'assets/app.js'))
+        os.makedirs(os.path.join(pub, 'yd'))
+        for f in ('yd/yd.css', 'yd/tema.css'):
+            shutil.copyfile(os.path.join(KOK, f), os.path.join(pub, f))
+        cikti = []
+        for adim in SON_ADIMLAR:
+            r = subprocess.run([php, os.path.join(KOK, adim), 'anahtar', pub, bak], capture_output=True, text=True)
+            o = (r.stdout + r.stderr).strip()
+            assert r.returncode == 0 and 'HATA' not in o, '%s anahtar: %s' % (adim, o[:300])
+            cikti.append('%s: %s' % (adim.split('/')[-2], o.split(';')[0][:60]))
+        for p in dosyalar:
+            yaz(p, open(os.path.join(pub, p), encoding='utf-8').read())
+        print('son hal:', ' | '.join(cikti))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def eski_sayfalari_sil(dosyalar):
+    """Hotel klasorlerinde artik uretilmeyen (haric tutulan / adi degisen) otel sayfalarini siler. Yalniz bu ureticinin yaptigi
+    sayfalar (otel-st stili tasiyan ve bu calismada yazilmayan) silinir; listeler ve ana sayfa her calismada yazildigi icin korunur."""
+    tut = set(dosyalar)
+    n = 0
+    for d in DILLER:
+        k = LP[d].strip('/')
+        for f in sorted(os.listdir(os.path.join(KOK, k))):
+            p = k + '/' + f
+            if not f.endswith('.html') or p in tut:
+                continue
+            s = oku(p)
+            if 'id="otel-st"' in s:
+                os.remove(os.path.join(KOK, p))
+                n += 1
+    return n
+
+
 def main():
     for k in ESKI_HUB:
         for d in DILLER:
@@ -893,14 +985,17 @@ def main():
     for d in DILLER:
         index_guncelle(d)
     boy = []
-    for o in OT:
+    for o in SAYFALI:
         for d in DILLER:
             s = otel_sayfasi(o, d)
             boy.append(len(s.encode()))
             yaz(otel_url(o, d).lstrip('/'), s)
+    html_ler = sorted(set(p for p in YAZILAN if p.endswith('.html')))
+    print('silinen eski otel sayfasi:', eski_sayfalari_sil(html_ler))
+    son_hal(html_ler)
     # site haritasi (otel sayfalari)
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for o in OT:
+    for o in SAYFALI:
         alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (dd, SITE + otel_url(o, dd)) for dd in DILLER)
         alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (SITE + otel_url(o, 'tr'))
         for d in DILLER:
