@@ -14,6 +14,7 @@ Uretilenler:
 Kurallar: yalniz veride olan bilgi; OpenStreetMap bilgisi yalniz guvenilir eslesmede (osm alani); mesafeler kus ucusu;
 fiyat yalniz bolge tarifesi (data.js ile ayni; sayfada data-fb ile canli guncellenir); puan/yorum/resim yok.
 """
+import copy
 import json, re, os, hashlib, html, math, sys
 from urllib.parse import quote, urlparse
 
@@ -192,6 +193,22 @@ for sat in oku('kaynak/otel_birlestir.tsv').splitlines()[1:]:
     KALDIR[x[0]] = (x[2], x[5])
 _ID = {o['id']: o for o in OT}
 assert all(k in _ID and (u == '-' or (u in _ID and u not in KALDIR)) for k, (u, _) in KALDIR.items()), 'otel_birlestir.tsv: gecersiz id'
+def _zengin(o):
+    x = o.get('osm') or {}
+    return (bool(x.get('web')), bool(x.get('yildiz')), bool(x.get('oda')), len(x.get('yakin') or []))
+
+
+for k, (u, tur) in sorted(KALDIR.items()):
+    if tur.startswith('b') and _zengin(_ID[k]) > _zengin(_ID[u]):
+        # "+dolu-ad": sayfa adi/adresi dolu addan (u), veri zengin kayittan (k)
+        P = _ID[u]
+        eski_osm = copy.deepcopy(P.get('osm') or {})
+        for f in ('osm', 'mah', 'km', 'dk', 'lat', 'lon', 'bolge', 'tip'):
+            P.pop(f, None)
+            if f in _ID[k]:
+                P[f] = copy.deepcopy(_ID[k][f])
+        ALINAN.append((u, 'veri<-' + k))
+        _ID[k] = dict(_ID[k], osm=eski_osm)  # dolu ad kaydinin kendi alanlari (web/yildiz/oda) asagida celiskisizse eklenir
 for k, (u, tur) in sorted(KALDIR.items()):
     if tur.startswith('b'):
         tekrar = _ID[k].get('osm') or {}
