@@ -21,7 +21,7 @@ def imgtag(t, l, alt, eager=False, w=None, hub=False, fp=False):
     # hiz-2026-12-21: turlar ana sayfasi kartlari (hub=True) 640w ara boyutu + gercek kart genisligine gore sizes (tek sutun: 100vw-62px, 2+ sutun: <=280px);
     # ilk kart (LCP) eager + fetchpriority="high" (fp=True), digerleri lazy kalir. Tur detay sayfalarinda (hub=False) boyutlar ayni; ust resim (LCP) fetchpriority="high" (tema 2026-12-22).
     ss, sz = (f"/img/{key}-480.webp 480w, /img/{key}-640.webp 640w, /img/{key}.webp {W}w", "(min-width:440px) 280px, calc(100vw - 62px)") if hub else \
-             (f"/img/{key}-480.webp 480w, /img/{key}.webp {W}w", "(min-width:700px) 380px, 92vw")
+             (f"/img/{key}-480.webp 480w, /img/{key}-640.webp 640w, /img/{key}.webp {W}w", "(min-width:700px) 380px, 92vw")  # seo-2026-12-23: detayda da 640w
     return (f'<img src="/img/{key}.webp" srcset="{ss}" sizes="{sz}" width="{W}" height="{H}" '
             f'alt="{esc(alt)}" {"" if eager else "loading=\"lazy\" "}{"fetchpriority=\"high\" " if fp else ""}decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">')
 
@@ -41,7 +41,8 @@ for l in LANGS:
             rr = R[ref]; refs = u["refs"].format(r=REFAD[l][ref], km=fmt(rr["km"], l), dk=rr["min"])
         plan = d["plan"].replace("{refs}", refs).strip()
         qas = [(d["q1"], d["a1"]), (u["q2"], u["a2"])]
-        faq = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
+        # seo-2026-12-23: SSS cevaplari acik (gorunur); FAQPage JSON-LD ayni
+        faq = "".join(f'<details class="faq" open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
         others = "".join(f'<a href="{turl(o, l)}"><b>{esc(T[o][l]["baslik"])}</b><small>{esc(T[o][l]["ozet"])}</small></a>' for o in TURLAR if o != t)
         alt = d["ozet"] + " (" + {"tr": "temsili görsel", "en": "illustration", "de": "Illustration", "ru": "иллюстрация"}[l] + ")"
         body = (f'<div class="tw2"><figure>{imgtag(t, l, alt, True, fp=True)}<figcaption><small>{u["note"]}</small></figcaption></figure><div class="tx">'

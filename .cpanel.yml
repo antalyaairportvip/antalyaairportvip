@@ -162,5 +162,11 @@ deployment:
     # HER deploy'da: sayfalardaki /yd/tema.css?v= ve /yd/yd.css?v= -> diskteki dosyanin md5'inin ilk 8 hanesi. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
     # gorsel-ad-calistir.sh'tan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash sosyal-ikon-calistir.sh
+    # SEO / mobil denetim duzeltmeleri (2026-12-23): SSS cevaplari acik (details open; FAQPage JSON-LD ayni), Rusca sayfalarda Onest + Roboto Condensed
+    # gercekten gorunur (yd/tema.css'te Kiril yuzleri swap + olculu yedek yuz; ru/ sayfalarda 2 Kiril preload), TURSAB yazimi dile gore tek bicim
+    # (TR/EN "TÜRSAB No 13848", DE "TÜRSAB-Nr. 13848", RU "TÜRSAB № 13848"), Hakkimizda aciklamalari <=155, kucuk yazilar >=12px, /app/ baslik + aciklama +
+    # h1 once (gizli pencereler main'den sonra) + Rusca Onest/Roboto Condensed + sw.js SHELL +1. Depodaki sayfalar ve yd/*.css yukarida kopyalanir.
+    # Bir kez (~/.seo-duzelt-20261223-eklendi; yedek ~/yedek-seo-duzelt-TARIH). Form, app.js/data.js, PHP ve paneller DEGISMEZ. sosyal-ikon-calistir.sh'tan SONRA.
+    - /bin/bash seo-duzelt-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
