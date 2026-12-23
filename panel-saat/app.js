@@ -552,7 +552,7 @@ function saatYaz(id,v){var m=/^(\d\d):(\d\d)$/.exec(v||""),h=$(id+"_s"),d=$(id+"
    ikisi de isteğe bağlı (rezervasyon.php aynı kuralı uygular). Yeni sütun/satır yok; diğer yönlerde hücre eskisi gibi. */
 var FT={tr:"U\u00e7u\u015f Saati",en:"Flight Time",de:"Abflugzeit",ru:"\u0412\u0440\u0435\u043c\u044f \u0432\u044b\u043b\u0435\u0442\u0430"};
 function ftKur(){var w=$("saat_w");if(!w||$("ftime_w"))return;var c=w.parentNode,fl=document.createElement("label"),fw=w.cloneNode(true),s=fw.querySelectorAll("select"),hi=fw.querySelector("input");
-  if(s.length!==2||!hi)return;fl.id="lft";fl.htmlFor="ftime_s";fw.id="ftime_w";fw.classList.remove("bad");fw.removeAttribute("aria-invalid");s[0].id="ftime_s";s[1].id="ftime_d";s[0].value="";s[1].value="";hi.id="ftime";hi.value="";
+  if(s.length!==2||!hi)return;fl.id="lft";fl.htmlFor="ftime_s";fw.id="ftime_w";fw.classList.remove("bad");fw.removeAttribute("aria-invalid");s[0].id="ftime_s";s[1].id="ftime_d";s[0].removeAttribute("data-ta");s[1].removeAttribute("data-ta");s[0].value="";s[1].value="";hi.id="ftime";hi.value="";
   fl.style.display="none";fw.style.display="none";c.appendChild(fl);c.appendChild(fw)}
 /* stil yalnız JS ile (CSP: satır içi <style> yok); kapalıyken tüm değerler boş = hücre eskisi gibi */
 function ftSt(e,o,on){for(var k in o)e.style[k]=on?o[k]:""}
@@ -560,7 +560,7 @@ function ftGor(on){var w=$("saat_w"),f=$("ftime_w");if(!w||!f)return;
   ftSt(w.parentNode,{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr)",gridTemplateRows:"auto auto",gridAutoFlow:"column",columnGap:"10px",alignItems:"end"},on);
   $("lft").style.display=on?"block":"none";f.style.display=on?"flex":"none";ftSt($("ls"),{minWidth:"0",overflowWrap:"break-word"},on);ftSt($("lft"),{minWidth:"0",overflowWrap:"break-word"},on);
   [w,f].forEach(function(x){ftSt(x,{gap:"3px"},on);[].forEach.call(x.querySelectorAll("select"),function(e){ftSt(e,{paddingLeft:"0",paddingRight:"0",webkitAppearance:"none",appearance:"none",backgroundImage:"none",minHeight:"44px",fontSize:"16px"},on)})})}
-function ftSet(aH,bH){var w=$("saat_w"),on=!!(bH&&!aH);if(!w||!$("ftime_w"))return;ftGor(on);$("ls").classList.toggle("rq",!on);$("lft").textContent=FT[L]||FT.en;var r=$("lrsl");if(r)r.classList.toggle("rq",!aH)}
+function ftSet(aH,bH){var w=$("saat_w"),on=!!(bH&&!aH);if(!w||!$("ftime_w"))return;ftGor(on);$("ls").classList.toggle("rq",!on);$("lft").textContent=FT[L]||FT.en;["s","d"].forEach(function(k){var e=$("ftime_"+k),o=$("saat_"+k);if(e&&o)e.setAttribute("aria-label",$("lft").textContent+" \u2013 "+(o.getAttribute("aria-label")||""))});var r=$("lrsl");if(r)r.classList.toggle("rq",!aH)}
 function saatKur(id){var h=$(id+"_s"),d=$(id+"_d"),x=$(id);if(!h||!d)return;
   function yaz(){if(h.value&&!d.value)d.value="00";x.value=h.value&&d.value?h.value+":"+d.value:"";isaret(id,false);if(window.hesap)hesap()}
   h.addEventListener("change",yaz);d.addEventListener("change",yaz)}

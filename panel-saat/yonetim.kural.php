@@ -1,6 +1,6 @@
 <?php
-// yonetim.php ym_waMetin 'onay' (form-saat, sahibin istegi 2026-12-23): WhatsApp onay mesajında bilgi satırlarının önünde ikon (tek kod noktalı emoji,
-// ZWJ yok); eski biçim kayıtlarda güzergâh havalimanı adı ve ekstralar da misafirin dilinde. Kalın (*) işaretleri, dil mantığı, tutarlar DEĞİŞMEZ.
+// yonetim.php ym_waMetin 'onay' (form-saat, sahibin istegi 2026-12-23): WhatsApp onay mesajında bilgi satırlarının önünde ikon (tek emoji; ✉️ ✈️ ℹ️ ve
+// ilgili birkaçı U+FE0F seçicisi içerir, ZWJ yok); eski biçim kayıtlarda güzergâh havalimanı adı ve ekstralar da misafirin dilinde. Kalın (*) işaretleri, dil mantığı, tutarlar DEĞİŞMEZ.
 return array(
 array('eski' => <<<'KURAL'
       $iki = count($bac) > 1;
@@ -137,5 +137,30 @@ KURAL,
       $v[] = '';
       if ((float)($r['rez_toplam'] ?? 0) > 0) $v[] = '💶 ' . $l[13] . ': ' . av_paraYaz(av_para((string)round((float)$r['rez_toplam'], 2)), $r['tahsil_pb'] ?? 'EUR');
       if (trim((string)($r['not'] ?? '')) !== '' && ($r['kaynak'] ?? '') === 'site') $v[] = '📝 ' . $l[14] . ': ' . trim($r['not']);
+KURAL),
+// uçuş saati terimi form, voucher ve WhatsApp mesajında aynı: DE Abflugzeit, RU Время вылета
+array('eski' => <<<'KURAL'
+'uc' => 'Flugzeit', 'tp' =>
+KURAL,
+'yeni' => <<<'KURAL'
+'uc' => 'Abflugzeit', 'tp' =>
+KURAL),
+array('eski' => <<<'KURAL'
+'uc' => 'Flugzeit'),
+KURAL,
+'yeni' => <<<'KURAL'
+'uc' => 'Abflugzeit'),
+KURAL),
+array('eski' => <<<'KURAL'
+'uc' => 'Время рейса', 'tp' =>
+KURAL,
+'yeni' => <<<'KURAL'
+'uc' => 'Время вылета', 'tp' =>
+KURAL),
+array('eski' => <<<'KURAL'
+'uc' => 'Время рейса'),
+KURAL,
+'yeni' => <<<'KURAL'
+'uc' => 'Время вылета'),
 KURAL),
 );

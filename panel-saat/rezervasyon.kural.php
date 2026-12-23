@@ -8,7 +8,7 @@ KURAL,
 'yeni' => <<<'KURAL'
 foreach (array('tr' => array('Ödeme para birimi', 'kur'), 'en' => array('Payment currency', 'rate'), 'de' => array('Zahlungswährung', 'Kurs'), 'ru' => array('Валюта оплаты', 'курс')) as $k => $v) { $TX[$k]['pbl'] = $v[0]; $TX[$k]['pbk'] = $v[1]; }
 // uçuş kalkış saati satırı (havalimanına giderken misafir yazdıysa; form-saat 2026-12-23)
-foreach (array('tr' => 'Uçuş kalkış saati', 'en' => 'Flight departure time', 'de' => 'Abflugzeit', 'ru' => 'Время вылета рейса') as $k => $v) $TX[$k]['fdt'] = $v;
+foreach (array('tr' => 'Uçuş saati', 'en' => 'Flight time', 'de' => 'Abflugzeit', 'ru' => 'Время вылета') as $k => $v) $TX[$k]['fdt'] = $v;
 KURAL),
 array('eski' => <<<'KURAL'
 elseif (!tarihOk($B['date']) || !saatOk($B['time'])) $err = 'date';
