@@ -1,19 +1,24 @@
 <?php
-// "Adinden Turizm" gizli etiketten de kalkar + ana sayfa bolge kartlarinda bolge adi ustte, "VIP Transfer" altta (sahibin onayi 2026-12-23).
+// "Adinden Turizm" gizli etiketten de kalkar + ana sayfa bolge kartlarinda bolge adi ustte, "VIP Transfer" altta,
+// Hakkimizda arac fotografi + filo galerisi, 16 bolge sayfasinda bolge afisi (sahibin onayi 2026-12-23).
 // Kullanim: php tema/ad-kart/uygula.php PUBLIC_HTML_DIZINI YEDEK_DIZINI      (bir kez; isaret dosyasini ad-kart-calistir.sh koyar)
 // YALNIZ asagidaki metinler degisir. Form, assets/app.js + data.js, ?v= anahtarlari, POST, yonlendirmeler, hreflang, favicon, PHP ve paneller DEGISMEZ.
 //  1) 12 sayfanin JSON-LD'sinde ,"alternateName":"Adinden Turizm" (TAM 1 kez) silinir; JSON-LD bloklari sonra json_decode ile denetlenir.
 //  2) 4 ana sayfada (index.html, en/, de/, ru/) 8 bolge karti (.reg): <b>Lara VIP Transfer</b> -> <b>Lara<br>VIP Transfer</b>
 //     (DE VIP-Transfer, RU VIP-трансфер); her kart capasi TAM 1 kez. Menu ve alt metin (alt="...") DEGISMEZ.
+//     Yalniz RU ana sayfa satir ici stilinde .reg b kuralindan sonra @media(min-width:701px){.reg b{font-size:22px}} (VIP-трансфер tek satira sigsin; TAM 1 kez).
 //  3) app/index.html: <meta name="claude:search"> icindeki " (Adinden Turizm)" (TAM 1 kez) silinir; AYNI islemde app/sw.js
 //     var SHELL = "aav-shell-v20"; -> v21 (TAM 1 kez). Ya ikisi birden ya hicbiri.
 //  4) Hakkimizda (hakkimizda.html, en/about-us.html, de/ueber-uns.html, ru/o-nas.html): <figure> icindeki kare arac fotografi
 //     /img/arac-3.jpg (800x797, max-width:420px) -> bolge sayfalarinin yatay arac fotografi /img/slide-1-800.webp (800x436) + srcset 400w/600w/800w
-//     (canlida var olan dosyalar; ?v= = her dosyanin md5'inin ilk 8 hanesi), max-width:560px;width:100%;height:auto. alt metni ve <figcaption> AYNI kalir.
-//     <img> etiketi (alt dahil) TAM 1 kez; 1)'deki alternateName ile ayni dosya islemi: biri tutmazsa O SAYFAYA hic dokunulmaz.
+//     (canlida var olan dosyalar; ?v= = her dosyanin md5'inin ilk 8 hanesi), max-width:560px;width:100%;height:auto; alt notr metne ("on gorunum" kalkar),
+//     <figcaption> AYNI. Figure'un hemen ardina 3 resimli filo galerisi (<style> .filo + <div class="filo">, 3 sutun, <=600px 1 sutun;
+//     img/afis/filo-{havalimani,marina,golf}-{400,700}.webp, 895x1120, lazy + async, alt ve figcaption sayfa dilinde). Dosyalardan biri yoksa sayfaya dokunulmaz.
+//     <img>...<figcaption>Mercedes Vito</figcaption></figure> TAM 1 kez; 1)'deki alternateName ile ayni dosya islemi: biri tutmazsa O SAYFAYA hic dokunulmaz.
 //  5) 16 bolge sayfasi (side, kemer, belek, sehir ici/kaleici; 4 dil): <figure> icindeki genel arac resmi slide-1-800.webp (1100x600) -> o dilin bolge afisi
-//     img/afis/BOLGE-DIL-720.webp + srcset 480w/720w/895w, width=895 height=1120, lazy + async, max-width:460px ortali, anahtar kelimeli yeni alt.
-//     Afis dosyalari .cpanel.yml'de bu betikten ONCE img/afis/ altina kopyalanir; 3 dosyadan biri yoksa O SAYFAYA dokunulmaz (HATA). <figcaption> AYNI kalir.
+//     img/afis/BOLGE-DIL-720.webp + srcset 480w/720w/895w, width=895 height=1120, lazy + async, max-width:460px ortali, anahtar kelimeli yeni alt;
+//     <figure style="text-align:center"> (figcaption afisin altinda ortali; yalniz o figure).
+//     Afis dosyalari .cpanel.yml'de bu betikten ONCE img/afis/ altina kopyalanir; 3 dosyadan biri yoksa O SAYFAYA dokunulmaz (HATA). <figcaption> metni AYNI kalir.
 // Dosya basina: her capa beklenen sayida degilse O DOSYAYA DOKUNULMAZ, HATA. Zaten yeni haldeyse "zaten". Sonucta dosyada
 // "adinden" (buyuk/kucuk, Turkce i) 0 olmali ve JSON-LD bloklari gecerli kalmali; degilse dokunulmaz.
 // En sonda public_html altindaki tum *.html (yedek klasorleri haric) taranir; "adinden" kalan sayfa HATA olarak yazilir (dokunulmaz).
@@ -56,15 +61,45 @@ foreach ($KART as $r => $k) {
   $P[$r] = [$ALT];
   foreach ($k[0] as $ad) $P[$r][] = ["decoding=\"async\"><span><b>$ad {$k[1]}</b></span></a>", "decoding=\"async\"><span><b>$ad<br>{$k[1]}</b></span></a>", 1];
 }
-$FOTO = [ // Hakkimizda (4 dil): kare arac-3.jpg -> bolge sayfalarinin yatay arac fotografi (slide-1, 800x436; ?v= = dosya md5'inin ilk 8 hanesi)
-  'hakkimizda.html'   => 'Mercedes Vito VIP transfer aracı ön görünüm',
-  'en/about-us.html'  => 'Mercedes Vito VIP transfer vehicle, front view',
-  'de/ueber-uns.html' => 'Mercedes Vito VIP-Transferfahrzeug, Frontansicht',
-  'ru/o-nas.html'     => 'VIP-автомобиль Mercedes Vito, вид спереди',
+$EKSIK = [];
+function afis_url($ad) { // /img/afis/AD?v=md5[0..8] ya da false (dosya yok)
+  global $PUB; $f = "$PUB/img/afis/$ad";
+  if (!is_file($f) || filesize($f) < 1000 || ($m = md5_file($f)) === false) return false;
+  return "/img/afis/$ad?v=" . substr($m, 0, 8);
+}
+// Hakkimizda (4 dil): kare arac-3.jpg -> bolge sayfalarinin yatay arac fotografi (slide-1, 800x436; ?v= = dosya md5'inin ilk 8 hanesi), notr alt metni;
+// hemen ardina 3 resimli filo galerisi (img/afis/filo-*-{400,700}.webp; kendi <style> blogu, .filo sinifina sinirli). Tek capa: <img ...><figcaption>Mercedes Vito</figcaption></figure>
+$FOTO = [ // sayfa => [eski alt, yeni alt, [[dosya, alt, figcaption] x3]]
+  'hakkimizda.html'   => ['Mercedes Vito VIP transfer aracı ön görünüm', 'Mercedes Vito VIP transfer aracı', [
+    ['havalimani', "Antalya Havalimanı'nda VIP transfer araçlarımız", 'Antalya Havalimanı'], ['marina', 'Marinada VIP transfer araçlarımız', 'Marina'],
+    ['golf', 'Belek golf otelinde VIP transfer araçlarımız', 'Belek golf oteli']]],
+  'en/about-us.html'  => ['Mercedes Vito VIP transfer vehicle, front view', 'Mercedes Vito VIP transfer vehicle', [
+    ['havalimani', 'Our VIP transfer vehicles at Antalya Airport', 'Antalya Airport'], ['marina', 'Our VIP transfer vehicles at the marina', 'Marina'],
+    ['golf', 'Our VIP transfer vehicles at a golf hotel in Belek', 'Golf hotel in Belek']]],
+  'de/ueber-uns.html' => ['Mercedes Vito VIP-Transferfahrzeug, Frontansicht', 'Mercedes Vito VIP-Transferfahrzeug', [
+    ['havalimani', 'Unsere VIP-Transferfahrzeuge am Flughafen Antalya', 'Flughafen Antalya'], ['marina', 'Unsere VIP-Transferfahrzeuge an der Marina', 'Marina'],
+    ['golf', 'Unsere VIP-Transferfahrzeuge an einem Golfhotel in Belek', 'Golfhotel in Belek']]],
+  'ru/o-nas.html'     => ['VIP-автомобиль Mercedes Vito, вид спереди', 'VIP-автомобиль Mercedes Vito', [
+    ['havalimani', 'Наши автомобили для VIP-трансфера в аэропорту Анталии', 'Аэропорт Анталии'], ['marina', 'Наши автомобили для VIP-трансфера у марины', 'Марина'],
+    ['golf', 'Наши автомобили для VIP-трансфера у гольф-отеля в Белеке', 'Гольф-отель в Белеке']]],
 ];
-foreach ($FOTO as $r => $alt) $P[$r][] = [
-  "<img src=\"/img/arac-3.jpg?v=1951b425\" width=\"800\" height=\"797\" alt=\"$alt\" loading=\"lazy\" style=\"max-width:420px\">",
-  "<img src=\"/img/slide-1-800.webp?v=e121a8e7\" srcset=\"/img/slide-1-400.webp?v=fe16c5ed 400w, /img/slide-1-600.webp?v=116aea18 600w, /img/slide-1-800.webp?v=e121a8e7 800w\" sizes=\"(max-width:600px) calc(100vw - 40px), 560px\" width=\"800\" height=\"436\" alt=\"$alt\" loading=\"lazy\" style=\"max-width:560px;width:100%;height:auto\">", 1];
+$FILO_CSS = '<style>.filo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}.filo figure{margin:0}.filo figcaption{text-align:center}@media(max-width:600px){.filo{grid-template-columns:1fr}}</style>';
+foreach ($FOTO as $r => $a) {
+  $g = ''; 
+  foreach ($a[2] as $x) {
+    $u4 = afis_url("filo-{$x[0]}-400.webp"); $u7 = afis_url("filo-{$x[0]}-700.webp");
+    if ($u4 === false || $u7 === false) { $EKSIK[$r] = "img/afis/filo-{$x[0]}-*.webp yok/okunamiyor"; break; }
+    $g .= "<figure><img src=\"$u7\" srcset=\"$u4 400w, $u7 700w\" sizes=\"(max-width:600px) calc(100vw - 66px), 240px\" width=\"895\" height=\"1120\" alt=\"{$x[1]}\" loading=\"lazy\" decoding=\"async\"><figcaption>{$x[2]}</figcaption></figure>";
+  }
+  if (isset($EKSIK[$r])) continue;
+  $P[$r][] = [
+    "<img src=\"/img/arac-3.jpg?v=1951b425\" width=\"800\" height=\"797\" alt=\"{$a[0]}\" loading=\"lazy\" style=\"max-width:420px\"><figcaption>Mercedes Vito</figcaption></figure>",
+    "<img src=\"/img/slide-1-800.webp?v=e121a8e7\" srcset=\"/img/slide-1-400.webp?v=fe16c5ed 400w, /img/slide-1-600.webp?v=116aea18 600w, /img/slide-1-800.webp?v=e121a8e7 800w\" sizes=\"(max-width:600px) calc(100vw - 40px), 560px\" width=\"800\" height=\"436\" alt=\"{$a[1]}\" loading=\"lazy\" style=\"max-width:560px;width:100%;height:auto\"><figcaption>Mercedes Vito</figcaption></figure>"
+      . $FILO_CSS . "<div class=\"filo\">$g</div>", 1];
+}
+// RU ana sayfa: "VIP-трансфер" (142px) >=701px'te kart metin kutusuna (127-140px) sigmiyordu -> yalniz RU'da .reg b 22px (2 satir: "Лара / VIP-трансфер")
+$RU_CSS = '.reg b{display:block;font:700 25px/1.02 "Barlow Condensed","Barlow Condensed Fallback",sans-serif;color:var(--t3);letter-spacing:.4px}';
+$P['ru/index.html'][] = [$RU_CSS . '.y-note{', $RU_CSS . '@media(min-width:701px){.reg b{font-size:22px}}.y-note{', 1];
 // Bolge afisleri (16 sayfa): genel arac resmi slide-1-800.webp -> o sayfanin dilindeki bolge afisi img/afis/BOLGE-DIL-{480,720,895}.webp
 // (.cpanel.yml img/afis'i once kopyalar; ?v= = dosya md5'inin ilk 8 hanesi, diskten). <figure> ve <figcaption> AYNI kalir.
 $AFIS = [ // sayfa => [bolge, dil, eski alt, yeni alt]
@@ -85,7 +120,6 @@ $AFIS = [ // sayfa => [bolge, dil, eski alt, yeni alt]
   'ru/transfer-aeroport-antalya-belek.html' => ['belek', 'ru', 'VIP-трансфер из аэропорта Анталии в Белек на Mercedes Vito', 'VIP-трансфер аэропорт Анталья – Белек, Mercedes Vito'],
   'ru/transfer-aeroport-antalya-centr-goroda.html' => ['kaleici', 'ru', 'VIP-трансфер из аэропорта Анталии в Центр Анталии на Mercedes Vito', 'VIP-трансфер аэропорт Анталья – центр Анталии (Калеичи), Mercedes Vito'],
 ];
-$EKSIK = [];
 foreach ($AFIS as $r => $a) {
   $v = []; $eksik = '';
   foreach ([480, 720, 895] as $w) {
@@ -95,7 +129,7 @@ foreach ($AFIS as $r => $a) {
   }
   if ($eksik !== '') { $EKSIK[$r] = "$eksik yok/okunamiyor"; $P[$r] = []; continue; } // sayfaya dokunulmaz, HATA
   $P[$r] = [["<figure><img src=\"/img/slide-1-800.webp?v=e121a8e7\" width=\"1100\" height=\"600\" alt=\"{$a[2]}\" loading=\"lazy\"><figcaption>",
-    "<figure><img src=\"{$v[720]}\" srcset=\"{$v[480]} 480w, {$v[720]} 720w, {$v[895]} 895w\" sizes=\"(max-width:520px) calc(100vw - 40px), 460px\" width=\"895\" height=\"1120\" alt=\"{$a[3]}\" loading=\"lazy\" decoding=\"async\" style=\"max-width:460px;margin:0 auto\"><figcaption>", 1]];
+    "<figure style=\"text-align:center\"><img src=\"{$v[720]}\" srcset=\"{$v[480]} 480w, {$v[720]} 720w, {$v[895]} 895w\" sizes=\"(max-width:520px) calc(100vw - 40px), 460px\" width=\"895\" height=\"1120\" alt=\"{$a[3]}\" loading=\"lazy\" decoding=\"async\" style=\"max-width:460px;margin:0 auto\"><figcaption>", 1]];
 }
 $APP = ['app/index.html' => [['private transfers (Adinden Turizm). Choose', 'private transfers. Choose', 1]],
         'app/sw.js'      => [['var SHELL = "aav-shell-v20";', 'var SHELL = "aav-shell-v21";', 1]]];

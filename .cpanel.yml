@@ -141,7 +141,8 @@ deployment:
     # Adinden Turizm gizli etiketten de kalkar + ana sayfa bolge kartlari iki satir (sahibin onayi 2026-12-23): 12 sayfanin JSON-LD'sinde
     # ,"alternateName":"Adinden Turizm" silinir; app/index.html claude:search'ten " (Adinden Turizm)" silinir + app/sw.js aav-shell-v20 -> v21 (ikisi birden);
     # 4 ana sayfada 8 .reg kartinda <b>Lara VIP Transfer</b> -> <b>Lara<br>VIP Transfer</b>; Hakkimizda (4 dil) arac-3.jpg -> /img/slide-1-800.webp (+srcset, canlida var).
-    # 16 bolge sayfasinda (side/kemer/belek/sehir ici, 4 dil) genel arac resmi -> o dilin bolge afisi img/afis/ (srcset 480/720/895).
+    # 16 bolge sayfasinda (side/kemer/belek/sehir ici, 4 dil) genel arac resmi -> o dilin bolge afisi img/afis/ (srcset 480/720/895); Hakkimizda (4 dil) filo galerisi
+    # (img/afis/filo-*); RU ana sayfada .reg b >=701px 22px (2 satir).
     # Form, app.js/data.js, var olan ?v= anahtarlari, PHP ve paneller DEGISMEZ.
     # Capa sayisi tutmayan dosyaya dokunulmaz (HATA). Bir kez (~/.ad-kart-20261223-eklendi; yedek ~/yedek-ad-kart-TARIH). form-js-calistir.sh'tan SONRA olmali.
     # Bolge afisleri (side, kemer, belek, kaleici; 4 dil; 480/720/895 WebP): YENI klasor img/afis, var olan dosyaya dokunmaz. ad-kart-calistir.sh'tan ONCE olmali.
