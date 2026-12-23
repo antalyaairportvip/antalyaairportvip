@@ -156,5 +156,11 @@ deployment:
     # canonical, app.js/data.js, form, PHP ve paneller DEGISMEZ. Bir kez (~/.gorsel-ad-20261223-eklendi; yedek ~/yedek-gorsel-ad-TARIH). ad-kart-calistir.sh'tan SONRA.
     - /bin/cp sitemap-gorseller.xml ${DEPLOYPATH}sitemap-gorseller.xml
     - /bin/bash gorsel-ad-calistir.sh
+    # Sosyal ikonlar orijinal marka gorunumunde + alt bilgi TURSAB logosu D2 boyunda (88x40) + uygulama Telegram adresi sitedekiyle ayni (sahibin istekleri 2026-12-23):
+    # ic sayfalar yd/tema.css + yd/yd.css (yukarida kopyalanir) ve depodaki sayfalar; bir kez (~/.sosyal-ikon-20261223-eklendi; yedek ~/yedek-sosyal-ikon-TARIH):
+    # tum sayfalarda alt bilgi TURSAB <img> 88x40, 4 ana sayfa satir ici stil, /app/ (index.html simge + Telegram, style.css, sw.js SHELL +1).
+    # HER deploy'da: sayfalardaki /yd/tema.css?v= ve /yd/yd.css?v= -> diskteki dosyanin md5'inin ilk 8 hanesi. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
+    # gorsel-ad-calistir.sh'tan SONRA, site-tam-yedek'ten ONCE.
+    - /bin/bash sosyal-ikon-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
