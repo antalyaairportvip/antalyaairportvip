@@ -162,5 +162,12 @@ deployment:
     # HER deploy'da: sayfalardaki /yd/tema.css?v= ve /yd/yd.css?v= -> diskteki dosyanin md5'inin ilk 8 hanesi. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
     # gorsel-ad-calistir.sh'tan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash sosyal-ikon-calistir.sh
+    # Rezervasyon formu + paneller, havalimanina giderken saatler (sahibin istekleri 2026-12-23): nereye havalimani ise formdaki saat hucresi ikiye bolunur
+    # (solda Alinis saati, sagda Ucus saati; ikisi de isteğe bağlı; donusu havalimanina giden gidis-donuste donus ucus saati de isteğe bağlı).
+    # rezervasyon.php + aav-ortak.php (bos saat kabulu, ucus saati voucher/PDF/kayit), yonetim.php (WhatsApp Onay mesajinda ikonlar), surucu.php
+    # (Ucus saati satiri), sofor.php (yalniz TURSAB No): bes dosya HEPSI YA DA HICBIRI (panel-saat/*.kural.php, yedek ~/yedek-panel-saat-TARIH).
+    # On yuz (assets/app.js, app/app.js, sw.js +1) YALNIZ PHP yamalari dogrulanmissa, bir kez (~/.panel-saat-on-eklendi). HER deploy'da app.js?v= anahtari.
+    # Fiyat/muhasebe hesabi DEGISMEZ, muhasebe.php'ye dokunulmaz. form-js ve sosyal-ikon'dan SONRA, site-tam-yedek'ten ONCE.
+    - /bin/bash panel-saat-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
