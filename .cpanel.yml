@@ -149,5 +149,12 @@ deployment:
     - /bin/mkdir -p ${DEPLOYPATH}img/afis
     - /bin/cp -R img/afis/. ${DEPLOYPATH}img/afis/
     - /bin/bash ad-kart-calistir.sh
+    # Resimlere anahtar kelimeli dosya adlari + alt metinleri (sahibin istegi 2026-12-23: "Antalya havalimani Lara transfer" gibi). Yeni adli resim kopyalari
+    # depoda ayni klasorlerde (yd/img, img/blog, img/turlar, img/afis; yukaridaki cp satirlariyla gelir); yalniz canlida olan img/slide-1* betikte cp ile
+    # yeni adla kopyalanir. Eski dosyalar SILINMEZ, yonlendirme YOK. 368 sayfada src/srcset/preload/og:image/twitter:image/JSON-LD adresleri + bos/genel alt
+    # metinleri (tema/gorsel-ad/tablo.json, capa sayisi tutmayan dosyaya dokunulmaz, HATA); robots.txt'ye resim site haritasi satiri. ?v= anahtarlari, hreflang,
+    # canonical, app.js/data.js, form, PHP ve paneller DEGISMEZ. Bir kez (~/.gorsel-ad-20261223-eklendi; yedek ~/yedek-gorsel-ad-TARIH). ad-kart-calistir.sh'tan SONRA.
+    - /bin/cp sitemap-gorseller.xml ${DEPLOYPATH}sitemap-gorseller.xml
+    - /bin/bash gorsel-ad-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh

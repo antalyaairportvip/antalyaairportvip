@@ -109,7 +109,7 @@
      "aciklama": "Antalya şehir merkezi, Lara, Kundu ve Konyaaltı otelleri: havalimanına mesafe, süre ve otel listesi. Özel araçlı VIP transfer bilgileri.",
      "lead": "Antalya Havalimanı'na en yakın konaklama bölgeleri: şehir merkezi, Lara, Kundu, Konyaaltı ve çevresi. Mesafe, süre ve otel listesi tek sayfada.",
      "govde": "govde/bolge-antalya.tr.html",
-     "og": "/img/blog/havalimani-tr.webp",
+     "og": "/img/blog/antalya-havalimani-vip-transfer-kapisi-acik-vito-tr.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -151,7 +151,7 @@
      "aciklama": "Hotels in Antalya city centre, Lara, Kundu and Konyaalti: distance and travel time from the airport, hotel list and private VIP transfer information.",
      "lead": "The accommodation areas closest to Antalya Airport: city centre, Lara, Kundu, Konyaalti and surroundings. Distance, travel time and hotel list on one page.",
      "govde": "govde/bolge-antalya.en.html",
-     "og": "/img/blog/havalimani-en.webp",
+     "og": "/img/blog/antalya-havalimani-vip-transfer-kapisi-acik-vito-en.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -193,7 +193,7 @@
      "aciklama": "Hotels in Antalya Stadtzentrum, Lara, Kundu und Konyaaltı: Entfernung und Fahrzeit ab Flughafen, Hotelliste und Infos zum privaten VIP-Transfer.",
      "lead": "Die Unterkunftsgebiete mit der kürzesten Fahrt vom Flughafen Antalya: Stadtzentrum, Lara, Kundu, Konyaaltı und Umgebung. Entfernung, Fahrzeit und Hotelliste auf einer Seite.",
      "govde": "govde/bolge-antalya.de.html",
-     "og": "/img/blog/havalimani-de.webp",
+     "og": "/img/blog/antalya-havalimani-vip-transfer-kapisi-acik-vito-de.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -235,7 +235,7 @@
      "aciklama": "Отели центра Анталии, Лары, Кунду и Коньяалты: расстояние и время в пути от аэропорта, список отелей и информация о частном VIP-трансфере.",
      "lead": "Районы, ближайшие к аэропорту Анталии: центр города, Лара, Кунду, Коньяалты и окрестности. Расстояние, время в пути и список отелей на одной странице.",
      "govde": "govde/bolge-antalya.ru.html",
-     "og": "/img/blog/havalimani-ru.webp",
+     "og": "/img/blog/antalya-havalimani-vip-transfer-kapisi-acik-vito-ru.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -284,7 +284,7 @@
      "aciklama": "Belek, Boğazkent ve Serik otelleri: Antalya Havalimanı'na mesafe, süre ve otel listesi. Golf ve resort bölgesi için özel araçlı VIP transfer.",
      "lead": "Golf sahaları ve her şey dahil resort otelleriyle bilinen Belek ve çevresi: havalimanına mesafe, süre ve otel listesi.",
      "govde": "govde/bolge-belek.tr.html",
-     "og": "/img/blog/belek-tr.webp",
+     "og": "/img/blog/belek-otelleri-vip-transfer-mercedes-vito-tr.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -326,7 +326,7 @@
      "aciklama": "Hotels in Belek, Bogazkent and Serik: distance and travel time from Antalya Airport, hotel list and private VIP transfer for the golf and resort area.",
      "lead": "Belek and its surroundings, known for golf courses and all-inclusive resorts: distance from the airport, travel time and hotel list.",
      "govde": "govde/bolge-belek.en.html",
-     "og": "/img/blog/belek-en.webp",
+     "og": "/img/blog/belek-otelleri-vip-transfer-mercedes-vito-en.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -368,7 +368,7 @@
      "aciklama": "Hotels in Belek, Boğazkent und Serik: Entfernung und Fahrzeit ab Flughafen Antalya, Hotelliste und privater VIP-Transfer für die Golf- und Resortregion.",
      "lead": "Belek und Umgebung, bekannt für Golfplätze und All-inclusive-Resorts: Entfernung vom Flughafen, Fahrzeit und Hotelliste.",
      "govde": "govde/bolge-belek.de.html",
-     "og": "/img/blog/belek-de.webp",
+     "og": "/img/blog/belek-otelleri-vip-transfer-mercedes-vito-de.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -410,7 +410,7 @@
      "aciklama": "Отели Белека, Богазкента и Серика: расстояние и время в пути от аэропорта Анталии, список отелей и частный VIP-трансфер в гольф- и курортный район.",
      "lead": "Белек и окрестности, известные гольф-полями и курортами «всё включено»: расстояние от аэропорта, время в пути и список отелей.",
      "govde": "govde/bolge-belek.ru.html",
-     "og": "/img/blog/belek-ru.webp",
+     "og": "/img/blog/belek-otelleri-vip-transfer-mercedes-vito-ru.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -459,7 +459,7 @@
      "aciklama": "Kemer, Beldibi, Göynük, Çamyuva, Tekirova ve Çıralı otelleri: havalimanına mesafe, süre ve otel listesi. Özel araçlı VIP transfer.",
      "lead": "Çam ormanları ve Toros dağlarıyla çevrili Kemer kıyı şeridi: Beldibi'nden Çıralı'ya havalimanı mesafeleri ve otel listesi.",
      "govde": "govde/bolge-kemer.tr.html",
-     "og": "/img/blog/kemer-tr.webp",
+     "og": "/img/blog/kemer-vip-transfer-mercedes-vito-tr.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -501,7 +501,7 @@
      "aciklama": "Hotels in Kemer, Beldibi, Goynuk, Camyuva, Tekirova and Cirali: distance and travel time from the airport, hotel list and private VIP transfer.",
      "lead": "The Kemer coast, framed by pine forests and the Taurus Mountains: airport distances and hotel list from Beldibi to Cirali.",
      "govde": "govde/bolge-kemer.en.html",
-     "og": "/img/blog/kemer-en.webp",
+     "og": "/img/blog/kemer-vip-transfer-mercedes-vito-en.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -543,7 +543,7 @@
      "aciklama": "Hotels in Kemer, Beldibi, Göynük, Çamyuva, Tekirova und Çıralı: Entfernung und Fahrzeit ab Flughafen, Hotelliste und privater VIP-Transfer.",
      "lead": "Die Küste von Kemer zwischen Pinienwäldern und Taurusgebirge: Entfernungen ab Flughafen und Hotelliste von Beldibi bis Çıralı.",
      "govde": "govde/bolge-kemer.de.html",
-     "og": "/img/blog/kemer-de.webp",
+     "og": "/img/blog/kemer-vip-transfer-mercedes-vito-de.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -585,7 +585,7 @@
      "aciklama": "Отели Кемера, Бельдиби, Гёйнюка, Чамьювы, Текировы и Чирали: расстояние и время в пути от аэропорта, список отелей, частный VIP-трансфер.",
      "lead": "Побережье Кемера между сосновыми лесами и горами Тавр: расстояния от аэропорта и список отелей от Бельдиби до Чирали.",
      "govde": "govde/bolge-kemer.ru.html",
-     "og": "/img/blog/kemer-ru.webp",
+     "og": "/img/blog/kemer-vip-transfer-mercedes-vito-ru.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -634,7 +634,7 @@
      "aciklama": "Side, Manavgat, Evrenseki, Kumköy, Sorgun, Titreyengöl, Kızılağaç ve Kızılot otelleri: havalimanına mesafe, süre ve otel listesi.",
      "lead": "Antik kent Side'den Manavgat ve Kızılot'a uzanan kıyı: havalimanına mesafe, süre ve otel listesi.",
      "govde": "govde/bolge-side.tr.html",
-     "og": "/img/blog/side-tr.webp",
+     "og": "/img/blog/side-vip-transfer-antik-liman-mercedes-vito-tr.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -676,7 +676,7 @@
      "aciklama": "Hotels in Side, Manavgat, Evrenseki, Kumkoy, Sorgun, Titreyengol, Kizilagac and Kizilot: distance and travel time from the airport, and hotel list.",
      "lead": "The coast from the ancient town of Side to Manavgat and Kizilot: distance from the airport, travel time and hotel list.",
      "govde": "govde/bolge-side.en.html",
-     "og": "/img/blog/side-en.webp",
+     "og": "/img/blog/side-vip-transfer-antik-liman-mercedes-vito-en.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -718,7 +718,7 @@
      "aciklama": "Hotels in Side, Manavgat, Evrenseki, Kumköy, Sorgun, Titreyengöl, Kızılağaç und Kızılot: Entfernung und Fahrzeit ab Flughafen sowie Hotelliste.",
      "lead": "Die Küste von der antiken Stadt Side bis Manavgat und Kızılot: Entfernung vom Flughafen, Fahrzeit und Hotelliste.",
      "govde": "govde/bolge-side.de.html",
-     "og": "/img/blog/side-de.webp",
+     "og": "/img/blog/side-vip-transfer-antik-liman-mercedes-vito-de.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -760,7 +760,7 @@
      "aciklama": "Отели Сиде, Манавгата, Эвренсеки, Кумкёя, Соргуна, Титрейенгёля, Кызылагача и Кызылота: расстояние и время в пути от аэропорта, список отелей.",
      "lead": "Побережье от античного города Сиде до Манавгата и Кызылота: расстояние от аэропорта, время в пути и список отелей.",
      "govde": "govde/bolge-side.ru.html",
-     "og": "/img/blog/side-ru.webp",
+     "og": "/img/blog/side-vip-transfer-antik-liman-mercedes-vito-ru.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -809,7 +809,7 @@
      "aciklama": "Alanya, Okurcalar, Avsallar, Türkler, Konaklı, Mahmutlar ve çevre otelleri: havalimanına mesafe, süre ve otel listesi. VIP transfer.",
      "lead": "Alanya Kalesi'nden Mahmutlar'a uzanan Alanya kıyısı: havalimanına mesafe, süre ve otel listesi.",
      "govde": "govde/bolge-alanya.tr.html",
-     "og": "/img/blog/alanya-tr.webp",
+     "og": "/img/blog/alanya-vip-transfer-mercedes-vito-tr.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -851,7 +851,7 @@
      "aciklama": "Hotels in Alanya, Okurcalar, Avsallar, Turkler, Konakli, Mahmutlar and nearby: distance and travel time from the airport, hotel list and VIP transfer.",
      "lead": "The Alanya coast from Alanya Castle to Mahmutlar: distance from the airport, travel time and hotel list.",
      "govde": "govde/bolge-alanya.en.html",
-     "og": "/img/blog/alanya-en.webp",
+     "og": "/img/blog/alanya-vip-transfer-mercedes-vito-en.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -893,7 +893,7 @@
      "aciklama": "Hotels in Alanya, Okurcalar, Avsallar, Türkler, Konaklı, Mahmutlar und Umgebung: Entfernung und Fahrzeit ab Flughafen, Hotelliste und VIP-Transfer.",
      "lead": "Die Küste von Alanya von der Burg bis Mahmutlar: Entfernung vom Flughafen, Fahrzeit und Hotelliste.",
      "govde": "govde/bolge-alanya.de.html",
-     "og": "/img/blog/alanya-de.webp",
+     "og": "/img/blog/alanya-vip-transfer-mercedes-vito-de.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -935,7 +935,7 @@
      "aciklama": "Отели Аланьи, Окурджалара, Авсаллара, Тюркелера, Конаклы, Махмутлара и окрестностей: расстояние и время в пути от аэропорта, список отелей.",
      "lead": "Побережье Аланьи от крепости до Махмутлара: расстояние от аэропорта, время в пути и список отелей.",
      "govde": "govde/bolge-alanya.ru.html",
-     "og": "/img/blog/alanya-ru.webp",
+     "og": "/img/blog/alanya-vip-transfer-mercedes-vito-ru.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -984,7 +984,7 @@
      "aciklama": "Olimpos, Adrasan, Kumluca, Finike, Demre, Kaş ve Kalkan otelleri: havalimanına mesafe, süre ve otel listesi. Uzun mesafe özel transfer.",
      "lead": "Likya kıyısı boyunca Olimpos'tan Kalkan'a: havalimanından uzun mesafe transferleri, süreler ve otel listesi.",
      "govde": "govde/bolge-likya.tr.html",
-     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "og": "/img/blog/likya-villa-sonsuzluk-havuzu-vip-transfer.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1026,7 +1026,7 @@
      "aciklama": "Hotels in Olimpos, Adrasan, Kumluca, Finike, Demre, Kas and Kalkan: distance and travel time from the airport, hotel list and long-distance private transfer.",
      "lead": "Along the Lycian coast from Olimpos to Kalkan: long-distance airport transfers, travel times and hotel list.",
      "govde": "govde/bolge-likya.en.html",
-     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "og": "/img/blog/likya-villa-sonsuzluk-havuzu-vip-transfer.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1068,7 +1068,7 @@
      "aciklama": "Hotels in Olimpos, Adrasan, Kumluca, Finike, Demre, Kaş und Kalkan: Entfernung und Fahrzeit ab Flughafen, Hotelliste und privater Langstreckentransfer.",
      "lead": "Entlang der Lykischen Küste von Olimpos bis Kalkan: Langstrecken-Flughafentransfers, Fahrzeiten und Hotelliste.",
      "govde": "govde/bolge-likya.de.html",
-     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "og": "/img/blog/likya-villa-sonsuzluk-havuzu-vip-transfer.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1110,7 +1110,7 @@
      "aciklama": "Отели Олимпоса, Адрасана, Кумлуджи, Финике, Демре, Каша и Калкана: расстояние и время в пути от аэропорта, список отелей, частный трансфер.",
      "lead": "Вдоль Ликийского побережья от Олимпоса до Калкана: дальние трансферы из аэропорта, время в пути и список отелей.",
      "govde": "govde/bolge-likya.ru.html",
-     "og": "/img/blog/sonsuzluk-havuzu.webp",
+     "og": "/img/blog/likya-villa-sonsuzluk-havuzu-vip-transfer.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1159,7 +1159,7 @@
      "aciklama": "Korkuteli, Elmalı ve Akseki: Antalya Havalimanı'ndan Toroslar'daki yayla ilçelerine mesafe, süre ve özel araçlı transfer bilgileri.",
      "lead": "Toroslar'ın yayla ilçeleri Korkuteli, Elmalı ve Akseki için havalimanından mesafe, süre ve konaklama bilgisi.",
      "govde": "govde/bolge-toroslar.tr.html",
-     "og": "/img/blog/havalimani-filo.webp",
+     "og": "/img/blog/antalya-havalimani-onunde-bekleyen-vip-araclar.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1201,7 +1201,7 @@
      "aciklama": "Korkuteli, Elmali and Akseki: distance, travel time and private transfer information from Antalya Airport to the highland districts of the Taurus Mountains.",
      "lead": "Distance, travel time and accommodation information from the airport for the Taurus highland districts of Korkuteli, Elmali and Akseki.",
      "govde": "govde/bolge-toroslar.en.html",
-     "og": "/img/blog/havalimani-filo.webp",
+     "og": "/img/blog/antalya-havalimani-onunde-bekleyen-vip-araclar.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1243,7 +1243,7 @@
      "aciklama": "Korkuteli, Elmalı und Akseki: Entfernung, Fahrzeit und Infos zum privaten Transfer vom Flughafen Antalya in die Hochland-Bezirke des Taurusgebirges.",
      "lead": "Entfernung, Fahrzeit und Unterkunftsinfos ab Flughafen für die Taurus-Hochland-Bezirke Korkuteli, Elmalı und Akseki.",
      "govde": "govde/bolge-toroslar.de.html",
-     "og": "/img/blog/havalimani-filo.webp",
+     "og": "/img/blog/antalya-havalimani-onunde-bekleyen-vip-araclar.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1285,7 +1285,7 @@
      "aciklama": "Коркутели, Эльмалы и Аксеки: расстояние, время в пути и информация о частном трансфере из аэропорта Анталии в горные районы Тавра.",
      "lead": "Расстояние, время в пути и информация о проживании от аэропорта до горных районов Тавра – Коркутели, Эльмалы и Аксеки.",
      "govde": "govde/bolge-toroslar.ru.html",
-     "og": "/img/blog/havalimani-filo.webp",
+     "og": "/img/blog/antalya-havalimani-onunde-bekleyen-vip-araclar.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1334,7 +1334,7 @@
      "aciklama": "Antalya Havalimanı'ndan Lara, Belek, Kemer, Side, Alanya, Kaş dahil 48 bölgeye yol mesafesi ve süre tablosu. CSV indirilebilir.",
      "lead": "Antalya Havalimanı'ndan 48 transfer bölgesine yol mesafesi (km) ve tahmini süre (dk). Tablo kaynak gösterilerek kullanılabilir; CSV olarak indirilebilir.",
      "govde": "govde/mesafe-tablosu.tr.html",
-     "og": "/img/blog/havalimani-filo-2.webp",
+     "og": "/img/blog/antalya-havalimani-otopark-vip-transfer-filosu.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1365,7 +1365,7 @@
      "aciklama": "Road distance and travel time from Antalya Airport to 48 areas incl. Lara, Belek, Kemer, Side, Alanya and Kas. CSV download.",
      "lead": "Road distance (km) and estimated travel time (min) from Antalya Airport to 48 transfer areas. Free to use with attribution; available as a CSV download.",
      "govde": "govde/mesafe-tablosu.en.html",
-     "og": "/img/blog/havalimani-filo-2.webp",
+     "og": "/img/blog/antalya-havalimani-otopark-vip-transfer-filosu.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1396,7 +1396,7 @@
      "aciklama": "Straßenentfernung und Fahrzeit vom Flughafen Antalya zu 48 Gebieten, u. a. Lara, Belek, Kemer, Side, Alanya und Kaş. CSV-Download.",
      "lead": "Straßenentfernung (km) und geschätzte Fahrzeit (Min.) vom Flughafen Antalya zu 48 Transfergebieten. Mit Quellenangabe frei nutzbar; als CSV herunterladbar.",
      "govde": "govde/mesafe-tablosu.de.html",
-     "og": "/img/blog/havalimani-filo-2.webp",
+     "og": "/img/blog/antalya-havalimani-otopark-vip-transfer-filosu.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1427,7 +1427,7 @@
      "aciklama": "Расстояние и время в пути от аэропорта Анталии до 48 районов, включая Лару, Белек, Кемер, Сиде и Аланью. Скачать CSV.",
      "lead": "Расстояние по дорогам (км) и ориентировочное время в пути (мин) от аэропорта Анталии до 48 районов трансфера. Можно использовать со ссылкой на источник; доступен CSV.",
      "govde": "govde/mesafe-tablosu.ru.html",
-     "og": "/img/blog/havalimani-filo-2.webp",
+     "og": "/img/blog/antalya-havalimani-otopark-vip-transfer-filosu.webp",
      "ld_extra": [
       {
        "@context": "https://schema.org",
@@ -1465,7 +1465,7 @@
      "aciklama": "Antalya Havalimanı transferi rezervasyonu öncesi kontrol listesi: uçuş bilgisi, otel adresi, yolcu ve bagaj sayısı, araç seçimi ve ödeme hakkında kısa rehber.",
      "lead": "Havalimanı transferini sorunsuz geçirmek için rezervasyon öncesi hazırlayacağınız bilgiler. Kısa, kopyalanabilir kontrol listesi.",
      "govde": "govde/kontrol-listesi.tr.html",
-     "og": "/img/blog/otel-filo.webp"
+     "og": "/img/blog/otel-girisinde-mercedes-vito-vip-filo.webp"
     },
     "en": {
      "slug": "antalya-airport-transfer-checklist",
@@ -1475,7 +1475,7 @@
      "aciklama": "Checklist before booking an Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment, in a short guide.",
      "lead": "The information to prepare before booking so your airport transfer runs smoothly. A short checklist you can copy.",
      "govde": "govde/kontrol-listesi.en.html",
-     "og": "/img/blog/otel-filo.webp"
+     "og": "/img/blog/otel-girisinde-mercedes-vito-vip-filo.webp"
     },
     "de": {
      "slug": "flughafen-antalya-transfer-checkliste",
@@ -1485,7 +1485,7 @@
      "aciklama": "Checkliste vor der Buchung eines Transfers ab Flughafen Antalya: Flug, Hoteladresse, Personen- und Gepäckzahl, Fahrzeugwahl, Zahlung.",
      "lead": "Die Angaben, die Sie vor der Buchung bereithalten sollten, damit Ihr Flughafentransfer reibungslos klappt. Eine kurze, kopierbare Checkliste.",
      "govde": "govde/kontrol-listesi.de.html",
-     "og": "/img/blog/otel-filo.webp"
+     "og": "/img/blog/otel-girisinde-mercedes-vito-vip-filo.webp"
     },
     "ru": {
      "slug": "aeroport-antalii-transfer-chek-list",
@@ -1495,7 +1495,7 @@
      "aciklama": "Чек-лист перед бронированием трансфера из аэропорта Анталии: рейс, адрес отеля, пассажиры и багаж, выбор автомобиля, оплата.",
      "lead": "Что подготовить перед бронированием, чтобы трансфер из аэропорта прошёл без проблем. Краткий чек-лист, который можно скопировать.",
      "govde": "govde/kontrol-listesi.ru.html",
-     "og": "/img/blog/otel-filo.webp"
+     "og": "/img/blog/otel-girisinde-mercedes-vito-vip-filo.webp"
     }
    }
   }

@@ -11,8 +11,13 @@ TDIR = {"tr": "/turlar", "en": "/en/tours", "de": "/de/touren", "ru": "/ru/tury"
 fmt = lambda s, l: s if l != "en" else s.replace(",", ".")
 
 def turl(t, l): return f'{TDIR[l]}/{T[t][l]["slug"]}.html'
+# gorsel-ad 2026-12-23: resim dosyalari anahtar kelimeli adlarla (img/turlar/<RAD>-<dil>[-480|-640].webp); boyutlar.json anahtari eski ad kalir.
+RAD = {"akvaryum": "antalya-akvaryum-vip-tur-ozel-soforlu", "aspendos": "aspendos-antik-tiyatro-vip-tur-ozel-soforlu",
+       "koprulu-kanyon": "koprulu-kanyon-vip-tur-ozel-soforlu", "land-of-legends": "the-land-of-legends-vip-tur-ozel-soforlu",
+       "pamukkale": "pamukkale-vip-tur-ozel-soforlu", "side-antik-kent": "side-antik-kent-vip-tur-ozel-soforlu"}
+def timg(t, l): return f"/img/turlar/{RAD[t]}-{l}.webp"
 def imgtag(t, l, alt, eager=False, w=None, hub=False, fp=False):
-    key = f"turlar/{t}-{l}"; W, H = SZ[key]
+    W, H = SZ[f"turlar/{t}-{l}"]; key = f"turlar/{RAD[t]}-{l}"
     # hiz-2026-12-21: turlar ana sayfasi kartlari (hub=True) 640w ara boyutu + gercek kart genisligine gore sizes (tek sutun: 100vw-62px, 2+ sutun: <=280px);
     # ilk kart (LCP) eager + fetchpriority="high" (fp=True), digerleri lazy kalir. Tur detay sayfalarinda (hub=False) boyutlar ayni; ust resim (LCP) fetchpriority="high" (tema 2026-12-22).
     ss, sz = (f"/img/{key}-480.webp 480w, /img/{key}-640.webp 640w, /img/{key}.webp {W}w", "(min-width:440px) 280px, calc(100vw - 62px)") if hub else \
@@ -48,13 +53,13 @@ for l in LANGS:
                 f'<h2>{u["sec"]["other"]}</h2><div class="bl">{others}</div>\n')
         ld = [bc(l, [(u["home"], PFX[l] + "/"), (u["hub"], U_hub[l]), (d["baslik"], url)]),
               {"@context": "https://schema.org", "@type": "TouristTrip", "name": d["baslik"], "description": d["aciklama"], "url": SITE + url, "inLanguage": l,
-               "image": SITE + f"/img/turlar/{t}-{l}.webp", "touristType": {"tr": "Aileler ve çiftler", "en": "Families and couples", "de": "Familien und Paare", "ru": "Семьи и пары"}[l],
+               "image": SITE + timg(t, l), "touristType": {"tr": "Aileler ve çiftler", "en": "Families and couples", "de": "Familien und Paare", "ru": "Семьи и пары"}[l],
                "provider": {"@type": "Organization", "name": "Antalya Airport VIP", "url": SITE + "/"}},
               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qas]}]
         main = (f'<main id="main">\n<div class="ph"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="{PFX[l]}/">{u["home"]}</a><i>›</i><a href="{U_hub[l]}">{u["hub"]}</a><i>›</i>'
                 f'<span aria-current="page">{esc(d["baslik"])}</span></nav>\n<h1>{esc(d["baslik"])}</h1>\n<p class="lead">{esc(d["lead"])}</p></div></div>\n'
                 f'<section><div class="wrap">\n{body}</div></section>\n{BAND[l]}')
-        h = head(l, d["title"], d["aciklama"], U, ld, f"/img/turlar/{t}-{l}.webp", "tur").replace("</head>", CSS2 + "</head>", 1)
+        h = head(l, d["title"], d["aciklama"], U, ld, timg(t, l), "tur").replace("</head>", CSS2 + "</head>", 1)
         open(f"cikti{url}", "w", encoding="utf-8").write(h + main + TAIL[l]); sm.append((url, TARIH))
     # ---- ana sayfa ----
     secs = ""
@@ -67,7 +72,7 @@ for l in LANGS:
           {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE + turl(t, l), "name": T[t][l]["baslik"]} for i, t in enumerate(TURLAR, 1)]}]
     main = (f'<main id="main">\n<div class="ph"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="{PFX[l]}/">{u["home"]}</a><i>›</i><span aria-current="page">{u["hub"]}</span></nav>\n'
             f'<h1>{u["hub"]}</h1>\n<p class="lead">{esc(u["lead"])}</p></div></div>\n<section><div class="wrap">\n<p><small>{u["note"]}</small></p>\n{secs}</div></section>\n{BAND[l]}')
-    h = head(l, u["t"], u["d"], U_hub, ld, "/img/turlar/pamukkale-%s.webp" % l, "tur").replace("</head>", CSS2 + "</head>", 1)
+    h = head(l, u["t"], u["d"], U_hub, ld, timg("pamukkale", l), "tur").replace("</head>", CSS2 + "</head>", 1)
     open(f"cikti{TDIR[l]}/index.html", "w", encoding="utf-8").write(h + main + TAIL[l]); sm.insert(0, (U_hub[l], TARIH))
 
 old = open("cikti/sitemap-eklenecek.txt", encoding="utf-8").read() if os.path.exists("cikti/sitemap-eklenecek.txt") else ""
