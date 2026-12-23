@@ -10,7 +10,7 @@ Uretilenler:
   12 mevcut bolge listesi (4 dil): otel adlari tanitim sayfasina baglanti; eksik kayitlar eklenir; sayilar guncellenir
   yeni bolge listeleri (4 dil) + oteller ana sayfasinda "Diger bolgeler" bolumu ve kart sayilari
   sitemap-oteller.xml (hreflang'li), sitemap-yeni-duzen.xml (yeni listeler + lastmod), tema/otel-sayfa/tablo.json (canli sitemap.xml icin),
-  kaynak/otel_supheli.tsv (otel olmayabilecek kayitlar; sahibe sorulacak)
+  kaynak/otel_birlestir.tsv okunur: bina parcasi / tesis ici nokta adlari ve tekrar kayitlar ait olduklari otele katilir (sayfasiz, satirsiz)
 Kurallar: yalniz veride olan bilgi; OpenStreetMap bilgisi yalniz guvenilir eslesmede (osm alani); mesafeler kus ucusu;
 fiyat yalniz bolge tarifesi (data.js ile ayni; sayfada data-fb ile canli guncellenir); puan/yorum/resim yok.
 """
@@ -58,10 +58,6 @@ STIL = ('<style id="otel-st">.p-t td:first-child a{display:block;padding:11px 0;
         '.p-az a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--cc);'
         'border-radius:8px;color:var(--t1);text-decoration:none;font-weight:600}.p-sec a.w{color:var(--t3)}'
         '.y-bc a{display:inline-block;min-height:24px;line-height:24px}.y-fb a{display:inline-flex;align-items:center;min-height:24px}main .y-btn{min-height:44px}</style>')
-SUPHELI = re.compile(r"(?i)^\W*[\dx\s()\-.]+\W*$|\b(blok|block|blk|корпус|building|bina|entrance|giri[sş]|reception|resepsiyon|lobby|"
-                     r"bar|disco|disko|pub|restaurant|restoran|cafe|kafe|office|offices|laundry|warehouse|shopping|lojman|personel|staff|"
-                     r"room\s*nr|rooms\s*\d|parking|otopark)\b")
-
 
 def h(n, slot, k):
     return int(hashlib.md5((n + '|' + slot).encode()).hexdigest(), 16) % k
@@ -163,7 +159,14 @@ def oku(p):
 YAZILAN = []
 
 
+TURSAB_DIL = {'de/': 'TÜRSAB-Nr. 13848', 'ru/': 'TÜRSAB № 13848'}  # site geneli dil yazimi (gorunen metin; JSON-LD'ye dokunulmaz)
+
+
 def yaz(p, s):
+    if p.endswith('.html'):
+        for on, t in TURSAB_DIL.items():
+            if p.startswith(on):
+                s = s.replace('>TÜRSAB No 13848<', '>%s<' % t)
     f = os.path.join(KOK, p)
     os.makedirs(os.path.dirname(f), exist_ok=True)
     eski = open(f, encoding='utf-8').read() if os.path.exists(f) else None
@@ -178,6 +181,25 @@ V = json.loads(oku('kaynak/otel_veri.json'))
 TARIH = V['surum']
 BOL = V['bolgeler']
 OT = V['oteller']
+# birlestirme (kaynak/otel_birlestir.tsv; sahibin karari 2026-12-23: "supheli otel" diye bir sey olmasin):
+#  a-parca: bina/blok/oda/tesis ici nokta adi -> 300 m icindeki ayni bolgedeki gercek otele aittir (ust "-" ise ait oldugu otel yok);
+#  b-*: ayni otelin tekrar kaydi -> verisi zengin olan kalir. Her iki durumda kayit: sayfa YOK, liste satiri YOK, site haritasi YOK.
+#  b-*: kalan kayitta olmayan gercek alan (web, yildiz, oda) tekrardan alinir; ikisinde de varsa ve farkliysa (celiski) alinmaz.
+KALDIR = {}
+ALINAN = []
+for sat in oku('kaynak/otel_birlestir.tsv').splitlines()[1:]:
+    x = sat.split('\t')
+    KALDIR[x[0]] = (x[2], x[5])
+_ID = {o['id']: o for o in OT}
+assert all(k in _ID and (u == '-' or (u in _ID and u not in KALDIR)) for k, (u, _) in KALDIR.items()), 'otel_birlestir.tsv: gecersiz id'
+for k, (u, tur) in sorted(KALDIR.items()):
+    if tur.startswith('b'):
+        tekrar = _ID[k].get('osm') or {}
+        for f in ('web', 'yildiz', 'oda'):
+            if tekrar.get(f) and not (_ID[u].get('osm') or {}).get(f):
+                _ID[u].setdefault('osm', {})[f] = tekrar[f]
+                ALINAN.append((u, f))
+OT = [o for o in OT if o['id'] not in KALDIR]
 for o in OT:
     o['N'] = temiz(o['ad'])
     o['konak'] = o.get('tip') == 'konaklama'
@@ -648,6 +670,46 @@ UYARI = []
 HUBSAYI = {}
 
 
+def itemlist_ayikla(s, k, d, uye):
+    """Listenin JSON-LD ItemList'inden birlestirilen (sayfasiz) kayitlarin adlarini cikarir, siralari yeniden numaralar.
+    Adi listede kalan bir kayitla ayni olan ogeye dokunulmaz. Diger her sey (bicim dahil) ayni kalir."""
+    kalan = set()
+    for o in uye:
+        kalan |= {o['ad'], o['ad'].replace('`', '’'), temiz(o['ad']), ad(o, d)}
+    giden = set()
+    for i in KALDIR:
+        if _ID[i]['hub'] == k:
+            giden |= {_ID[i]['ad'], _ID[i]['ad'].replace('`', '’'), temiz(_ID[i]['ad'])}
+    giden -= kalan
+
+    def duzelt(m):
+        j = m.group(1)
+        o = json.loads(j)
+        if json.dumps(o, ensure_ascii=False, separators=(',', ':')) != j:
+            return m.group(0)
+        deg = [False]
+
+        def gez(x):
+            if isinstance(x, dict):
+                if x.get('@type') == 'ItemList' and isinstance(x.get('itemListElement'), list):
+                    el = [e for e in x['itemListElement'] if (e.get('item') or {}).get('name') not in giden]
+                    if len(el) != len(x['itemListElement']):
+                        for n_, e in enumerate(el):
+                            e['position'] = n_ + 1
+                        x['itemListElement'] = el
+                        if 'numberOfItems' in x:
+                            x['numberOfItems'] = len(el)
+                        deg[0] = True
+                for v in x.values():
+                    gez(v)
+            elif isinstance(x, list):
+                for v in x:
+                    gez(v)
+        gez(o)
+        return m.group(0) if not deg[0] else '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', duzelt, s, flags=re.S)
+
+
 def eski_hub(k, d):
     p = hub_url(k, d).lstrip('/')
     s = oku(p)
@@ -678,6 +740,7 @@ def eski_hub(k, d):
                 s = r2.sub(lambda m: bq[0] + m.group(1) + '(%s, %s)' % bq[1:], s)
             else:
                 UYARI.append('%s: uc deger cumlesi bulunamadi (%s)' % (p, ea))
+    s = itemlist_ayikla(s, k, d, uye)
     for o in uye:
         a0 = o['ad'].replace('`', '’')
         if ad(o, d) != a0:
@@ -1022,23 +1085,9 @@ def main():
                                                     'degisen': [SITE + u for u in degisen], 'yeni': yeni_sat,
                                                     'robots_sonra': 'Sitemap: https://antalyaairportvip.com/sitemap-gorseller.xml',
                                                     'robots_yeni': 'Sitemap: https://antalyaairportvip.com/sitemap-oteller.xml'}, ensure_ascii=False, indent=1) + '\n')
-    # supheli kayitlar
-    sat = ['id\totel\tilce\tneden']
-    for o in OT:
-        neden = []
-        if SUPHELI.search(o['N']) or len(o['N']) <= 2:
-            neden.append('ad otel adi gibi degil (blok/oda/bar/numara vb.)')
-        if o.get('tip') == 'konaklama':
-            neden.append('turistik olmayan konaklama tesisi')
-        t = o.get('olasi_tekrar') or (o.get('osm') or {}).get('olasi_tekrar')
-        if t:
-            neden.append('olasi tekrar: ' + ', '.join(t))
-        if neden:
-            sat.append('\t'.join([o['id'], o['ad'], o['ilce'], '; '.join(neden)]))
-    yaz('kaynak/otel_supheli.tsv', '\n'.join(sat) + '\n')
     print('otel sayfasi: %d, en buyuk %d B, ortalama %d B' % (len(boy), max(boy), sum(boy) // len(boy)))
     print('kapsam (kayit):', SAYAC, 'toplam', len(OT))
-    print('supheli:', len(sat) - 1)
+    print('birlestirilen (sayfasiz, satirsiz):', len(KALDIR), 'kalan kayit:', len(OT), 'tekrardan alinan alan:', ALINAN)
     for k in HUBLER:
         print('hub %s: %s' % (k, HUBSAYI[(k, 'tr')]))
     for u in UYARI:
