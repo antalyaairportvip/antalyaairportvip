@@ -162,5 +162,12 @@ deployment:
     # HER deploy'da: sayfalardaki /yd/tema.css?v= ve /yd/yd.css?v= -> diskteki dosyanin md5'inin ilk 8 hanesi. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
     # gorsel-ad-calistir.sh'tan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash sosyal-ikon-calistir.sh
+    # Otel tanitim sayfalari (sahibin istegi 2026-12-23): 1867 otel x 4 dil (blog/oteller/<otel>.html, en|de/blog/hotels/, ru/blog/oteli/) + bolge listelerinde
+    # otel adlari o otelin sayfasina baglanti + 8 yeni bolge listesi (4 dil). Hepsi YENI/depo dosyasi, yukaridaki blog cp satirlariyla gelir (uretici kaynak/otel_olustur.py).
+    # sitemap-oteller.xml (yeni dosya, hreflang'li) her deploy'da kopyalanir. otel-sayfa-calistir.sh BIR KEZ: canli sitemap.xml'e yeni listeler + degisen listelerin lastmod'u,
+    # robots.txt'ye "Sitemap: .../sitemap-oteller.xml" (yedek ~/yedek-otel-sayfa-TARIH; tekrar icin ~/.otel-sayfa-20261223-eklendi silinir).
+    # Form, app.js/data.js, ?v= anahtarlari, PHP, paneller, .htaccess DEGISMEZ. sosyal-ikon-calistir.sh'tan SONRA.
+    - /bin/cp sitemap-oteller.xml ${DEPLOYPATH}sitemap-oteller.xml
+    - /bin/bash otel-sayfa-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
