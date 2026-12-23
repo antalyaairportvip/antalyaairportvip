@@ -1,0 +1,2 @@
+assets/app.js e1fe78ce56ac9ec3d9d2d3b5a22c14a0 208024d70d76fb211c2f836f0d67a7a3 app.js
+app/app.js a6cc35d9257a00e1483aa364d02aedec 69ae4f307672ebbe89bd0aafbf99331e app-app.js
