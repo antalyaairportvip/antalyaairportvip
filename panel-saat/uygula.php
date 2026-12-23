@@ -1,7 +1,7 @@
 <?php
 // Rezervasyon formu "havalimanina giderken Alinis saati + Ucus saati" (form-saat, sahibin istegi 2026-12-23): ON YUZ (site + /app/).
 // Kullanim: php panel-saat/uygula.php yama|anahtar PUBLIC_HTML_DIZINI YEDEK_DIZINI
-// panel-saat-calistir.sh bunu YALNIZ bes PHP dosyasi (rezervasyon, aav-ortak, yonetim, surucu, sofor) yamali dogrulandiktan sonra "yama" ile cagirir:
+// panel-saat-calistir.sh bunu YALNIZ saat grubu PHP dosyalari (rezervasyon, aav-ortak, yonetim, surucu) yamali dogrulandiktan sonra "yama" ile cagirir:
 // yeni istemci bos saat gonderebilir; yamasiz sunucu bunu reddederdi. Eski istemci + yeni sunucu zaten calisir (geriye uyumlu).
 //  yama (bir kez; isareti panel-saat-calistir.sh koyar). panel-saat/md5.txt satirlari: "<canli yol> <canli md5> <yeni md5> <depo dosyasi>"
 //    canli md5 = tema/form-js'in yeni md5'i (form-js yamasindan sonraki hal). Depodaki dosyalar md5.txt'teki yeni md5'te olmali; degilse HICBIR dosyaya dokunulmaz.
@@ -16,18 +16,24 @@
 // Yedek: YEDEK_DIZINI/<goreli yol>. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
 if ($argc < 4 || !in_array($argv[1], ['yama', 'anahtar'], true)) { fwrite(STDERR, "kullanim: php uygula.php yama|anahtar PUB BAK\n"); exit(3); }
 $IS = $argv[1]; $PUB = rtrim($argv[2], '/'); $BAK = rtrim($argv[3], '/'); $SRC = __DIR__;
-$hata = []; $ESKI_K = '20261221a';
+$hata = []; $ESKI_K = '20261221a'; $FY = null; $REPO = dirname(__DIR__);
 
 function oku($f) { return (is_file($f) && !is_link($f) && is_readable($f) && is_writable($f)) ? file_get_contents($f) : false; }
 function yaz($f, $yeni, $rel) {
-  global $BAK;
+  global $BAK, $FY, $REPO;
   $eski = file_get_contents($f); $t = $f . '.saat-yeni.' . getmypid();
   if (file_put_contents($t, $yeni) !== strlen($yeni) || md5_file($t) !== md5($yeni)) { @unlink($t); return 'gecici dosya yazilamadi'; }
-  $hb = "$BAK/$rel"; if (!is_dir(dirname($hb))) @mkdir(dirname($hb), 0700, true);
-  if (!is_file($hb) && (!copy($f, $hb) || md5_file($hb) !== md5($eski))) { @unlink($hb); @unlink($t); return 'yedek alinamadi'; }
+  // anahtar adiminda yedek ATLANIR: sayfa bu deploy'da form-js anahtar adiminin yazdigi halde (~/.form-js-yazilan; once hali form-js
+  // yedeginde ya da depoda) ya da bu deploy'un depo kopyasiyla bayt bayt ayni. Baska her durumda yedeklenir.
+  $me = md5($eski); $hb = "$BAK/$rel";
+  $atla = $FY !== null && !is_file($hb) && (isset($FY["$me $rel"]) || (is_file("$REPO/$rel") && !is_link("$REPO/$rel") && filesize("$REPO/$rel") === strlen($eski) && md5_file("$REPO/$rel") === $me));
+  if (!$atla) {
+    if (!is_dir(dirname($hb))) @mkdir(dirname($hb), 0700, true);
+    if (!is_file($hb) && (!copy($f, $hb) || md5_file($hb) !== $me)) { @unlink($hb); @unlink($t); return 'yedek alinamadi'; }
+  }
   @chmod($t, fileperms($f) & 0777);
   if (!rename($t, $f)) { @unlink($t); return 'yerine konamadi'; }
-  clearstatcache(); if (md5_file($f) !== md5($yeni)) { @copy($hb, $f); return 'diskte dogrulanamadi, yedek geri kondu'; }
+  clearstatcache(); if (md5_file($f) !== md5($yeni)) { if ($atla) @file_put_contents($f, $eski); else @copy($hb, $f); return 'diskte dogrulanamadi, yedek geri kondu'; }
   return '';
 }
 
@@ -79,6 +85,8 @@ if ($IS === 'yama') {
 } else {
   $aj = oku("$PUB/assets/app.js"); $hm = $aj === false ? '' : md5($aj); $ok = $hm === $MD['assets/app.js']['yeni'];
   $geri = $hm === $MD['assets/app.js']['canli'] ? $K0 : $ESKI_K;
+  $FY = []; $fyf = getenv('HOME') . '/.form-js-yazilan';
+  if (is_file($fyf) && time() - filemtime($fyf) < 3600) foreach (explode("\n", (string)@file_get_contents($fyf)) as $x) if ($x !== '') $FY[$x] = 1;
   $sayfa = 0;
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($PUB, FilesystemIterator::SKIP_DOTS));
   foreach ($it as $fi) {

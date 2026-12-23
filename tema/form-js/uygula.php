@@ -15,23 +15,30 @@
 // Yedek: YEDEK_DIZINI/<goreli yol>; anahtar adiminda ayni icerik (md5 + yol, ~/.form-js-yedekler) bir kez yedeklenir. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
 if ($argc < 4 || !in_array($argv[1], ['yama', 'anahtar'], true)) { fwrite(STDERR, "kullanim: php uygula.php yama|anahtar PUB BAK\n"); exit(3); }
 $IS = $argv[1]; $PUB = rtrim($argv[2], '/'); $BAK = rtrim($argv[3], '/'); $SRC = __DIR__;
-$hata = []; $ESKI_K = '20261221a'; $YM = null; $YMF = ''; // $YM: anahtar adiminin yedek listesi (yama'da kullanilmaz)
+$hata = []; $ESKI_K = '20261221a'; $YM = null; $YMF = ''; $YL = null; $REPO = dirname(dirname(__DIR__)); // $YM: anahtar adiminin yedek listesi (yama'da kullanilmaz)
 
 function oku($f) { return (is_file($f) && !is_link($f) && is_readable($f) && is_writable($f)) ? file_get_contents($f) : false; }
 function yaz($f, $yeni, $rel) {
-  global $BAK, $YM, $YMF;
+  global $BAK, $YM, $YMF, $REPO, $YL;
   $eski = file_get_contents($f); $t = $f . '.formjs-yeni.' . getmypid();
   if (file_put_contents($t, $yeni) !== strlen($yeni) || md5_file($t) !== md5($yeni)) { @unlink($t); return 'gecici dosya yazilamadi'; }
-  // anahtar: ayni icerik (md5 + yol) daha once yedeklendiyse (~/.form-js-yedekler) tekrar yedeklenmez; ilk yedek her zaman alinir.
-  $sat = md5($eski) . ' ' . $rel; $hb = "$BAK/$rel"; $atla = $YM !== null && isset($YM[$sat]) && !is_file($hb);
+  // anahtar adiminda yedek ATLANIR yalniz su iki durumda (ilk yedek her zaman alinir):
+  //  - sayfa bu deploy'un depo kopyasiyla (cPanel depo klonu, deploy'un calisma dizini) bayt bayt ayni: o hal depoda (git gecmisinde) duruyor;
+  //  - ayni icerik (md5 + yol) daha once yedeklendi ve o yedek dosyasi HALA yerinde (~/.form-js-yedekler satiri: "md5 yol<TAB>yedek klasoru").
+  $me = md5($eski); $sat = "$me $rel"; $hb = "$BAK/$rel"; $atla = false;
+  if ($YM !== null && !is_file($hb)) {
+    if (is_file("$REPO/$rel") && !is_link("$REPO/$rel") && filesize("$REPO/$rel") === strlen($eski) && md5_file("$REPO/$rel") === $me) $atla = true;
+    elseif (isset($YM[$sat]) && is_file($YM[$sat] . "/$rel")) $atla = true;
+  }
   if (!$atla) {
     if (!is_dir(dirname($hb))) @mkdir(dirname($hb), 0700, true);
-    if (!is_file($hb) && (!copy($f, $hb) || md5_file($hb) !== md5($eski))) { @unlink($hb); @unlink($t); return 'yedek alinamadi'; }
-    if ($YM !== null && !isset($YM[$sat])) { if (@file_put_contents($YMF, "$sat\n", FILE_APPEND) === false) { @unlink($t); return 'yedek listesi yazilamadi'; } $YM[$sat] = 1; }
+    if (!is_file($hb) && (!copy($f, $hb) || md5_file($hb) !== $me)) { @unlink($hb); @unlink($t); return 'yedek alinamadi'; }
+    if ($YM !== null && ($YM[$sat] ?? '') !== $BAK) { if (@file_put_contents($YMF, "$sat\t$BAK\n", FILE_APPEND) === false) { @unlink($t); return 'yedek listesi yazilamadi'; } $YM[$sat] = $BAK; }
   }
   @chmod($t, fileperms($f) & 0777);
   if (!rename($t, $f)) { @unlink($t); return 'yerine konamadi'; }
   clearstatcache(); if (md5_file($f) !== md5($yeni)) { if ($atla) @file_put_contents($f, $eski); else @copy($hb, $f); return 'diskte dogrulanamadi, yedek geri kondu'; }
+  if ($YL !== null) @file_put_contents($YL, md5($yeni) . " $rel\n", FILE_APPEND);
   return '';
 }
 
@@ -93,7 +100,9 @@ if ($IS === 'yama') {
     }
   }
   $YMF = getenv('HOME') . '/.form-js-yedekler'; $YM = [];
-  foreach (explode("\n", (string)@file_get_contents($YMF)) as $x) if ($x !== '') $YM[$x] = 1;
+  foreach (explode("\n", (string)@file_get_contents($YMF)) as $x) { $p = explode("\t", $x, 2); if (count($p) === 2 && $p[0] !== '' && $p[1] !== '') $YM[$p[0]] = $p[1]; }
+  // bu deploy'da yazilan sayfalar (md5 + yol): panel-saat anahtar adimi bunlari yeniden yedeklemez (once hali burada ya da depoda)
+  $YL = getenv('HOME') . '/.form-js-yazilan'; @file_put_contents($YL, '');
   $sayfa = 0;
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($PUB, FilesystemIterator::SKIP_DOTS));
   foreach ($it as $fi) {

@@ -5,6 +5,9 @@ deployment:
     # Alan adinizin kok klasoru public_html degilse, asagidaki tek satiri degistirin.
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/bash blog-yedek.sh
+    # panel-saat ERKEN (2026-12-23): yalniz her on kosul hazirsa (form-js yapilmis, PHP saat yamasi uygulanabilir) on yuzu sayfalar kopyalanmadan ONCE
+    # canliya alir; boylece depodan yeni app.js?v= anahtariyla gelen otel sayfalari hicbir an eski app.js'e isaret etmez. Degilse sessizce cikar.
+    - /bin/bash panel-saat-calistir.sh erken
     - /bin/mkdir -p ${DEPLOYPATH}blog ${DEPLOYPATH}en/blog ${DEPLOYPATH}de/blog ${DEPLOYPATH}ru/blog ${DEPLOYPATH}veri
     - /bin/mkdir -p ${DEPLOYPATH}turlar ${DEPLOYPATH}en/tours ${DEPLOYPATH}de/touren ${DEPLOYPATH}ru/tury ${DEPLOYPATH}img/blog ${DEPLOYPATH}img/turlar
     - /bin/cp -R blog/. ${DEPLOYPATH}blog/
@@ -178,7 +181,7 @@ deployment:
     # Rezervasyon formu + paneller, havalimanina giderken saatler (sahibin istekleri 2026-12-23): nereye havalimani ise formdaki saat hucresi ikiye bolunur
     # (solda Alinis saati, sagda Ucus saati; ikisi de isteğe bağlı; donusu havalimanina giden gidis-donuste donus ucus saati de isteğe bağlı).
     # rezervasyon.php + aav-ortak.php (bos saat kabulu, ucus saati voucher/PDF/kayit), yonetim.php (WhatsApp Onay mesajinda ikonlar), surucu.php
-    # (Ucus saati satiri), sofor.php (yalniz TURSAB No): bes dosya HEPSI YA DA HICBIRI (panel-saat/*.kural.php, yedek ~/yedek-panel-saat-TARIH).
+    # (Ucus saati satiri), sofor.php (yalniz TURSAB No): iki bagimsiz grup, her biri HEPSI YA DA HICBIRI: firma (rezervasyon firma + sofor; eski unvan her durumda kalkar) ve saat (panel-saat/*.kural.php, yedek ~/yedek-panel-saat-TARIH).
     # On yuz (assets/app.js, app/app.js, sw.js +1) YALNIZ PHP yamalari dogrulanmissa, bir kez (~/.panel-saat-on-eklendi). HER deploy'da app.js?v= anahtari.
     # Fiyat/muhasebe hesabi DEGISMEZ, muhasebe.php'ye dokunulmaz. form-js ve sosyal-ikon'dan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash panel-saat-calistir.sh
