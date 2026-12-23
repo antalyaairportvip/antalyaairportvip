@@ -12,21 +12,26 @@
 //    Degilse geri: ?v=K -> ?v=20261221a (mobil-calistir.sh halkasi). panel-saat on yuzu yapilmis + diskte dogrulanmissa K = panel-saat anahtari (asagida). Depodaki sayfalar ESKI anahtarla gelir: eski icerik hicbir an yeni anahtarla sunulmaz.
 //    /app/ sayfasi app.js'i ?v= olmadan yukler; uygulamada onbellek SHELL +1 ile yenilenir (sw.js install cache:"reload").
 // Gecici dosya hedefin yaninda (<dosya>.formjs-yeni.PID), izinler korunur, rename ile yerine konur, diskte md5 ile dogrulanir.
-// Yedek: YEDEK_DIZINI/<goreli yol>. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
+// Yedek: YEDEK_DIZINI/<goreli yol>; anahtar adiminda ayni icerik (md5 + yol, ~/.form-js-yedekler) bir kez yedeklenir. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
 if ($argc < 4 || !in_array($argv[1], ['yama', 'anahtar'], true)) { fwrite(STDERR, "kullanim: php uygula.php yama|anahtar PUB BAK\n"); exit(3); }
 $IS = $argv[1]; $PUB = rtrim($argv[2], '/'); $BAK = rtrim($argv[3], '/'); $SRC = __DIR__;
-$hata = []; $ESKI_K = '20261221a';
+$hata = []; $ESKI_K = '20261221a'; $YM = null; $YMF = ''; // $YM: anahtar adiminin yedek listesi (yama'da kullanilmaz)
 
 function oku($f) { return (is_file($f) && !is_link($f) && is_readable($f) && is_writable($f)) ? file_get_contents($f) : false; }
 function yaz($f, $yeni, $rel) {
-  global $BAK;
+  global $BAK, $YM, $YMF;
   $eski = file_get_contents($f); $t = $f . '.formjs-yeni.' . getmypid();
   if (file_put_contents($t, $yeni) !== strlen($yeni) || md5_file($t) !== md5($yeni)) { @unlink($t); return 'gecici dosya yazilamadi'; }
-  $hb = "$BAK/$rel"; if (!is_dir(dirname($hb))) @mkdir(dirname($hb), 0700, true);
-  if (!is_file($hb) && (!copy($f, $hb) || md5_file($hb) !== md5($eski))) { @unlink($hb); @unlink($t); return 'yedek alinamadi'; }
+  // anahtar: ayni icerik (md5 + yol) daha once yedeklendiyse (~/.form-js-yedekler) tekrar yedeklenmez; ilk yedek her zaman alinir.
+  $sat = md5($eski) . ' ' . $rel; $hb = "$BAK/$rel"; $atla = $YM !== null && isset($YM[$sat]) && !is_file($hb);
+  if (!$atla) {
+    if (!is_dir(dirname($hb))) @mkdir(dirname($hb), 0700, true);
+    if (!is_file($hb) && (!copy($f, $hb) || md5_file($hb) !== md5($eski))) { @unlink($hb); @unlink($t); return 'yedek alinamadi'; }
+    if ($YM !== null && !isset($YM[$sat])) { if (@file_put_contents($YMF, "$sat\n", FILE_APPEND) === false) { @unlink($t); return 'yedek listesi yazilamadi'; } $YM[$sat] = 1; }
+  }
   @chmod($t, fileperms($f) & 0777);
   if (!rename($t, $f)) { @unlink($t); return 'yerine konamadi'; }
-  clearstatcache(); if (md5_file($f) !== md5($yeni)) { @copy($hb, $f); return 'diskte dogrulanamadi, yedek geri kondu'; }
+  clearstatcache(); if (md5_file($f) !== md5($yeni)) { if ($atla) @file_put_contents($f, $eski); else @copy($hb, $f); return 'diskte dogrulanamadi, yedek geri kondu'; }
   return '';
 }
 
@@ -87,6 +92,8 @@ if ($IS === 'yama') {
       if (count($p) === 4 && $p[0] === 'assets/app.js' && preg_match('/^[0-9a-f]{32}$/', $p[2]) && $p[2] === $hm) { $ok = true; $K = substr($p[2], 0, 10); $PS = ' (panel-saat hali)'; }
     }
   }
+  $YMF = getenv('HOME') . '/.form-js-yedekler'; $YM = [];
+  foreach (explode("\n", (string)@file_get_contents($YMF)) as $x) if ($x !== '') $YM[$x] = 1;
   $sayfa = 0;
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($PUB, FilesystemIterator::SKIP_DOTS));
   foreach ($it as $fi) {
