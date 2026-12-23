@@ -20,7 +20,7 @@ BAK="$HOME/yedek-stil-surum-$STAMP"
 MAN="$HOME/.stil-surum-yedekler"
 CSS="$ROOT/assets/style.css"
 LIST="$HOME/.stil-surum-liste.$$"
-trap 'rm -f "$LIST"' EXIT
+trap 'rm -f "$LIST" "$LIST.aday"' EXIT
 P='/* --- cls-baslik v2: masaustu baslik tek satir (yazi tipi gec gelince satir degismez -> CLS yok) --- */'
 C1='@media(min-width:1024px){#hdr .bar{flex-wrap:nowrap}#hdr .brand,#hdr .tools{flex:none}#hdr .nav{min-width:0}#hdr .nav>a,#hdr .dd,#hdr .ddb{flex:0 1 auto;min-width:0}#hdr .dd{display:flex}#hdr .nav>a,#hdr .ddb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 6px}}'
 C2='@media(min-width:1024px){html[lang=ru] #hdr .bar{gap:6px}html[lang=ru] #hdr .nav{gap:0}html[lang=ru] #hdr .nav>a,html[lang=ru] #hdr .ddb{font-size:14px;padding:8px 4px}}'
@@ -48,10 +48,13 @@ else KAY="$YENI"; HED="$ESKI"; durum="style.css'te blok YOK/yarim/okunamiyor -> 
 echo "$durum"
 sayfalar > "$LIST"
 top=0; okunmaz=0; deg=0; hata=0
+# aday listesi: anahtari tasiyan sayfalar TEK grep ile (xargs, ayni sayfa listesi; dosya basina grep calistirmaz). Davranis ayni.
+declare -A ADAY; tr '\n' '\000' < "$LIST" | xargs -0 -r grep -lF -- "$(k "$KAY")" 2>/dev/null > "$LIST.aday"
+while IFS= read -r x; do ADAY["$x"]=1; done < "$LIST.aday"; rm -f "$LIST.aday"
 while IFS= read -r f; do
   top=$((top+1)); rel="${f#"$ROOT"/}"
   if [ ! -r "$f" ]; then okunmaz=$((okunmaz+1)); echo "HATA (okunamiyor): $rel"; continue; fi
-  grep -qF -- "$(k "$KAY")" "$f" || continue
+  [ -n "${ADAY["$f"]+x}" ] || continue
   t="$f.stil-yeni.$$"; why=""
   if [ ! -w "$f" ]; then why="yazilamiyor"
   else
@@ -79,7 +82,8 @@ while IFS= read -r f; do
 done < "$LIST"
 # son bağımsız doğrulama: CSS durumu yeniden okunur; yamasız CSS'te YENİ anahtarlı sayfa KALMAMALI
 sayfalar > "$LIST"; yeni_n=0; eski_n=0
-while IFS= read -r f; do [ -r "$f" ] || continue; grep -qF -- "$(k "$YENI")" "$f" && yeni_n=$((yeni_n+1)); grep -qF -- "$(k "$ESKI")" "$f" && eski_n=$((eski_n+1)); done < "$LIST"
+yeni_n=$(tr '\n' '\000' < "$LIST" | xargs -0 -r grep -lF -- "$(k "$YENI")" 2>/dev/null | wc -l | tr -d ' ')
+eski_n=$(tr '\n' '\000' < "$LIST" | xargs -0 -r grep -lF -- "$(k "$ESKI")" 2>/dev/null | wc -l | tr -d ' ')
 if css_ok; then c=1; else c=0; fi
 if [ $c -eq 1 ] && [ $eski_n -eq 0 ] && [ $okunmaz -eq 0 ] && [ $hata -eq 0 ]; then s="TAMAM"
 elif [ $c -eq 0 ] && [ $yeni_n -eq 0 ]; then s="TAMAM (yeni anahtar kullanilmiyor)"

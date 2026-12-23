@@ -991,12 +991,12 @@ def index_guncelle(d):
 
 # ---------------- calistir ----------------
 # ---------------- son hal: HER deploy'daki anahtar adimlarinin kendi kodu ----------------
-# Depodaki sayfalar her deploy'da cp ile gelir; mobil-calistir.sh, form-js-calistir.sh ve sosyal-ikon-calistir.sh "anahtar" adimlari
+# Depodaki sayfalar her deploy'da cp ile gelir; mobil-calistir.sh, form-js-calistir.sh, sosyal-ikon-calistir.sh ve panel-saat-calistir.sh "anahtar" adimlari
 # sonra ?v= anahtarlarini yeniden yazar (ve her degisen dosyayi yedekler). Bu sayfalar o adimlarin SONUC halinde uretilir ki canlida
 # "degisen sayfa 0" olsun: adimlarin kendi uygula.php "anahtar" kodu, gecici bir public_html kopyasinda, deploy'daki varliklarla
-# (tema/form-js/md5.txt'teki yeni app.js, yd/yd.css, yd/tema.css) ayni sirayla calistirilir; sonuc depoya yazilir.
+# (panel-saat/md5.txt'teki yeni app.js -- form-saat sonrasi canli hal --, yd/yd.css, yd/tema.css) ayni sirayla calistirilir; sonuc depoya yazilir.
 # Birlesmeden (seo-duzelt, form-saat) sonra yeniden uretmek icin: python3 kaynak/otel_olustur.py
-SON_ADIMLAR = ['mobil/uygula.php', 'tema/form-js/uygula.php', 'tema/sosyal-ikon/uygula.php']
+SON_ADIMLAR = ['mobil/uygula.php', 'tema/form-js/uygula.php', 'tema/sosyal-ikon/uygula.php', 'panel-saat/uygula.php']
 
 
 def son_hal(dosyalar):
@@ -1013,12 +1013,12 @@ def son_hal(dosyalar):
             os.makedirs(os.path.dirname(os.path.join(pub, p)), exist_ok=True)
             shutil.copyfile(os.path.join(KOK, p), os.path.join(pub, p))
         md = {}
-        for sat in oku('tema/form-js/md5.txt').split('\n'):
+        for sat in oku('panel-saat/md5.txt').split('\n'):
             x = sat.split()
             if len(x) == 4:
                 md[x[0]] = x
-        yol = os.path.join(KOK, 'tema/form-js', md['assets/app.js'][3])
-        assert hashlib.md5(open(yol, 'rb').read()).hexdigest() == md['assets/app.js'][2], 'tema/form-js: yeni app.js md5 tutmuyor'
+        yol = os.path.join(KOK, 'panel-saat', md['assets/app.js'][3])
+        assert hashlib.md5(open(yol, 'rb').read()).hexdigest() == md['assets/app.js'][2], 'panel-saat: yeni app.js md5 tutmuyor'
         os.makedirs(os.path.join(pub, 'assets'))
         shutil.copyfile(yol, os.path.join(pub, 'assets/app.js'))
         os.makedirs(os.path.join(pub, 'yd'))

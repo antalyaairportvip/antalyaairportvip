@@ -15,7 +15,7 @@ BAK="$HOME/yedek-menu-kaydir-surum-$STAMP"
 MAN="$HOME/.menu-kaydir-surum-yedekler"
 F="$ROOT/assets/app.js"
 LIST="$HOME/.menu-kaydir-surum-liste.$$"
-trap 'rm -f "$LIST" "$F.mks-k.$$"' EXIT
+trap 'rm -f "$LIST" "$LIST.aday" "$F.mks-k.$$"' EXIT
 same() { if command -v cmp >/dev/null 2>&1; then cmp -s "$1" "$2"; else [ "$(cksum < "$1")" = "$(cksum < "$2")" ]; fi; }
 bytes() { wc -c < "$1" | tr -d ' '; }
 lines() { wc -l < "$1" | tr -d ' '; }
@@ -41,10 +41,13 @@ if js_ok; then KAY="$ESKI"; HED="$YENI"; echo "app.js'te menu-kaydir blogu DOGRU
 else KAY="$YENI"; HED="$ESKI"; echo "app.js'te menu-kaydir YOK/yarim/okunamiyor -> (varsa) ?v=$YENI -> ?v=$HED geri alinir"; fi
 sayfalar > "$LIST"
 top=0; okunmaz=0; deg=0; hata=0
+# aday listesi: anahtari tasiyan sayfalar TEK grep ile (xargs, ayni sayfa listesi; dosya basina grep calistirmaz). Davranis ayni.
+declare -A ADAY; tr '\n' '\000' < "$LIST" | xargs -0 -r grep -lF -- "$(k "$KAY")" 2>/dev/null > "$LIST.aday"
+while IFS= read -r x; do ADAY["$x"]=1; done < "$LIST.aday"; rm -f "$LIST.aday"
 while IFS= read -r f; do
   top=$((top+1)); rel="${f#"$ROOT"/}"
   if [ ! -r "$f" ]; then okunmaz=$((okunmaz+1)); echo "HATA (okunamiyor): $rel"; continue; fi
-  grep -qF -- "$(k "$KAY")" "$f" || continue
+  [ -n "${ADAY["$f"]+x}" ] || continue
   t="$f.mks-yeni.$$"; why=""
   if [ ! -w "$f" ]; then why="yazilamiyor"
   else
@@ -70,7 +73,8 @@ while IFS= read -r f; do
   if [ -z "$why" ]; then deg=$((deg+1)); else hata=$((hata+1)); echo "HATA ($rel): $why"; fi
 done < "$LIST"
 sayfalar > "$LIST"; yeni_n=0; eski_n=0
-while IFS= read -r f; do [ -r "$f" ] || continue; grep -qF -- "$(k "$YENI")" "$f" && yeni_n=$((yeni_n+1)); grep -qF -- "$(k "$ESKI")" "$f" && eski_n=$((eski_n+1)); done < "$LIST"
+yeni_n=$(tr '\n' '\000' < "$LIST" | xargs -0 -r grep -lF -- "$(k "$YENI")" 2>/dev/null | wc -l | tr -d ' ')
+eski_n=$(tr '\n' '\000' < "$LIST" | xargs -0 -r grep -lF -- "$(k "$ESKI")" 2>/dev/null | wc -l | tr -d ' ')
 if js_ok; then c=1; else c=0; fi
 if [ $c -eq 1 ] && [ $eski_n -eq 0 ] && [ $okunmaz -eq 0 ] && [ $hata -eq 0 ]; then s="TAMAM"
 elif [ $c -eq 0 ] && [ $yeni_n -eq 0 ]; then s="TAMAM (yeni anahtar kullanilmiyor)"

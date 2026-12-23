@@ -9,7 +9,7 @@
 //    - Yazma sirasinda bir dosya basarisiz olursa once yazilanlar yedekten geri konur.
 //  anahtar (HER deploy'da, idempotent; .cpanel.yml'de tema-calistir.sh'tan ve tum app.js?v= halkalarindan SONRA): site sayfalarinda (*.html; app/ ve yedek klasorleri HARIC)
 //    assets/app.js diskte yeni md5'teyse her "assets/app.js?v=X" (X ne olursa) -> ?v=K; K = yeni app.js md5'inin ilk 10 hanesi (dosyaya bagli anahtar).
-//    Degilse geri: ?v=K -> ?v=20261221a (mobil-calistir.sh halkasi). Depodaki sayfalar ESKI anahtarla gelir: eski icerik hicbir an yeni anahtarla sunulmaz.
+//    Degilse geri: ?v=K -> ?v=20261221a (mobil-calistir.sh halkasi). panel-saat on yuzu yapilmis + diskte dogrulanmissa K = panel-saat anahtari (asagida). Depodaki sayfalar ESKI anahtarla gelir: eski icerik hicbir an yeni anahtarla sunulmaz.
 //    /app/ sayfasi app.js'i ?v= olmadan yukler; uygulamada onbellek SHELL +1 ile yenilenir (sw.js install cache:"reload").
 // Gecici dosya hedefin yaninda (<dosya>.formjs-yeni.PID), izinler korunur, rename ile yerine konur, diskte md5 ile dogrulanir.
 // Yedek: YEDEK_DIZINI/<goreli yol>. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
@@ -77,6 +77,16 @@ if ($IS === 'yama') {
   $ozet = 'yama: ' . ($sv ?: 'degismedi');
 } else {
   $aj = oku("$PUB/assets/app.js"); $ok = $aj !== false && md5($aj) === $MD['assets/app.js']['yeni'];
+  // panel-saat devri (2026-12-23): panel-saat on yuzu yapildiysa (isaret ~/.panel-saat-on-eklendi; yalniz bes PHP yamasi dogrulaninca konur)
+  // VE diskteki app.js panel-saat/md5.txt'teki yeni md5'teyse hedef panel-saat'in anahtaridir (ilk 10 hane). Boylece bu adim sayfalari
+  // eski anahtara geri cevirip panel-saat'in yeniden ileri almasina (her deploy'da cift yazma + cift yedek) yol acmaz. Baska her durumda eski davranis.
+  $PS = ''; $hm = $aj === false ? '' : md5($aj);
+  if (!$ok && $hm !== '' && is_file(getenv('HOME') . '/.panel-saat-on-eklendi')) {
+    foreach (explode("\n", trim((string)@file_get_contents(dirname(dirname($SRC)) . '/panel-saat/md5.txt'))) as $sat) {
+      $p = preg_split('/\s+/', trim($sat));
+      if (count($p) === 4 && $p[0] === 'assets/app.js' && preg_match('/^[0-9a-f]{32}$/', $p[2]) && $p[2] === $hm) { $ok = true; $K = substr($p[2], 0, 10); $PS = ' (panel-saat hali)'; }
+    }
+  }
   $sayfa = 0;
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($PUB, FilesystemIterator::SKIP_DOTS));
   foreach ($it as $fi) {
@@ -92,7 +102,7 @@ if ($IS === 'yama') {
     if (preg_match_all('#assets/app\.js\?v=[0-9a-z]+"#', $y) !== $once || $iz($y) !== $iz($s)) { $hata[] = "$rel: anahtar degisimi dogrulanamadi"; continue; }
     $e = yaz($f, $y, $rel); if ($e) $hata[] = "$rel: $e"; else $sayfa++;
   }
-  $ozet = "anahtar: degisen sayfa $sayfa, app.js " . ($ok ? $K : "yeni dosya YOK -> $ESKI_K");
+  $ozet = "anahtar: degisen sayfa $sayfa, app.js " . ($ok ? $K . $PS : "yeni dosya YOK -> $ESKI_K");
 }
 if ($hata) $ozet .= ', HATA ' . count($hata) . ': ' . implode(' | ', array_slice($hata, 0, 8));
 echo "$ozet\n";
