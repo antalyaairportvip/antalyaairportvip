@@ -9,7 +9,7 @@
 //   3) TURSAB yazimi dile gore tek bicim: TR/EN "TÜRSAB No 13848", DE "TÜRSAB-Nr. 13848", RU "TÜRSAB № 13848" ("TÜRSAB 13848", "TÜRSAB No: 13848",
 //      "TÜRSAB No. 13848" -> o dilin bicimi; JSON-LD "identifier" her dilde "TÜRSAB No 13848"). EN bolge aciklamalari 155 karakteri gecmesin diye
 //      "Fixed net price per vehicle, meet & greet, pay in the car. TÜRSAB 13848." -> "Fixed net price per car, meet & greet, pay on board. TÜRSAB No 13848."
-//   4) Hakkimizda (4 dil) meta description + og:description <=155 karakter (ayni anlam).
+//   4) Hakkimizda (4 dil) + 21 sayfa daha (156-160 karakter; $ACK) meta description + og:description 150-155 karakter (ayni anlam, ayni anahtar kelimeler).
 //   5) 4 ana sayfa satir ici stil: Kiril yuzleri font-display:optional -> swap (8), Kiril icin olculu yedek yuzler (Arial, size-adjust; CLS olmasin),
 //      dil dugmeleri (<=560px) 11.5px -> 12px, "7/24 TELEFON VE WHATSAPP" 11.5px -> 12px (harf araligi 1.5 -> 1.2px, genislik ayni).
 //      (Taze kurulumda tema/ana/*.html zaten bu halde gelir -> "zaten".)
@@ -25,7 +25,7 @@
 // Yedek: YEDEK_DIZINI/<goreli yol>. Cikti: ozet satiri + her hata icin "HATA ..." satiri. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
 if ($argc < 3) { fwrite(STDERR, "kullanim: php uygula.php PUB BAK\n"); exit(3); }
 $PUB = rtrim($argv[1], '/'); $BAK = rtrim($argv[2], '/');
-$hata = []; $say = ['faq' => 0, 'ru' => 0, 'tursab' => 0, 'hak' => 0, 'ana' => 0]; $sd = 0; $sz = 0;
+$hata = []; $say = ['faq' => 0, 'ru' => 0, 'tursab' => 0, 'hak' => 0, 'acik' => 0, 'ana' => 0]; $sd = 0; $sz = 0;
 
 function oku($f) { return (is_file($f) && !is_link($f) && is_readable($f) && is_writable($f)) ? file_get_contents($f) : false; }
 function yaz($f, $yeni, $rel) {
@@ -88,6 +88,51 @@ $HAK = [
   'ru/o-nas.html' => ['Antalya Airport VIP (TÜRSAB 13848): VIP-трансферы на Mercedes Vito из аэропорта Анталии, трансферы в отели, услуги водителя, междугородние и корпоративные трансферы.',
                       'Antalya Airport VIP (TÜRSAB № 13848): VIP-трансфер на Mercedes Vito из аэропорта Анталии, в отели, услуги водителя, междугородние и корпоративные поездки.'],
 ];
+// 156-160 karakterlik aciklamalar 150-155'e (anlam/anahtar kelime ayni; description + og:description)
+$ACK = [
+  'blog/antalya-havalimani-transfer-oncesi-kontrol-listesi.html' => ['Antalya Havalimanı transferi rezervasyonu öncesi kontrol listesi: uçuş bilgisi, otel adresi, yolcu ve bagaj sayısı, araç seçimi ve ödeme hakkında kısa rehber.',
+    'Antalya Havalimanı transferi rezervasyonu öncesi kontrol listesi: uçuş bilgisi, otel adresi, yolcu ve bagaj sayısı, araç seçimi ve ödeme için kısa rehber.'],
+  'de/datenschutz.html' => ['Datenschutz- und Cookie-Richtlinie von Antalya Airport VIP: welche Daten wir verarbeiten, an wen wir sie weitergeben, wie lange wir sie speichern, Ihre Rechte.',
+    'Datenschutz- und Cookierichtlinie von Antalya Airport VIP: welche Daten wir verarbeiten, wem wir sie weitergeben, wie lange wir sie speichern, Ihre Rechte.'],
+  'de/touren/side-antike-stadt-tour.html' => ['Privater VIP-Tagesausflug mit Chauffeur von Antalya zur antiken Stadt Side, zum Apollotempel und nach Manavgat. Bequemes Privatfahrzeug, flexibles Programm.',
+    'Privater VIP-Tagesausflug mit Chauffeur von Antalya zur antiken Stadt Side, zum Apollotempel und nach Manavgat. Bequemer Privatwagen, flexibles Programm.'],
+  'en/blog/antalya-airport-transfer-checklist.html' => ['Checklist before booking an Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment, in a short guide.',
+    'A short checklist before booking your Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment.'],
+  'en/blog/korkuteli-elmali-akseki-airport-distance.html' => ['Korkuteli, Elmali and Akseki: distance, travel time and private transfer information from Antalya Airport to the highland districts of the Taurus Mountains.',
+    'Korkuteli, Elmali and Akseki: distance, travel time and private transfer details from Antalya Airport to the highland districts of the Taurus Mountains.'],
+  'en/blog/lycian-coast-hotels-airport-distance.html' => ['Hotels in Olimpos, Adrasan, Kumluca, Finike, Demre, Kas and Kalkan: distance and travel time from the airport, hotel list and long-distance private transfer.',
+    'Hotels in Olimpos, Adrasan, Kumluca, Finike, Demre, Kas, Kalkan: distance and travel time from the airport, hotel list and long-distance private transfer.'],
+  'en/cancellation-policy.html' => ['Cancellation and refund policy for Antalya Airport VIP transfers: full refund up to 24 hours before, free booking changes and refund times. Antalya Airport VIP.',
+    'Cancellation &amp; refund policy for Antalya Airport VIP transfers: full refund up to 24 hours before, free booking changes and refund times. TÜRSAB No 13848.'],
+  'en/tours/aspendos-tour.html' => ['Private chauffeur-driven VIP day culture tour from Antalya to the Aspendos Roman Theatre. Comfortable private vehicle for the theatre, Serik and surroundings.',
+    'Private chauffeur-driven VIP day culture tour from Antalya to the Aspendos Roman Theatre. Comfortable private vehicle for the theatre, Serik and the area.'],
+  'iptal-ve-iade-politikasi.html' => ['Antalya Havalimanı VIP transfer iptal ve iade politikası: 24 saat öncesine kadar tam iade, ücretsiz rezervasyon değişikliği ve iade süresi. Antalya Airport VIP.',
+    'Antalya Havalimanı VIP transfer iptal ve iade politikası: 24 saat öncesine kadar tam iade, ücretsiz rezervasyon değişikliği, iade süresi. TÜRSAB No 13848.'],
+  'ru/index.html' => ['Индивидуальный VIP трансфер из аэропорта Анталии в Лару, Белек, Кемер, Сиде, Аланью, Каш: фиксированная цена за автомобиль, бесплатная встреча, оплата водителю.',
+    'Частный VIP трансфер из аэропорта Анталии в Лару, Белек, Кемер, Сиде, Аланью, Каш: фиксированная цена за автомобиль, бесплатная встреча, оплата водителю.'],
+  'ru/transfer-aeroport-antalya-centr-goroda.html' => ['Индивидуальный VIP трансфер из аэропорта Анталии в Центр Анталии: ≈15,5 км, ≈16 мин. Фиксированная цена за автомобиль, встреча с табличкой, оплата водителю.',
+    'Индивидуальный VIP трансфер из аэропорта Анталии в Центр Анталии: ≈15,5 км, ≈16 мин. Фиксированная цена за машину, встреча с табличкой, оплата водителю.'],
+  'de/flughafen-antalya-bogazkent-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Boğazkent: ≈41,8 km, ≈41 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Boğazkent: ≈41,8 km, ≈41 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-dosemealti-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Döşemealtı: ≈34,6 km, ≈32 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Döşemealtı: ≈34,6 km, ≈32 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-evrenseki-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Evrenseki: ≈60,1 km, ≈50 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Evrenseki: ≈60,1 km, ≈50 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-kemeragzi-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Kemerağzı: ≈13,1 km, ≈17 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Kemerağzı: ≈13,1 km, ≈17 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-kizilagac-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Kızılağaç: ≈79,9 km, ≈64 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Kızılağaç: ≈79,9 km, ≈64 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-konyaalti-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Konyaaltı: ≈23,5 km, ≈22 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Konyaaltı: ≈23,5 km, ≈22 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-korkuteli-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Korkuteli: ≈75,6 km, ≈62 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Korkuteli: ≈75,6 km, ≈62 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-mahmutlar-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Mahmutlar: ≈141 km, ≈109 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Mahmutlar: ≈141 km, ≈109 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-okurcalar-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Okurcalar: ≈97,5 km, ≈77 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Okurcalar: ≈97,5 km, ≈77 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+  'de/flughafen-antalya-titreyen-gol-transfer.html' => ['Privater VIP-Transfer vom Flughafen Antalya (AYT) nach Titreyen Göl: ≈71,2 km, ≈59 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.',
+    'VIP-Privattransfer ab Flughafen Antalya (AYT) nach Titreyen Göl: ≈71,2 km, ≈59 Min. Festpreis pro Fahrzeug, Abholung mit Namensschild, Zahlung beim Fahrer.'],
+];
 $ENB = ['Fixed net price per vehicle, meet &amp; greet, pay in the car. TÜRSAB 13848."', 'Fixed net price per car, meet &amp; greet, pay on board. TÜRSAB No 13848."'];
 // ana sayfa satir ici stil (yd/tema.css ile ayni kurallar)
 $CYR = 'unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}';
@@ -108,11 +153,12 @@ $LIS = []; $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($P
 foreach ($it as $fi) { $rel = substr($fi->getPathname(), strlen($PUB) + 1);
   if (substr($rel, -5) === '.html' && strpos($rel, 'app/') !== 0 && !preg_match('#(^|/)yedek#', $rel) && !is_link($fi->getPathname()) && $fi->isFile()) $LIS[] = $rel; }
 sort($LIS);
-foreach (array_merge(array_keys($ANA), array_keys($HAK)) as $rel) if (!in_array($rel, $LIS, true)) $hata[] = "$rel yok; dokunulmadi";
+foreach (array_merge(array_keys($ANA), array_keys($HAK), array_keys($ACK)) as $rel) if (!in_array($rel, $LIS, true)) $hata[] = "$rel yok; dokunulmadi";
 foreach ($LIS as $rel) {
   $s = oku("$PUB/$rel"); if ($s === false) { $hata[] = "$rel okunamiyor/yazilamiyor; dokunulmadi"; continue; }
   $l = preg_match('#^(en|de|ru)/#', $rel, $mm) ? $mm[1] : 'tr'; $c = [];
   if (isset($HAK[$rel])) $c[] = ['content="' . $HAK[$rel][0] . '"', 'content="' . $HAK[$rel][1] . '"', 2, 'hak'];
+  if (isset($ACK[$rel])) $c[] = ['content="' . $ACK[$rel][0] . '"', 'content="' . $ACK[$rel][1] . '"', 2, 'acik'];
   if ($l === 'en' && strpos($s, $ENB[0]) !== false) $c[] = [$ENB[0], $ENB[1], -1, 'tursab'];
   $c[] = ['"identifier":"TÜRSAB No: 13848"', '"identifier":"TÜRSAB No 13848"', 0, 'tursab'];
   foreach (['TÜRSAB 13848', 'TÜRSAB No: 13848', 'TÜRSAB No. 13848'] as $e) $c[] = [$e, $TB[$l], 0, 'tursab'];
@@ -183,7 +229,7 @@ else {
     }
   }
 }
-echo "yama: degisen sayfa $sd (SSS acik {$say['faq']}, Rusca preload {$say['ru']}, TURSAB yazimi {$say['tursab']}, hakkimizda aciklama {$say['hak']}, ana sayfa stil {$say['ana']}), zaten $sz; uygulama: $app"
+echo "yama: degisen sayfa $sd (SSS acik {$say['faq']}, Rusca preload {$say['ru']}, TURSAB yazimi {$say['tursab']}, hakkimizda aciklama {$say['hak']}, diger aciklama {$say['acik']}, ana sayfa stil {$say['ana']}), zaten $sz; uygulama: $app"
   . ($hata ? ', HATA ' . count($hata) : '') . "\n";
 foreach (array_slice($hata, 0, 20) as $h) echo "HATA $h\n";
 exit($hata ? 2 : 0);
