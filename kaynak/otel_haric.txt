@@ -1,0 +1,3 @@
+# Sayfasi URETILMEYECEK otel kayitlari: satir basina bir id (kaynak/otel_veri.json "id").
+# Haric kayit: sayfasi olmaz, bolge listesinde adi duz metin kalir (baglantisiz), site haritasina girmez.
+# Degisiklikten sonra: python3 kaynak/otel_olustur.py
