@@ -86,7 +86,7 @@ $HAK = [
   'de/ueber-uns.html' => ['Antalya Airport VIP (TÜRSAB 13848): VIP-Transfers im Mercedes Vito ab Flughafen Antalya, Hoteltransfers, Fahrdienst mit Chauffeur, Überland- und Firmentransfers.',
                           'Antalya Airport VIP (TÜRSAB-Nr. 13848): Mercedes Vito VIP-Transfers ab Flughafen Antalya, Hoteltransfers, Chauffeurdienst, Überland- und Firmentransfers.'],
   'ru/o-nas.html' => ['Antalya Airport VIP (TÜRSAB 13848): VIP-трансферы на Mercedes Vito из аэропорта Анталии, трансферы в отели, услуги водителя, междугородние и корпоративные трансферы.',
-                      'Antalya Airport VIP (TÜRSAB № 13848): VIP-трансфер на Mercedes Vito из аэропорта Анталии, в отели, услуги водителя, междугородние и корпоративные поездки.'],
+                      'VIP-трансфер на Mercedes Vito из аэропорта Анталии в отели, услуги водителя, междугородние и корпоративные поездки.'],
 ];
 // 156-160 karakterlik aciklamalar 150-155'e (anlam/anahtar kelime ayni; description + og:description)
 $ACK = [

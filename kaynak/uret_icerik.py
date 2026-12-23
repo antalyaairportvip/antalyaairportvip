@@ -132,7 +132,7 @@ for gid, g in GRUPLAR.items():
                            + "".join(f"<li>{esc(x)}</li>" for x in hs) + "</ul></details>\n")
         why = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in s["wb"]) + "</ul>"
         qas = [(s["q1"].format(r=rn), s["a1"].format(r=rn, km=km, dk=dk)), (s["q2"], s["a2"]), m["q3"]]
-        faq = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
+        faq = "".join(f'<details class="faq" open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
         body = (f'{about}\n{fg}\n<p><small>{TUI[l]["note"]}</small></p>\n<h2>{s["dist"]}</h2>\n{table}\n<h2>{s["hot"]}</h2>\n<p>{s["hotp"]}</p>\n{hot}<p class="note">{s["hn"]}</p>\n'
                 f'<h2>{s["why"]}</h2>\n{why}\n<h2>{s["faq"]}</h2>\n{faq}\n'
                 f'<p><a class="btn p" href="{ref["urls"][l]}">{s["cta"]}</a> &nbsp; <a class="btn g" href="https://wa.me/905433442072" rel="noopener">{s["wa"]}</a> &nbsp; '
