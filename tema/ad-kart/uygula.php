@@ -6,7 +6,8 @@
 //  1) 12 sayfanin JSON-LD'sinde ,"alternateName":"Adinden Turizm" (TAM 1 kez) silinir; JSON-LD bloklari sonra json_decode ile denetlenir.
 //  2) 4 ana sayfada (index.html, en/, de/, ru/) 8 bolge karti (.reg): <b>Lara VIP Transfer</b> -> <b>Lara<br>VIP Transfer</b>
 //     (DE VIP-Transfer, RU VIP-трансфер); her kart capasi TAM 1 kez. Menu ve alt metin (alt="...") DEGISMEZ.
-//     4 ana sayfanin satir ici stilinde .reg b kuralinin ardina 3 @media kurali: font-size min(25px, akiskan calc) -> her genislikte TAM 2 satir (TAM 1 kez).
+//     4 ana sayfanin satir ici stilinde .reg b kuralinin ardina 3 @media kurali: font-size max(13px, min(25px, akiskan calc)); >=1101px dar bantta
+//     metin kutusu yan boslugu 8/6px + letter-spacing 0 -> her genislikte TAM 2 satir, en az 13px (TAM 1 kez).
 //  3) app/index.html: <meta name="claude:search"> icindeki " (Adinden Turizm)" (TAM 1 kez) silinir; AYNI islemde app/sw.js
 //     var SHELL = "aav-shell-v20"; -> v21 (TAM 1 kez). Ya ikisi birden ya hicbiri.
 //  4) Hakkimizda (hakkimizda.html, en/about-us.html, de/ueber-uns.html, ru/o-nas.html): <figure> icindeki kare arac fotografi
@@ -97,19 +98,22 @@ foreach ($FOTO as $r => $a) {
     "<img src=\"/img/slide-1-800.webp?v=e121a8e7\" srcset=\"/img/slide-1-400.webp?v=fe16c5ed 400w, /img/slide-1-600.webp?v=116aea18 600w, /img/slide-1-800.webp?v=e121a8e7 800w\" sizes=\"(max-width:600px) calc(100vw - 40px), 560px\" width=\"800\" height=\"436\" alt=\"{$a[1]}\" loading=\"lazy\" style=\"max-width:560px;width:100%;height:auto\"><figcaption>Mercedes Vito</figcaption></figure>"
       . $FILO_CSS . "<div class=\"filo\">$g</div>", 1];
 }
-// Bolge kartlari her genislikte TAM 2 satir (yazi tipi gelmese de): .reg b font-size = min(25px, kart metin kutusuna gore akiskan calc).
-// Kutu genisligi (sayfa duzeni): <=700px (100vw-17px)/2-47px, 701-1100px (100vw-17px)/4-52.5px, >=1101px (100vw-17px)/4-192.5px
-// (17px = masaustu kaydirma cubugu payi); font = 25 * (kutu - 6.8px harf araligi+pay) / en genis satir (25px'te, web yazi tipi ya da yedek
-// Liberation Sans/Arial hangisi genisse). Playwright taramasi 320-1920px, iki yazi tipi modu. .reg b kuralinin hemen ardina, 4 ana sayfa, TAM 1 kez.
+// Bolge kartlari her genislikte TAM 2 satir, yazi en az 13px (yazi tipi gelmese de): .reg b font-size = max(13px, min(25px, akiskan calc)).
+// Kutu genisligi (sayfa duzeni): <=700px (100vw-17px)/2-47px, 701-1100px (100vw-17px)/4-52.5px (17px = masaustu kaydirma cubugu payi);
+// font = 25 * (kutu - 6.8px harf araligi+pay) / en genis satir (25px'te, web yazi tipi ya da yedek Liberation Sans/Arial hangisi genisse).
+// >=1101px (kartlar en dar) 25px'in sigmadigi bantta: metin kutusu yan bosluklari 14/12px -> 8/6px ve letter-spacing 0 (kutu (100vw-17px)/4-180.5px,
+// font = 25 * (kutu - 2px) / en genis satir); bandin ustunde varsayilan 25px ve normal bosluk. Playwright taramasi 320-1920px, iki yazi tipi modu.
+// .reg b kuralinin hemen ardina, 4 ana sayfa, TAM 1 kez.
 $KCSS = '.reg b{display:block;font:700 25px/1.02 "Barlow Condensed","Barlow Condensed Fallback",sans-serif;color:var(--t3);letter-spacing:.4px}';
-$KFIT = [ // dil => [<=700, 701-1100, >=1101]
-  'index.html'    => ['11.05vw - 13.9px', '5.52vw - 14.2px', '5.52vw - 45.3px'],   // en genis: "Konyaaltı" / "VIP Transfer" 112.7px
-  'en/index.html' => ['11.05vw - 13.9px', '5.52vw - 14.2px', '5.52vw - 45.3px'],
-  'de/index.html' => ['10.75vw - 13.5px', '5.37vw - 13.8px', '5.37vw - 44px'],     // "VIP-Transfer" 115.9px
-  'ru/index.html' => ['7.9vw - 9.9px', '3.95vw - 10.1px', '3.95vw - 32.3px'],      // "VIP-трансфер" yedek yazi tipinde 157.8px
+$KFIT = [ // dil => [<=700 calc, 701-1100 calc, >=1101 calc, >=1101 bandinin ust siniri px]
+  'index.html'    => ['11.05vw - 13.9px', '5.52vw - 14.2px', '5.52vw - 41.5px', 1280],   // en genis: "Konyaaltı" / "VIP Transfer" 112.7px
+  'en/index.html' => ['11.05vw - 13.9px', '5.52vw - 14.2px', '5.52vw - 41.5px', 1280],
+  'de/index.html' => ['10.75vw - 13.5px', '5.37vw - 13.8px', '5.37vw - 40.4px', 1290],   // "VIP-Transfer" 115.9px
+  'ru/index.html' => ['7.9vw - 9.9px', '3.95vw - 10.1px', '3.95vw - 29.7px', 1460],      // "VIP-трансфер" yedek yazi tipinde 157.8px
 ];
-foreach ($KFIT as $r => $f) $P[$r][] = [$KCSS . '.y-note{', $KCSS . "@media(max-width:700px){.reg b{font-size:min(25px,calc({$f[0]}))}}"
-  . "@media(min-width:701px) and (max-width:1100px){.reg b{font-size:min(25px,calc({$f[1]}))}}@media(min-width:1101px){.reg b{font-size:min(25px,calc({$f[2]}))}}.y-note{", 1];
+foreach ($KFIT as $r => $f) $P[$r][] = [$KCSS . '.y-note{', $KCSS . "@media(max-width:700px){.reg b{font-size:max(13px,min(25px,calc({$f[0]})))}}"
+  . "@media(min-width:701px) and (max-width:1100px){.reg b{font-size:max(13px,min(25px,calc({$f[1]})))}}"
+  . "@media(min-width:1101px) and (max-width:{$f[3]}px){.reg span{left:8px;right:6px}.reg b{letter-spacing:0;font-size:max(13px,min(25px,calc({$f[2]})))}}.y-note{", 1];
 // Bolge afisleri (16 sayfa): genel arac resmi slide-1-800.webp -> o sayfanin dilindeki bolge afisi img/afis/BOLGE-DIL-{480,720,895}.webp
 // (.cpanel.yml img/afis'i once kopyalar; ?v= = dosya md5'inin ilk 8 hanesi, diskten). <figure> ve <figcaption> AYNI kalir.
 $AFIS = [ // sayfa => [bolge, dil, eski alt, yeni alt]
