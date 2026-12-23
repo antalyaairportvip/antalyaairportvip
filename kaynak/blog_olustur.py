@@ -94,9 +94,14 @@ for y in cfg["yazilar"]:
                        "isBasedOn": "https://www.openstreetmap.org/copyright",
                        "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + y["csv"]}})
         else:
-            ld.append({"@context": "https://schema.org", "@type": "Article", "headline": d["baslik"], "description": d["aciklama"], "dateModified": y["tarih"],
-                       "inLanguage": l, "mainEntityOfPage": SITE + url, "author": {"@type": "Organization", "name": "Antalya Airport VIP"},
-                       "publisher": {"@type": "Organization", "name": "Antalya Airport VIP"}})
+            # seo-2026-12-23: datePublished (yazilar.json "tarih"; git gecmisi 2026-12-19'da sifirlandi), image (yazinin ust resmi = og), publisher.logo (sitenin logosu)
+            art = {"@context": "https://schema.org", "@type": "Article", "headline": d["baslik"], "description": d["aciklama"], "datePublished": y["tarih"], "dateModified": y["tarih"],
+                   "inLanguage": l, "mainEntityOfPage": SITE + url}
+            if d.get("og"): art["image"] = SITE + d["og"]
+            art["author"] = {"@type": "Organization", "name": "Antalya Airport VIP"}
+            art["publisher"] = {"@type": "Organization", "name": "Antalya Airport VIP",
+                                "logo": {"@type": "ImageObject", "url": SITE + "/yd/img/logo-altin.webp", "width": 480, "height": 305}}
+            ld.append(art)
         ld.extend(d.get("ld_extra", []))
         body = open(d["govde"], encoding="utf-8").read()
         main = (f'<main id="main">\n<div class="ph"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="{PFX[l]}/">{u["home"]}</a><i>›</i><a href="{PFX[l]}/blog/">{u["blog"]}</a><i>›</i>'

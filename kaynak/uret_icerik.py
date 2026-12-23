@@ -132,7 +132,7 @@ for gid, g in GRUPLAR.items():
                            + "".join(f"<li>{esc(x)}</li>" for x in hs) + "</ul></details>\n")
         why = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in s["wb"]) + "</ul>"
         qas = [(s["q1"].format(r=rn), s["a1"].format(r=rn, km=km, dk=dk)), (s["q2"], s["a2"]), m["q3"]]
-        faq = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
+        faq = "".join(f'<details class="faq" open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qas)
         body = (f'{about}\n{fg}\n<p><small>{TUI[l]["note"]}</small></p>\n<h2>{s["dist"]}</h2>\n{table}\n<h2>{s["hot"]}</h2>\n<p>{s["hotp"]}</p>\n{hot}<p class="note">{s["hn"]}</p>\n'
                 f'<h2>{s["why"]}</h2>\n{why}\n<h2>{s["faq"]}</h2>\n{faq}\n'
                 f'<p><a class="btn p" href="{ref["urls"][l]}">{s["cta"]}</a> &nbsp; <a class="btn g" href="https://wa.me/905433442072" rel="noopener">{s["wa"]}</a> &nbsp; '
@@ -200,7 +200,7 @@ yz["yazilar"].append(ent)
 T3 = {
  "tr": dict(slug="antalya-havalimani-transfer-oncesi-kontrol-listesi", baslik="Antalya Havalimanı Transfer Öncesi Kontrol Listesi",
    title="Antalya Havalimanı Transfer Kontrol Listesi – Rezervasyon Öncesi", ozet="Havalimanı transferi rezervasyonu yapmadan önce hazırlamanız gereken bilgiler ve sık yapılan hatalar.",
-   aciklama="Antalya Havalimanı transferi rezervasyonu öncesi kontrol listesi: uçuş bilgisi, otel adresi, yolcu ve bagaj sayısı, araç seçimi ve ödeme hakkında kısa rehber.",
+   aciklama="Antalya Havalimanı transferi rezervasyonu öncesi kontrol listesi: uçuş bilgisi, otel adresi, yolcu ve bagaj sayısı, araç seçimi ve ödeme için kısa rehber.",
    lead="Havalimanı transferini sorunsuz geçirmek için rezervasyon öncesi hazırlayacağınız bilgiler. Kısa, kopyalanabilir kontrol listesi.",
    h=["Rezervasyondan önce hazırlayın", "Araç seçimi", "Varışta bilmeniz gerekenler"],
    a=["Uçuş numaranız ve iniş saatiniz (gecikmeler takip edilebilsin diye).", "Otelin tam adı ve mümkünse adresi; listede olmayan otel, villa ya da ev için adres yeterlidir.", "Yolcu sayısı ve valiz sayısı; araç seçimi bu iki bilgiye göre yapılır.", "WhatsApp'tan ulaşabileceğiniz bir telefon numarası.", "Özel bir ihtiyacınız varsa (örneğin golf çantası) rezervasyon sırasında belirtin."],
@@ -209,7 +209,7 @@ T3 = {
    go="Fiyat ve rezervasyon için bölge listesi"),
  "en": dict(slug="antalya-airport-transfer-checklist", baslik="Antalya Airport Transfer Checklist",
    title="Antalya Airport Transfer Checklist – Before You Book", ozet="The details to prepare before booking an airport transfer, and common mistakes to avoid.",
-   aciklama="Checklist before booking an Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment, in a short guide.",
+   aciklama="A short checklist before booking your Antalya Airport transfer: flight details, hotel address, passenger and luggage count, vehicle choice and payment.",
    lead="The information to prepare before booking so your airport transfer runs smoothly. A short checklist you can copy.",
    h=["Prepare before you book", "Choosing the vehicle", "What to know on arrival"],
    a=["Your flight number and landing time (so delays can be followed).", "The full name of the hotel and, if possible, its address; for a hotel, villa or home not on the list, the address is enough.", "Number of passengers and number of suitcases; the vehicle is chosen from these two details.", "A phone number you can be reached on via WhatsApp.", "If you have a special need (for example golf bags), mention it when booking."],

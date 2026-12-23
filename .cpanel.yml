@@ -169,5 +169,11 @@ deployment:
     # Form, app.js/data.js, ?v= anahtarlari, PHP, paneller, .htaccess DEGISMEZ. sosyal-ikon-calistir.sh'tan SONRA.
     - /bin/cp sitemap-oteller.xml ${DEPLOYPATH}sitemap-oteller.xml
     - /bin/bash otel-sayfa-calistir.sh
+    # SEO / mobil denetim duzeltmeleri (2026-12-23): SSS cevaplari acik (details open; FAQPage JSON-LD ayni), Rusca sayfalarda Onest + Roboto Condensed
+    # gercekten gorunur (yd/tema.css'te Kiril yuzleri swap + olculu yedek yuz; ru/ sayfalarda 2 Kiril preload), TURSAB yazimi dile gore tek bicim
+    # (TR/EN "TÜRSAB No 13848", DE "TÜRSAB-Nr. 13848", RU "TÜRSAB № 13848"), Hakkimizda aciklamalari <=155, kucuk yazilar >=12px, /app/ baslik + aciklama +
+    # h1 once (gizli pencereler main'den sonra) + Rusca Onest/Roboto Condensed + sw.js SHELL +1. Depodaki sayfalar ve yd/*.css yukarida kopyalanir.
+    # Bir kez (~/.seo-duzelt-20261223-eklendi; yedek ~/yedek-seo-duzelt-TARIH). Form, app.js/data.js, PHP ve paneller DEGISMEZ. sosyal-ikon-calistir.sh'tan SONRA.
+    - /bin/bash seo-duzelt-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
