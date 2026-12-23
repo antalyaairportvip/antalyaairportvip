@@ -138,5 +138,15 @@ deployment:
     # yedek ~/yedek-form-js-TARIH). HER deploy'da: sayfalarda assets/app.js?v= -> yeni app.js md5'inin ilk 10 hanesi (diskte dogrulanmissa; degilse geri 20261221a).
     # tema-calistir.sh'tan ve tum app.js?v= halkalarindan SONRA olmali.
     - /bin/bash form-js-calistir.sh
+    # Adinden Turizm gizli etiketten de kalkar + ana sayfa bolge kartlari iki satir (sahibin onayi 2026-12-23): 12 sayfanin JSON-LD'sinde
+    # ,"alternateName":"Adinden Turizm" silinir; app/index.html claude:search'ten " (Adinden Turizm)" silinir + app/sw.js aav-shell-v20 -> v21 (ikisi birden);
+    # 4 ana sayfada 8 .reg kartinda <b>Lara VIP Transfer</b> -> <b>Lara<br>VIP Transfer</b>; Hakkimizda (4 dil) arac-3.jpg -> /img/slide-1-800.webp (+srcset, canlida var).
+    # 16 bolge sayfasinda (side/kemer/belek/sehir ici, 4 dil) genel arac resmi -> o dilin bolge afisi img/afis/ (srcset 480/720/895).
+    # Form, app.js/data.js, var olan ?v= anahtarlari, PHP ve paneller DEGISMEZ.
+    # Capa sayisi tutmayan dosyaya dokunulmaz (HATA). Bir kez (~/.ad-kart-20261223-eklendi; yedek ~/yedek-ad-kart-TARIH). form-js-calistir.sh'tan SONRA olmali.
+    # Bolge afisleri (side, kemer, belek, kaleici; 4 dil; 480/720/895 WebP): YENI klasor img/afis, var olan dosyaya dokunmaz. ad-kart-calistir.sh'tan ONCE olmali.
+    - /bin/mkdir -p ${DEPLOYPATH}img/afis
+    - /bin/cp -R img/afis/. ${DEPLOYPATH}img/afis/
+    - /bin/bash ad-kart-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
