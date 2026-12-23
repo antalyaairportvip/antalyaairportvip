@@ -82,7 +82,7 @@ if ($IS === 'yama') {
   $TM = [['sizes="130px" width="130" height="59"', 'sizes="88px" width="88" height="40"', 1]]; // alt bilgi TURSAB <img> (ust bilgideki 79x36 DEGISMEZ)
   $sd = 0; $sz = 0; $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($PUB, FilesystemIterator::SKIP_DOTS));
   $LIS = []; foreach ($it as $fi) { $rel = substr($fi->getPathname(), strlen($PUB) + 1);
-    if (substr($rel, -5) === '.html' && strpos($rel, 'app/') !== 0 && !preg_match('#(^|/)yedek#', $rel) && !is_link($fi->getPathname()) && $fi->isFile()) $LIS[] = $rel; }
+    if (substr($rel, -5) === '.html' && strpos($rel, 'app/') !== 0 && !preg_match('#(^|/)yedek#', $rel) && !preg_match('#^(google[0-9a-f]+|antalya-airport-vip-tek-dosya-[0-9]+)\.html$#', $rel) && !is_link($fi->getPathname()) && $fi->isFile()) $LIS[] = $rel; }
   sort($LIS);
   foreach (array_keys($ANA) as $rel) if (!in_array($rel, $LIS, true)) $hata[] = "$rel yok; dokunulmadi";
   foreach ($LIS as $rel) {

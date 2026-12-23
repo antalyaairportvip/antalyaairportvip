@@ -185,5 +185,8 @@ deployment:
     # On yuz (assets/app.js, app/app.js, sw.js +1) YALNIZ PHP yamalari dogrulanmissa, bir kez (~/.panel-saat-on-eklendi). HER deploy'da app.js?v= anahtari.
     # Fiyat/muhasebe hesabi DEGISMEZ, muhasebe.php'ye dokunulmaz. form-js ve sosyal-ikon'dan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash panel-saat-calistir.sh
+    # HTML pages: browsers ask for a fresh copy each time (Cache-Control: no-cache, 304 if unchanged); owner request 2026-12-24.
+    # Adds a BEGIN/END block to the end of .htaccess once, with a backup (~/yedek-htaccess-onbellek-TARIH). No redirect, no URL change.
+    - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
