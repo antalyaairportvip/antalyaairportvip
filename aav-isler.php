@@ -1,0 +1,192 @@
+<?php
+// Antalya Airport VIP – "İşler" uygulaması (isler.php) ve zamanlayıcısı (isler-zamanli.php) için ortak işlevler. Tek başına çalıştırılmaz.
+// Rezervasyon kayıtlarını YALNIZ OKUR (av_tumu); form, yönetim ve muhasebe dosyalarına/kayıtlarına hiç yazmaz.
+// Veri: aav-veri/isler/cihaz/<kod>.json (giriş yapılan telefon: oturum özeti, bildirim aboneliği, bekleyen bildirimler) ve
+//       aav-veri/isler/zaman.durum (görülen rezervasyonlar + gönderilen hatırlatmalar). Çerezin kendisi saklanmaz, yalnız SHA-256 özeti.
+// Bildirim: içeriksiz Web Push (VAPID anahtarı ve gönderim yetkisi aav-partner-push.php ile ortak); metni telefon oturumla isler.php'den alır.
+// Bildirim metninde misafir adı/telefonu OLMAZ (kilitli ekranda görünebilir). Bu dosyada şifre/kişisel veri YOKTUR.
+if (defined('AAV_ISLER')) return;
+define('AAV_ISLER', 1);
+require_once __DIR__ . '/aav-partner-push.php';
+date_default_timezone_set('Europe/Istanbul');
+
+const AIS_CEREZ = 'aavisler';
+const AIS_OMUR = 2592000;       // 30 gün (her kullanımda uzar)
+const AIS_CIHAZ_EN_COK = 10;
+const AIS_SABAH = 8;            // sabah özeti saati (08:00–10:59 arası bir kez)
+const AIS_HATIRLAT = 7200;      // işe 2 saat kala
+const AIS_SURUCUSUZ = 10800;    // işe 3 saat kala sürücü yoksa
+const AIS_BEKLET = 15;          // sn: yeni kaydın dönüş ayağı da yazılsın diye
+
+function ais_simdi() { $e = getenv('AAV_ZAMAN'); return (apu_test() && is_string($e) && ctype_digit($e)) ? (int)$e : time(); }
+function ais_dir($alt = '') { return av_alt($alt === '' ? 'isler' : 'isler/' . $alt); }
+
+// ------------------------------------------------------------ iş kayıtları (salt okunur)
+function ais_saat($r) { foreach (array('saat', 'ucus_saat') as $k) if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)($r[$k] ?? ''))) return (string)$r[$k]; return ''; }
+function ais_zaman($r) { $s = ais_saat($r); $t = strtotime((string)($r['tarih'] ?? '') . ' ' . ($s === '' ? '23:59' : $s) . ':00'); return $t ?: 0; }
+function ais_acenta($r) { $p = (isset($r['partner']) && is_array($r['partner'])) ? $r['partner'] : array(); $a = $p['acenta_ad'] ?? ''; return is_string($a) ? $a : ''; }
+function ais_surucusuz($r) { return trim((string)($r['surucu_ad'] ?? '')) === '' && !in_array($r['durum'] ?? '', array('iptal', 'tamam', 'alindi'), true); }
+function ais_yaklasan() { // bugün ve sonrası, iptaller hariç, saat sırasıyla
+  $b = date('Y-m-d', ais_simdi()); $o = array();
+  foreach (av_tumu() as $r) if (is_array($r) && (string)($r['tarih'] ?? '') >= $b && ($r['durum'] ?? '') !== 'iptal') $o[] = $r;
+  usort($o, function ($x, $y) { return (ais_zaman($x) <=> ais_zaman($y)) ?: strcmp((string)($x['ref'] ?? ''), (string)($y['ref'] ?? '')); });
+  return $o;
+}
+function ais_ozet($r) { // uygulamaya giden alanlar
+  $tel = preg_replace('/[^\d+]/', '', (string)($r['tel'] ?? '')); $st = preg_replace('/[^\d+]/', '', (string)($r['surucu_tel'] ?? ''));
+  $para = '';
+  if (($r['odeme'] ?? '') === 'arac' && ($r['tahsil'] ?? '') !== '') { $g = av_tahsilGoster($r); if (($g['tutar'] ?? '') !== '') $para = av_paraYaz($g['tutar'], $g['pb']); }
+  return array(
+    'k' => (string)$r['token'], 'ref' => (string)($r['ref'] ?? ''), 'ayak' => (int)($r['ayak_toplam'] ?? 1) > 1 ? (int)$r['ayak'] . '/' . (int)$r['ayak_toplam'] : '',
+    'tarih' => (string)$r['tarih'], 'saat' => ais_saat($r), 'ucusla' => (string)($r['saat'] ?? '') === '' && ais_saat($r) !== '',
+    'nereden' => (string)($r['nereden'] ?? ''), 'nereye' => (string)($r['nereye'] ?? ''), 'misafir' => (string)($r['misafir'] ?? ''), 'kisi' => (int)($r['kisi'] ?? 0),
+    'tel' => $tel, 'wa' => $tel !== '' ? (string)av_telWa($tel) : '', 'arac' => (string)(AV_ARAC[$r['arac_turu'] ?? ''] ?? ''),
+    'ucus' => (string)($r['ucus_no'] ?? ''), 'ucus_saat' => (string)($r['ucus_saat'] ?? ''), 'surucu' => (string)($r['surucu_ad'] ?? ''), 'surucu_tel' => $st,
+    'plaka' => (string)($r['plaka'] ?? ''), 'tahsil' => $para, 'ilk' => ($r['odeme'] ?? '') === 'ilk', 'not' => (string)($r['not'] ?? ''), 'konum' => (string)($r['konum_notu'] ?? ''), 'acenta' => ais_acenta($r),
+    'durum' => (string)($r['durum'] ?? ''), 'yeni' => array_key_exists('okundu', $r) && $r['okundu'] === false, 'surucusuz' => ais_surucusuz($r));
+}
+
+// ------------------------------------------------------------ giriş yapılan telefonlar
+function ais_kod($t) { return hash('sha256', 'isler|' . $t); }
+function ais_sifreIzi() { return defined('AV_HASH') ? substr(hash('sha256', 'isler|' . json_encode(constant('AV_HASH'))), 0, 32) : ''; } // panel şifresi değişince tüm telefonlar çıkar
+function ais_yol($kod) { $d = ais_dir('cihaz'); return ($d !== '' && is_string($kod) && preg_match('/^[a-f0-9]{64}$/', $kod)) ? $d . '/' . $kod . '.json' : ''; }
+function ais_gecerli($c) { return is_array($c) && (int)($c['son'] ?? 0) > time() - AIS_OMUR && hash_equals(ais_sifreIzi(), (string)($c['sifre'] ?? '')); }
+function ais_cihaz($kod) { $y = ais_yol($kod); $c = ($y !== '' && is_file($y)) ? av_oku($y) : null; return ais_gecerli($c) ? $c : null; }
+function ais_sil($kod) { $y = ais_yol($kod); if ($y === '') return; $K = apa_kilit($y); @unlink($y); @unlink($y . '.bak'); apa_kilitBirak($K); @unlink($y . '.kilit'); }
+function ais_cihazlar() { // kod => cihaz (süresi dolan ve geçersizler silinir)
+  $d = ais_dir('cihaz'); $o = array(); if ($d === '') return $o;
+  foreach ((array)glob($d . '/*.json') as $f) {
+    $kod = basename($f, '.json'); $c = av_oku($f); if (!is_array($c)) continue;
+    if (!ais_gecerli($c)) { ais_sil($kod); continue; }
+    $o[$kod] = $c;
+  }
+  uasort($o, function ($a, $b) { return (int)$b['son'] <=> (int)$a['son']; });
+  return $o;
+}
+// Kilit altında oku-değiştir-yaz. Kayıt silinmişse yeniden OLUŞTURMAZ (kapatılan telefon geri gelmesin).
+function ais_degistir($kod, $fn) {
+  $y = ais_yol($kod); if ($y === '' || !is_file($y)) return false;
+  $K = apa_kilit($y); $c = is_file($y) ? av_oku($y) : null; $ok = false;
+  if (is_array($c)) { $c = $fn($c); $ok = av_yaz($y, $c); }
+  apa_kilitBirak($K); return $ok;
+}
+function ais_cihazAd($ua) {
+  $ua = (string)$ua;
+  if (strpos($ua, 'iPhone') !== false) return 'iPhone'; if (strpos($ua, 'iPad') !== false) return 'iPad';
+  if (strpos($ua, 'Android') !== false) return strpos($ua, 'Mobile') !== false ? 'Android telefon' : 'Android tablet';
+  return strpos($ua, 'Macintosh') !== false ? 'iPad / Mac' : 'Bilgisayar';
+}
+function ais_ekle($ua) { // yeni giriş; döner: çerez değeri ya da ''
+  $t = bin2hex(random_bytes(32)); $y = ais_yol(ais_kod($t)); if ($y === '') return '';
+  $L = array_keys(ais_cihazlar()); foreach (array_slice($L, AIS_CIHAZ_EN_COK - 1) as $k) ais_sil($k);
+  return av_yaz($y, array('ad' => ais_cihazAd($ua), 'giris' => time(), 'son' => time(), 'sifre' => ais_sifreIzi(), 'push' => null, 'olay' => array(), 'gonder' => 0)) ? $t : '';
+}
+
+// ------------------------------------------------------------ bildirim
+function ais_abone($kod, $endpoint) {
+  if (!is_string($endpoint) || strlen($endpoint) > 800 || !apu_hostOk($endpoint)) return false;
+  foreach (ais_cihazlar() as $k => $c) if ($k !== $kod && ($c['push'] ?? '') === $endpoint) ais_degistir($k, function ($c) { $c['push'] = null; return $c; }); // aynı telefon yeniden giriş yaptıysa çift bildirim olmasın
+  return ais_degistir($kod, function ($c) use ($endpoint) { $c['push'] = $endpoint; return $c; });
+}
+function ais_olaylar($c) { $s = ais_simdi(); return array_values(array_filter((array)($c['olay'] ?? array()), function ($o) use ($s) { return is_array($o) && (int)($o['bitis'] ?? 0) > $s; })); }
+function ais_olay($id, $baslik, $govde, $bitis) { return array('id' => substr(hash('sha256', $id), 0, 16), 'baslik' => $baslik, 'govde' => $govde, 'bitis' => (int)$bitis); }
+// Olayları bildirimi açık telefonların sırasına koyar
+function ais_kuyruk($L, $yalniz = null) {
+  if (!$L) return;
+  foreach (ais_cihazlar() as $kod => $c) {
+    if (empty($c['push']) || ($yalniz !== null && $kod !== $yalniz)) continue;
+    ais_degistir($kod, function ($c) use ($L) { $c['olay'] = array_slice(array_merge(ais_olaylar($c), $L), -20); $c['gonder'] = 1; return $c; });
+  }
+}
+// Sırada bildirimi olan telefonlara tek içeriksiz push. Ulaşmazsa işaret kalır, sonraki dakikada yeniden denenir. Döner: array(ok, hata)
+function ais_gonder($yalniz = null) {
+  $H = array(); $ok = 0; $ht = 0;
+  foreach (ais_cihazlar() as $kod => $c) {
+    if (empty($c['gonder']) || empty($c['push']) || ($yalniz !== null && $kod !== $yalniz)) continue;
+    if (!ais_olaylar($c)) { ais_degistir($kod, function ($c) { $c['gonder'] = 0; $c['olay'] = array(); return $c; }); continue; }
+    if (apu_hostOk($c['push'])) $H[$kod] = $c['push'];
+  }
+  if (!$H || !function_exists('curl_multi_init')) return array(0, count($H));
+  $m = curl_multi_init(); $C = array(); $t0 = microtime(true);
+  foreach ($H as $kod => $e) {
+    $yetki = apu_yetki($e); if ($yetki === '') { $ht++; continue; }
+    $h = curl_init($e);
+    curl_setopt_array($h, array(CURLOPT_POST => true, CURLOPT_POSTFIELDS => '', CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8, CURLOPT_FOLLOWLOCATION => false,
+      CURLOPT_PROTOCOLS => apu_test() ? (CURLPROTO_HTTPS | CURLPROTO_HTTP) : CURLPROTO_HTTPS, CURLOPT_USERAGENT => 'AntalyaAirportVIP-Push',
+      CURLOPT_HTTPHEADER => array('Authorization: ' . $yetki, 'TTL: 43200', 'Urgency: high', 'Content-Length: 0', 'Content-Type: application/octet-stream')));
+    // işaret gönderimden ÖNCE kalkar: bu arada sıraya giren yeni olay kendi işaretini koyar
+    ais_degistir($kod, function ($c) { $c['gonder'] = 0; return $c; });
+    curl_multi_add_handle($m, $h); $C[$kod] = $h;
+  }
+  do { $s = curl_multi_exec($m, $calisan); if ($calisan) curl_multi_select($m, 0.5); } while ($calisan && $s === CURLM_OK && microtime(true) - $t0 < 12);
+  foreach ($C as $kod => $h) {
+    $k = (int)curl_getinfo($h, CURLINFO_HTTP_CODE); $e = $H[$kod];
+    if ($k >= 200 && $k < 300) $ok++;
+    else { $ht++; ais_degistir($kod, function ($c) use ($k, $e) { if (($k === 404 || $k === 410) && ($c['push'] ?? '') === $e) { $c['push'] = null; $c['olay'] = array(); } else $c['gonder'] = 1; return $c; }); }
+    curl_multi_remove_handle($m, $h); curl_close($h);
+  }
+  curl_multi_close($m);
+  apa_log('isler push: ok ' . $ok . ', hata ' . $ht);
+  return array($ok, $ht);
+}
+
+// ------------------------------------------------------------ zamanlayıcı (dakikada bir)
+const AIS_AY = array('', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık');
+function ais_gun($t) { $s = ais_simdi(); if ($t === date('Y-m-d', $s)) return 'Bugün'; if ($t === date('Y-m-d', strtotime(date('Y-m-d', $s) . ' +1 day'))) return 'Yarın'; $z = strtotime($t); return (int)date('j', $z) . ' ' . AIS_AY[(int)date('n', $z)]; }
+function ais_rota($r) { $k = function ($s) { return av_kes1((string)$s, 45); }; return $k($r['nereden'] ?? '') . ' → ' . $k($r['nereye'] ?? ''); }
+function ais_satir($r) { $s = ais_saat($r); return ais_gun((string)$r['tarih']) . ($s !== '' ? ' ' . $s : ' (saat yok)') . ', ' . ais_rota($r); }
+function ais_zamanYol() { $d = ais_dir(); return $d === '' ? '' : $d . '/zaman.durum'; }
+function ais_zamanSon() { $y = ais_zamanYol(); $a = $y !== '' && is_file($y) ? av_oku($y) : null; return is_array($a) ? (int)($a['son'] ?? 0) : 0; }
+function ais_calistir() {
+  $o = array('ok' => false, 'mesgul' => false, 'yeni' => 0, 'hatirlat' => 0, 'surucusuz' => 0, 'sabah' => 0);
+  $y = ais_zamanYol(); if ($y === '') return $o;
+  $kh = @fopen($y . '.calis', 'c'); if (!$kh) return $o;
+  if (!@flock($kh, LOCK_EX | LOCK_NB)) { fclose($kh); $o['mesgul'] = true; return $o; }
+  $s = ais_simdi(); $var = is_file($y); $D = $var ? av_oku($y) : null;
+  if ($var && !is_array($D)) apa_log('isler: zaman.durum okunamadi, yeniden baslatildi');
+  $ilk = !is_array($D) || !isset($D['gorulen']) || !is_array($D['gorulen']);
+  if ($ilk) $D = array('gorulen' => array(), 'giden' => array());
+  $D['giden'] = array_filter((array)($D['giden'] ?? array()), function ($t) use ($s) { return (int)$t > $s - 3 * 86400; });
+  $bugun = date('Y-m-d', $s); $L = array(); $grup = array(); $tazeler = array();
+  foreach (av_tumu() as $r) {
+    $k = (string)($r['token'] ?? ''); if ($k === '') continue;
+    if (!isset($D['gorulen'][$k])) {
+      $ol = strtotime((string)($r['olusturma'] ?? '')) ?: 0;
+      if (!$ilk && $ol > $s - AIS_BEKLET && $ol <= $s) continue; // dönüş ayağı da yazılsın; sonraki dakikada bakılır
+      if (!$ilk && ($r['kaynak'] ?? '') !== 'manuel' && ($r['durum'] ?? '') !== 'iptal' && (string)($r['tarih'] ?? '') >= $bugun) { $grup[(string)($r['ref'] ?? $k)][] = $r; $tazeler[$k] = 1; }
+    }
+    $D['gorulen'][$k] = $s;
+  }
+  // görülmeyen kayıt 40 gün sonra unutulur (klasör geçici okunamazsa her şey "yeni" sayılmasın)
+  $D['gorulen'] = array_filter($D['gorulen'], function ($t) use ($s) { return (int)$t > $s - 40 * 86400; });
+  $o['yeni'] = count($grup);
+  if (count($grup) > 5) $L[] = ais_olay('toplu' . $s, count($grup) . ' yeni rezervasyon', 'Listeyi görmek için dokunun.', $s + 86400);
+  else foreach ($grup as $ref => $G) {
+    usort($G, function ($a, $b) { return ais_zaman($a) <=> ais_zaman($b); }); $ac = ais_acenta($G[0]);
+    $L[] = ais_olay('yeni' . $ref . $G[0]['token'], 'Yeni rezervasyon' . ($ac !== '' ? ' (' . av_kes1($ac, 30) . ')' : ''), implode("\n", array_map('ais_satir', array_slice($G, 0, 3))), $s + 86400);
+  }
+  $Y = ais_yaklasan();
+  foreach ($Y as $r) {
+    if (in_array($r['durum'] ?? '', array('tamam', 'alindi'), true) || ais_saat($r) === '') continue;
+    $z = ais_zaman($r); $kalan = $z - $s; if ($kalan <= 0) continue;
+    $an = $r['token'] . $z; $bos = ais_surucusuz($r); $taze = isset($tazeler[$r['token']]);
+    if ($bos && $kalan <= AIS_SURUCUSUZ && $kalan > AIS_HATIRLAT && !isset($D['giden']['s' . $an])) { $D['giden']['s' . $an] = $s; if (!$taze) { $L[] = ais_olay('s' . $an, '⚠ Sürücü atanmadı', ais_satir($r), $z); $o['surucusuz']++; } }
+    if ($kalan <= AIS_HATIRLAT && !isset($D['giden']['h' . $an])) {
+      $D['giden']['h' . $an] = $s; if ($taze) continue; // az önce "yeni" bildirimi gidiyor
+      $L[] = ais_olay('h' . $an, $bos ? '⚠ Yaklaşan iş, sürücü yok' : 'Yaklaşan iş', ais_satir($r) . ($bos ? '' : "\nSürücü: " . av_kes1((string)$r['surucu_ad'], 40)), $z); $o['hatirlat']++;
+    }
+  }
+  $sa = (int)date('G', $s);
+  if ($sa >= AIS_SABAH && $sa < AIS_SABAH + 3 && !isset($D['giden']['sabah' . $bugun])) {
+    $D['giden']['sabah' . $bugun] = $s; $yarin = date('Y-m-d', strtotime($bugun . ' +1 day')); $nb = 0; $ny = 0; $ns = 0; $i = '';
+    foreach ($Y as $r) { if ($r['tarih'] === $bugun) { $nb++; if ($i === '' && ais_saat($r) !== '') $i = ais_saat($r); if (ais_surucusuz($r)) $ns++; } elseif ($r['tarih'] === $yarin) $ny++; }
+    $L[] = ais_olay('sabah' . $bugun, $nb ? 'Bugün ' . $nb . ' iş var' : 'Bugün iş yok', implode("\n", array_filter(array($i !== '' ? 'İlk iş ' . $i : '', $ns ? '⚠ ' . $ns . ' işte sürücü yok' : '', $ny ? 'Yarın ' . $ny . ' iş var' : 'Yarın iş yok'))), $s + 6 * 3600); $o['sabah'] = 1;
+  }
+  $D['son'] = $s;
+  // Önce sıraya koy, sonra durumu yaz: yarıda kesilirse bildirim kaybolmaz, en kötü ikinci kez gelir
+  ais_kuyruk($L); $o['ok'] = (bool)av_yaz($y, $D);
+  ais_gonder();
+  flock($kh, LOCK_UN); fclose($kh);
+  return $o;
+}
+function ais_cronSatiri() { $php = '/usr/local/bin/php'; foreach (array('/opt/cpanel/ea-php' . PHP_MAJOR_VERSION . PHP_MINOR_VERSION . '/root/usr/bin/php', '/usr/local/bin/php', '/usr/bin/php') as $p) if (@is_executable($p)) { $php = $p; break; } return '* * * * * ' . $php . ' ' . __DIR__ . '/isler-zamanli.php >/dev/null 2>&1'; }

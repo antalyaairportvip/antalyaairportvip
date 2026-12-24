@@ -49,6 +49,11 @@ deployment:
     # yonetim.php: muhasebe ekrani/Excel'i partner islerini, Hesaplar ekrani havuz (surucu partner) islerini atlar (normal kayitlarda cikti ayni)
     # + listede "Acenta: <ad>" rozeti. Bir kez, yedekli (~/yedek-panel-partner-TARIH); tekrar icin ~/.panel-partner-yonetim-eklendi silinir. panel-pb/panel-saat'ten bagimsiz.
     - /bin/bash panel-partner-calistir.sh
+    # "VIP" is takip uygulamasi (sahibin istegi 2026-12-24): /isler.php, telefona eklenir; bugunun + yaklasan isler (SALT OKUNUR) + bildirim. Hepsi YENI dosya.
+    # Veri aav-veri/isler/ (public_html disinda). Form, rezervasyon.php, yonetim, muhasebe, aav-ortak DEGISMEZ. Simge img/logo/ kopyasiyla gelir.
+    # Bildirim icin cPanel Cron (dakikada bir) isler-zamanli.php; satir uygulamada Ayarlar'da yazar. aav-partner-push.php'den SONRA kopyalanir.
+    - /bin/cp aav-isler.php ${DEPLOYPATH}
+    - /bin/cp isler-zamanli.php isler.webmanifest isler-sw.js isler.php ${DEPLOYPATH}
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
