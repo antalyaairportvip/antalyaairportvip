@@ -131,7 +131,7 @@ ACENTA = {
   lead='Misafirlerine Antalya Havalimanı ile otel, villa veya ev arasında özel araçla VIP transfer sunmak isteyen seyahat acentaları ve tur operatörleriyle iş ortaklığı kuruyoruz. Başvurunuzu bu sayfadan gönderin; bilgilerinizi ve belgelerinizi inceledikten sonra sizinle iletişime geçelim.',
   adim=[('Başvuru', 'Formu doldurun, TÜRSAB belgenizi veya acenta lisansınızı yükleyin.'), ('İnceleme', 'Firma bilgilerinizi ve belgelerinizi kontrol ederiz; gerekirse sizi arayıp eksikleri sorarız.'),
         ('Onay', 'Başvurunuz onaylanınca çalışma koşullarını, fiyatlandırmayı ve ödeme seçeneklerini sizinle paylaşırız.'), ('Çalışmaya başlama', 'Misafirlerinizin transfer taleplerini bize iletirsiniz; karşılama ve yolculuk bizden.')],
-  iste=['Geçerli TÜRSAB belgesi (yurt dışındaki acentalar için ülkenizdeki acenta lisansı)', 'Firma ünvanı ve vergi bilgileri', 'Yetkili kişinin adı, telefonu ve e-posta adresi', 'Vergi levhası (isteğe bağlı)', 'Aylık tahmini transfer sayınız (yaklaşık)'],
+  iste=['Geçerli TÜRSAB belgesi (yurt dışındaki acentalar için ülkenizdeki acenta lisansı)', 'Firma unvanı ve vergi bilgileri', 'Yetkili kişinin adı, telefonu ve e-posta adresi', 'Vergi levhası (isteğe bağlı)', 'Aylık tahmini transfer sayınız (yaklaşık)'],
   sss=[('Kimler Acenta Partner olabilir?', 'TÜRSAB belgesi olan seyahat acentaları ile yurt dışında lisanslı olarak çalışan acentalar ve tur operatörleri başvurabilir.'),
        ('Komisyon veya indirim oranı nedir?', 'Çalışma koşulları ve fiyatlandırma, başvurunuz onaylandıktan sonra sizinle paylaşılır.'),
        ('Başvurum nasıl değerlendirilir?', 'Başvuruları geliş sırasına göre inceliyoruz. Belgelerinizi kontrol ettikten sonra sizinle telefon veya e-posta ile iletişime geçiyoruz.'),
