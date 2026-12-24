@@ -83,8 +83,14 @@ function ais_ekle($ua) { // yeni giriş; döner: çerez değeri ya da ''
 }
 
 // ------------------------------------------------------------ bildirim
+// apu_hostOk + Chrome'un Google alan adındaki diğer push adresleri (yalnız https, bağlantı noktası/kullanıcı adı yok)
+function ais_hostOk($e) {
+  if (apu_hostOk($e)) return true;
+  $u = @parse_url((string)$e); if (!is_array($u) || strtolower($u['scheme'] ?? '') !== 'https' || isset($u['port']) || isset($u['user']) || isset($u['pass'])) return false;
+  return preg_match('/^[a-z0-9-]+\.(google\.com|googleapis\.com|push\.apple\.com)$/', strtolower($u['host'] ?? '')) === 1;
+}
 function ais_abone($kod, $endpoint) {
-  if (!is_string($endpoint) || strlen($endpoint) > 800 || !apu_hostOk($endpoint)) return false;
+  if (!is_string($endpoint) || strlen($endpoint) > 800 || !ais_hostOk($endpoint)) return false;
   foreach (ais_cihazlar() as $k => $c) if ($k !== $kod && ($c['push'] ?? '') === $endpoint) ais_degistir($k, function ($c) { $c['push'] = null; return $c; }); // aynı telefon yeniden giriş yaptıysa çift bildirim olmasın
   return ais_degistir($kod, function ($c) use ($endpoint) { $c['push'] = $endpoint; return $c; });
 }
@@ -104,7 +110,7 @@ function ais_gonder($yalniz = null) {
   foreach (ais_cihazlar() as $kod => $c) {
     if (empty($c['gonder']) || empty($c['push']) || ($yalniz !== null && $kod !== $yalniz)) continue;
     if (!ais_olaylar($c)) { ais_degistir($kod, function ($c) { $c['gonder'] = 0; $c['olay'] = array(); return $c; }); continue; }
-    if (apu_hostOk($c['push'])) $H[$kod] = $c['push'];
+    if (ais_hostOk($c['push'])) $H[$kod] = $c['push'];
   }
   if (!$H || !function_exists('curl_multi_init')) return array(0, count($H));
   $m = curl_multi_init(); $C = array(); $t0 = microtime(true);

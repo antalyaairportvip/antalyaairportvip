@@ -10,7 +10,7 @@ header('X-Robots-Tag: noindex, nofollow, noarchive'); header('Referrer-Policy: n
 header('X-Frame-Options: DENY'); header('Cache-Control: no-store, max-age=0');
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '0');
-function is_cerez($v, $bitis) { global $https; setcookie(AIS_CEREZ, $v, array('expires' => $bitis, 'path' => '/isler.php', 'secure' => $https, 'httponly' => true, 'samesite' => 'Strict')); }
+function is_cerez($v, $bitis) { global $https; setcookie(AIS_CEREZ, $v, array('expires' => $bitis, 'path' => '/isler.php', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax')); }
 
 $t = $_COOKIE[AIS_CEREZ] ?? ''; $kod = ''; $cihaz = null;
 if (is_string($t) && preg_match('/^[a-f0-9]{64}$/', $t)) { $kod = ais_kod($t); $cihaz = ais_cihaz($kod); }
@@ -31,7 +31,7 @@ if (isset($_GET['islem'])) {
     }
     av_basarisiz($ip); usleep(800000); $yaz(array('ok' => false, 'mesaj' => 'Kullanıcı adı veya şifre hatalı.'), 401);
   }
-  if (!$cihaz) $yaz(array('ok' => false, 'hata' => 'giris'), 401);
+  if (!$cihaz) $yaz(array('ok' => false, 'hata' => 'giris', 'kod' => $kod === '' ? 'G1' : 'G2'), 401); // G1: telefon giriş kaydını göndermedi, G2: kayıt sunucuda yok/süresi doldu
   if ($islem === 'liste') {
     if ((int)$cihaz['son'] < time() - 3600) { ais_degistir($kod, function ($c) { $c['son'] = time(); return $c; }); is_cerez($t, time() + AIS_OMUR); }
     $s = ais_simdi(); $b = date('Y-m-d', $s);
@@ -43,7 +43,7 @@ if (isset($_GET['islem'])) {
     $L = array(); foreach (ais_cihazlar() as $k => $c) $L[] = array('k' => substr($k, 0, 16), 'ad' => $c['ad'], 'giris' => date('d.m.Y H:i', $c['giris']), 'son' => date('d.m.Y H:i', $c['son']), 'bu' => $k === $kod, 'bildirim' => !empty($c['push']));
     $z = ais_zamanSon(); $yaz(array('ok' => true, 'cihazlar' => $L, 'anahtar' => apu_acik(), 'cron' => ais_cronSatiri(), 'cron_son' => $z ? date('d.m.Y H:i', $z) : '', 'cron_ok' => $z > time() - 900));
   }
-  if ($islem === 'abone') $yaz(array('ok' => ais_abone($kod, $v['endpoint'] ?? '')));
+  if ($islem === 'abone') { $e = $v['endpoint'] ?? ''; $h = is_string($e) ? av_kes1((string)parse_url($e, PHP_URL_HOST), 60) : ''; $o = ais_abone($kod, $e); av_iz('ISLER bildirim ' . ($o ? 'acildi ' : 'ACILAMADI ') . $h); $yaz(array('ok' => $o, 'mesaj' => $o ? '' : 'Bildirim servisi kabul edilmedi (' . $h . ').')); }
   if ($islem === 'abone_sil') $yaz(array('ok' => ais_degistir($kod, function ($c) { $c['push'] = null; $c['olay'] = array(); $c['gonder'] = 0; return $c; })));
   if ($islem === 'dene') {
     if (empty($cihaz['push'])) $yaz(array('ok' => false, 'mesaj' => 'Önce bildirimleri açın.'));
@@ -91,22 +91,22 @@ label{display:block;font-size:14px;margin:10px 0 4px}input{width:100%;font-famil
 code{display:block;background:#f1eef8;padding:10px;border-radius:8px;font-size:13px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.bos{text-align:center;color:#5a4c79;padding:40px 10px}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
 </style></head><body>
-<?php if (!$cihaz): ?>
-<main class="w"><div class="gr"><img src="/img/logo/vip-isler-512.png" alt="VIP" width="130" height="130"><h1>İş takibi</h1><p>Yönetim panelinin kullanıcı adı ve şifresiyle girin. Bu telefonda 30 gün açık kalır.</p>
-<form id="gf"><div id="gh" class="ht" role="alert" hidden></div><label for="u">Kullanıcı adı</label><input id="u" autocomplete="username" autocapitalize="none" required><label for="p">Şifre</label><input id="p" type="password" autocomplete="current-password" required><button class="bt a">Giriş yap</button></form></div></main>
-<?php else: ?>
-<header><div class="ust"><img src="/img/logo/vip-isler-192.png" alt="" width="40" height="40"><div><h1 id="oz">İşler</h1><p id="oz2" aria-live="polite">Yükleniyor…</p></div><button id="yn" aria-label="Yenile">↻</button><button id="ay" aria-label="Ayarlar" aria-expanded="false">⚙</button></div></header>
+<?php // Sayfa herkese AYNI boş kabuktur (veri yok). Giriş durumu API'den öğrenilir: ana ekran simgesinden açılışta çerez ilk sayfa isteğinde gelmeyebilir. ?>
+<main class="w" id="G" hidden><div class="gr"><img src="/img/logo/vip-isler-512.png" alt="VIP" width="130" height="130"><h1>İş takibi</h1><p>Yönetim panelinin kullanıcı adı ve şifresiyle girin. Bu telefonda 30 gün açık kalır.</p>
+<form id="gf"><div id="gh" class="ht" role="alert" hidden></div><label for="u">Kullanıcı adı</label><input id="u" autocomplete="username" autocapitalize="none" required><label for="p">Şifre</label><input id="p" type="password" autocomplete="current-password" required><button class="bt a">Giriş yap</button></form><p class="al" id="gk"></p></div></main>
+<div id="U" hidden><header><div class="ust"><img src="/img/logo/vip-isler-192.png" alt="" width="40" height="40"><div><h1 id="oz">İşler</h1><p id="oz2" aria-live="polite">Yükleniyor…</p></div><button id="yn" aria-label="Yenile">↻</button><button id="ay" aria-label="Ayarlar" aria-expanded="false">⚙</button></div></header>
 <main class="w"><div id="ht" class="ht" role="alert" hidden></div>
 <div id="L"><section id="dv" class="kt dv" hidden><h2 id="dvh">Bildirimleri açın</h2><p id="dvm">Yeni rezervasyon gelince telefonunuz haber versin.</p><button class="bt a" id="dvb">Bildirimleri aç</button></section><div class="sek" id="sek"></div><div id="li"></div></div>
-<div id="A" hidden></div></main>
-<?php endif; ?>
+<div id="A" hidden></div></main></div>
+<p id="B" class="bos" role="status">Açılıyor…</p>
 <script nonce="<?= $nonce ?>">
 (function(){"use strict";
-var $=function(i){return document.getElementById(i)},GIRIS=<?= $cihaz ? 'true' : 'false' ?>;
-function api(i,v){return fetch("/isler.php?islem="+i,{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"X-Isler":"1","Content-Type":"application/json"},body:JSON.stringify(v||{})}).then(function(r){return r.json().then(function(j){if(r.status===401&&j.hata==="giris")location.reload();return j})})}
+var $=function(i){return document.getElementById(i)};
+function api(i,v){return fetch("/isler.php?islem="+i,{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"X-Isler":"1","Content-Type":"application/json"},body:JSON.stringify(v||{})}).then(function(r){return r.json().then(function(j){if(r.status===401&&j.hata==="giris")girisGoster(j.kod);return j})})}
 var sw="serviceWorker"in navigator?navigator.serviceWorker.register("/isler-sw.js",{scope:"/isler.php"}).catch(function(){return null}):Promise.resolve(null);
-if(!GIRIS){$("gf").addEventListener("submit",function(e){e.preventDefault();var b=e.target.querySelector("button");b.disabled=true;$("gh").hidden=true;
-  api("giris",{u:$("u").value,p:$("p").value}).then(function(j){if(j.ok)location.reload();else{$("gh").textContent=j.mesaj||"Giriş yapılamadı.";$("gh").hidden=false;b.disabled=false}}).catch(function(){$("gh").textContent="Bağlantı kurulamadı.";$("gh").hidden=false;b.disabled=false})});return}
+function girisGoster(k){$("U").hidden=true;$("B").hidden=true;$("G").hidden=false;$("gk").textContent=k==="G2"?"Oturum kapanmış ("+k+").":""}
+$("gf").addEventListener("submit",function(e){e.preventDefault();var b=e.target.querySelector("button");b.disabled=true;$("gh").hidden=true;
+  api("giris",{u:$("u").value,p:$("p").value}).then(function(j){if(j.ok)location.reload();else{$("gh").textContent=j.mesaj||"Giriş yapılamadı.";$("gh").hidden=false;b.disabled=false}}).catch(function(){$("gh").textContent="Bağlantı kurulamadı.";$("gh").hidden=false;b.disabled=false})});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function bt(x,c,h){var e=el(h?"a":"button","bt "+(c||""),x);if(h)e.href=h;return e}
 var D=null,F="hepsi",acik={},GN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
@@ -135,16 +135,20 @@ function ciz(){
   if(!gs.length)L.appendChild(el("p","bos",F==="yeni"?"Yeni rezervasyon yok.":"Sürücüsüz iş yok."));
   window.scrollTo(0,y);if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){})}
 var son="",mesgul=false;
-function yukle(){if(mesgul)return;mesgul=true;return api("liste").then(function(j){mesgul=false;if(!j.ok)throw 0;$("ht").hidden=true;var k=JSON.stringify([j.bugun,j.isler]);D=j;if(k!==son){son=k;ciz()}else $("oz2").textContent=$("oz2").textContent.replace(/\d\d:\d\d$/,j.saat);dav()}).catch(function(){mesgul=false;$("ht").textContent="Liste yenilenemedi. İnternet bağlantınızı kontrol edin."+(D?" Görünen liste "+D.saat+" saatine ait.":"");$("ht").hidden=false})}
+function yukle(){if(mesgul)return;mesgul=true;return api("liste").then(function(j){mesgul=false;if(j.hata==="giris")return;if(!j.ok)throw 0;$("G").hidden=true;$("B").hidden=true;$("U").hidden=false;$("ht").hidden=true;var k=JSON.stringify([j.bugun,j.isler]);D=j;if(k!==son){son=k;ciz()}else $("oz2").textContent=$("oz2").textContent.replace(/\d\d:\d\d$/,j.saat);dav()}).catch(function(){mesgul=false;$("B").textContent="Bağlantı kurulamadı. İnternetinizi kontrol edin, birazdan yeniden denenecek.";$("ht").textContent="Liste yenilenemedi. İnternet bağlantınızı kontrol edin."+(D?" Görünen liste "+D.saat+" saatine ait.":"");$("ht").hidden=false})}
 var P="PushManager"in window&&"Notification"in window&&"serviceWorker"in navigator,EV=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-function dav(){var g=!D.bildirim,z=!g&&!D.cron_ok;$("dv").hidden=!g&&!z;if(z){$("dvm").textContent="Zamanlayıcı çalışmıyor, bildirim gelmez. Ne yapılacağı ⚙ Ayarlar’da yazıyor.";$("dvb").hidden=true;$("dvh").textContent="⚠ Bildirimler durdu";return}if(!g)return;$("dvh").textContent="Bildirimleri açın";
+function dav(){var g=!D.bildirim,z=!g&&!D.cron_ok;$("dv").hidden=!g&&!z;if(z){$("dvm").textContent="Zamanlayıcı şu an çalışmıyor, bu yüzden bildirim gelmez. cPanel’e eklenecek satır ⚙ Ayarlar’da yazıyor. Eklenince bu kutu kaybolur.";$("dvb").hidden=true;$("dvh").textContent="Bildirim izni tamam ✓ – son adım kaldı";return}if(!g)return;$("dvh").textContent="Bildirimleri açın";
   if(IOS&&!EV){$("dvm").textContent="Önce uygulamayı ana ekrana ekleyin: Safari'de Paylaş düğmesi › Ana Ekrana Ekle. Sonra VIP simgesinden açıp bildirimleri açın.";$("dvb").hidden=true}
   else if(!P){$("dvm").textContent="Bu tarayıcı bildirimleri desteklemiyor. Telefonunuzu ve tarayıcınızı güncelleyin.";$("dvb").hidden=true}
   else if(Notification.permission==="denied"){$("dvm").textContent="Bildirimler telefonda engellenmiş. Telefon Ayarları › Bildirimler › VIP bölümünden izin verin.";$("dvb").hidden=true}else $("dvb").hidden=false}
 function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");var r=atob(s+"===".slice((s.length+3)%4)),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
-var ANAHTAR="";function bildirimAc(){return Notification.requestPermission().then(function(i){if(i!=="granted")throw new Error("Bildirim izni verilmedi.");return Promise.all([navigator.serviceWorker.ready,ANAHTAR])}).then(function(x){if(!x[1])throw new Error("Bildirim anahtarı alınamadı.");return x[0].pushManager.getSubscription().then(function(s){return s||x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(x[1])})})}).then(function(s){return api("abone",{endpoint:s.endpoint})}).then(function(j){if(!j.ok)throw new Error("Bildirimler açılamadı.")})}
+var ANAHTAR="";function hata(k,e){var x=new Error("Bildirimler açılamadı. "+(e&&e.mesaj||(e&&e.name?e.name+": "+e.message:"")||"")+" (Kod "+k+")");throw x}
+function abone(yeni){return Promise.all([navigator.serviceWorker.ready,ANAHTAR||api("ayar").then(function(j){return ANAHTAR=j.anahtar})]).catch(function(e){hata("B1",e)}).then(function(x){if(!x[1])hata("B2");
+  return x[0].pushManager.getSubscription().then(function(s){if(s&&!yeni)return s;return(s?s.unsubscribe():Promise.resolve()).then(function(){return x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(x[1])})})}).catch(function(e){hata("B3",e)})
+}).then(function(s){return api("abone",{endpoint:s.endpoint}).catch(function(e){hata("B4",e)})}).then(function(j){if(!j.ok)hata("B5",j);D.bildirim=true;dav()})}
+function bildirimAc(){return Notification.requestPermission().then(function(i){if(i!=="granted")throw new Error("Telefon bildirim izni vermedi. Telefon Ayarları › Uygulamalar › VIP (ya da Chrome) › Bildirimler bölümünden açın. (Kod B0)");return abone(true)})}
 function kapali(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){return s&&s.unsubscribe()}).catch(function(){}).then(function(){return api("abone_sil")})}
-$("dvb").onclick=function(){var b=this;b.disabled=true;bildirimAc().then(function(){return yukle()}).catch(function(e){$("dvm").textContent=e.message||"Bildirimler açılamadı."}).then(function(){b.disabled=false})};
+$("dvb").onclick=function(){var b=this;b.disabled=true;bildirimAc().catch(function(e){$("dvm").textContent=e.message||"Bildirimler açılamadı."}).then(function(){b.disabled=false})};
 function ayar(){return api("ayar").then(function(j){ANAHTAR=j.anahtar;var A=$("A");A.textContent="";
   var k=el("section","kt");k.appendChild(el("h2","","Bildirimler"));var bu=j.cihazlar.filter(function(c){return c.bu})[0]||{},m=el("p","",bu.bildirim?"Bu telefonda açık. Yeni rezervasyon, sabah 08:00 özeti, işe 2 saat kala ve sürücüsüz iş uyarısı gelir.":"Bu telefonda kapalı.");k.appendChild(m);var b=el("div","bs");
   if(bu.bildirim){var d=bt("Deneme gönder","a"),x=bt("Kapat","s");d.onclick=function(){d.disabled=true;api("dene").then(function(r){m.textContent=r.mesaj}).catch(function(){m.textContent="Gönderilemedi."}).then(function(){d.disabled=false})};x.onclick=function(){kapali().then(ayar).then(yukle)};b.appendChild(d);b.appendChild(x)}
@@ -156,8 +160,7 @@ $("ay").onclick=function(){var a=$("A").hidden;$("A").hidden=!a;$("L").hidden=a;
 $("yn").onclick=function(){$("oz2").textContent="Yenileniyor…";son="";yukle()};
 if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="yenile")yukle()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)yukle()});setInterval(function(){if(!document.hidden)yukle()},60000);
-yukle();api("ayar").then(function(j){ANAHTAR=j.anahtar;
-  // telefon aboneliği kendi yenilediyse sunucuya bildir
-  if(P&&Notification.permission==="granted")navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){var bu=j.cihazlar.filter(function(c){return c.bu})[0];if(s&&bu&&bu.bildirim)api("abone",{endpoint:s.endpoint})}).catch(function(){})}).catch(function(){});
+// izin zaten varsa (ör. yeniden girişten sonra) kaydı sessizce yenile; "Kapat" aboneliği sildiği için kapatılan bildirim kendiliğinden açılmaz
+yukle().then(function(){if(D&&P&&Notification.permission==="granted")return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(s)return abone(false)})}).catch(function(){});
 })();
 </script></body></html>
