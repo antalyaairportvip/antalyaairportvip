@@ -12,6 +12,7 @@ require_once __DIR__ . '/aav-partner-havuz.php';
 
 const APZ_SOZDE = 300;      // sözde cron en sık 5 dakikada bir
 const APZ_ACIK = 3 * 3600;  // alınmamış iş uyarısı: alışa 3 saatten az kala
+const APZ_ACIK_UYARI = false; // sahip 2026-12-24: tek bildirim yeter; 3 saat kala surucusuz is uyarisini VIP uygulamasi (aav-isler) verir. Acmak icin true.
 const APZ_YAKIN = 2 * 3600; // sürücü hatırlatması: alışa 2 saat kala
 
 function apz_simdi() { $e = getenv('AAV_ZAMAN'); return (getenv('AAV_PUSH_TEST') === '1' && is_string($e) && ctype_digit($e)) ? (int)$e : time(); }
@@ -52,7 +53,7 @@ function apz_calistir($kaynak = 'cron') {
     $dr = ahv_durum($r); if ($dr === '' || in_array($r['durum'] ?? '', array('iptal', 'tamam', 'alindi'), true)) continue;
     $z = ahv_zaman($r); $kalan = $z - $simdi; if ($kalan <= 0) continue;
     $an = ahv_kimlik($r['token']) . ':' . (string)$r['tarih'] . ' ' . ahv_ozet($r)['saat'];
-    if ($dr === 'acik' && $kalan <= APZ_ACIK && trim((string)($r['surucu_ad'] ?? '')) === '' && !isset($G['acik3:' . $an])) {
+    if (APZ_ACIK_UYARI && $dr === 'acik' && $kalan <= APZ_ACIK && trim((string)($r['surucu_ad'] ?? '')) === '' && !isset($G['acik3:' . $an])) {
       $isaret('acik3:' . $an); apz_acikUyar($r, $kalan); $o['acik3']++;
     }
     $hid = (string)(ahv_p($r)['surucu'] ?? '');

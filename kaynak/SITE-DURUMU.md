@@ -36,7 +36,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 | `assets/app.js?v=` | `20261220a` (çerez şeridi, KURALLAR 15; önceki 20261219a GA4) |
 | `assets/style.css?v=` | `20261216a` |
 | `assets/data.js?v=` | `20261219a` (GA4, KURALLAR 14) |
-| Uygulama SW | `aav-shell-v16` |
+| Uygulama SW | `aav-shell-v25` (2026-12-24 partner deploy: v23→v24 menü, →v25 "İş ortağımız olun" kartı) |
 | Parmak izi | `kaynak/canli-durum-2026-12-20.tsv` (çerez şeridi sonrası; her sayfa/dosya: HTTP kodu, md5, bayt, adres). Önceki: `canli-durum-2026-12-19.tsv` (GA4 sonrası), `canli-durum-2026-12-18.tsv` (GA4 öncesi) — geçmiş kaydı |
 | Karşılaştırma | `bash kaynak/canli-karsilastir.sh` → canlı, parmak iziyle aynı mı? |
 
@@ -50,3 +50,13 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Tek dosya, tek sayfa: ilgili `~/yedek-<ad>-<TARİH>/<göreli yol>` dosyasını `public_html/` altına geri kopyala.
 - Tamamı: cPanel Dosya Yöneticisi'nde `yedek-TAM-site-2026-12-18.tar.gz` → Extract (ana klasöre) → `public_html` ve `aav-veri` bu hale döner. Bunu yalnız sahip, Claude'un adım adım tarifiyle yapar; önce o anki hal de yedeklenir.
 - **ESKİ ZIP'LER (`public_html-TAM.zip`, `sadece-php.zip`, `antalyaairportvip-site-TAM-2026-12-18.zip`) bu halden ESKİDİR, asla yüklenmez.** Doğru tam yedek yalnızca yukarıdaki `yedek-TAM-site-2026-12-18.tar.gz`'dir.
+
+## 7. Partner sistemi (canlı 2026-12-24, `main` 14657930; + tek bildirim)
+- **Herkese açık:** alt bilgide "Acenta Partner" / "Sürücü Partner" bağlantıları (tüm sayfalar + `/app/` menüsü), 8 başvuru sayfası (4 dil; üretici `kaynak/partner_olustur.py`), ana sayfalarda alt bilginin üstünde "İş Ortağımız Olun" bölümü (`partner/uygula.php` + `partner/ana.json`). **Herkese açık metinlerde ticari koşul (indirim, cari, ödeme, komisyon) YAZILMAZ** — sahip: misafirler de görüyor.
+- **Paneller/uygulamalar:** `partner-yonetim.php` (yonetim.php ile aynı giriş; başvurular, Acenta/Sürücü Muhasebe, Havuz, Sözleşme, Bildirim ayarları), `/acenta-app/`, `/surucu-app/`. API: `acenta-api.php`, `surucu-api.php`. Kütüphaneler `aav-partner*.php`.
+- **yonetim.php yaması** `panel-partner-calistir.sh` (tek seferlik): partner kayıtları ana muhasebeye girmez; listede "Acenta: X" rozetleri. Normal kayıtlarda çıktı bayt bayt aynı.
+- **Veri:** `aav-veri/partner/` (kayıtlar, yedeğe girer); belgeler/ayarlar `aav-partner-gizli/` (0700, aylık e-posta yedeğine GİRMEZ; sahip ZIP indirir).
+- **Kurallar:** tek indirim oranı (panelden); ödeme cari ya da araçta; cari hiç eksiye düşmez; 12 saatten geç iptal ve no-show iade edilmez; araçta ödemede pay yalnız tamam + ödeme alındı; sürücü misafir telefonunu görmez; havuzda ilk alan alır; süresi dolan belge havuzu kilitler; sürücüye haftalık ödeme; sözleşme sahip yayınlayınca zorunlu (taslakta "TASLAK" varken yayınlanamaz); fatura zorunlu değil.
+- **Bildirim:** WhatsApp (CallMeBot, sahibin numarası) + e-posta; sürücülere Web Push. 3 saat kala alınmamış iş uyarısı **kapalı** (`APZ_ACIK_UYARI=false`): o uyarıyı VIP uygulaması (`aav-isler.php`, "Sürücü atanmadı") verir — sahip tek bildirim istedi. Zamanlayıcı: `partner-zamanli.php` (cron 10 dk; ayrıca sözde cron).
+- **Sunucu:** CloudLinux "PHP Sürüm Seçici" → Options: upload_max_filesize 16M, post_max_size 64M, max_file_uploads 20 (2026-12-24 ayarlandı).
+

@@ -119,7 +119,7 @@ function apys_belgeKart() {
 // Zamanlanmış görevler: son çalışma + cPanel Cron satırı
 function apys_zamanKart() {
   $D = apz_durum(); $son = $D['son'] !== '' ? apy_tarih(str_replace('T', ' ', substr($D['son'], 0, 16))) . ' (' . ($D['kaynak'] === 'cron' ? 'cron' : ($D['kaynak'] === 'http' ? 'bağlantı' : 'panel/uygulama isteği')) . ')' : 'henüz çalışmadı';
-  return '<section class="kart" style="margin-top:14px" id="zamanli"><h2>Otomatik uyarılar</h2><p class="kc">Havuzdaki iş alışa 3 saatten az kala alınmadıysa size WhatsApp ve e-posta; işi alan sürücüye alışa 2 saat kala bildirim; belgesi 7 gün içinde dolacak sürücüye bir bildirim. Her uyarı bir kez gider, misafir bilgisi yoktur.</p>'
+  return '<section class="kart" style="margin-top:14px" id="zamanli"><h2>Otomatik uyarılar</h2><p class="kc">Havuzdaki iş alışa 3 saat kala hâlâ alınmadıysa uyarı VIP uygulamasından (“Sürücü atanmadı”) gelir; işi alan sürücüye alışa 2 saat kala bildirim; belgesi 7 gün içinde dolacak sürücüye bir bildirim. Her uyarı bir kez gider, misafir bilgisi yoktur.</p>'
     . '<p>Son çalışma: <b>' . av_h($son) . '</b>' . ($D['ozet'] !== '' ? ' <span class="kc">· ' . av_h($D['ozet']) . '</span>' : '') . '</p>'
     . '<p class="kc">Panel ya da sürücü uygulaması açıkken en çok 5 dakikada bir kendiliğinden çalışır. Kimse açmasa da zamanında gitmesi için cPanel → Cron Jobs’a şu satırı ekleyin (her 10 dakika):</p>'
     . '<label for="cron">Cron satırı</label><input id="cron" type="text" readonly value="' . av_h(apz_cronSatiri()) . '">'
