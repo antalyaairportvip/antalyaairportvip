@@ -52,7 +52,8 @@ function ahv_rota($r) {
   return array(ahv_bolge($r['nereden'] ?? '', $r, $o !== '' && $o === ($r['nereden'] ?? '')), ahv_bolge($r['nereye'] ?? '', $r, $o === '' || $o === ($r['nereye'] ?? '')));
 }
 // Hesap ve onaylı başvuru (araçlar). Doner: array('hesap'=>..,'basvuru'=>..,'araclar'=>[[plaka, ad], ..], 'ad', 'tel', 'onayli'=>bool)
-function ahv_surucu($hid) {
+function ahv_surucu($hid) { static $C = array(); $hid = (string)$hid; if (!array_key_exists($hid, $C)) $C[$hid] = ahv_surucu1($hid); return $C[$hid]; } // istek başına önbellek
+function ahv_surucu1($hid) {
   $h = ahv_hidOk($hid) ? aph_hesap($hid) : null;
   if (!is_array($h) || ($h['tip'] ?? '') !== 'surucu') return null;
   $b = !empty($h['basvuru_id']) ? apa_kayit((string)$h['basvuru_id']) : null;
@@ -112,13 +113,19 @@ function ahv_geriAl($t) {
   $K = ahv_kilit($t); if (!$K) return array(false, 'Kayıt kilitlenemedi, tekrar deneyin.');
   $r = ahv_ham($t); $d = $r ? ahv_durum($r) : '';
   if (!$r || $d === '') { ahv_kilitBirak($K); return array(false, 'Bu iş havuzda değil.'); }
-  $p = ahv_p($r); $msj = 'İş havuzdan geri alındı.';
+  $p = ahv_p($r); $msj = 'İş havuzdan geri alındı.'; $r0 = $r;
   if ($d === 'alindi') {
     if (in_array($r['durum'] ?? '', array('alindi', 'tamam'), true)) { ahv_kilitBirak($K); return array(false, 'Misafir alınmış ya da transfer tamamlanmış; geri alınamaz.'); }
     $s = ahv_surucu((string)($p['surucu'] ?? ''));
     if (!$s || av_adN($r['surucu_ad'] ?? '') === av_adN($s['ad'])) { $r['surucu_id'] = ''; $r['surucu_ad'] = ''; $r['surucu_tel'] = ''; $r['plaka'] = ''; }
     if (in_array($r['durum'] ?? '', array('atandi', 'gonderildi'), true) && trim((string)$r['surucu_ad']) === '') $r['durum'] = 'bekliyor';
-    $msj = 'İş sürücüden geri alındı' . ($s ? ' (' . $s['ad'] . ')' : '') . '.';
+    $msj = 'İş sürücüden geri alındı' . ($s ? ' (' . $s['ad'] . ')' : '') . '. Eski sürücü bağlantısı çalışmaya devam eder: sürücüye haber verin.';
+    // Eski sürücü (sofor.php?k= bağlantısı değişmez, sürücü yine de yürütebilir): kaydı 'partner' içinde saklanır → iş ana muhasebeye girmez,
+    // sonradan durum/ödeme değişirse Havuz ve Sürücü Muhasebe'de "KONTROL" çıkar. Sahip kontrol edince "Normal muhasebeye döndür" ile kaldırır.
+    $os = isset($p['onceki_surucu']) && is_array($p['onceki_surucu']) ? array_values($p['onceki_surucu']) : array();
+    $os[] = array('hid' => (string)($p['surucu'] ?? ''), 'ad' => $s ? $s['ad'] : '', 'plaka' => (string)($r0['plaka'] ?? ''), 'tarih' => date('c'),
+      'durum' => (string)($r0['durum'] ?? ''), 'odeme' => (string)($r0['surucu_odeme'] ?? ''), 'iz' => 'Sürücüden geri alındı (Partner Yönetim > Havuz)');
+    $p['onceki_surucu'] = $os;
   }
   foreach (array('havuz', 'ucret', 'ucret_pb', 'surucu', 'havuz_tarih', 'alis_tarih') as $k) unset($p[$k]);
   $bos = true; foreach ($p as $v) if ($v !== '' && $v !== null && $v !== array()) { $bos = false; break; }
@@ -126,7 +133,44 @@ function ahv_geriAl($t) {
   $r['guncelleme'] = date('c');
   $ok = ahv_yaz($r); ahv_kilitBirak($K); ahv_tumu(true);
   av_iz('HAVUZ geri ' . ($r['ref'] ?? '') . ' ' . $d . ' ok=' . ($ok ? 1 : 0));
+  if ($ok && $d === 'alindi') apa_log('havuz geri alindi ' . ($r['ref'] ?? '') . ' onceki surucu ' . (string)($r0['partner']['surucu'] ?? ''));
   return $ok ? array(true, $msj) : array(false, 'Kaydedilemedi.');
+}
+// Geri alınan işin eski sürücü kaydını kaldır (sahip kontrol etti): 'partner' boş kalırsa kayıt normal muhasebeye döner.
+function ahv_normaleDondur($t) {
+  if (!av_tokenOk($t)) return array(false, 'Kayıt bulunamadı.');
+  $K = ahv_kilit($t); if (!$K) return array(false, 'Kayıt kilitlenemedi, tekrar deneyin.');
+  $r = ahv_ham($t); $p = $r ? ahv_p($r) : array();
+  if (!$r || empty($p['onceki_surucu']) || ahv_durum($r) !== '') { ahv_kilitBirak($K); return array(false, 'Bu kayıtta geri alınmış sürücü işi yok (ya da iş yeniden havuzda).'); }
+  $ad = implode(', ', array_map(function ($e) { return (string)($e['ad'] ?? ''); }, (array)$p['onceki_surucu']));
+  unset($p['onceki_surucu']);
+  $bos = true; foreach ($p as $v) if ($v !== '' && $v !== null && $v !== array()) { $bos = false; break; }
+  if ($bos) unset($r['partner']); else $r['partner'] = $p;
+  $r['guncelleme'] = date('c');
+  $ok = ahv_yaz($r); ahv_kilitBirak($K); ahv_tumu(true);
+  av_iz('HAVUZ normale ' . ($r['ref'] ?? '') . ' ok=' . ($ok ? 1 : 0));
+  if ($ok) apa_log('havuz normal muhasebeye dondu ' . ($r['ref'] ?? '') . ' (onceki surucu: ' . $ad . ')');
+  return $ok ? array(true, $bos ? 'Kayıt normal muhasebeye döndü.' : 'Eski sürücü kaydı kaldırıldı (acenta işi olduğu için Partner muhasebesinde kalır).') : array(false, 'Kaydedilemedi.');
+}
+// Geri alınan işten sonra durum/ödeme değişti mi? Doner: [[hid, ad, tarih, guclu], ...] (guclu: yeni sürücü yok ya da aynı ad → eski sürücü yürütmüş olabilir)
+function ahv_geriKontrol($r) {
+  $o = array(); $p = ahv_p($r);
+  if (empty($p['onceki_surucu']) || !is_array($p['onceki_surucu']) || ($r['durum'] ?? '') === 'iptal') return $o;
+  $D = (string)($r['durum'] ?? ''); $O = (string)($r['surucu_odeme'] ?? ''); $sa = trim((string)($r['surucu_ad'] ?? ''));
+  foreach ($p['onceki_surucu'] as $e) {
+    if (!is_array($e)) continue;
+    $yur = (in_array($D, array('alindi', 'tamam'), true) && !in_array((string)($e['durum'] ?? ''), array('alindi', 'tamam'), true)) || ($O !== '' && $O !== (string)($e['odeme'] ?? ''));
+    if (!$yur) continue;
+    $simdiki = ahv_durum($r) === 'alindi' && (string)($p['surucu'] ?? '') !== '' && (string)($p['surucu'] ?? '') !== (string)($e['hid'] ?? '');
+    $o[] = array('hid' => (string)($e['hid'] ?? ''), 'ad' => (string)($e['ad'] ?? ''), 'tarih' => (string)($e['tarih'] ?? ''),
+      'guclu' => !$simdiki && ($sa === '' || av_adN($sa) === av_adN((string)($e['ad'] ?? ''))));
+  }
+  return $o;
+}
+// Havuz sürücüsünün adı yönetimde değişmiş mi (ücret/ödeme yalnız ad aynıysa hesaba yazılır)
+function ahv_adUyumlu($r, $s = null) {
+  if ($s === null) $s = ahv_surucu((string)(ahv_p($r)['surucu'] ?? ''));
+  return $s && av_adN($r['surucu_ad'] ?? '') !== '' && av_adN($r['surucu_ad'] ?? '') === av_adN($s['ad']);
 }
 
 // ------------------------------------------------------------ sürücü: açık işler / kabul / kendi işleri
@@ -221,23 +265,65 @@ function ahv_bildir($r, $hid) {
 // ------------------------------------------------------------ Sürücü Muhasebe: otomatik hareketler (defter kaynağı 'surucu')
 // alacak (biz sürücüye borçluyuz) = havuz ücreti, transfer 'tamam' olunca. borc (sürücü bize borçlu) = araçta alınan ödeme
 // (surucu_odeme 'alindi', ödeme 'arac', tutar > 0; gidiş-dönüşte 1. yönde "ödeme yok" denince 2. yön toplamı av_tahsilGoster ile). İptal: hareket yok.
+// Yalnız yönetimdeki sürücü adı havuz sürücüsünün adıyla aynıysa yazılır (geçmiş işler dahil, her okumada hesaplanır); değilse ahv_kontroller()'de 0 tutarla görünür.
+// Geri alınan iş eski bağlantıyla yine de yürütüldüyse (ahv_geriKontrol 'guclu') araçta alınan ödeme eski sürücüye borç yazılır (ücret yazılmaz, KONTROL).
+// Metin dili: $GLOBALS['AHV_DIL'] ('tr' | 'en'; sürücü uygulaması ayarlar).
+function ahv_m($k) {
+  static $M = array(
+    'tr' => array('u' => 'Transfer ücreti', 't' => 'Araçta misafirden alınan ödeme', 'g' => 'KONTROL: geri alınan iş yine de yürütüldü – araçta alınan ödeme',
+      'ad' => 'KONTROL: yönetimde sürücü adı değişmiş (%s); ücret/ödeme hesaba yazılmadı', 'gk' => 'KONTROL: geri alınan iş yine de yürütüldü', 'gy' => 'KONTROL: geri alınan iş yürütüldü (yeni sürücü: %s) – kim yürüttü kontrol edin'),
+    'en' => array('u' => 'Transfer payout', 't' => 'Payment collected from guest in vehicle', 'g' => 'CHECK: job taken back but still driven – payment collected in vehicle',
+      'ad' => 'CHECK: driver name changed in management (%s); payout/payment not booked', 'gk' => 'CHECK: job taken back but still driven', 'gy' => 'CHECK: job taken back was driven (new driver: %s)'));
+  $d = isset($GLOBALS['AHV_DIL']) && $GLOBALS['AHV_DIL'] === 'en' ? 'en' : 'tr';
+  return $M[$d][$k];
+}
+function ahv_yer($r) { list($a, $b) = ahv_rota($r); return $a . ' → ' . $b . ((int)($r['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)$r['ayak'] . '/' . (int)$r['ayak_toplam'] . ')' : ''); }
+function ahv_tahsil($r) { // araçta alınan ödeme (tutar, pb) ya da null
+  if (($r['surucu_odeme'] ?? '') !== 'alindi' || ($r['odeme'] ?? 'arac') !== 'arac') return null;
+  $th = function_exists('av_tahsilGoster') ? av_tahsilGoster($r) : array('tutar' => (string)($r['tahsil'] ?? ''), 'pb' => (string)($r['tahsil_pb'] ?? 'TRY'));
+  $tt = ahv_tutar($th['tutar']); return $tt > 0 ? array($tt, isset(AV_PB[$th['pb']]) ? $th['pb'] : 'TRY') : null;
+}
 function ahv_hareketler($hid) {
   $o = array(); if (!ahv_hidOk($hid)) return $o;
+  $s = null;
   foreach (ahv_tumu() as $r) {
-    if (!ahv_benim($r, $hid) || ($r['durum'] ?? '') === 'iptal') continue;
-    $p = ahv_p($r); list($a, $b) = ahv_rota($r); $ref = (string)($r['ref'] ?? ''); $id = 'h' . substr(sha1((string)$r['token']), 0, 12);
-    $yer = $a . ' → ' . $b . ((int)($r['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)$r['ayak'] . '/' . (int)$r['ayak_toplam'] . ')' : '');
-    $u = ahv_tutar($p['ucret'] ?? '');
-    if (($r['durum'] ?? '') === 'tamam' && $u > 0)
-      $o[] = array('id' => $id . 'u', 'tarih' => (string)$r['tarih'], 'tur' => 'alacak', 'tutar' => $u, 'pb' => in_array($p['ucret_pb'] ?? '', AHV_PB, true) ? $p['ucret_pb'] : 'TRY',
-        'aciklama' => 'Transfer ücreti – ' . $yer, 'ref' => $ref, 'kaynak' => 'oto');
-    if (($r['surucu_odeme'] ?? '') === 'alindi' && ($r['odeme'] ?? 'arac') === 'arac') {
-      $th = function_exists('av_tahsilGoster') ? av_tahsilGoster($r) : array('tutar' => (string)($r['tahsil'] ?? ''), 'pb' => (string)($r['tahsil_pb'] ?? 'TRY'));
-      $tt = ahv_tutar($th['tutar']);
-      if ($tt > 0) $o[] = array('id' => $id . 't', 'tarih' => (string)$r['tarih'], 'tur' => 'borc', 'tutar' => $tt, 'pb' => isset(AV_PB[$th['pb']]) ? $th['pb'] : 'TRY',
-        'aciklama' => 'Araçta misafirden alınan ödeme – ' . $yer, 'ref' => $ref, 'kaynak' => 'oto');
+    if (($r['durum'] ?? '') === 'iptal') continue;
+    $p = ahv_p($r); if (!$p) continue;
+    $ref = (string)($r['ref'] ?? ''); $id = 'h' . substr(sha1((string)$r['token']), 0, 12);
+    if (ahv_benim($r, $hid)) {
+      if ($s === null) $s = ahv_surucu($hid);
+      if (!ahv_adUyumlu($r, $s)) continue; // ahv_kontroller
+      $u = ahv_tutar($p['ucret'] ?? '');
+      if (($r['durum'] ?? '') === 'tamam' && $u > 0)
+        $o[] = array('id' => $id . 'u', 'tarih' => (string)$r['tarih'], 'tur' => 'alacak', 'tutar' => $u, 'pb' => in_array($p['ucret_pb'] ?? '', AHV_PB, true) ? $p['ucret_pb'] : 'TRY',
+          'aciklama' => ahv_m('u') . ' – ' . ahv_yer($r), 'ref' => $ref, 'kaynak' => 'oto');
+      $th = ahv_tahsil($r);
+      if ($th) $o[] = array('id' => $id . 't', 'tarih' => (string)$r['tarih'], 'tur' => 'borc', 'tutar' => $th[0], 'pb' => $th[1], 'aciklama' => ahv_m('t') . ' – ' . ahv_yer($r), 'ref' => $ref, 'kaynak' => 'oto');
+      continue;
+    }
+    foreach (ahv_geriKontrol($r) as $g) if ($g['guclu'] && hash_equals($g['hid'], (string)$hid)) {
+      $th = ahv_tahsil($r);
+      if ($th) $o[] = array('id' => $id . 'g', 'tarih' => (string)$r['tarih'], 'tur' => 'borc', 'tutar' => $th[0], 'pb' => $th[1], 'aciklama' => ahv_m('g') . ' – ' . ahv_yer($r), 'ref' => $ref, 'kaynak' => 'oto');
+      break;
     }
   }
+  return $o;
+}
+// Hesaba yazılmayan ama kontrol isteyen işler (tutar 0 gösterilir). $hid boş = tüm sürücüler (panel Havuz). Doner: [{tarih, ref, aciklama, hid, token}]
+function ahv_kontroller($hid = '') {
+  $o = array(); $sinir = date('Y-m-d', time() - 400 * 86400);
+  foreach (ahv_tumu() as $r) {
+    if (($r['durum'] ?? '') === 'iptal' || (string)($r['tarih'] ?? '') < $sinir) continue;
+    $p = ahv_p($r); if (!$p) continue;
+    $ref = (string)($r['ref'] ?? '');
+    if (ahv_durum($r) === 'alindi' && ($hid === '' || ahv_benim($r, $hid)) && !ahv_adUyumlu($r))
+      $o[] = array('tarih' => (string)$r['tarih'], 'ref' => $ref, 'aciklama' => sprintf(ahv_m('ad'), (string)($r['surucu_ad'] ?? '')) . ' – ' . ahv_yer($r), 'hid' => (string)$p['surucu'], 'token' => $r['token']);
+    foreach (ahv_geriKontrol($r) as $g) {
+      if ($hid !== '' && (!$g['guclu'] || !hash_equals($g['hid'], (string)$hid))) continue;
+      $o[] = array('tarih' => (string)$r['tarih'], 'ref' => $ref, 'aciklama' => ($g['guclu'] ? ahv_m('gk') : sprintf(ahv_m('gy'), (string)($r['surucu_ad'] ?? ''))) . ' – ' . ahv_yer($r) . ($g['ad'] !== '' ? ' · ' . $g['ad'] : ''), 'hid' => $g['hid'], 'token' => $r['token']);
+    }
+  }
+  usort($o, function ($a, $b) { return strcmp($b['tarih'], $a['tarih']); });
   return $o;
 }
 apd_kaynakEkle('surucu', 'ahv_hareketler');

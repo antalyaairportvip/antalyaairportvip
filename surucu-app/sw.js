@@ -1,8 +1,8 @@
 /* Sürücü Partner uygulaması (/surucu-app/) çalışanı. Kapsam YALNIZ /surucu-app/; sitenin /app/ uygulamasını ve sw'sini etkilemez.
    Önbelleğe yalnız uygulama kabuğu (bu klasördeki index.html, app.js, app.css) alınır, önce ağ denenir.
    surucu-api.php (giriş, iş listesi, misafir bilgisi, hesap, PDF) ve klasör dışındaki hiçbir istek ÖNBELLEĞE ALINMAZ, çalışan onlara dokunmaz. */
-var SURUM = 'aav-surucu-v1';
-var KABUK = ['/surucu-app/', '/surucu-app/app.js?v=1', '/surucu-app/app.css?v=1'];
+var SURUM = 'aav-surucu-v2';
+var KABUK = ['/surucu-app/', '/surucu-app/app.js?v=2', '/surucu-app/app.css?v=2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SURUM).then(function (c) { return c.addAll(KABUK); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });

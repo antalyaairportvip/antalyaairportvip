@@ -76,20 +76,22 @@ if ($islem === 'al' && $post) {
 if ($islem === 'islerim') {
   sa_cik(array('ok' => true, 'isler' => array_map('ahv_detay', ahv_islerim($hid))));
 }
+$GLOBALS['AHV_DIL'] = isset($_GET['dil']) && $_GET['dil'] === 'en' ? 'en' : 'tr'; // hareket açıklamaları ve ekstre dili
 if ($islem === 'hesap') {
   $bas = sa_tarih('bas'); $bit = sa_tarih('bit');
   $L = array();
   foreach (apd_hareketler($hid, $bas, $bit) as $e) $L[] = array('tarih' => (string)$e['tarih'], 'tur' => (string)$e['tur'], 'tutar' => (float)$e['tutar'], 'pb' => (string)$e['pb'],
-    'aciklama' => (string)$e['aciklama'], 'ref' => (string)($e['ref'] ?? ''), 'kaynak' => (string)($e['kaynak'] ?? ''), 'iptal' => !empty($e['iptal']));
+    'aciklama' => function_exists('apd_aciklama') ? apd_aciklama($e, $GLOBALS['AHV_DIL']) : (string)$e['aciklama'], 'ref' => (string)($e['ref'] ?? ''), 'kaynak' => (string)($e['kaynak'] ?? ''), 'iptal' => !empty($e['iptal']));
   $B = array(); foreach ((array)apd_bakiye($hid) as $pb => $v) $B[] = array('pb' => (string)$pb, 'tutar' => round((float)$v, 2));
-  sa_cik(array('ok' => true, 'bakiye' => $B, 'hareketler' => $L, 'bas' => $bas, 'bit' => $bit));
+  $KT = array(); foreach (ahv_kontroller($hid) as $k) $KT[] = array('tarih' => $k['tarih'], 'ref' => $k['ref'], 'aciklama' => $k['aciklama']); // hesaba yazılmadı (0)
+  sa_cik(array('ok' => true, 'bakiye' => $B, 'hareketler' => $L, 'kontrol' => $KT, 'bas' => $bas, 'bit' => $bit));
 }
 if ($islem === 'pdf') {
   $bas = sa_tarih('bas'); $bit = sa_tarih('bit');
   if ($bas === '') $bas = date('Y-m-01'); if ($bit === '') $bit = date('Y-m-d');
   if ($bas > $bit) { $x = $bas; $bas = $bit; $bit = $x; }
-  header_remove('Content-Security-Policy'); header("Content-Security-Policy: sandbox; default-src 'none'");
-  apd_pdf($hid, $bas, $bit);
+  header_remove('Content-Security-Policy'); // tarayıcının PDF görüntüleyicisi engellenmesin (nosniff + no-store kalır)
+  if (!apd_pdf($hid, $bas, $bit, $GLOBALS['AHV_DIL'])) { header('Content-Type: text/plain; charset=utf-8'); http_response_code(503); echo 'PDF'; }
   exit;
 }
 sa_cik(array('ok' => false, 'hata' => 'islem'), 400);

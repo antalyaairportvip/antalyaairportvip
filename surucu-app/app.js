@@ -18,6 +18,7 @@
       iptal: 'İptal edildi', kapali: 'Hesap kapatıldı', odemeAl: 'Ödeme alındı', odemeYok: 'Ödeme yok',
       hesapB: 'Hesabım', bakiye: 'Bakiye', bakiyeAc: 'Artı: Antalya Airport VIP size borçlu. Eksi: siz borçlusunuz (araçta aldığınız ödemeler).',
       bas: 'Başlangıç', bit: 'Bitiş', goster: 'Göster', pdf: 'Ekstre PDF indir', hareketler: 'Hareketler', hareketYok: 'Bu tarih aralığında hareket yok.', iptalE: 'iptal',
+      kontrolB: 'Kontrol bekleyen işler', kontrolAc: 'Bu işler Antalya Airport VIP kontrol edene kadar hesabınıza yazılmadı (tutar 0).',
       dilBt: 'EN', dilAd: 'EN – English'
     },
     en: {
@@ -35,6 +36,7 @@
       iptal: 'Cancelled', kapali: 'Account closed', odemeAl: 'Payment received', odemeYok: 'No payment',
       hesapB: 'My account', bakiye: 'Balance', bakiyeAc: 'Plus: Antalya Airport VIP owes you. Minus: you owe (payments you collected in the vehicle).',
       bas: 'From', bit: 'To', goster: 'Show', pdf: 'Download statement (PDF)', hareketler: 'Transactions', hareketYok: 'No transactions in this date range.', iptalE: 'cancelled',
+      kontrolB: 'Jobs under review', kontrolAc: 'These jobs are not booked to your account until Antalya Airport VIP has checked them (amount 0).',
       dilBt: 'TR', dilAd: 'TR – Türkçe'
     }
   };
@@ -223,7 +225,7 @@
   function hesapYukle(bas, bit) {
     var n = new Date(); bas = bas || gun(new Date(n.getFullYear(), n.getMonth() - 2, 1)); bit = bit || gun(n);
     ana([el('h2', { text: t('hesapB') }), el('p', { 'class': 'yuk', role: 'status', text: '…' })]);
-    istek('hesap', null, false, 'bas=' + encodeURIComponent(bas) + '&bit=' + encodeURIComponent(bit)).then(function (j) {
+    istek('hesap', null, false, 'bas=' + encodeURIComponent(bas) + '&bit=' + encodeURIComponent(bit) + '&dil=' + dil).then(function (j) {
       if (!j.ok || S.bolum !== 'hesap') return;
       var bk = el('div', { 'class': 'bak' });
       var B = (j.bakiye || []).filter(function (x) { return Math.abs(x.tutar) >= 0.005; });
@@ -233,7 +235,7 @@
         el('div', null, [el('label', { 'for': 'bas', text: t('bas') }), el('input', { id: 'bas', type: 'date', value: bas, required: true })]),
         el('div', null, [el('label', { 'for': 'bit', text: t('bit') }), el('input', { id: 'bit', type: 'date', value: bit, required: true })]),
         el('button', { 'class': 'bt ik', type: 'submit', text: t('goster') }),
-        el('a', { 'class': 'bt', href: API + '?islem=pdf&bas=' + encodeURIComponent(bas) + '&bit=' + encodeURIComponent(bit), download: 'ekstre.pdf', id: 'pdf', text: t('pdf') })
+        el('a', { 'class': 'bt', href: API + '?islem=pdf&bas=' + encodeURIComponent(bas) + '&bit=' + encodeURIComponent(bit) + '&dil=' + dil, download: 'ekstre.pdf', id: 'pdf', text: t('pdf') })
       ]);
       f.addEventListener('submit', function (e) { e.preventDefault(); hesapYukle($('bas').value, $('bit').value); });
       var ul = el('ul', { 'class': 'hr' });
@@ -243,7 +245,9 @@
       });
       ana([el('h2', { text: t('hesapB') }),
         el('section', { 'class': 'kart' }, [el('h3', { text: t('bakiye') }), bk, el('p', { 'class': 'kc', text: t('bakiyeAc') })]),
-        el('section', { 'class': 'kart' }, [el('h3', { text: t('hareketler') }), f, (j.hareketler || []).length ? ul : el('p', { 'class': 'kc', text: t('hareketYok') })])]);
+        el('section', { 'class': 'kart' }, [el('h3', { text: t('hareketler') }), f, (j.hareketler || []).length ? ul : el('p', { 'class': 'kc', text: t('hareketYok') })]),
+        (j.kontrol || []).length ? el('section', { 'class': 'kart kontrol' }, [el('h3', { text: t('kontrolB') }), el('p', { 'class': 'kc', text: t('kontrolAc') }),
+          el('ul', { 'class': 'hr' }, j.kontrol.map(function (x) { return el('li', null, [el('div', { 'class': 'a' }, [el('div', { text: tarih(x.tarih) + (x.ref ? ' · ' + x.ref : '') }), el('div', { 'class': 'kc', text: x.aciklama })]), el('div', { 'class': 't', text: '0' })]); }))]) : null]);
     });
   }
 
