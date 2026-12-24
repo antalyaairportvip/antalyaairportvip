@@ -4,7 +4,8 @@
 //     partner alani olmayan (normal) kayitlarda cikti bayt bayt AYNIDIR.
 //  1b) Hesaplar ekrani (a=hesap) ve "hesap goruldu" islemi: havuz isleri (partner.havuz === 'alindi', surucu partner) ATLANIR; acentanin
 //     KENDI surucumuzle yapilan isleri Hesaplar'da KALIR (kendi surucunun aractaki tahsilati yalniz orada izlenir).
-//  2) Transfer listesi (yeni gelenler, tablo, kart) ve kayit basligi: acenta rezervasyonunda kucuk "Acenta: <ad>" rozeti (iptal talebi varsa ayrica rozet).
+//  2) Transfer listesi (yeni gelenler, tablo, kart) ve kayit basligi: acenta rezervasyonunda kucuk "Acenta: <ad>" rozeti; ayrica iptal talebi
+//     (geç iptal), no-show ve bekleyen "Değişiklik talebi" rozetleri (talep Partner Yonetim > Acenta talepleri'nde "İşlendi" yapilinca kalkar).
 // Fiyat, tahsil/hakedis, kayit alanlari, WhatsApp/onay metinleri DEGISMEZ.
 return array(
   array('eski' => <<<'A'
@@ -16,7 +17,10 @@ function ym_partnerRozet($r, $detay = false) { // Partner: acenta rezervasyonu r
   if ((string)($p['acenta_ad'] ?? '') === '') return '';
   $o = ' <span style="display:inline-block;background:#efe5f8;color:#3d1d5c;border:1px solid #cdb6e3;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle">Acenta: ' . av_h($p['acenta_ad'])
     . ($detay ? ' · ' . (($p['odeme'] ?? '') === 'cari' ? 'cari' : 'araçta ödeme') : '') . '</span>';
-  if (!empty($p['iptal_talep']) && ($r['durum'] ?? '') !== 'iptal') $o .= ' <span style="display:inline-block;background:#fde2df;color:#7f1d1d;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle">İptal talebi</span>';
+  $kr = ' <span style="display:inline-block;background:#fde2df;color:#7f1d1d;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle">';
+  if (!empty($p['iptal_talep']) && ($r['durum'] ?? '') !== 'iptal') $o .= $kr . (!empty($p['gec_iptal']) ? 'Geç iptal talebi' : 'İptal talebi') . '</span>';
+  if (!empty($p['noshow'])) $o .= $kr . 'No-show</span>';
+  foreach ((array)($p['degisiklik_talebi'] ?? array()) as $t) if (is_array($t) && ($t['durum'] ?? '') !== 'islendi') { $o .= ' <span style="display:inline-block;background:#fff3c4;color:#5c3d00;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle">Değişiklik talebi</span>'; break; }
   return $o;
 }
 function ym_havuzIs($x) { // Partner: havuzdan surucu partnerin aldigi is (hesabi Partner Yonetim > Surucu Muhasebe'de; Hesaplar'da sayilmaz)

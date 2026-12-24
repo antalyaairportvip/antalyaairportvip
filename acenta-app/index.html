@@ -14,7 +14,7 @@
 <link rel="icon" href="/acenta-app/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/acenta-app/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acenta Partner">
-<link rel="stylesheet" href="/acenta-app/app.css?v=2">
+<link rel="stylesheet" href="/acenta-app/app.css?v=3">
 </head>
 <body>
 <header class="ust">
@@ -35,6 +35,14 @@
       <label for="gP" data-t="sifre">Şifre</label><input id="gP" name="p" type="password" autocomplete="current-password" maxlength="200" required>
       <button class="bt tam" type="submit" data-t="girisYap">Giriş yap</button>
     </form>
+  </section>
+
+  <section id="ekSoz" class="kart" hidden>
+    <h2 data-t="soz">Sözleşme</h2>
+    <p class="ac" data-t="sozAc">Devam etmek için Antalya Airport VIP partner koşullarını okuyup kabul edin.</p>
+    <p class="ac" id="sozSurum"></p>
+    <div id="sozMetin" class="soz" tabindex="0" role="region" aria-labelledby="sozSurum"></div>
+    <button class="bt tam" type="button" id="sozKabul" data-t="kabul" disabled>Kabul ediyorum</button>
   </section>
 
   <section id="ekYeni" class="kart" hidden>
@@ -83,6 +91,7 @@
         <label class="ck"><input type="radio" name="odeme" value="cari" checked> <span><b data-t="cari">Cari hesap</b><br><small data-t="cariAc">İndirimli fiyat hesabınıza borç yazılır; araçta ödeme alınmaz.</small></span></label>
         <label class="ck"><input type="radio" name="odeme" value="arac"> <span><b data-t="arac">Araçta ödeme</b><br><small data-t="aracAc">Misafir site fiyatını araçta sürücüye öder; indirim payınız hesabınıza alacak yazılır.</small></span></label>
       </fieldset>
+      <p class="ac" id="cariNot" aria-live="polite"></p>
       <label for="rPb" data-t="pbL">Ödeme para birimi</label><select id="rPb"><option value="TRY">TL (₺)</option><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option></select>
       <p class="ac" id="kurNot"></p>
       <div id="fiyat" class="fiyat" aria-live="polite"></div>
@@ -122,6 +131,6 @@
   <button type="button" data-ek="ekHesap" data-t="hesapK">Hesabım</button>
   <button type="button" id="cikis" data-t="cikis">Çıkış</button>
 </nav>
-<script src="/acenta-app/app.js?v=2"></script>
+<script src="/acenta-app/app.js?v=3"></script>
 </body>
 </html>
