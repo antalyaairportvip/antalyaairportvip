@@ -3,7 +3,7 @@
 // Bildirim İÇERİKSİZ gönderilir (TTL 3600, Urgency high): şifreleme gerekmez; uygulamanın sw'si bildirimi gösterirken
 // surucu-api.php?islem=bildirim'den oturumla kısa özet alır (açık iş sayısı / geri alınan işin tarih-saati; misafir verisi YOK).
 // VAPID anahtarı (EC P-256) ilk kullanımda üretilir: aav-partner-gizli/vapid.json (0600; depoda yok, özel anahtar hiçbir yere yazılmaz).
-// Abonelikler: aav-veri/partner/push/<hid>.json (+ durum.durum: son toplu gönderim zamanı) {hid, dil, cihazlar[{endpoint, p256dh, auth, eklendi, geri[]}]} (cihaz en çok 5).
+// Abonelikler: aav-veri/partner/push/<hid>.json (+ durum.durum: son toplu gönderim zamanı) {hid, dil, cihazlar[{endpoint, p256dh, auth, eklendi, geri[] = cihazın bekleyen olayları}]} (cihaz en çok 5).
 // Yalnız izinli push servisleri (SSRF koruması): fcm.googleapis.com, *.push.services.mozilla.com, web.push.apple.com, *.notify.windows.com.
 // Yalnız aktif ve onaylı sürücü hesapları bildirim alır; geçersiz hesabın abonelikleri silinir. 404/410 dönen abonelik silinir.
 // Gönderim isteği yavaşlatmaz: yanıt tarayıcıya gittikten sonra (shutdown) yapılır; cihaz başına ≤5 sn, istek başına en çok 50 cihaz. Hata havuz işlemini bozmaz.
@@ -118,16 +118,18 @@ function apu_sil($hid, $endpoint) {
 function apu_cihazSayi($hid) { return count(apu_dosya($hid)['cihazlar']); }
 function apu_dilYaz($hid, $dil) { $y = apu_yol($hid); if ($y === '' || !is_file($y)) return; $K = apa_kilit($y); $D = apu_dosya($hid); $d = $dil === 'en' ? 'en' : 'tr'; if ($D['dil'] !== $d) { $D['dil'] = $d; av_yaz($y, $D); } apa_kilitBirak($K); }
 // Bildirimi alacak tüm cihazlar: [[hid, cihaz], ...]. Geçersiz hesapların abonelik dosyası silinir.
-function apu_hedefler($hidler = null) {
+function apu_hedefler($hidler = null, $havuz = false) {
   $d = apa_dir('push'); $o = array(); if ($d === '') return $o;
   foreach ((array)glob($d . '/*.json') as $f) {
     $hid = basename($f, '.json'); if ($hidler !== null && !in_array($hid, $hidler, true)) continue;
     if (!apu_gecerli($hid)) { @unlink($f); @unlink($f . '.bak'); apa_log('push abonelik silindi (hesap gecersiz) ' . $hid); continue; }
+    if ($havuz && function_exists('ahv_surucu')) { $sr = ahv_surucu($hid); if (!$sr || !empty($sr['engel'])) continue; }
+    if ($havuz && function_exists('aph_sozlesmeGerekli') && aph_sozlesmeGerekli($hid)) continue;
     foreach ((array)(apu_dosya($hid)['cihazlar']) as $c) if (is_array($c) && apu_hostOk($c['endpoint'] ?? '')) $o[] = array($hid, $c);
   }
   return $o;
 }
-function apu_cihazToplam() { return count(apu_hedefler()); }
+function apu_cihazToplam() { return count(apu_hedefler(null, true)); } // havuz bildirimi alacak cihaz
 
 // ------------------------------------------------------------ gönderim
 // $H: [[hid, cihaz], ...]. Doner: array(ok, hata, silinen). Paralel (curl_multi), cihaz başına ≤5 sn.
@@ -178,7 +180,7 @@ function apu_havuzBildir() {
   if ($kalan <= 0) { $S['son'] = time(); $S['bekleyen'] = 0; }
   else { $S['bekleyen'] = 1; if (apu_erken() && time() - (int)$S['planli'] > apu_aralik() + 30) { $S['planli'] = time(); $planla = true; } }
   av_yaz($f, $S); apa_kilitBirak($K);
-  if ($kalan <= 0) apu_sonra(function () { apu_gonder(apu_hedefler(), 'havuz'); });
+  if ($kalan <= 0) apu_sonra(function () { apu_gonder(apu_hedefler(null, true), 'havuz'); });
   elseif ($planla) apu_sonra(function () use ($kalan) { sleep(min($kalan, APU_ARALIK) + 1); apu_bekleyen(true); });
 }
 function apu_bekleyen($simdi = false) { // bekletilen havuz bildirimi varsa ve aralık geçtiyse gönder (panel ve uygulama isteklerinde de çağrılır)
@@ -189,24 +191,30 @@ function apu_bekleyen($simdi = false) { // bekletilen havuz bildirimi varsa ve a
   if ($gonder) { $S['son'] = time(); $S['bekleyen'] = 0; $S['planli'] = 0; av_yaz($f, $S); }
   apa_kilitBirak($K);
   if (!$gonder) return;
-  if ($simdi) apu_gonder(apu_hedefler(), 'havuz (toplu)'); else apu_sonra(function () { apu_gonder(apu_hedefler(), 'havuz (toplu)'); });
+  if ($simdi) apu_gonder(apu_hedefler(null, true), 'havuz (toplu)'); else apu_sonra(function () { apu_gonder(apu_hedefler(null, true), 'havuz (toplu)'); });
 }
 function apu_cihazKod($endpoint) { return substr(hash('sha256', (string)$endpoint), 0, 16); } // sw'nin özette kendini tanıtması için (uç nokta adresi gönderilmez)
-// Sahip, sürücünün aldığı işi geri aldı: yalnız o sürücünün cihazlarına (tarih + saat; misafir verisi yok)
-function apu_geriBildir($hid, $tarih, $saat) {
-  $y = apu_yol($hid); if ($y === '' || !is_file($y)) return;
-  $K = apa_kilit($y); $D = apu_dosya($hid); $g = array('t' => time(), 'tarih' => (string)$tarih, 'saat' => (string)$saat);
-  foreach ((array)$D['cihazlar'] as $i => $c) if (is_array($c)) $D['cihazlar'][$i]['geri'] = array_slice(array_merge((array)($c['geri'] ?? array()), array($g)), -5);
-  av_yaz($y, $D); apa_kilitBirak($K);
-  apu_sonra(function () use ($hid) { apu_gonder(apu_hedefler(array($hid)), 'geri alindi'); });
+// Sürücüye özel olay (geri alındı / yaklaşan iş / belge bitiyor): o sürücünün her cihazına kuyruğa yazılır, sonra yalnız o cihazlara bildirim.
+// $o: array('tur' => 'geri'|'yaklasan'|'belge', + kısa alanlar; misafir verisi YOK). $hemen: aynı istekte gönder (zamanlayıcı); yoksa yanıttan sonra.
+function apu_olay($hid, $o, $hemen = false) {
+  $y = apu_yol($hid); if ($y === '' || !is_file($y)) return false;
+  $K = apa_kilit($y); $D = apu_dosya($hid); $o = array('t' => time()) + (array)$o;
+  foreach ((array)$D['cihazlar'] as $i => $c) if (is_array($c)) $D['cihazlar'][$i]['geri'] = array_slice(array_merge((array)($c['geri'] ?? array()), array($o)), -5);
+  $ok = $D['cihazlar'] && av_yaz($y, $D); apa_kilitBirak($K);
+  if (!$ok) return false;
+  $neden = 'olay ' . preg_replace('/[^a-z]/', '', (string)($o['tur'] ?? ''));
+  if ($hemen) apu_gonder(apu_hedefler(array($hid)), $neden); else apu_sonra(function () use ($hid, $neden) { apu_gonder(apu_hedefler(array($hid)), $neden); });
+  return true;
 }
-// sw'nin bildirim özeti: bu cihaz için son 2 saatte geri alınan işler (cihaz başına bir kez verilir). Doner: array(dil, geri[])
+// Sahip, sürücünün aldığı işi geri aldı: yalnız o sürücünün cihazlarına (tarih + saat)
+function apu_geriBildir($hid, $tarih, $saat) { return apu_olay($hid, array('tur' => 'geri', 'tarih' => (string)$tarih, 'saat' => (string)$saat)); }
+// sw'nin bildirim özeti: bu cihazın son 2 saatteki olayları (cihaz başına bir kez verilir). Doner: array(dil, olaylar[])
 function apu_ozet($hid, $kod = '') {
   $y = apu_yol($hid); if ($y === '' || !is_file($y)) return array('tr', array());
   $K = apa_kilit($y); $D = apu_dosya($hid); $G = array(); $yaz = false;
   foreach ((array)$D['cihazlar'] as $i => $c) {
     if (!is_array($c) || empty($c['geri']) || !is_string($kod) || $kod === '' || !hash_equals(apu_cihazKod($c['endpoint'] ?? ''), $kod)) continue;
-    foreach ((array)$c['geri'] as $g) if (is_array($g) && (int)($g['t'] ?? 0) > time() - 7200) $G[] = array('tarih' => (string)$g['tarih'], 'saat' => (string)$g['saat']);
+    foreach ((array)$c['geri'] as $g) if (is_array($g) && (int)($g['t'] ?? 0) > time() - 7200) { unset($g['t']); if (!isset($g['tur'])) $g['tur'] = 'geri'; $G[] = $g; }
     $D['cihazlar'][$i]['geri'] = array(); $yaz = true;
   }
   if ($yaz) av_yaz($y, $D);

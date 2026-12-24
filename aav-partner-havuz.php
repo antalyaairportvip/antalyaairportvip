@@ -18,6 +18,12 @@ require_once __DIR__ . '/aav-partner-push.php'; // sürücü cihazlarına bildir
 
 const AHV_MISAFIR_TEL = false; // sofor.php kurali: misafir telefonu surucuye gosterilmez. Sahip isterse true yapilir (yalniz kendi isinde arama/WhatsApp).
 const AHV_PB = array('TRY', 'EUR', 'USD', 'GBP');
+const AHV_PUAN_GOSTER = false; // sürücü kendi puan ortalamasını uygulamada görsün mü (notlar hiçbir zaman gösterilmez)
+const AHV_BELGE_UYARI = 7;     // gün: belge bitişinden bu kadar önce uygulamada uyarı + bir bildirim
+const AHV_BELGE = array('sigorta' => array('Zorunlu trafik sigortası', 'Compulsory traffic insurance'), 'koltuk' => array('Koltuk ferdi kaza sigortası', 'Passenger accident insurance'),
+  'muayene' => array('Araç muayenesi', 'Vehicle inspection'), 'ehliyet' => array('Ehliyet', 'Driving licence'), 'src' => array('SRC belgesi', 'SRC certificate'),
+  'd2' => array('D2 yetki belgesi', 'D2 authorisation certificate'), 'psiko' => array('Psikoteknik belgesi', 'Psychotechnical certificate'));
+const AHV_SORUN = array('gec' => 'Geç kaldı', 'gelmedi' => 'Gelmedi', 'sikayet' => 'Şikayet');
 
 // ------------------------------------------------------------ yardımcılar
 function ahv_tumu($tazele = false) { static $t = null; if ($t === null || $tazele) $t = av_tumu(); return $t; }
@@ -65,9 +71,23 @@ function ahv_surucu1($hid) {
   }
   $ad = trim((string)($h['ad'] ?? '')); if ($ad === '') $ad = trim((string)($b['alanlar']['ad'] ?? ''));
   $tel = trim((string)($h['tel'] ?? '')); if ($tel === '') $tel = trim((string)($b['alanlar']['tel'] ?? ''));
+  $bl = ahv_belge(is_array($b) ? $b : array());
   return array('hesap' => $h, 'basvuru' => $b, 'araclar' => array_values($ar), 'ad' => av_kes1($ad, 80), 'tel' => av_kes1($tel, 24),
-    'onayli' => !empty($h['aktif']) && is_array($b) && ($b['durum'] ?? '') === 'onaylandi' && ($b['tip'] ?? '') === 'surucu');
+    'onayli' => !empty($h['aktif']) && is_array($b) && ($b['durum'] ?? '') === 'onaylandi' && ($b['tip'] ?? '') === 'surucu',
+    'belge' => $bl, 'engel' => !empty($bl['gecmis']));
 }
+// Başvurudaki belge geçerlilik tarihleri (panelde girilir): bitmiş (dünden önce) ve AHV_BELGE_UYARI gün içinde bitecekler. [[anahtar, tarih, gün], ...]
+function ahv_belge($b, $bugun = null) {
+  $o = array('gecmis' => array(), 'yakin' => array()); $bz = strtotime($bugun === null ? date('Y-m-d') : $bugun);
+  foreach ((array)($b['gecerlilik'] ?? array()) as $k => $t) {
+    if (!isset(AHV_BELGE[$k]) || !is_string($t) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $t)) continue;
+    $g = (int)round((strtotime($t) - $bz) / 86400);
+    if ($g < 0) $o['gecmis'][] = array($k, $t, $g); elseif ($g <= AHV_BELGE_UYARI) $o['yakin'][] = array($k, $t, $g);
+  }
+  return $o;
+}
+function ahv_belgeAd($k, $dil = 'tr') { return isset(AHV_BELGE[$k]) ? AHV_BELGE[$k][$dil === 'en' ? 1 : 0] : (string)$k; }
+function ahv_belgeJson($L) { $o = array(); foreach ((array)$L as $x) $o[] = array('k' => $x[0], 'tr' => ahv_belgeAd($x[0], 'tr'), 'en' => ahv_belgeAd($x[0], 'en'), 'tarih' => $x[1], 'gun' => $x[2]); return $o; }
 
 // ------------------------------------------------------------ sahip: havuza koy / ücret değiştir / geri al
 // Havuza konabilir mi (sürücüsü yok, iptal değil, tarihi geçmemiş). $r ham kayıt.
@@ -196,6 +216,7 @@ function ahv_ozet($r) {
 function ahv_kabul($hid, $id, $plaka) {
   $s = ahv_surucu($hid);
   if (!$s || !$s['onayli']) return array(false, 'onay', 'Hesabınız iş almaya açık değil.', null);
+  if ($s['engel']) return array(false, 'belge', 'Belge süresi dolmuş: ' . implode(', ', array_map(function ($x) { return ahv_belgeAd($x[0]) . ' (' . av_tarih($x[1]) . ')'; }, $s['belge']['gecmis'])) . '. Yenilenen belgeyi Antalya Airport VIP’e gönderin.', null);
   $pl = null; foreach ($s['araclar'] as $x) if (av_plakaN($x['plaka']) === av_plakaN((string)$plaka) && av_plakaN((string)$plaka) !== '') $pl = $x['plaka'];
   if ($pl === null) return array(false, 'arac', 'Araç seçin (başvurunuzdaki araçlardan).', null);
   if (!ahv_idOk($id)) return array(false, 'yok', 'İş bulunamadı.', null);
@@ -332,3 +353,60 @@ function ahv_kontroller($hid = '') {
   return $o;
 }
 apd_kaynakEkle('surucu', 'ahv_hareketler');
+
+// ------------------------------------------------------------ sürücü puanı ve sorun işaretleri (yalnız sahip; notlar sürücüye gösterilmez)
+// partner.puan (1-5, yalnız tamamlanan işte), partner.puan_not, partner.sorun ('' | gec | gelmedi | sikayet), partner.puan_tarih. İşlem kaydı: av_iz.
+function ahv_puanlanabilir($r) { return ahv_durum($r) === 'alindi' && (string)(ahv_p($r)['surucu'] ?? '') !== '' && (($r['durum'] ?? '') === 'tamam' || ahv_gecti($r)); }
+function ahv_puanla($t, $puan, $not, $sorun) {
+  if (!av_tokenOk($t)) return array(false, 'Kayıt bulunamadı.');
+  $puan = (int)$puan; $not = av_kes1(trim((string)$not), 300); $sorun = (string)$sorun;
+  if ($puan < 0 || $puan > 5 || ($sorun !== '' && !isset(AHV_SORUN[$sorun]))) return array(false, 'Puan 1–5 arası olmalı.');
+  $K = ahv_kilit($t); if (!$K) return array(false, 'Kayıt kilitlenemedi, tekrar deneyin.');
+  $r = ahv_ham($t);
+  if (!$r || !ahv_puanlanabilir($r)) { ahv_kilitBirak($K); return array(false, 'Bu iş puanlanamaz (havuz sürücüsünün tamamlanan ya da zamanı geçmiş işi değil).'); }
+  if ($puan > 0 && ($r['durum'] ?? '') !== 'tamam') { ahv_kilitBirak($K); return array(false, 'Yıldız yalnız tamamlanan işe verilir; sorun işareti her işe konabilir.'); }
+  $p = ahv_p($r); $eski = (int)($p['puan'] ?? 0) . '/' . (string)($p['sorun'] ?? '');
+  if ($puan > 0) $p['puan'] = $puan; else unset($p['puan']);
+  if ($not !== '') $p['puan_not'] = $not; else unset($p['puan_not']);
+  if ($sorun !== '') $p['sorun'] = $sorun; else unset($p['sorun']);
+  $p['puan_tarih'] = date('c'); $r['partner'] = $p; $r['guncelleme'] = date('c');
+  $ok = ahv_yaz($r); ahv_kilitBirak($K); ahv_tumu(true);
+  av_iz('HAVUZ puan ' . ($r['ref'] ?? '') . ' ' . (string)$p['surucu'] . ' ' . $eski . ' -> ' . $puan . '/' . $sorun . ($not !== '' ? ' (not)' : '') . ' ok=' . ($ok ? 1 : 0));
+  return $ok ? array(true, 'Kaydedildi.') : array(false, 'Kaydedilemedi.');
+}
+// Sürücünün puanlanabilir işleri (yeni önce, en çok $n)
+function ahv_puanIsler($hid, $n = 60) {
+  $o = array(); foreach (ahv_tumu() as $r) if (ahv_benim($r, $hid) && ahv_puanlanabilir($r)) $o[] = $r;
+  usort($o, function ($a, $b) { return ahv_zaman($b) <=> ahv_zaman($a); });
+  return array_slice($o, 0, $n);
+}
+// array('ort' => 4.5 | null, 'sayi' => puanlı iş, 'is' => tamamlanan iş, 'gec' => n, 'gelmedi' => n, 'sikayet' => n)
+function ahv_puanOzet($hid) {
+  $o = array('ort' => null, 'sayi' => 0, 'is' => 0, 'gec' => 0, 'gelmedi' => 0, 'sikayet' => 0); $t = 0;
+  foreach (ahv_tumu() as $r) {
+    if (!ahv_benim($r, $hid)) continue; $p = ahv_p($r);
+    if (($r['durum'] ?? '') === 'tamam') $o['is']++;
+    if ((int)($p['puan'] ?? 0) >= 1) { $o['sayi']++; $t += (int)$p['puan']; }
+    if (isset(AHV_SORUN[$p['sorun'] ?? ''])) $o[$p['sorun']]++;
+  }
+  if ($o['sayi']) $o['ort'] = round($t / $o['sayi'], 1);
+  return $o;
+}
+
+// ------------------------------------------------------------ haftalık özet (Pazartesi–Pazar, Europe/Istanbul; ödeme haftalık)
+function ahv_hafta($gun = null) { // doner array(pazartesi, pazar) Y-m-d
+  $z = new DateTimeZone('Europe/Istanbul');
+  $d = ($gun !== null && is_string($gun) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $gun)) ? new DateTime($gun . ' 12:00:00', $z) : new DateTime('now', $z);
+  $d->modify('-' . ((int)$d->format('N') - 1) . ' days'); $a = $d->format('Y-m-d'); $d->modify('+6 days');
+  return array($a, $d->format('Y-m-d'));
+}
+// Hafta toplamları (para birimine göre): kazanc (tamamlanan havuz işi ücreti), tahsil (araçta alınan ödeme), odenen (sürücüye ödeme), alinan (sürücüden alınan), bakiye (tüm zamanlar)
+function ahv_haftaOzet($hid, $gun = null) {
+  list($a, $b) = ahv_hafta($gun); $o = array('bas' => $a, 'bit' => $b, 'kazanc' => array(), 'tahsil' => array(), 'odenen' => array(), 'alinan' => array(), 'hareket' => array());
+  foreach (apd_hareketler($hid, $a, $b) as $e) {
+    $m = ($e['kaynak'] ?? '') === 'manuel'; $k = $e['tur'] === 'alacak' ? ($m ? 'alinan' : 'kazanc') : ($m ? 'odenen' : 'tahsil');
+    $o[$k][$e['pb']] = round(($o[$k][$e['pb']] ?? 0) + (float)$e['tutar'], 2); $o['hareket'][] = $e;
+  }
+  $o['bakiye'] = apd_bakiye($hid);
+  return $o;
+}

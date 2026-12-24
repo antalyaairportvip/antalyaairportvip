@@ -46,3 +46,7 @@ dialog form{padding:16px}dialog h2{margin-top:0}.dd{display:grid;grid-template-c
 .kontrol{border-color:#f1a9a2}.kontrol h3{color:#7f1d1d}
 .ipucu2{background:#fff1c2;color:#6b4b00;border-radius:12px;padding:10px 12px;font-weight:600}
 #bild .bt{margin-top:6px}
+.belge .hata{margin:0 0 6px}.belge .uy{color:#6b4b00;font-weight:600;margin:6px 0}.belge ul{margin:0 0 4px;padding-left:20px}
+.uetds{margin:8px 0 0;font-style:italic}
+.sz{max-height:55vh;overflow:auto;white-space:pre-wrap;line-height:1.5}
+#hafta dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:6px 0}#hafta dd{margin:0;font-weight:700;text-align:right}

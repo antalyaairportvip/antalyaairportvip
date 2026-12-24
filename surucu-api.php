@@ -5,6 +5,7 @@
 // Hiçbir yanıt önbelleğe alınmaz; arama motorlarına kapalı. yonetim.php / sofor.php / aav-ortak.php DEĞİŞMEZ.
 require __DIR__ . '/aav-ortak.php';
 require __DIR__ . '/aav-partner-havuz.php';
+require __DIR__ . '/aav-partner-zaman.php'; // uyarı/hatırlatmalar: sözde cron (en çok 5 dakikada bir, yanıttan sonra)
 
 @ini_set('display_errors', '0');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
@@ -22,6 +23,15 @@ function sa_cik($a, $kod = 200) {
 }
 function sa_in($k, $n) { return isset($_POST[$k]) && is_string($_POST[$k]) ? av_sub(trim($_POST[$k]), $n) : ''; }
 function sa_tarih($k) { $v = isset($_GET[$k]) && is_string($_GET[$k]) ? $_GET[$k] : ''; if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) return ''; return $v; }
+// Sözleşme (aav-partner-hesap.php: aph_sozlesme, aph_sozlesmeGerekli, aph_sozlesmeKabul). Kütüphanede yoksa engel yok.
+function sa_szGerekli($hid) { return function_exists('aph_sozlesmeGerekli') && (bool)aph_sozlesmeGerekli($hid); }
+function sa_szMetin($dil) {
+  if (!function_exists('aph_sozlesme')) return null;
+  $z = aph_sozlesme('surucu', $dil); if (!is_array($z)) return null;
+  $m = $z['metin'] ?? ''; if (is_array($m)) $m = (string)($m[$dil] ?? ($m['tr'] ?? reset($m)));
+  return array('surum' => (string)($z['surum'] ?? ''), 'metin' => (string)$m);
+}
+function sa_puan($hid) { if (!AHV_PUAN_GOSTER) return null; $o = ahv_puanOzet($hid); return array('ort' => $o['ort'], 'sayi' => $o['sayi']); } // notlar hiçbir zaman verilmez
 function sa_ayniKaynak() { // tarayıcı Origin/Referer gönderirse bu site olmalı
   $h = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
   foreach (array('HTTP_ORIGIN', 'HTTP_REFERER') as $k) if (!empty($_SERVER[$k])) {
@@ -36,6 +46,7 @@ if ($post) {
   if (!sa_ayniKaynak()) sa_cik(array('ok' => false, 'hata' => 'kaynak'), 403);
   if (!aph_csrfOk('surucu', isset($_POST['c']) && is_string($_POST['c']) ? $_POST['c'] : '')) sa_cik(array('ok' => false, 'hata' => 'csrf', 'csrf' => aph_csrf('surucu')), 403);
 }
+apz_sozde();
 $H = aph_oturum('surucu');
 $S = $H ? ahv_surucu((string)$H['hid']) : null;
 if ($H && !$S) $H = null;
@@ -44,7 +55,8 @@ if ($islem === 'durum') {
   if (!$H) sa_cik(array('ok' => true, 'giris' => false, 'csrf' => aph_csrf('surucu')));
   sa_cik(array('ok' => true, 'giris' => true, 'csrf' => aph_csrf('surucu'), 'ad' => $S['ad'], 'onayli' => $S['onayli'],
     'araclar' => array_map(function ($x) { return array('plaka' => $x['plaka'], 'ad' => $x['ad'], 'koltuk' => $x['koltuk']); }, $S['araclar']),
-    'vapid' => $S['onayli'] ? apu_acik() : '', 'push' => apu_cihazSayi((string)$H['hid'])));
+    'vapid' => $S['onayli'] ? apu_acik() : '', 'push' => apu_cihazSayi((string)$H['hid']), 'sozlesme' => sa_szGerekli((string)$H['hid']),
+    'belge' => array('gecmis' => ahv_belgeJson($S['belge']['gecmis']), 'yakin' => ahv_belgeJson($S['belge']['yakin'])), 'puan' => sa_puan((string)$H['hid'])));
 }
 if ($islem === 'giris' && $post) {
   $u = sa_in('kullanici', 80); $p = isset($_POST['sifre']) && is_string($_POST['sifre']) ? substr($_POST['sifre'], 0, 200) : '';
@@ -56,6 +68,14 @@ if ($islem === 'cikis' && $post) { aph_cikis('surucu'); sa_cik(array('ok' => tru
 
 if (!$H) sa_cik(array('ok' => false, 'hata' => 'oturum'), 401);
 $hid = (string)$H['hid'];
+$SDIL = isset($_GET['dil']) && $_GET['dil'] === 'en' ? 'en' : (isset($_POST['dil']) && $_POST['dil'] === 'en' ? 'en' : 'tr');
+// ---- sözleşme: kabul edilmeden diğer işlemler kapalı (çıkış ve bildirim aboneliğini kapatma hariç)
+if (function_exists('aph_sozlesmeIslem')) { $x = aph_sozlesmeIslem('surucu', $H, $islem, $post); if ($x !== null) sa_cik($x[1], $x[0]); } // ortak uç (aav-partner-hesap.php)
+elseif ($islem === 'sozlesme') {
+  $z = sa_szGerekli($hid) ? sa_szMetin($SDIL) : null;
+  sa_cik(array('ok' => true, 'gerekli' => sa_szGerekli($hid), 'surum' => $z ? $z['surum'] : '', 'metin' => $z ? $z['metin'] : ''));
+}
+if ($islem !== 'push_sil' && sa_szGerekli($hid)) sa_cik(array('ok' => false, 'hata' => 'sozlesme'), 403);
 
 // ---- bildirimler (Web Push): abone ol / kapat; sw'nin kısa özeti (misafir verisi yok)
 if ($islem === 'push_abone' && $post) {
@@ -66,12 +86,13 @@ if ($islem === 'push_abone' && $post) {
 if ($islem === 'push_sil' && $post) { apu_sil($hid, sa_in('endpoint', 900)); sa_cik(array('ok' => true, 'push' => apu_cihazSayi($hid))); }
 if ($islem === 'bildirim') {
   list($bd, $G) = apu_ozet($hid, isset($_GET['cihaz']) && is_string($_GET['cihaz']) ? substr($_GET['cihaz'], 0, 16) : '');
-  sa_cik(array('ok' => true, 'dil' => $bd, 'sayi' => $S['onayli'] ? count(ahv_acikIsler()) : 0, 'geri' => $G));
+  sa_cik(array('ok' => true, 'dil' => $bd, 'sayi' => ($S['onayli'] && !$S['engel']) ? count(ahv_acikIsler()) : 0, 'olay' => $G));
 }
 if ($islem === 'havuz') {
   apu_bekleyen();
-  $L = $S['onayli'] ? array_map('ahv_ozet', ahv_acikIsler()) : array();
-  sa_cik(array('ok' => true, 'onayli' => $S['onayli'], 'isler' => $L, 'sayi' => count($L), 'zaman' => date('c')));
+  $L = ($S['onayli'] && !$S['engel']) ? array_map('ahv_ozet', ahv_acikIsler()) : array(); // belgesi dolmuş sürücü havuzu göremez
+  sa_cik(array('ok' => true, 'onayli' => $S['onayli'], 'engel' => $S['engel'], 'belge' => array('gecmis' => ahv_belgeJson($S['belge']['gecmis']), 'yakin' => ahv_belgeJson($S['belge']['yakin'])),
+    'isler' => $L, 'sayi' => count($L), 'zaman' => date('c')));
 }
 if ($islem === 'al' && $post) {
   $k = ahv_kabul($hid, sa_in('id', 24), sa_in('plaka', 20));
@@ -98,7 +119,9 @@ if ($islem === 'hesap') {
     'aciklama' => function_exists('apd_aciklama') ? apd_aciklama($e, $GLOBALS['AHV_DIL']) : (string)$e['aciklama'], 'ref' => (string)($e['ref'] ?? ''), 'kaynak' => (string)($e['kaynak'] ?? ''), 'iptal' => !empty($e['iptal']));
   $B = array(); foreach ((array)apd_bakiye($hid) as $pb => $v) $B[] = array('pb' => (string)$pb, 'tutar' => round((float)$v, 2));
   $KT = array(); foreach (ahv_kontroller($hid) as $k) $KT[] = array('tarih' => $k['tarih'], 'ref' => $k['ref'], 'aciklama' => $k['aciklama']); // hesaba yazılmadı (0)
-  sa_cik(array('ok' => true, 'bakiye' => $B, 'hareketler' => $L, 'kontrol' => $KT, 'bas' => $bas, 'bit' => $bit));
+  $HO = ahv_haftaOzet($hid); $hf = array('bas' => $HO['bas'], 'bit' => $HO['bit']); // bu hafta (Pazartesi–Pazar); ödemeler haftalık
+  foreach (array('kazanc', 'tahsil', 'odenen', 'alinan') as $k) { $hf[$k] = array(); foreach ($HO[$k] as $pb => $v) $hf[$k][] = array('pb' => (string)$pb, 'tutar' => round((float)$v, 2)); }
+  sa_cik(array('ok' => true, 'bakiye' => $B, 'hareketler' => $L, 'kontrol' => $KT, 'bas' => $bas, 'bit' => $bit, 'hafta' => $hf, 'puan' => sa_puan($hid)));
 }
 if ($islem === 'pdf') {
   $bas = sa_tarih('bas'); $bit = sa_tarih('bit');
