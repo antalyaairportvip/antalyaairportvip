@@ -21,6 +21,7 @@ header('X-Frame-Options: DENY');
 header('Cache-Control: no-store, max-age=0');
 header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
 const ACA_TIP = 'acenta';
+const ACA_EN_AZ_DK = 120; // bugune rezervasyon: alinis saati en az bu kadar dakika sonra olmali (sahip degistirebilir)
 
 function aca_json($a) { return json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
 function aca_cik($a, $kod = 200) { http_response_code($kod); header('Content-Type: application/json; charset=utf-8'); echo aca_json($a); exit; }
@@ -101,13 +102,13 @@ $islem = $POST ? (is_string($_POST['islem'] ?? null) ? $_POST['islem'] : '') : (
 if ($POST) {
   $org = (string)($_SERVER['HTTP_ORIGIN'] ?? ''); $host = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
   if (($org !== '' && strtolower((string)parse_url($org, PHP_URL_HOST)) !== $host) || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') aca_hata('kaynak', 403);
-  if (!aph_csrfOk(ACA_TIP, (string)($_POST['c'] ?? ''))) aca_hata('csrf', 403, array('csrf' => aph_csrf(ACA_TIP)));
+  if (!aph_csrfOk(ACA_TIP, is_string($_POST['c'] ?? null) ? $_POST['c'] : '')) aca_hata('csrf', 403, array('csrf' => aph_csrf(ACA_TIP)));
 }
 $H = aph_oturum(ACA_TIP);
 $hid = $H ? $H['hid'] : '';
 
 if ($islem === 'durum' && !$POST) {
-  aca_cik(array('ok' => true, 'giris' => (bool)$H, 'csrf' => aph_csrf(ACA_TIP), 'oran' => apd_acentaOran(),
+  aca_cik(array('ok' => true, 'giris' => (bool)$H, 'csrf' => aph_csrf(ACA_TIP), 'oran' => $H ? apd_acentaOran() : null, 'en_az_dk' => ACA_EN_AZ_DK,
     'hesap' => $H ? array('ad' => $H['ad'], 'kullanici' => $H['kullanici'], 'dil' => aca_dil($H['dil'] ?? 'tr')) : null));
 }
 if ($islem === 'giris' && $POST) {
@@ -116,7 +117,7 @@ if ($islem === 'giris' && $POST) {
   $h = $u !== '' && $p !== '' ? aph_giris(ACA_TIP, $u, $p) : '';
   if ($h === '') { $k = aph_kilitKalan(ACA_TIP, $u); if ($k > 0) aca_hata('kilit', 429, array('dk' => (int)ceil($k / 60))); aca_hata('giris', 401); }
   $H = aph_hesap($h);
-  aca_cik(array('ok' => true, 'csrf' => aph_csrf(ACA_TIP), 'oran' => apd_acentaOran(), 'hesap' => array('ad' => $H['ad'], 'kullanici' => $H['kullanici'], 'dil' => aca_dil($H['dil'] ?? 'tr'))));
+  aca_cik(array('ok' => true, 'csrf' => aph_csrf(ACA_TIP), 'oran' => apd_acentaOran(), 'en_az_dk' => ACA_EN_AZ_DK, 'hesap' => array('ad' => $H['ad'], 'kullanici' => $H['kullanici'], 'dil' => aca_dil($H['dil'] ?? 'tr'))));
 }
 if ($islem === 'cikis' && $POST) { aph_cikis(ACA_TIP); aca_cik(array('ok' => true)); }
 if (!$H) aca_hata('oturum', 401);
@@ -191,13 +192,13 @@ if ($islem === 'rez' && $POST) {
   $bebek = max(0, min(4, (int)aca_in('baby', 1))); $bebek2 = $gd ? max(0, min(4, (int)aca_in('baby2', 1))) : 0;
   $not = av_kes(is_string($_POST['not'] ?? null) ? $_POST['not'] : '', 300); $aref = aca_in('aref', 40); $gdil = aca_dil(aca_in('gdil', 2));
   $E = array(); $VR = array('vito' => array(1, 6), 'sprinter' => array(7, 11));
-  if (!preg_match('/^[\p{L}\p{N}:|._ -]{1,100}$/u', $a) || !preg_match('/^[\p{L}\p{N}:|._ -]{1,100}$/u', $b)) $E['nokta'] = 1; // nokta kimligi harita.php'nin verdigi gibi (sayi ya da b:/o: bicimi) elseif ($a === $b) $E['ayni'] = 1;
+  if (!preg_match('/^[\p{L}\p{N}:|._ -]{1,100}$/u', $a) || !preg_match('/^[\p{L}\p{N}:|._ -]{1,100}$/u', $b)) $E['nokta'] = 1; elseif ($a === $b) $E['ayni'] = 1; // nokta kimligi harita.php'nin verdigi gibi (sayi ya da b:/o: bicimi)
   if (!isset($VR[$veh]) || $pax < $VR[$veh][0] || $pax > $VR[$veh][1]) $E['pax'] = 1;
   if (!in_array($odeme, array('cari', 'arac'), true)) $E['odeme'] = 1;
   if (av_len($R['name']) < 2) $E['name'] = 1;
   if (!preg_match('/^\+\d{8,15}$/', $R['tel'])) $E['tel'] = 1;
   if ($R['email'] !== '' && (!filter_var($R['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n,;<>]/', $R['email']))) $E['email'] = 1;
-  if (!aca_tarihOk($R['date']) || $R['date'] < date('Y-m-d') || !aca_saatOk($R['time'])) $E['date'] = 1;
+  if (!aca_tarihOk($R['date']) || $R['date'] < date('Y-m-d') || !aca_saatOk($R['time']) || strtotime($R['date'] . ' ' . $R['time'] . ':00') < time() + ACA_EN_AZ_DK * 60) $E['date'] = 1; // gecmis ya da cok yakin saat
   if ($R['ftime'] !== '' && !aca_saatOk($R['ftime'])) $E['ftime'] = 1;
   if ($gd && (!aca_tarihOk($R['rdate']) || $R['rdate'] < $R['date'] || !aca_saatOk($R['rtime']))) $E['rdate'] = 1;
   if ($gd && $R['rpick'] !== '' && !aca_saatOk($R['rpick'])) $E['rpick'] = 1;

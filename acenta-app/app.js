@@ -14,7 +14,7 @@
       arac1:"Araç: Mercedes Vito (1–6 kişi)",arac2:"Araç: Mercedes Sprinter (7–11 kişi)",siteF:"Site fiyatı",indirim:"İndirim",acentaF:"Sizin fiyatınız",gidis:"gidiş",donus:"dönüş",toplam:"toplam",
       cariNot:"Hesabınıza borç yazılacak: ",aracNot1:"Misafir araçta öder: ",aracNot2:" · Hesabınıza alacak: ",fiyatYok:"Bu güzergâh için fiyat hesaplanamadı. Lütfen bizimle iletişime geçin.",fiyatBek:"Fiyat hesaplanıyor…",
       e_nokta:"Nereden ve nereye için listeden bir yer seçin.",e_ayni:"Nereden ve nereye aynı olamaz.",e_pax:"Kişi sayısını kontrol edin.",e_odeme:"Ödeme türünü seçin.",e_name:"Misafirin adını yazın.",e_tel:"Telefonu ülke koduyla yazın (ör. +49…).",
-      e_email:"E-posta geçersiz.",e_date:"Tarih ve saati kontrol edin (geçmiş tarih olamaz).",e_ftime:"Uçuş saati geçersiz.",e_rdate:"Dönüş tarih ve saatini kontrol edin.",e_rpick:"Dönüş alınış saati geçersiz.",e_flight:"Uçuş numarasını yazın.",
+      e_email:"E-posta geçersiz.",e_date:"Tarih ve saati kontrol edin: alınış en az %d saat sonra olmalı.",e_ftime:"Uçuş saati geçersiz.",e_rdate:"Dönüş tarih ve saatini kontrol edin.",e_rpick:"Dönüş alınış saati geçersiz.",e_flight:"Uçuş numarasını yazın.",
       fiyatDegisti:"Fiyat güncellendi. Lütfen yeni fiyatı kontrol edip tekrar gönderin.",fiyat_yok:"Bu güzergâh için fiyat hesaplanamadı.",limit:"Çok fazla istek. Biraz sonra tekrar deneyin.",ag:"Bağlantı hatası. İnternetinizi kontrol edip tekrar deneyin.",
       girisHata:"Kullanıcı adı veya şifre hatalı.",kilit:"Çok fazla hatalı deneme. %d dakika sonra tekrar deneyin.",oturum:"Oturumunuz kapandı. Lütfen tekrar giriş yapın.",gonderiliyor:"Gönderiliyor…",
       d_bekliyor:"Alındı",d_atandi:"Sürücü atandı",d_gonderildi:"Sürücü atandı",d_alindi:"Misafir alındı",d_tamam:"Tamamlandı",d_iptal:"İptal edildi",talep:"İptal talebi gönderildi",
@@ -31,7 +31,7 @@
       arac1:"Vehicle: Mercedes Vito (1–6 passengers)",arac2:"Vehicle: Mercedes Sprinter (7–11 passengers)",siteF:"Website price",indirim:"Discount",acentaF:"Your price",gidis:"outbound",donus:"return",toplam:"total",
       cariNot:"Debited to your account: ",aracNot1:"Guest pays in vehicle: ",aracNot2:" · Credited to you: ",fiyatYok:"No price could be calculated for this route. Please contact us.",fiyatBek:"Calculating price…",
       e_nokta:"Pick a place from the list for From and To.",e_ayni:"From and To cannot be the same.",e_pax:"Check the number of passengers.",e_odeme:"Choose a payment type.",e_name:"Enter the guest’s name.",e_tel:"Enter the phone with country code (e.g. +49…).",
-      e_email:"Invalid e-mail.",e_date:"Check date and time (no past dates).",e_ftime:"Invalid flight time.",e_rdate:"Check the return date and time.",e_rpick:"Invalid return pick-up time.",e_flight:"Enter the flight number.",
+      e_email:"Invalid e-mail.",e_date:"Check date and time: pick-up must be at least %d hours from now.",e_ftime:"Invalid flight time.",e_rdate:"Check the return date and time.",e_rpick:"Invalid return pick-up time.",e_flight:"Enter the flight number.",
       fiyatDegisti:"The price was updated. Please check the new price and send again.",fiyat_yok:"No price could be calculated for this route.",limit:"Too many requests. Please try again later.",ag:"Connection error. Check your internet and try again.",
       girisHata:"Wrong username or password.",kilit:"Too many failed attempts. Try again in %d minutes.",oturum:"Your session ended. Please sign in again.",gonderiliyor:"Sending…",
       d_bekliyor:"Received",d_atandi:"Driver assigned",d_gonderildi:"Driver assigned",d_alindi:"Guest picked up",d_tamam:"Completed",d_iptal:"Cancelled",talep:"Cancellation requested",
@@ -48,7 +48,7 @@
       arac1:"Fahrzeug: Mercedes Vito (1–6 Personen)",arac2:"Fahrzeug: Mercedes Sprinter (7–11 Personen)",siteF:"Webpreis",indirim:"Rabatt",acentaF:"Ihr Preis",gidis:"Hinfahrt",donus:"Rückfahrt",toplam:"gesamt",
       cariNot:"Ihrem Konto belastet: ",aracNot1:"Gast zahlt im Fahrzeug: ",aracNot2:" · Ihnen gutgeschrieben: ",fiyatYok:"Für diese Strecke konnte kein Preis berechnet werden. Bitte kontaktieren Sie uns.",fiyatBek:"Preis wird berechnet…",
       e_nokta:"Wählen Sie für Von und Nach einen Ort aus der Liste.",e_ayni:"Von und Nach dürfen nicht gleich sein.",e_pax:"Personenzahl prüfen.",e_odeme:"Zahlungsart wählen.",e_name:"Namen des Gastes eingeben.",e_tel:"Telefon mit Ländervorwahl eingeben (z. B. +49…).",
-      e_email:"Ungültige E-Mail.",e_date:"Datum und Uhrzeit prüfen (kein vergangenes Datum).",e_ftime:"Ungültige Flugzeit.",e_rdate:"Rückfahrdatum und -zeit prüfen.",e_rpick:"Ungültige Abholzeit Rückfahrt.",e_flight:"Flugnummer eingeben.",
+      e_email:"Ungültige E-Mail.",e_date:"Datum und Uhrzeit prüfen: Abholung frühestens in %d Stunden.",e_ftime:"Ungültige Flugzeit.",e_rdate:"Rückfahrdatum und -zeit prüfen.",e_rpick:"Ungültige Abholzeit Rückfahrt.",e_flight:"Flugnummer eingeben.",
       fiyatDegisti:"Der Preis wurde aktualisiert. Bitte prüfen und erneut senden.",fiyat_yok:"Für diese Strecke konnte kein Preis berechnet werden.",limit:"Zu viele Anfragen. Bitte später erneut versuchen.",ag:"Verbindungsfehler. Internet prüfen und erneut versuchen.",
       girisHata:"Benutzername oder Passwort falsch.",kilit:"Zu viele Fehlversuche. In %d Minuten erneut versuchen.",oturum:"Ihre Sitzung ist abgelaufen. Bitte erneut anmelden.",gonderiliyor:"Wird gesendet…",
       d_bekliyor:"Eingegangen",d_atandi:"Fahrer zugewiesen",d_gonderildi:"Fahrer zugewiesen",d_alindi:"Gast abgeholt",d_tamam:"Abgeschlossen",d_iptal:"Storniert",talep:"Stornierung angefragt",
@@ -65,7 +65,7 @@
       arac1:"Машина: Mercedes Vito (1–6 пассажиров)",arac2:"Машина: Mercedes Sprinter (7–11 пассажиров)",siteF:"Цена сайта",indirim:"Скидка",acentaF:"Ваша цена",gidis:"туда",donus:"обратно",toplam:"итого",
       cariNot:"В долг на ваш счёт: ",aracNot1:"Гость платит в машине: ",aracNot2:" · Вам зачисляется: ",fiyatYok:"Не удалось рассчитать цену для этого маршрута. Свяжитесь с нами.",fiyatBek:"Расчёт цены…",
       e_nokta:"Выберите места «Откуда» и «Куда» из списка.",e_ayni:"«Откуда» и «Куда» не могут совпадать.",e_pax:"Проверьте число пассажиров.",e_odeme:"Выберите способ оплаты.",e_name:"Введите имя гостя.",e_tel:"Введите телефон с кодом страны (напр. +7…).",
-      e_email:"Неверный e-mail.",e_date:"Проверьте дату и время (не в прошлом).",e_ftime:"Неверное время рейса.",e_rdate:"Проверьте дату и время обратного трансфера.",e_rpick:"Неверное время подачи обратно.",e_flight:"Введите номер рейса.",
+      e_email:"Неверный e-mail.",e_date:"Проверьте дату и время: подача не ранее чем через %d ч.",e_ftime:"Неверное время рейса.",e_rdate:"Проверьте дату и время обратного трансфера.",e_rpick:"Неверное время подачи обратно.",e_flight:"Введите номер рейса.",
       fiyatDegisti:"Цена обновилась. Проверьте новую цену и отправьте снова.",fiyat_yok:"Не удалось рассчитать цену для этого маршрута.",limit:"Слишком много запросов. Попробуйте позже.",ag:"Ошибка соединения. Проверьте интернет и попробуйте снова.",
       girisHata:"Неверный логин или пароль.",kilit:"Слишком много неудачных попыток. Попробуйте через %d мин.",oturum:"Сеанс завершён. Войдите снова.",gonderiliyor:"Отправка…",
       d_bekliyor:"Получено",d_atandi:"Водитель назначен",d_gonderildi:"Водитель назначен",d_alindi:"Гость встречен",d_tamam:"Завершено",d_iptal:"Отменено",talep:"Запрошена отмена",
@@ -73,7 +73,7 @@
       listeBos:"Броней пока нет.",hareketBos:"За этот период операций нет.",borc:"Дебет",alacak:"Кредит",bakiye:"Сальдо",bakSifir:"Сальдо: 0",refNo:"Ref: ",odemeCari:"По счёту",odemeArac:"Оплата в машине",
       cikisOk:"Вы вышли.",mesafe:"Расстояние"}
   };
-  var DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null;
+  var MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null;
   var P = {A: null, B: null}, FY = null, FYK = "";
   function $(i) { return document.getElementById(i); }
   function t(k) { return (T[D] && T[D][k]) || T.tr[k] || k; }
@@ -105,7 +105,7 @@
     window.scrollTo(0, 0);
   }
   function girisGoster(m) { $("hesapAd").textContent = ""; ekran("ekGiris"); if (m) mesaj(m, true); }
-  function girdi(j) { ORAN = +j.oran || 0; $("hesapAd").textContent = j.hesap ? j.hesap.ad : ""; mesaj(""); ekran("ekYeni"); fiyatYaz(); }
+  function girdi(j) { ORAN = +j.oran || 0; if (+j.en_az_dk >= 0) MINDK = +j.en_az_dk; $("hesapAd").textContent = j.hesap ? j.hesap.ad : ""; mesaj(""); ekran("ekYeni"); fiyatYaz(); }
   // ---------------------------------------------------------------- yer arama (harita.php)
   var zam = {};
   function oneri(k) {
@@ -187,7 +187,7 @@
       adr: $("rAdr").value.trim(), aref: $("rAref").value.trim(), not: $("rNot").value.trim(), odeme: od, l1: h.l1, l2: gd ? h.l2 : ""};
     if (v.name.length < 2) return mesaj(t("e_name"), true);
     if (!/^\+\d{8,15}$/.test(v.tel.replace(/[\s()\-]/g, ""))) return mesaj(t("e_tel"), true);
-    if (!v.date || !v.time || v.date < bugun()) return mesaj(t("e_date"), true);
+    if (!v.date || !v.time || v.date < bugun() || new Date(v.date + "T" + v.time + ":00").getTime() < Date.now() + MINDK * 60000) return mesaj(eDate(), true);
     if (!$("kFlight").hidden && v.flight.length < 3) return mesaj(t("e_flight"), true);
     if (gd && (!v.rdate || !v.rtime || v.rdate < v.date)) return mesaj(t("e_rdate"), true);
     var b = $("gonder"); b.disabled = true; b.textContent = t("gonderiliyor");
@@ -195,10 +195,11 @@
       b.disabled = false; b.textContent = t("gonder");
       if (j.ok) { $("tamamRef").textContent = j.ref; formTemizle(); ekran("ekTamam"); return; }
       if (j.hata === "fiyat_degisti") { FYK = ""; fiyatAl(); return mesaj(t("fiyatDegisti"), true); }
-      if (j.hata === "alan" && j.alanlar) return mesaj(t("e_" + Object.keys(j.alanlar)[0]), true);
+      if (j.hata === "alan" && j.alanlar) { var ak = Object.keys(j.alanlar)[0]; return mesaj(ak === "date" ? eDate() : t("e_" + ak), true); }
       if (j.hata !== "oturum") mesaj(t(j.hata === "limit" ? "limit" : (j.hata === "fiyat_yok" ? "fiyat_yok" : "ag")), true);
     }).catch(function () { b.disabled = false; b.textContent = t("gonder"); mesaj(t("ag"), true); });
   }
+  function eDate() { return t("e_date").replace("%d", String(Math.round(MINDK / 6) / 10).replace(".", D === "en" ? "." : ",")); }
   function formTemizle() { $("fRez").reset(); P.A = P.B = null; FY = null; FYK = ""; secYaz("A"); secYaz("B"); $("kDonus").hidden = true; saatEtiket(); aracYaz(); fiyatYaz(); }
   // ---------------------------------------------------------------- listeler
   function listeYukle() {

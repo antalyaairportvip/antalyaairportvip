@@ -2,6 +2,8 @@
 // Partner 2. asama (sahibin istegi 2026-12-24) – yonetim.php icin dogrulamali degisiklikler (panel-pb/degistir.php ile uygulanir).
 //  1) Muhasebe ekrani ve muhasebe Excel'i: $r['partner'] dolu kayitlar (acenta/surucu partner isleri) ATLANIR; onlarin hesabi Partner Yonetim'de ayridir.
 //     partner alani olmayan (normal) kayitlarda cikti bayt bayt AYNIDIR.
+//  1b) Hesaplar ekrani (a=hesap) ve "hesap goruldu" islemi: havuz isleri (partner.havuz === 'alindi', surucu partner) ATLANIR; acentanin
+//     KENDI surucumuzle yapilan isleri Hesaplar'da KALIR (kendi surucunun aractaki tahsilati yalniz orada izlenir).
 //  2) Transfer listesi (yeni gelenler, tablo, kart) ve kayit basligi: acenta rezervasyonunda kucuk "Acenta: <ad>" rozeti (iptal talebi varsa ayrica rozet).
 // Fiyat, tahsil/hakedis, kayit alanlari, WhatsApp/onay metinleri DEGISMEZ.
 return array(
@@ -16,6 +18,9 @@ function ym_partnerRozet($r, $detay = false) { // Partner: acenta rezervasyonu r
     . ($detay ? ' · ' . (($p['odeme'] ?? '') === 'cari' ? 'cari' : 'araçta ödeme') : '') . '</span>';
   if (!empty($p['iptal_talep']) && ($r['durum'] ?? '') !== 'iptal') $o .= ' <span style="display:inline-block;background:#fde2df;color:#7f1d1d;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle">İptal talebi</span>';
   return $o;
+}
+function ym_havuzIs($x) { // Partner: havuzdan surucu partnerin aldigi is (hesabi Partner Yonetim > Surucu Muhasebe'de; Hesaplar'da sayilmaz)
+  return isset($x['partner']) && is_array($x['partner']) && ($x['partner']['havuz'] ?? '') === 'alindi';
 }
 function mh_genelYaz($a) {
 A
@@ -66,6 +71,26 @@ A
 A
   , 'yeni' => <<<'A'
 . '. yön)</small>' : '') ?><?= $yeniKayit ? '' : ym_partnerRozet($r, true) ?></h1>
+A
+  ),
+  array('eski' => <<<'A'
+      if (($x['durum'] ?? '') !== 'tamam' || !empty($x['hesap_goruldu'])) continue;
+      if ($hedef !== '*' &&
+A
+  , 'yeni' => <<<'A'
+      if (($x['durum'] ?? '') !== 'tamam' || !empty($x['hesap_goruldu'])) continue;
+      if (ym_havuzIs($x)) continue; // havuz isi: Hesaplar'da yok, damgalanmaz
+      if ($hedef !== '*' &&
+A
+  ),
+  array('eski' => <<<'A'
+    if (($x['durum'] ?? '') !== 'tamam' || !empty($x['hesap_goruldu'])) continue;
+    $grup[av_surucuAnahtar($x)][] = $x; $hepsi[] = $x;
+A
+  , 'yeni' => <<<'A'
+    if (($x['durum'] ?? '') !== 'tamam' || !empty($x['hesap_goruldu'])) continue;
+    if (ym_havuzIs($x)) continue; // havuz isi (surucu partner): hesabi Partner Yonetim > Surucu Muhasebe'de
+    $grup[av_surucuAnahtar($x)][] = $x; $hepsi[] = $x;
 A
   ),
 );

@@ -13,6 +13,7 @@ define('AAV_PARTNER_DEFTER', 1);
 require_once __DIR__ . '/aav-partner-hesap.php';
 
 $GLOBALS['APD_KAYNAK'] = isset($GLOBALS['APD_KAYNAK']) && is_array($GLOBALS['APD_KAYNAK']) ? $GLOBALS['APD_KAYNAK'] : array();
+function apd_tumu($tazele = false) { static $t = null; if ($t === null || $tazele) $t = av_tumu(); return $t; } // istek basina bir kez okunur (cok hesapli listeler)
 function apd_kaynakEkle($tip, callable $fn) { $GLOBALS['APD_KAYNAK'][$tip][] = $fn; }
 function apd_yol($hid) { $d = apa_dir('defter'); return ($d !== '' && aph_hidOk($hid)) ? $d . '/' . $hid . '.json' : ''; }
 function apd_dosya($hid) { $y = apd_yol($hid); $a = $y !== '' ? av_oku($y) : null; return is_array($a) ? $a + array('hid' => $hid, 'kayitlar' => array(), 'islemler' => array()) : array('hid' => $hid, 'kayitlar' => array(), 'islemler' => array()); }
@@ -103,7 +104,7 @@ function apd_aciklama($x, $dil = 'tr') {
 //   Iptal edilen transfer hareket uretmez. Hareket tarihi = transfer tarihi.
 function apd_acentaHareket($hid) {
   $o = array();
-  foreach (av_tumu() as $x) {
+  foreach (apd_tumu() as $x) {
     $p = $x['partner'] ?? null;
     if (!is_array($p) || ($p['acenta'] ?? '') !== $hid || ($x['durum'] ?? '') === 'iptal') continue;
     $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'; $site = round((float)($p['site_fiyat'] ?? 0), 2); $af = round((float)($p['acenta_fiyat'] ?? 0), 2);
