@@ -36,7 +36,7 @@ deployment:
     # partner-yonetim.php ve partner-basvuru.php EN SON; sonra uygulama klasorleri ve sayfalar. Boylece bir PHP dosyasi, yukledigi dosyadan once yeni gelmez.
     # Acenta Partner /acenta-app/ (4 dil) ve Surucu Partner /surucu-app/ (TR+EN): PWA; sw kapsami yalniz kendi klasoru, oturumlu veri/API onbellege alinmaz; .htaccess noindex.
     # Hepsi YENI dosya; sifre/kisisel veri ICERMEZ (veri aav-veri/partner/). Mevcut muhasebeden AYRI. yonetim/sofor/surucu/aav-ortak burada DEGISMEZ.
-    - /bin/cp aav-partner.php aav-partner-mail.php aav-partner-hesap.php aav-partner-defter.php aav-partner-havuz.php ${DEPLOYPATH}
+    - /bin/cp aav-partner.php aav-partner-mail.php aav-partner-hesap.php aav-partner-defter.php aav-partner-havuz.php aav-partner-push.php ${DEPLOYPATH}
     - /bin/cp acenta-api.php surucu-api.php partner-yonetim-acenta.php partner-yonetim-surucu.php ${DEPLOYPATH}
     - /bin/cp partner-yonetim.webmanifest partner-yonetim-sw.js partner-yonetim.php partner-basvuru.php ${DEPLOYPATH}
     - /bin/mkdir -p ${DEPLOYPATH}acenta-app ${DEPLOYPATH}surucu-app

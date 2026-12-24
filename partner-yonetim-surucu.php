@@ -7,6 +7,7 @@ require_once __DIR__ . '/aav-partner-havuz.php';
 
 $BOLUM['havuz'] = 'Havuz';
 $BOLUM['surucu_muhasebe'] = 'Sürücü Muhasebe';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !empty($giris)) apu_bekleyen(); // bekletilen toplu havuz bildirimi (yanıttan sonra gönderilir)
 
 function apys_pb($sec) { $o = ''; foreach (AHV_PB as $pb) $o .= '<option value="' . $pb . '"' . ($pb === $sec ? ' selected' : '') . '>' . av_h(AV_PB[$pb] ?? $pb) . '</option>'; return $o; }
 function apys_tarihOk($v) { return is_string($v) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]); }
@@ -126,7 +127,8 @@ function apy_bolum_havuz() {
   }
   $o2 = apys_geriAlinanlar();
   $m = apys_paylasMetni($acik);
-  $o = '<section class="kart"><h2>Sürücü iş havuzu</h2><p class="kc">Sürücüsü olmayan gelecek transferler. Ücreti yazıp “Havuza koy” deyin; onaylı Sürücü Partnerler işi uygulamada görür (misafir adı ve telefonu görünmez), ilk kabul eden alır. '
+  $nc = apu_cihazToplam();
+  $o = '<section class="kart"><h2>Sürücü iş havuzu</h2><p><b>Bildirim alacak sürücü cihazı: ' . $nc . '</b></p><p class="kc">Havuza yeni iş koyduğunuzda, uygulamada “Bildirimleri aç” diyen onaylı sürücülerin telefonuna bildirim gider (art arda konan işler için tek bildirim; misafir bilgisi yok). Sürücüsü olmayan gelecek transferler. Ücreti yazıp “Havuza koy” deyin; onaylı Sürücü Partnerler işi uygulamada görür (misafir adı ve telefonu görünmez), ilk kabul eden alır. '
     . 'Alınan iş yönetim panelinde atanmış sürücü olarak görünür. Havuzdaki işler ana muhasebeye girmez; ücret Sürücü Muhasebe’de izlenir.</p></section>';
   $o .= $li !== '' ? '<ul class="ls">' . $li . '</ul>' : '<p class="bos">Sürücüsü olmayan gelecek transfer yok.</p>';
   $o .= $o2;

@@ -43,7 +43,8 @@ if ($H && !$S) $H = null;
 if ($islem === 'durum') {
   if (!$H) sa_cik(array('ok' => true, 'giris' => false, 'csrf' => aph_csrf('surucu')));
   sa_cik(array('ok' => true, 'giris' => true, 'csrf' => aph_csrf('surucu'), 'ad' => $S['ad'], 'onayli' => $S['onayli'],
-    'araclar' => array_map(function ($x) { return array('plaka' => $x['plaka'], 'ad' => $x['ad'], 'koltuk' => $x['koltuk']); }, $S['araclar'])));
+    'araclar' => array_map(function ($x) { return array('plaka' => $x['plaka'], 'ad' => $x['ad'], 'koltuk' => $x['koltuk']); }, $S['araclar']),
+    'vapid' => $S['onayli'] ? apu_acik() : '', 'push' => apu_cihazSayi((string)$H['hid'])));
 }
 if ($islem === 'giris' && $post) {
   $u = sa_in('kullanici', 80); $p = isset($_POST['sifre']) && is_string($_POST['sifre']) ? substr($_POST['sifre'], 0, 200) : '';
@@ -56,7 +57,19 @@ if ($islem === 'cikis' && $post) { aph_cikis('surucu'); sa_cik(array('ok' => tru
 if (!$H) sa_cik(array('ok' => false, 'hata' => 'oturum'), 401);
 $hid = (string)$H['hid'];
 
+// ---- bildirimler (Web Push): abone ol / kapat; sw'nin kısa özeti (misafir verisi yok)
+if ($islem === 'push_abone' && $post) {
+  if (!$S['onayli']) sa_cik(array('ok' => false, 'hata' => 'onay'), 400);
+  $e = apu_abone($hid, array('endpoint' => sa_in('endpoint', 900), 'p256dh' => sa_in('p256dh', 200), 'auth' => sa_in('auth', 100)), sa_in('dil', 2));
+  sa_cik($e === '' ? array('ok' => true, 'push' => apu_cihazSayi($hid)) : array('ok' => false, 'hata' => $e), $e === '' ? 200 : 400);
+}
+if ($islem === 'push_sil' && $post) { apu_sil($hid, sa_in('endpoint', 900)); sa_cik(array('ok' => true, 'push' => apu_cihazSayi($hid))); }
+if ($islem === 'bildirim') {
+  list($bd, $G) = apu_ozet($hid, isset($_GET['cihaz']) && is_string($_GET['cihaz']) ? substr($_GET['cihaz'], 0, 16) : '');
+  sa_cik(array('ok' => true, 'dil' => $bd, 'sayi' => $S['onayli'] ? count(ahv_acikIsler()) : 0, 'geri' => $G));
+}
 if ($islem === 'havuz') {
+  apu_bekleyen();
   $L = $S['onayli'] ? array_map('ahv_ozet', ahv_acikIsler()) : array();
   sa_cik(array('ok' => true, 'onayli' => $S['onayli'], 'isler' => $L, 'sayi' => count($L), 'zaman' => date('c')));
 }
@@ -78,6 +91,7 @@ if ($islem === 'islerim') {
 }
 $GLOBALS['AHV_DIL'] = isset($_GET['dil']) && $_GET['dil'] === 'en' ? 'en' : 'tr'; // hareket açıklamaları ve ekstre dili
 if ($islem === 'hesap') {
+  if (isset($_GET['dil'])) apu_dilYaz($hid, $GLOBALS['AHV_DIL']); // bildirim dili uygulama diliyle aynı kalsın
   $bas = sa_tarih('bas'); $bit = sa_tarih('bit');
   $L = array();
   foreach (apd_hareketler($hid, $bas, $bit) as $e) $L[] = array('tarih' => (string)$e['tarih'], 'tur' => (string)$e['tur'], 'tutar' => (float)$e['tutar'], 'pb' => (string)$e['pb'],

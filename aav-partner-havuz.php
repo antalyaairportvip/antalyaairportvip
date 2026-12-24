@@ -14,6 +14,7 @@ define('AAV_PARTNER_HAVUZ', 1);
 require_once __DIR__ . '/aav-partner.php';
 require_once __DIR__ . '/aav-partner-hesap.php';
 require_once __DIR__ . '/aav-partner-defter.php';
+require_once __DIR__ . '/aav-partner-push.php'; // sürücü cihazlarına bildirim (havuza yeni iş / iş geri alındı)
 
 const AHV_MISAFIR_TEL = false; // sofor.php kurali: misafir telefonu surucuye gosterilmez. Sahip isterse true yapilir (yalniz kendi isinde arama/WhatsApp).
 const AHV_PB = array('TRY', 'EUR', 'USD', 'GBP');
@@ -105,6 +106,7 @@ function ahv_havuzaKoy($t, $ucret, $pb) {
   $ok = ahv_yaz($r); ahv_kilitBirak($K); ahv_tumu(true);
   av_iz('HAVUZ koy ' . ($r['ref'] ?? '') . ' ' . $u . ' ' . $pb . ' ok=' . ($ok ? 1 : 0));
   if (!$ok) return array(false, 'Kaydedilemedi.');
+  if ($d !== 'acik') apu_havuzBildir(); // yeni iş: sürücü cihazlarına bildirim (yanıttan sonra; hata işlemi bozmaz)
   return array(true, $d === 'acik' ? 'Ücret güncellendi (' . $eski . ' → ' . av_paraYaz($u, $pb) . ').' : 'İş havuza kondu: ' . ($r['ref'] ?? '') . ' – ' . av_paraYaz($u, $pb) . '.');
 }
 // Geri al: açık iş havuzdan çıkar; alınmış iş (misafir henüz alınmadıysa) sürücüden geri alınır, sürücü alanları boşalır, durum 'bekliyor'.
@@ -133,7 +135,10 @@ function ahv_geriAl($t) {
   $r['guncelleme'] = date('c');
   $ok = ahv_yaz($r); ahv_kilitBirak($K); ahv_tumu(true);
   av_iz('HAVUZ geri ' . ($r['ref'] ?? '') . ' ' . $d . ' ok=' . ($ok ? 1 : 0));
-  if ($ok && $d === 'alindi') apa_log('havuz geri alindi ' . ($r['ref'] ?? '') . ' onceki surucu ' . (string)($r0['partner']['surucu'] ?? ''));
+  if ($ok && $d === 'alindi') {
+    apa_log('havuz geri alindi ' . ($r['ref'] ?? '') . ' onceki surucu ' . (string)($r0['partner']['surucu'] ?? ''));
+    apu_geriBildir((string)($r0['partner']['surucu'] ?? ''), (string)($r['tarih'] ?? ''), preg_match('/^\d{2}:\d{2}$/', (string)($r['saat'] ?? '')) ? (string)$r['saat'] : (preg_match('/^\d{2}:\d{2}$/', (string)($r['ucus_saat'] ?? '')) ? (string)$r['ucus_saat'] : '')); // yalnız o sürücüye: "İş geri alındı – tarih saat"
+  }
   return $ok ? array(true, $msj) : array(false, 'Kaydedilemedi.');
 }
 // Geri alınan işin eski sürücü kaydını kaldır (sahip kontrol etti): 'partner' boş kalırsa kayıt normal muhasebeye döner.

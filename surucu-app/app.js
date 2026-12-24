@@ -18,6 +18,9 @@
       iptal: 'İptal edildi', kapali: 'Hesap kapatıldı', odemeAl: 'Ödeme alındı', odemeYok: 'Ödeme yok',
       hesapB: 'Hesabım', bakiye: 'Bakiye', bakiyeAc: 'Artı: Antalya Airport VIP size borçlu. Eksi: siz borçlusunuz (araçta aldığınız ödemeler).',
       bas: 'Başlangıç', bit: 'Bitiş', goster: 'Göster', pdf: 'Ekstre PDF indir', hareketler: 'Hareketler', hareketYok: 'Bu tarih aralığında hareket yok.', iptalE: 'iptal',
+      bildB: 'Bildirimler', bildAc: 'Havuza yeni iş konunca ya da aldığınız bir iş geri alınınca bu telefona bildirim gelir (misafir bilgisi yok).', bildAcik: 'Bu telefonda bildirimler açık.', bildKapali: 'Bu telefonda bildirimler kapalı.',
+      bildRed: 'Bildirim izni reddedilmiş. Telefonun ayarlarından bu uygulamaya bildirim izni verin.', bildYok: 'Bu tarayıcı bildirimleri desteklemiyor.', bildIos: 'iPhone/iPad: önce Safari’de Paylaş > “Ana Ekrana Ekle” ile uygulamayı ekleyin ve oradan açın (iOS 16.4 ve sonrası).',
+      bildAc1: 'Bildirimleri aç', bildKapat: 'Bildirimleri kapat', bildHata: 'Bildirim açılamadı, tekrar deneyin.', bildIpucu: 'Yeni işlerden hemen haberdar olmak için Hesabım’dan bildirimleri açın.',
       kontrolB: 'Kontrol bekleyen işler', kontrolAc: 'Bu işler Antalya Airport VIP kontrol edene kadar hesabınıza yazılmadı (tutar 0).',
       dilBt: 'EN', dilAd: 'EN – English'
     },
@@ -36,6 +39,9 @@
       iptal: 'Cancelled', kapali: 'Account closed', odemeAl: 'Payment received', odemeYok: 'No payment',
       hesapB: 'My account', bakiye: 'Balance', bakiyeAc: 'Plus: Antalya Airport VIP owes you. Minus: you owe (payments you collected in the vehicle).',
       bas: 'From', bit: 'To', goster: 'Show', pdf: 'Download statement (PDF)', hareketler: 'Transactions', hareketYok: 'No transactions in this date range.', iptalE: 'cancelled',
+      bildB: 'Notifications', bildAc: 'This phone gets a notification when a new job enters the pool or a job you accepted is taken back (no guest data).', bildAcik: 'Notifications are on for this phone.', bildKapali: 'Notifications are off for this phone.',
+      bildRed: 'Notification permission was denied. Allow notifications for this app in your phone settings.', bildYok: 'This browser does not support notifications.', bildIos: 'iPhone/iPad: first add the app with Safari Share > “Add to Home Screen” and open it from there (iOS 16.4 or later).',
+      bildAc1: 'Turn on notifications', bildKapat: 'Turn off notifications', bildHata: 'Could not turn on notifications, please try again.', bildIpucu: 'Turn on notifications in Account to hear about new jobs right away.',
       kontrolB: 'Jobs under review', kontrolAc: 'These jobs are not booked to your account until Antalya Airport VIP has checked them (amount 0).',
       dilBt: 'TR', dilAd: 'TR – Türkçe'
     }
@@ -45,7 +51,7 @@
   var dil = 'tr';
   try { dil = localStorage.getItem('aavs-dil') || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en'); } catch (e) {}
   if (!T[dil]) dil = 'tr';
-  var S = { csrf: '', giris: false, ad: '', araclar: [], onayli: false, bolum: 'havuz', havuz: [], sayac: null, son: null };
+  var S = { csrf: '', giris: false, ad: '', araclar: [], onayli: false, bolum: 'havuz', havuz: [], sayac: null, son: null, vapid: '', abone: false };
   var $ = function (id) { return document.getElementById(id); };
   function t(k) { return (T[dil] && T[dil][k]) || T.tr[k] || k; }
 
@@ -138,6 +144,7 @@
   function rota(o) { return (o.nereden || '–') + ' → ' + (o.nereye || '–'); }
   function havuzCiz() {
     var L = [el('h2', { text: t('havuzB') }), el('p', { 'class': 'kc', text: t('havuzAc') })];
+    if (S.onayli && !S.abone && pushVar() && S.vapid) L.push(el('p', { 'class': 'kc ipucu2', text: t('bildIpucu') }));
     if (!S.onayli) L.push(el('p', { 'class': 'bos', text: t('onaysiz') }));
     else if (!S.havuz.length) L.push(el('p', { 'class': 'bos', text: t('havuzBos') }));
     S.havuz.forEach(function (o) {
@@ -221,6 +228,47 @@
     });
   }
 
+  // ------------------------------------------------------------ bildirimler (Web Push; içeriksiz, sw özeti sunucudan alır)
+  function pushVar() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+  function ios() { return /iPhone|iPad|iPod/.test(navigator.userAgent || '') && !(window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)); }
+  function anahtar(b) { var p = '='.repeat((4 - b.length % 4) % 4), s = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')), o = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return o; }
+  function b64u(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function pushDurum() {
+    if (!pushVar()) return Promise.resolve('yok');
+    if (Notification.permission === 'denied') return Promise.resolve('red');
+    return navigator.serviceWorker.getRegistration('/surucu-app/').then(function (r) { return r ? r.pushManager.getSubscription() : null; }).then(function (s) { return s ? 'acik' : 'kapali'; }, function () { return 'kapali'; });
+  }
+  function pushAc() {
+    return Notification.requestPermission().then(function (iz) {
+      if (iz !== 'granted') throw new Error('izin');
+      return navigator.serviceWorker.ready;
+    }).then(function (r) { return r.pushManager.getSubscription().then(function (s) { return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: anahtar(S.vapid) }); }); })
+      .then(function (s) { return istek('push_abone', { endpoint: s.endpoint, p256dh: b64u(s.getKey('p256dh')), auth: b64u(s.getKey('auth')), dil: dil }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.hata || 'hata'); });
+  }
+  function pushKapat() {
+    return navigator.serviceWorker.getRegistration('/surucu-app/').then(function (r) { return r ? r.pushManager.getSubscription() : null; }).then(function (s) {
+      if (!s) return; var e = s.endpoint; return s.unsubscribe().catch(function () {}).then(function () { return istek('push_sil', { endpoint: e }); });
+    });
+  }
+  function bildKart() {
+    var k = el('section', { 'class': 'kart', id: 'bild' }, [el('h3', { text: t('bildB') }), el('p', { 'class': 'kc', text: t('bildAc') })]);
+    var d = el('p', { role: 'status', text: '…' }); k.appendChild(d);
+    if (ios()) k.appendChild(el('p', { 'class': 'kc', text: t('bildIos') }));
+    pushDurum().then(function (v) {
+      S.abone = v === 'acik';
+      d.textContent = t({ acik: 'bildAcik', kapali: 'bildKapali', red: 'bildRed', yok: 'bildYok' }[v]);
+      if (v === 'yok' || v === 'red' || !S.vapid) return;
+      var b = el('button', { 'class': 'bt' + (v === 'acik' ? ' ik' : '') + ' tam', type: 'button', text: t(v === 'acik' ? 'bildKapat' : 'bildAc1') });
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        (v === 'acik' ? pushKapat() : pushAc()).then(function () { var x = bildKart(); k.parentNode.replaceChild(x, k); }, function () { b.disabled = false; bildir(t('bildHata')); pushDurum().then(function (w) { if (w === 'red') d.textContent = t('bildRed'); }); });
+      });
+      k.appendChild(b);
+    });
+    return k;
+  }
+
   function gun(d) { var z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); }
   function hesapYukle(bas, bit) {
     var n = new Date(); bas = bas || gun(new Date(n.getFullYear(), n.getMonth() - 2, 1)); bit = bit || gun(n);
@@ -246,6 +294,7 @@
       ana([el('h2', { text: t('hesapB') }),
         el('section', { 'class': 'kart' }, [el('h3', { text: t('bakiye') }), bk, el('p', { 'class': 'kc', text: t('bakiyeAc') })]),
         el('section', { 'class': 'kart' }, [el('h3', { text: t('hareketler') }), f, (j.hareketler || []).length ? ul : el('p', { 'class': 'kc', text: t('hareketYok') })]),
+        bildKart(),
         (j.kontrol || []).length ? el('section', { 'class': 'kart kontrol' }, [el('h3', { text: t('kontrolB') }), el('p', { 'class': 'kc', text: t('kontrolAc') }),
           el('ul', { 'class': 'hr' }, j.kontrol.map(function (x) { return el('li', null, [el('div', { 'class': 'a' }, [el('div', { text: tarih(x.tarih) + (x.ref ? ' · ' + x.ref : '') }), el('div', { 'class': 'kc', text: x.aciklama })]), el('div', { 'class': 't', text: '0' })]); }))]) : null]);
     });
@@ -263,10 +312,15 @@
   function basla() {
     istek('durum').then(function (j) {
       if (!j.ok) { ana([el('p', { 'class': 'bos', text: t(j.hata === 'ag' ? 'baglanti' : 'hata') })]); return; }
-      S.giris = !!j.giris; S.ad = j.ad || ''; S.araclar = j.araclar || []; S.onayli = !!j.onayli;
+      S.giris = !!j.giris; S.ad = j.ad || ''; S.araclar = j.araclar || []; S.onayli = !!j.onayli; S.vapid = j.vapid || '';
+      if (S.giris) pushDurum().then(function (v) { S.abone = v === 'acik'; if (S.bolum === 'havuz') havuzCiz(); });
       ciz(); if (S.giris) { havuzYukle(); zamanla(); }
     });
   }
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/surucu-app/sw.js', { scope: '/surucu-app/' }).catch(function () {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/surucu-app/sw.js', { scope: '/surucu-app/' }).catch(function () {});
+    navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.t === 'havuz' && S.giris) { S.bolum = 'havuz'; ciz(); havuzYukle(); } });
+  }
+  window.addEventListener('hashchange', function () { if (location.hash === '#havuz' && S.giris) { S.bolum = 'havuz'; ciz(); havuzYukle(); } });
   basla();
 })();
