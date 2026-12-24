@@ -15,7 +15,7 @@ require_once __DIR__ . '/aav-partner.php';
 require_once __DIR__ . '/aav-partner-hesap.php';
 require_once __DIR__ . '/aav-partner-defter.php';
 
-const AHV_MISAFIR_TEL = true; // işi alan sürücü, uygulamada misafiri arayabilir / WhatsApp yazabilir (yalnız kendi işinde). Sahip kapatmak isterse false.
+const AHV_MISAFIR_TEL = false; // sofor.php kurali: misafir telefonu surucuye gosterilmez. Sahip isterse true yapilir (yalniz kendi isinde arama/WhatsApp).
 const AHV_PB = array('TRY', 'EUR', 'USD', 'GBP');
 
 // ------------------------------------------------------------ yardımcılar
