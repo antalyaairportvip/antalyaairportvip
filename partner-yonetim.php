@@ -25,9 +25,10 @@ if ($sd !== '') @session_save_path($sd);
 @ini_set('session.use_strict_mode', '1');
 @ini_set('session.use_only_cookies', '1');
 @ini_set('session.gc_maxlifetime', '43200');
+@ini_set('session.gc_probability', '1'); @ini_set('session.gc_divisor', '100'); // ayri oturum klasoru: eski oturumlari PHP kendisi temizlesin
 session_name('aavpartner');
-if (PHP_VERSION_ID >= 70300) session_set_cookie_params(array('lifetime' => 0, 'path' => '/partner-yonetim.php', 'secure' => $https, 'httponly' => true, 'samesite' => 'Strict'));
-else session_set_cookie_params(0, '/partner-yonetim.php; samesite=Strict', '', $https, true);
+if (PHP_VERSION_ID >= 70300) session_set_cookie_params(array('lifetime' => 0, 'path' => '/partner-yonetim.php', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax')); // her degisiklik POST + CSRF; Lax, WhatsApp/e-posta baglantisiyla gelince oturumu korur
+else session_set_cookie_params(0, '/partner-yonetim.php; samesite=Lax', '', $https, true);
 session_start();
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '0';
@@ -56,6 +57,7 @@ if (isset($_GET['dosya'])) {
   if (!$bul || $f === '' || !is_file($f) || is_link($f) || strpos((string)realpath($f), (string)realpath($bd) . '/') !== 0) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); exit('Belge bulunamadı.'); }
   $ext = pathinfo($dn, PATHINFO_EXTENSION); $CT = array('jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'pdf' => 'application/pdf');
   header('Content-Type: ' . $CT[$ext]);
+  header("Content-Security-Policy: sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'"); // PDF/resim icinde betik calismaz
   header('Content-Length: ' . filesize($f));
   header('Cache-Control: private, no-store, max-age=0');
   header('Content-Disposition: ' . (!empty($_GET['indir']) ? 'attachment' : 'inline') . '; filename="' . $id . '-' . preg_replace('/[^a-z_]/', '', $bul['alan']) . '-' . substr($dn, 0, 6) . '.' . $ext . '"');
@@ -85,25 +87,33 @@ function apy_ozetHtml($r) {
   $o .= '</table>' . (($r['not'] ?? '') !== '' ? '<h2>İç not</h2><p>' . nl2br($h($r['not'])) . '</p>' : '') . '</body></html>';
   return $o;
 }
+function apy_zipGirdi($r, $on, &$eksik) { // bir kaydin ZIP girdileri: özet + belgeler ($on: zip içi klasör)
+  $id = $r['id']; $bd = apa_belgeDir($id); $G = array(); $r['__zipAd'] = array();
+  foreach ((array)$r['dosyalar'] as $i => $d) {
+    $f = $bd !== '' && apa_dosyaOk($d['ad'] ?? '') ? $bd . '/' . $d['ad'] : '';
+    if ($f === '' || !is_file($f) || is_link($f)) { $eksik++; $r['__zipAd'][$i] = '(dosya bulunamadı)'; continue; }
+    $z = sprintf('belgeler/%02d-%s-%s', $i + 1, preg_replace('/[^a-z0-9_]/', '', $d['alan']), $d['ad']);
+    $r['__zipAd'][$i] = $z; $G[] = array('ad' => $on . $z, 'dosya' => $f, 'sikistirma_yok' => 1);
+  }
+  array_unshift($G, array('ad' => $on . 'basvuru-ozeti.html', 'icerik' => apy_ozetHtml($r)));
+  return $G;
+}
+function apy_zipGonder($G, $ad) {
+  @set_time_limit(0); @ignore_user_abort(false);
+  while (ob_get_level()) ob_end_clean();
+  header('Content-Type: application/zip');
+  header('Content-Disposition: attachment; filename="' . $ad . '"');
+  header('Cache-Control: private, no-store, max-age=0');
+  header('X-Content-Type-Options: nosniff');
+  return apa_zipAkit($G, function ($b) { echo $b; flush(); });
+}
 if (isset($_GET['zip'])) {
   $id = isset($_GET['b']) && is_string($_GET['b']) ? $_GET['b'] : '';
   if (!$giris) { http_response_code(403); header('Content-Type: text/plain; charset=utf-8'); exit('Giriş gerekli.'); }
   $r = apa_idOk($id) ? apa_kayit($id) : null;
   if (!$r) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); exit('Başvuru bulunamadı.'); }
-  @set_time_limit(300);
-  $bd = apa_belgeDir($id); $G = array(); $r['__zipAd'] = array(); $eksik = 0;
-  foreach ((array)$r['dosyalar'] as $i => $d) {
-    $f = $bd !== '' && apa_dosyaOk($d['ad'] ?? '') ? $bd . '/' . $d['ad'] : '';
-    if ($f === '' || !is_file($f) || is_link($f)) { $eksik++; $r['__zipAd'][$i] = '(dosya bulunamadı)'; continue; }
-    $z = sprintf('belgeler/%02d-%s-%s', $i + 1, preg_replace('/[^a-z0-9_]/', '', $d['alan']), $d['ad']);
-    $r['__zipAd'][$i] = $z; $G[] = array('ad' => $id . '/' . $z, 'dosya' => $f, 'sikistirma_yok' => 1);
-  }
-  array_unshift($G, array('ad' => $id . '/basvuru-ozeti.html', 'icerik' => apy_ozetHtml($r)));
-  while (ob_get_level()) ob_end_clean();
-  header('Content-Type: application/zip');
-  header('Content-Disposition: attachment; filename="partner-' . $r['tip'] . '-' . $id . '-' . date('Ymd') . '.zip"');
-  header('Cache-Control: private, no-store, max-age=0');
-  apa_zipAkit($G, function ($b) { echo $b; });
+  $eksik = 0; $G = apy_zipGirdi($r, $id . '/', $eksik);
+  apy_zipGonder($G, 'partner-' . $r['tip'] . '-' . $id . '-' . date('Ymd') . '.zip');
   apa_log('zip ' . $id . ' (' . (count($G) - 1) . ' belge' . ($eksik ? ', ' . $eksik . ' eksik' : '') . ')');
   exit;
 }
@@ -132,12 +142,22 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (ini_get('session.use_cookies')) { $c = session_get_cookie_params(); setcookie(session_name(), '', time() - 3600, $c['path'], $c['domain'], $c['secure'], $c['httponly']); }
     session_destroy(); session_start(); $_SESSION['csrf'] = bin2hex(random_bytes(16)); apy_flash('Çıkış yapıldı.'); apy_git();
   }
+  if ($islem === 'tumzip') { // tüm kayıtlar + belgeler tek ZIP (e-posta yedeğinde belge yok; sahip kendi kopyasını alır)
+    $G = array(); $eksik = 0; $n = 0;
+    foreach (apa_liste() as $r) { $n++; $G = array_merge($G, apy_zipGirdi($r, 'partner-belgeleri/' . $r['tip'] . '/' . $r['id'] . '/', $eksik)); }
+    if (!$n) { apy_flash('Henüz başvuru yok.', 'hata'); apy_git(); }
+    apy_zipGonder($G, 'partner-belgeleri-' . date('Ymd-Hi') . '.zip');
+    apa_log('tum zip (' . $n . ' kayit, ' . (count($G) - $n) . ' belge' . ($eksik ? ', ' . $eksik . ' eksik' : '') . ')');
+    exit;
+  }
   $id = isset($_POST['b']) && is_string($_POST['b']) && apa_idOk($_POST['b']) ? $_POST['b'] : '';
   if (in_array($islem, array('durum', 'not', 'sil', 'tarih', 'belge'), true)) {
+    $KH = $id !== '' ? apa_kilit(apa_kayitYol($id)) : null; // kayıt kilidi: oku-değiştir-yaz boyunca (apy_git çıkışta PHP bırakır)
     $r = $id !== '' ? apa_kayit($id) : null;
     if (!$r) { apy_flash('Başvuru bulunamadı.', 'hata'); apy_git(); }
     if ($islem === 'sil') {
       if (!apa_silinebilir($r)) { apy_flash('Bu kayıt silinemez: onaylanmış partnerlerin bilgi ve belgeleri denetimde istenebileceği için saklanır. Çalışmayacaksanız durumu “Pasif / Arşiv” yapın.', 'hata'); apy_git('b=' . $id); }
+      apa_kilitBirak($KH);
       if (apa_sil($id)) { apa_log('silindi ' . $id . ' (' . ($r['durum'] ?? '') . ')'); apy_flash('Başvuru ve belgeleri silindi.'); apy_git(); }
       apy_flash('Silinemedi.', 'hata'); apy_git('b=' . $id);
     }
@@ -184,6 +204,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
       $mesaj = 'Belge eklendi (önceki belgeler korunur).';
     }
     $ok = apa_kaydet($r);
+    if (!$ok && $islem === 'belge' && isset($bd, $dn)) @unlink($bd . '/' . $dn); // kayıt yazılamadıysa sahipsiz dosya kalmasın
+    apa_kilitBirak($KH);
     apy_flash($ok ? $mesaj : 'Kaydedilemedi.', $ok ? 'ok' : 'hata');
     apy_git('b=' . $id . ($islem === 'tarih' ? '#gecerlilik' : ($islem === 'belge' ? '#belgeler' : '')));
   }
@@ -243,7 +265,9 @@ function apy_bolum_basvurular() {
     $li .= '<li><a class="kt" href="partner-yonetim.php?b=' . av_h($r['id']) . '"><span class="ust"><b>' . av_h(apa_basvuranAd($r) ?: '(adsız)') . '</b><span>' . apy_rozet($r['durum']) . apy_uyariRozet($r) . '</span></span>'
       . '<span class="alt">' . av_h(APA_TIP[$r['tip']]) . ' · ' . av_h($a['sehir'] ?? '') . ' · ' . av_h(apy_tarih($r['tarih'])) . ' · #' . av_h($r['id']) . '</span></a></li>';
   }
-  return $o . ($n ? '<ul class="ls">' . $li . '</ul>' : '<p class="bos">Bu süzgeçte başvuru yok.</p>');
+  $o .= $n ? '<ul class="ls">' . $li . '</ul>' : '<p class="bos">Bu süzgeçte başvuru yok.</p>';
+  return $o . '<section class="kart" style="margin-top:14px"><h2>Belgelerin yedeği</h2><p class="kc">Partner belgeleri güvenlik için aylık e-posta yedeğine <b>girmez</b> (yalnız başvuru bilgileri girer). Belgelerin kendi kopyanızı ara ara buradan indirip saklayın.</p>'
+    . '<form method="post" action="partner-yonetim.php">' . apy_c() . '<input type="hidden" name="islem" value="tumzip"><button class="bt ik" type="submit">Tüm partner belgelerini indir (ZIP)</button></form></section>';
 }
 
 function apy_detay($id) {

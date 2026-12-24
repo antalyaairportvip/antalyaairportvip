@@ -1,13 +1,15 @@
 <?php
 // Antalya Airport VIP – Acenta Partner / Surucu Partner ortak yardimcilari (partner-basvuru.php ve partner-yonetim.php kullanir).
 // Tek basina calistirilmaz. aav-ortak.php'den SONRA yuklenir (av_kok, av_alt, av_oku, av_yaz, av_h, av_telWa, av_taban).
-// Veri public_html DISINDA: aav-veri/partner/
-//   basvuru/<id>.json        basvuru kaydi (asagidaki apa_yeniKayit yapisi)
-//   belge/<id>/<rastgele>.<uzanti>   yuklenen belgeler (jpg/png/webp/pdf)
-//   ayar.json                bildirim ayarlari (WhatsApp/CallMeBot numara + apikey; apikey hicbir ekranda tam gosterilmez)
-//   gizli.json               rastgele anahtar (form belirteci HMAC'i ve IP ozeti icin; ilk kullanimda olusur)
+// Veri public_html DISINDA, iki yerde:
+//   aav-veri/partner/basvuru/<id>.json   basvuru kaydi (kucuk JSON; aylik e-posta yedegine GIRER). <id>.json.kilit = kayit kilidi (flock)
+//   aav-partner-gizli/ (aav-veri'nin KARDESI; 0700 + .htaccess deny; aylik e-posta yedegine GIRMEZ -> kimlik belgeleri e-postayla gitmez,
+//                      buyuk belgeler rezervasyon yedegini bozmaz; sahip panelden "Tum partner belgelerini indir (ZIP)" ile kendi kopyasini alir):
+//     belge/<id>/<rastgele>.<uzanti>   yuklenen belgeler (jpg/png/webp/pdf)
+//     ayar.json                bildirim ayarlari (WhatsApp/CallMeBot numara + apikey; apikey hicbir ekranda tam gosterilmez)
+//     gizli.json               rastgele anahtar (form belirteci HMAC'i ve IP ozeti icin; ilk kullanimda olusur)
+//     bildirim.log             islem/bildirim satirlari (apikey ve kisisel veri yazilmaz)
 //   (hiz siniri sayaclari aav-veri/aav_rl/partner/, panel oturumlari aav-veri/oturum/partner/: aylik tam yedek bu iki klasoru almaz)
-//   bildirim.log             WhatsApp/e-posta sonuc satirlari (apikey yazilmaz)
 // Kayit saklama (denetim icin): ONAYLANMIS (ya da bir kez onaylanmis) basvuru panelden SILINEMEZ; yalniz 'Pasif / Arsiv' yapilir, veri ve belgeler kalir.
 // Her kayitta 'islemler' = yalniz eklenen islem gunlugu {t, islem, eski, yeni}. Eklenen belge eskisinin USTUNE YAZILMAZ (yeni rastgele ad).
 // Bu dosyada sifre, apikey ya da kisisel veri YOKTUR.
@@ -18,8 +20,29 @@ const APA_TIP = array('acenta' => 'Acenta Partner', 'surucu' => 'Sürücü Partn
 const APA_DURUM = array('yeni' => 'Yeni', 'inceleniyor' => 'İnceleniyor', 'onaylandi' => 'Onaylandı', 'reddedildi' => 'Reddedildi', 'pasif' => 'Pasif / Arşiv');
 const APA_DIL = array('tr', 'en', 'de', 'ru');
 const APA_WA_URL = 'https://api.callmebot.com/whatsapp.php';
+const APA_SITE = 'https://antalyaairportvip.com'; // e-posta/WhatsApp panel baglantilari sabit adrese gider (HTTP_HOST'a guvenilmez)
 
 function apa_dir($alt = '') { return av_alt($alt === '' ? 'partner' : 'partner/' . $alt); }
+// Gizli klasor: aav-veri'nin yaninda (public_html disinda). aav-veri istisnai olarak public_html icindeyse (yedek yol) aav-veri/partner-gizli kullanilir.
+function apa_gizliDir($alt = '') {
+  static $kok = null;
+  if ($kok === null) {
+    $kok = ''; $v = av_kok();
+    if ($v !== '') {
+      $ust = dirname(rtrim($v, '/')); $dr = isset($_SERVER['DOCUMENT_ROOT']) ? realpath((string)$_SERVER['DOCUMENT_ROOT']) : false; $ur = realpath($ust);
+      $k = ($dr && $ur && ($ur === $dr || strpos($ur . '/', $dr . '/') === 0)) ? rtrim($v, '/') . '/partner-gizli' : $ust . '/aav-partner-gizli';
+      if (!is_dir($k)) @mkdir($k, 0700, true);
+      if (is_dir($k)) { @chmod($k, 0700); av_koruma($k); $kok = $k; }
+    }
+  }
+  if ($kok === '' || $alt === '') return $kok;
+  $d = $kok . '/' . $alt;
+  if (!is_dir($d)) @mkdir($d, 0700, true);
+  return is_dir($d) ? $d : '';
+}
+// Kayit kilidi (oku-degistir-yaz icin): doner kilit tutamaci ya da null. apa_kilitBirak() ile birakilir.
+function apa_kilit($yol) { if ($yol === '') return null; $h = @fopen($yol . '.kilit', 'c'); if (!$h) return null; if (!@flock($h, LOCK_EX)) { fclose($h); return null; } return $h; }
+function apa_kilitBirak($h) { if ($h) { @flock($h, LOCK_UN); @fclose($h); } }
 function apa_idOk($id) { return is_string($id) && preg_match('/^\d{6}-[a-f0-9]{8}$/', $id) === 1; }
 function apa_dosyaOk($n) { return is_string($n) && preg_match('/^[a-f0-9]{16}\.(jpg|png|webp|pdf)$/', $n) === 1; }
 function apa_yeniId() { return date('ymd') . '-' . bin2hex(random_bytes(4)); }
@@ -28,9 +51,9 @@ function apa_kayit($id) { $y = apa_kayitYol($id); return $y !== '' ? av_oku($y) 
 function apa_kaydet($r) { $y = apa_kayitYol($r['id'] ?? ''); return $y !== '' && av_yaz($y, $r); }
 function apa_belgeDir($id, $olustur = false) {
   if (!apa_idOk($id)) return '';
-  $k = apa_dir('belge'); if ($k === '') return '';
+  $k = apa_gizliDir('belge'); if ($k === '') return '';
   $d = $k . '/' . $id;
-  if ($olustur && !is_dir($d)) @mkdir($d, 0750, true);
+  if ($olustur && !is_dir($d)) @mkdir($d, 0700, true);
   return is_dir($d) ? $d : '';
 }
 function apa_liste() { // yeniden eskiye
@@ -53,7 +76,7 @@ function apa_silinebilir($r) {
 // Islem gunlugu (yalniz ekleme): $islem ornekleri 'Başvuru alındı', 'Durum değişti', 'Not değişti', 'Belge eklendi', 'Geçerlilik tarihi'
 function apa_iz(&$r, $islem, $eski = '', $yeni = '') {
   if (!isset($r['islemler']) || !is_array($r['islemler'])) $r['islemler'] = array();
-  $k = function ($v) { $v = preg_replace('/\s+/u', ' ', (string)$v); return function_exists('mb_substr') ? mb_substr($v, 0, 300, 'UTF-8') : substr($v, 0, 300); };
+  $k = function ($v) { $v = preg_replace('/[\r\n\t]+/u', ' ', (string)$v); return function_exists('mb_substr') ? mb_substr($v, 0, 2000, 'UTF-8') : substr($v, 0, 6000); };
   $r['islemler'][] = array('t' => date('Y-m-d H:i:s'), 'islem' => (string)$islem, 'eski' => $k($eski), 'yeni' => $k($yeni));
 }
 function apa_sil($id) { // kayit + belgeler (+ av_yaz'in .bak kopyasi). Cagiran apa_silinebilir() ile denetler (basvuru sirasindaki hata temizligi haric).
@@ -61,25 +84,27 @@ function apa_sil($id) { // kayit + belgeler (+ av_yaz'in .bak kopyasi). Cagiran 
   $bd = apa_belgeDir($id);
   if ($bd !== '') { foreach ((array)glob($bd . '/*') as $f) if (is_file($f)) @unlink($f); @rmdir($bd); }
   $y = apa_kayitYol($id); if ($y === '') return false;
-  @unlink($y . '.bak');
+  @unlink($y . '.bak'); @unlink($y . '.kilit');
   return !is_file($y) || @unlink($y);
 }
 function apa_gizli() { // rastgele sunucu anahtari (yoksa olusturulur)
   static $k = null; if ($k !== null) return $k;
-  $d = apa_dir(); if ($d === '') return $k = '';
+  $d = apa_gizliDir(); if ($d === '') return $k = '';
   $a = av_oku($d . '/gizli.json');
   if (!is_array($a) || empty($a['k']) || !preg_match('/^[a-f0-9]{64}$/', $a['k'])) { $a = array('k' => bin2hex(random_bytes(32))); if (!av_yaz($d . '/gizli.json', $a)) return $k = ''; }
   return $k = $a['k'];
 }
-function apa_ipOzet($ip) { return substr(hash_hmac('sha256', (string)$ip, apa_gizli() . 'ip'), 0, 24); }
+function apa_ipOzet($ip) { // IPv6: /64 agi tek adres sayilir (hiz siniri icin)
+  if (strpos((string)$ip, ':') !== false && ($b = @inet_pton((string)$ip)) !== false && strlen($b) === 16) $ip = bin2hex(substr($b, 0, 8)) . '::/64';
+  return substr(hash_hmac('sha256', (string)$ip, apa_gizli() . 'ip'), 0, 24); }
 function apa_ayar() {
-  $d = apa_dir(); $a = $d !== '' ? av_oku($d . '/ayar.json') : null;
+  $d = apa_gizliDir(); $a = $d !== '' ? av_oku($d . '/ayar.json') : null;
   return array_merge(array('wa_acik' => false, 'wa_tel' => '', 'wa_key' => ''), is_array($a) ? $a : array());
 }
-function apa_ayarYaz($a) { $d = apa_dir(); return $d !== '' && av_yaz($d . '/ayar.json', $a); }
+function apa_ayarYaz($a) { $d = apa_gizliDir(); return $d !== '' && av_yaz($d . '/ayar.json', $a); }
 function apa_maske($k) { $k = (string)$k; $n = strlen($k); return $n === 0 ? '' : ($n <= 4 ? str_repeat('•', $n) : substr($k, 0, 2) . str_repeat('•', max(4, $n - 4)) . substr($k, -2)); }
 function apa_log($m) {
-  $d = apa_dir(); if ($d === '') return;
+  $d = apa_gizliDir(); if ($d === '') return;
   $f = $d . '/bildirim.log';
   if (is_file($f) && @filesize($f) > 100000) @rename($f, $f . '.eski');
   @file_put_contents($f, date('Y-m-d H:i:s') . ' ' . preg_replace('/[\r\n]+/', ' ', (string)$m) . "\n", FILE_APPEND | LOCK_EX);
@@ -161,7 +186,7 @@ function apa_zipAkit($girdiler, $yaz) {
   $yaz($merkez . pack('VvvvvVVv', 0x06054b50, 0, 0, $n, $n, strlen($merkez), $ofs, 0));
   return $n;
 }
-function apa_panelLink($id = '') { return av_taban() . '/partner-yonetim.php' . ($id !== '' ? '?b=' . rawurlencode($id) : ''); }
+function apa_panelLink($id = '') { return APA_SITE . '/partner-yonetim.php' . ($id !== '' ? '?b=' . rawurlencode($id) : ''); }
 function apa_waMetin($r) { return '🆕 Yeni ' . (APA_TIP[$r['tip']] ?? 'Partner') . ' başvurusu (#' . $r['id'] . ') – Panel: ' . apa_panelLink($r['id']); }
 // Form semasi (sunucu dogrulamasi + panel/e-posta etiketleri). tur: t=tek satir, m=cok satir, e=e-posta, tel, u=web, s=secim, n=sayi
 const APA_BOLGE = array('merkez' => 'Antalya merkez', 'lara-kundu' => 'Lara-Kundu', 'konyaalti' => 'Konyaaltı', 'belek' => 'Belek', 'side-manavgat' => 'Side-Manavgat',
@@ -169,12 +194,12 @@ const APA_BOLGE = array('merkez' => 'Antalya merkez', 'lara-kundu' => 'Lara-Kund
 const APA_AYLIK = array('1-10' => '1–10', '11-50' => '11–50', '51-200' => '51–200', '200+' => '200+');
 function apa_sema($tip) {
   if ($tip === 'acenta') return array(
-    'firma' => array('Firma ünvanı', 1, 't', 120), 'marka' => array('Ticari / marka adı', 0, 't', 120), 'ulke' => array('Ülke', 1, 't', 60),
+    'firma' => array('Firma unvanı', 1, 't', 120), 'marka' => array('Ticari / marka adı', 0, 't', 120), 'ulke' => array('Ülke', 1, 't', 60),
     'sehir' => array('Şehir', 1, 't', 60), 'belge_no' => array('TÜRSAB belge no / lisans no', 1, 't', 40), 'vergi' => array('Vergi dairesi / vergi no', 0, 't', 80),
     'yetkili' => array('Yetkili ad soyad', 1, 't', 80), 'tel' => array('Telefon / WhatsApp', 1, 'tel', 24), 'eposta' => array('E-posta', 1, 'e', 120),
     'web' => array('Web sitesi', 0, 'u', 160), 'aylik' => array('Aylık tahmini transfer', 0, 's', 8), 'mesaj' => array('Mesaj', 0, 'm', 2000));
   return array(
-    'basvuru_tipi' => array('Başvuru tipi', 1, 's', 8), 'ad' => array('Ad soyad', 1, 't', 80), 'firma' => array('Firma ünvanı', 0, 't', 120),
+    'basvuru_tipi' => array('Başvuru tipi', 1, 's', 8), 'ad' => array('Ad soyad', 1, 't', 80), 'firma' => array('Firma unvanı', 0, 't', 120),
     'tel' => array('Telefon / WhatsApp', 1, 'tel', 24), 'eposta' => array('E-posta', 1, 'e', 120), 'sehir' => array('Şehir', 1, 't', 60),
     'arac_sayi' => array('Araç sayısı', 1, 'n', 4), 'deneyim' => array('Deneyim (yıl)', 0, 'n', 3), 'diller' => array('Bildiği diller', 0, 't', 120),
     'mesaj' => array('Mesaj', 0, 'm', 2000));
@@ -184,7 +209,7 @@ function apa_belgeSema($tip) {
   if ($tip === 'acenta') return array('f_belge' => array('TÜRSAB belgesi / acenta lisansı', 1, 1, 1), 'f_vergi' => array('Vergi levhası', 0, 0, 1));
   return array('f_ruhsat' => array('Araç ruhsatı', 1, 1, 1), 'f_ehliyet' => array('Sürücü belgesi (ehliyet)', 1, 1, 1), 'f_src' => array('SRC belgesi', 1, 1, 1),
     'f_sigorta' => array('Zorunlu trafik + koltuk ferdi kaza sigortası', 1, 1, 1), 'f_d2' => array('D2 yetki belgesi', 0, 0, 1),
-    'f_psiko' => array('Psikoteknik belgesi', 0, 0, 1), 'f_foto' => array('Araç fotoğrafları', 1, 2, 6));
+    'f_psiko' => array('Psikoteknik belgesi (varsa, isteğe bağlı)', 0, 0, 1), 'f_foto' => array('Araç fotoğrafları', 1, 2, 6));
 }
 const APA_ARAC = array('marka' => 'Marka-model', 'yil' => 'Model yılı', 'koltuk' => 'Koltuk sayısı', 'plaka' => 'Plaka');
 function apa_basvuranAd($r) { $a = $r['alanlar'] ?? array(); return $r['tip'] === 'acenta' ? trim(($a['firma'] ?? '') . (($a['yetkili'] ?? '') !== '' ? ' – ' . $a['yetkili'] : '')) : trim(($a['ad'] ?? '') . (($a['firma'] ?? '') !== '' ? ' – ' . $a['firma'] : '')); }

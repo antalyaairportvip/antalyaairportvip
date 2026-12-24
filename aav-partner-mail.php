@@ -27,7 +27,13 @@ function apm_ayar() {
   return $A;
 }
 function apm_b64($s) { return chunk_split(base64_encode($s), 76, "\r\n"); }
-function apm_baslik($s) { return '=?UTF-8?B?' . base64_encode($s) . '?='; }
+// RFC 2047: her kodlu sozcuk en fazla 75 karakter (45 bayt -> 60 base64 + 12); UTF-8 karakteri bolunmez; satirlar "\r\n " ile katlanir
+function apm_baslik($s) {
+  $s = (string)$s; $o = array(); $p = '';
+  foreach (preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY) ?: str_split($s) as $c) { if (strlen($p . $c) > 45) { $o[] = $p; $p = ''; } $p .= $c; }
+  if ($p !== '' || !$o) $o[] = $p;
+  return implode("\r\n ", array_map(function ($x) { return '=?UTF-8?B?' . base64_encode($x) . '?='; }, $o));
+}
 function apm_adresOk($e) { return is_string($e) && strlen($e) <= 160 && !preg_match('/[\r\n<>,;"\s]/', $e) && filter_var($e, FILTER_VALIDATE_EMAIL) !== false; }
 function apm_smtpVar($A) { return $A['smtp_sunucu'] !== '' && $A['smtp_sifre'] !== ''; }
 function apm_adaylar($A) {
@@ -39,6 +45,7 @@ function apm_adaylar($A) {
   };
   $h0 = $A['smtp_sunucu']; $p0 = (int)$A['smtp_port']; $g0 = $A['smtp_guvenlik']; $d0 = !empty($A['smtp_dogrula']);
   $ekle($h0, $p0, $g0, $d0, false);
+  // Sertifika yedegi: rezervasyon.php ile AYNI davranis (mail-ayar.php'deki smtp_sertifika_yedek / smtp_dogrula ayarini izler); bilerek degistirilmedi.
   if ($d0 && !empty($A['smtp_sertifika_yedek'])) $ekle($h0, $p0, $g0, false, true); // yalniz sertifika hatasinda denenir
   if (!empty($A['smtp_yedek_adresler'])) {
     $alan = substr(strrchr($A['smtp_kullanici'] !== '' ? $A['smtp_kullanici'] : $A['gonderen'], '@'), 1);

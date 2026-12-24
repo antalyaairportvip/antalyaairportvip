@@ -22,7 +22,7 @@ PUB="$HOME/public_html"
 find "$PUB" -name '*.partner-yeni.*' -type f -delete 2>/dev/null
 BAK="$HOME/yedek-partner-alt-$(date +%Y%m%d-%H%M%S)"
 out=$("$PHP" partner/uygula.php yama "$PUB" "$BAK" 2>&1); rc=$?
-case "$out" in "yama: degisen sayfa 0 (site haritasi 0), zaten "*) if [ "$rc" = 0 ]; then echo "partner-alt: $out"; else yazdir "$out (kod $rc)"; fi ;; *) yazdir "$out (kod $rc)" ;; esac
+case "$out" in "yama: degisen sayfa 0 (site haritasi 0), zaten "*) if [ "$rc" = 0 ]; then echo "partner-alt: $out"; say "zaten (degisiklik yok)"; else yazdir "$out (kod $rc)"; fi ;; *) yazdir "$out (kod $rc)" ;; esac
 if [ -d "$BAK" ]; then
   n=$(find "$BAK" -type f | wc -l)
   if [ "$n" -gt 0 ] && tar -czf "$BAK.tar.gz" -C "$BAK" . 2>/dev/null && [ "$(tar -tzf "$BAK.tar.gz" 2>/dev/null | grep -vc '/$')" = "$n" ]; then

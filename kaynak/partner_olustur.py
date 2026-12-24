@@ -57,39 +57,39 @@ ORTAK = {
  'tr': dict(home='Ana Sayfa', zor='* ile işaretli alanlar zorunludur.', gonder='Başvuruyu gönder', wa='WhatsApp’tan yazın', forma='Başvuru formuna git',
             nasil='Nasıl çalışır?', iste='Sizden istediklerimiz', neden='Neden Antalya Airport VIP?', form='Başvuru formu', sss='SIKÇA SORULAN SORULAR',
             soru='Sorunuz mu var?', soru_p='Başvuru öncesinde ya da sonrasında aklınıza takılanları WhatsApp’tan sorabilirsiniz.',
-            giz='Gönderdiğiniz bilgiler ve belgeler yalnızca başvurunuzu değerlendirmek için kullanılır. Ayrıntılar:', giz_a='Gizlilik ve Çerez Politikası',
+            giz='Gönderdiğiniz bilgi ve belgeler başvurunuzu değerlendirmek ve başvurunuz onaylanırsa iş ortaklığını yürütmek için kullanılır; yasal yükümlülükler gereği gerekli süre boyunca saklanır. Sorularınız için:', giz2='. Ayrıntılar:', giz_a='Gizlilik ve Çerez Politikası',
             noscript='Formu göndermek için tarayıcınızda JavaScript açık olmalıdır. Dilerseniz başvurunuzu WhatsApp’tan da iletebilirsiniz.',
-            dosya_ipucu='PDF (en fazla 8 MB) ya da fotoğraf (JPG, PNG, WEBP)', sec='Seçiniz', tel_ph='+90 5xx xxx xx xx', yetki_bas='Belgeler',
+            dosya_ipucu='PDF (en fazla 8 MB) ya da fotoğraf', sec='Seçiniz', tel_ph='+90 5xx xxx xx xx', yetki_bas='Belgeler',
             iletisim='İletişim', eposta='E-posta', telefon='Telefon / WhatsApp', sehir='Şehir', mesaj='Mesajınız', web='Web sitesi',
             neden_l=['7/24 hizmet; havalimanında isimle karşılama ve uçuş takibi', 'Mercedes Vito ve Mercedes Sprinter araçlar', 'Kişi başı değil, araç başı şeffaf fiyat', 'TÜRSAB No 13848 belgeli acente']),
  'en': dict(home='Home', zor='Fields marked * are required.', gonder='Send application', wa='Message us on WhatsApp', forma='Go to the application form',
             nasil='How it works', iste='What we ask for', neden='Why Antalya Airport VIP?', form='Application form', sss='FREQUENTLY ASKED QUESTIONS',
             soru='Any questions?', soru_p='Ask us anything on WhatsApp, before or after you apply.',
-            giz='The information and documents you send are used only to assess your application. Details:', giz_a='Privacy and Cookie Policy',
+            giz='The information and documents you send are used to assess your application and, if it is approved, to run the partnership; they are kept for as long as the law requires. Questions:', giz2='. Details:', giz_a='Privacy and Cookie Policy',
             noscript='JavaScript must be enabled in your browser to send the form. You can also apply via WhatsApp.',
-            dosya_ipucu='PDF (max. 8 MB) or photo (JPG, PNG, WEBP)', sec='Please select', tel_ph='+44 7xxx xxxxxx', yetki_bas='Documents',
+            dosya_ipucu='PDF (max. 8 MB) or photo', sec='Please select', tel_ph='+44 7xxx xxxxxx', yetki_bas='Documents',
             iletisim='Contact', eposta='E-mail', telefon='Phone / WhatsApp', sehir='City', mesaj='Your message', web='Website',
             neden_l=['24/7 service with meet & greet and flight tracking at the airport', 'Mercedes Vito and Mercedes Sprinter vehicles', 'Transparent price per vehicle, not per person', 'Licensed agency, TÜRSAB No 13848']),
  'de': dict(home='Startseite', zor='Mit * markierte Felder sind Pflichtfelder.', gonder='Bewerbung senden', wa='Per WhatsApp schreiben', forma='Zum Bewerbungsformular',
             nasil='So funktioniert es', iste='Was wir benötigen', neden='Warum Antalya Airport VIP?', form='Bewerbungsformular', sss='HÄUFIG GESTELLTE FRAGEN',
             soru='Haben Sie Fragen?', soru_p='Fragen vor oder nach der Bewerbung beantworten wir gern per WhatsApp.',
-            giz='Ihre Angaben und Unterlagen werden ausschließlich zur Prüfung Ihrer Bewerbung verwendet. Details:', giz_a='Datenschutz- und Cookie-Richtlinie',
+            giz='Ihre Angaben und Unterlagen werden zur Prüfung Ihrer Bewerbung und – bei Freigabe – für die Zusammenarbeit verwendet und so lange aufbewahrt, wie es gesetzlich vorgeschrieben ist. Fragen:', giz2='. Details:', giz_a='Datenschutz- und Cookie-Richtlinie',
             noscript='Zum Absenden des Formulars muss JavaScript im Browser aktiviert sein. Sie können sich auch per WhatsApp bewerben.',
-            dosya_ipucu='PDF (max. 8 MB) oder Foto (JPG, PNG, WEBP)', sec='Bitte wählen', tel_ph='+49 15x xxxxxxxx', yetki_bas='Unterlagen',
+            dosya_ipucu='PDF (max. 8 MB) oder Foto', sec='Bitte wählen', tel_ph='+49 15x xxxxxxxx', yetki_bas='Unterlagen',
             iletisim='Kontakt', eposta='E-Mail', telefon='Telefon / WhatsApp', sehir='Stadt', mesaj='Ihre Nachricht', web='Website',
             neden_l=['Service rund um die Uhr, Empfang mit Namensschild und Flugverfolgung', 'Fahrzeuge Mercedes Vito und Mercedes Sprinter', 'Transparenter Preis pro Fahrzeug, nicht pro Person', 'Lizenzierte Agentur, TÜRSAB-Nr. 13848']),
  'ru': dict(home='Главная', zor='Поля, отмеченные *, обязательны.', gonder='Отправить заявку', wa='Написать в WhatsApp', forma='Перейти к форме заявки',
             nasil='Как это работает', iste='Что нужно от вас', neden='Почему Antalya Airport VIP?', form='Форма заявки', sss='ЧАСТЫЕ ВОПРОСЫ',
             soru='Есть вопросы?', soru_p='Задайте их в WhatsApp — до или после подачи заявки.',
-            giz='Ваши данные и документы используются только для рассмотрения заявки. Подробнее:', giz_a='Политика конфиденциальности и cookie',
+            giz='Ваши данные и документы используются для рассмотрения заявки, а в случае одобрения — для сотрудничества; они хранятся в течение срока, установленного законом. Вопросы:', giz2='. Подробнее:', giz_a='Политика конфиденциальности и cookie',
             noscript='Для отправки формы в браузере должен быть включён JavaScript. Заявку также можно отправить через WhatsApp.',
-            dosya_ipucu='PDF (до 8 МБ) или фото (JPG, PNG, WEBP)', sec='Выберите', tel_ph='+7 9xx xxx-xx-xx', yetki_bas='Документы',
+            dosya_ipucu='PDF (до 8 МБ) или фото', sec='Выберите', tel_ph='+7 9xx xxx-xx-xx', yetki_bas='Документы',
             iletisim='Контакты', eposta='E-mail', telefon='Телефон / WhatsApp', sehir='Город', mesaj='Ваше сообщение', web='Сайт',
             neden_l=['Работаем 24/7: встреча с табличкой в аэропорту и отслеживание рейса', 'Автомобили Mercedes Vito и Mercedes Sprinter', 'Прозрачная цена за автомобиль, а не за человека', 'Лицензированное агентство, TÜRSAB № 13848']),
 }
 
 MSG = {
- 'tr': dict(hazir='Fotoğraflar hazırlanıyor…', gonder='Gönderiliyor… Lütfen sayfayı kapatmayın.', ok='Teşekkürler! Başvurunuz alındı (No: {id}). Bilgilerinizi ve belgelerinizi inceledikten sonra sizinle telefon veya e-posta ile iletişime geçeceğiz.',
+ 'tr': dict(hazir='Fotoğraflar hazırlanıyor…', heic='Bu fotoğraf okunamadı: {l}. Lütfen JPG ya da PNG bir fotoğraf seçin (ya da belgenin ekran görüntüsünü yükleyin).', pdfbuyuk='PDF dosyası çok büyük: {l}. Lütfen bunun yerine belgenin telefonla çekilmiş bir fotoğrafını yükleyin.', mesgul='Şu anda başvuru alamıyoruz. Lütfen biraz sonra tekrar deneyin ya da bize WhatsApp’tan yazın.', gonder='Gönderiliyor… Lütfen sayfayı kapatmayın.', ok='Teşekkürler! Başvurunuz alındı (No: {id}). Bilgilerinizi ve belgelerinizi inceledikten sonra sizinle telefon veya e-posta ile iletişime geçeceğiz.',
             ok0='Teşekkürler! Başvurunuz alındı.', eksik='Lütfen işaretli alanları doldurun: {l}', eposta='E-posta adresi geçersiz.', tel='Telefon numarası geçersiz (ülke koduyla yazın).',
             gecersiz='Lütfen şu alanları kontrol edin: {l}', uzun='Bu alanlardaki metin çok uzun: {l}', az='Araç fotoğrafı en az 2 adet olmalı (dış ve iç).', cok='En fazla 6 araç fotoğrafı yükleyebilirsiniz.',
             tur='Yalnızca PDF ya da JPG, PNG, WEBP fotoğraf yükleyebilirsiniz: {l}', buyuk='Dosya çok büyük (PDF en fazla 8 MB): {l}', yukleme='Dosya yüklenemedi, lütfen tekrar seçin: {l}',
@@ -97,7 +97,7 @@ MSG = {
             hizli='Lütfen birkaç saniye bekleyip yeniden gönderin.', belirtec='Sayfanın süresi doldu. Lütfen sayfayı yenileyip yeniden gönderin.',
             limit='Kısa sürede çok fazla başvuru gönderildi. Lütfen daha sonra tekrar deneyin ya da bize WhatsApp’tan yazın.',
             ag='Başvuru gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin ya da bize WhatsApp’tan yazın.', arac='Araç'),
- 'en': dict(hazir='Preparing photos…', gonder='Sending… Please do not close the page.', ok='Thank you! Your application has been received (No: {id}). We will review your details and documents and contact you by phone or e-mail.',
+ 'en': dict(hazir='Preparing photos…', heic='This photo could not be read: {l}. Please choose a JPG or PNG photo (or upload a screenshot of the document).', pdfbuyuk='The PDF is too large: {l}. Please upload a photo of the document taken with your phone instead.', mesgul='We cannot accept applications right now. Please try again later or message us on WhatsApp.', gonder='Sending… Please do not close the page.', ok='Thank you! Your application has been received (No: {id}). We will review your details and documents and contact you by phone or e-mail.',
             ok0='Thank you! Your application has been received.', eksik='Please fill in the highlighted fields: {l}', eposta='The e-mail address is not valid.', tel='The phone number is not valid (please include the country code).',
             gecersiz='Please check these fields: {l}', uzun='The text in these fields is too long: {l}', az='Please upload at least 2 vehicle photos (outside and inside).', cok='You can upload up to 6 vehicle photos.',
             tur='Only PDF or JPG, PNG, WEBP photos can be uploaded: {l}', buyuk='The file is too large (PDF max. 8 MB): {l}', yukleme='The file could not be uploaded, please select it again: {l}',
@@ -105,7 +105,7 @@ MSG = {
             hizli='Please wait a few seconds and send again.', belirtec='The page has expired. Please reload the page and send again.',
             limit='Too many applications were sent in a short time. Please try again later or message us on WhatsApp.',
             ag='The application could not be sent. Please check your internet connection and try again, or message us on WhatsApp.', arac='Vehicle'),
- 'de': dict(hazir='Fotos werden vorbereitet…', gonder='Wird gesendet… Bitte schließen Sie die Seite nicht.', ok='Vielen Dank! Ihre Bewerbung ist eingegangen (Nr.: {id}). Wir prüfen Ihre Angaben und Unterlagen und melden uns telefonisch oder per E-Mail.',
+ 'de': dict(hazir='Fotos werden vorbereitet…', heic='Dieses Foto konnte nicht gelesen werden: {l}. Bitte wählen Sie ein JPG- oder PNG-Foto (oder laden Sie einen Screenshot des Dokuments hoch).', pdfbuyuk='Die PDF-Datei ist zu groß: {l}. Bitte laden Sie stattdessen ein mit dem Handy aufgenommenes Foto des Dokuments hoch.', mesgul='Wir können gerade keine Bewerbungen annehmen. Bitte versuchen Sie es später erneut oder schreiben Sie uns per WhatsApp.', gonder='Wird gesendet… Bitte schließen Sie die Seite nicht.', ok='Vielen Dank! Ihre Bewerbung ist eingegangen (Nr.: {id}). Wir prüfen Ihre Angaben und Unterlagen und melden uns telefonisch oder per E-Mail.',
             ok0='Vielen Dank! Ihre Bewerbung ist eingegangen.', eksik='Bitte füllen Sie die markierten Felder aus: {l}', eposta='Die E-Mail-Adresse ist ungültig.', tel='Die Telefonnummer ist ungültig (bitte mit Ländervorwahl).',
             gecersiz='Bitte prüfen Sie diese Felder: {l}', uzun='Der Text in diesen Feldern ist zu lang: {l}', az='Bitte laden Sie mindestens 2 Fahrzeugfotos hoch (außen und innen).', cok='Sie können höchstens 6 Fahrzeugfotos hochladen.',
             tur='Nur PDF oder Fotos im Format JPG, PNG, WEBP sind möglich: {l}', buyuk='Die Datei ist zu groß (PDF max. 8 MB): {l}', yukleme='Die Datei konnte nicht hochgeladen werden, bitte erneut auswählen: {l}',
@@ -113,7 +113,7 @@ MSG = {
             hizli='Bitte warten Sie einige Sekunden und senden Sie erneut.', belirtec='Die Seite ist abgelaufen. Bitte laden Sie die Seite neu und senden Sie erneut.',
             limit='In kurzer Zeit wurden zu viele Bewerbungen gesendet. Bitte versuchen Sie es später erneut oder schreiben Sie uns per WhatsApp.',
             ag='Die Bewerbung konnte nicht gesendet werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.', arac='Fahrzeug'),
- 'ru': dict(hazir='Подготавливаем фото…', gonder='Отправляем… Пожалуйста, не закрывайте страницу.', ok='Спасибо! Ваша заявка получена (№ {id}). Мы проверим данные и документы и свяжемся с вами по телефону или электронной почте.',
+ 'ru': dict(hazir='Подготавливаем фото…', heic='Не удалось прочитать фото: {l}. Выберите фото в формате JPG или PNG (или загрузите скриншот документа).', pdfbuyuk='PDF-файл слишком большой: {l}. Загрузите вместо него фото документа, сделанное телефоном.', mesgul='Сейчас мы не можем принять заявку. Попробуйте позже или напишите нам в WhatsApp.', gonder='Отправляем… Пожалуйста, не закрывайте страницу.', ok='Спасибо! Ваша заявка получена (№ {id}). Мы проверим данные и документы и свяжемся с вами по телефону или электронной почте.',
             ok0='Спасибо! Ваша заявка получена.', eksik='Пожалуйста, заполните отмеченные поля: {l}', eposta='Неверный адрес электронной почты.', tel='Неверный номер телефона (укажите код страны).',
             gecersiz='Пожалуйста, проверьте поля: {l}', uzun='Слишком длинный текст в полях: {l}', az='Загрузите не менее 2 фото автомобиля (снаружи и внутри).', cok='Можно загрузить не более 6 фото автомобиля.',
             tur='Можно загружать только PDF или фото JPG, PNG, WEBP: {l}', buyuk='Файл слишком большой (PDF до 8 МБ): {l}', yukleme='Не удалось загрузить файл, выберите его ещё раз: {l}',
@@ -125,7 +125,7 @@ MSG = {
 
 ACENTA = {
  'tr': dict(
-  title='Acenta Partner – Transfer Acentası İş Ortaklığı | Antalya Airport VIP',
+  title='Acenta Partner – Transfer İş Ortaklığı | Antalya Airport VIP',
   desc='Seyahat acentaları için Antalya Havalimanı VIP transfer iş ortaklığı. Online başvurun, belgelerinizi yükleyin; onaydan sonra koşulları paylaşalım.',
   bc='Acenta Partner', h1='Acenta Partner: Transfer Acentası İş Ortaklığı',
   lead='Misafirlerine Antalya Havalimanı ile otel, villa veya ev arasında özel araçla VIP transfer sunmak isteyen seyahat acentaları ve tur operatörleriyle iş ortaklığı kuruyoruz. Başvurunuzu bu sayfadan gönderin; bilgilerinizi ve belgelerinizi inceledikten sonra sizinle iletişime geçelim.',
@@ -136,14 +136,14 @@ ACENTA = {
        ('Komisyon veya indirim oranı nedir?', 'Çalışma koşulları ve fiyatlandırma, başvurunuz onaylandıktan sonra sizinle paylaşılır.'),
        ('Başvurum nasıl değerlendirilir?', 'Başvuruları geliş sırasına göre inceliyoruz. Belgelerinizi kontrol ettikten sonra sizinle telefon veya e-posta ile iletişime geçiyoruz.'),
        ('Ödeme ve fatura nasıl olacak?', 'Ödeme yöntemi ve fatura bilgileri onaydan sonra sizinle birlikte belirlenir.'),
-       ('Belgelerim güvende mi?', 'Yüklediğiniz belgeler yalnızca başvurunuzu değerlendirmek için kullanılır ve herkese açık bir yerde saklanmaz.')],
+       ('Belgelerim güvende mi?', 'Yüklediğiniz belgeler herkese açık bir yerde saklanmaz. Başvurunuzu değerlendirmek ve onaylanırsa iş ortaklığını yürütmek için kullanılır, yasal yükümlülükler gereği gerekli süre boyunca saklanır. Sorularınız için info@antalyaairportvip.com adresine yazabilirsiniz.')],
   wa_metin='Merhaba, Acenta Partner başvurusu hakkında bilgi almak istiyorum.', foto_alt='Antalya Havalimanı VIP transfer – isim tabelasıyla aile karşılama',
-  f=dict(firma='Firma ünvanı', marka='Ticari / marka adı', ulke='Ülke', sehir='Şehir', belge_no='TÜRSAB belge no (yurt dışı için acenta lisans no)', vergi='Vergi dairesi / vergi no',
+  f=dict(firma='Firma unvanı', marka='Ticari / marka adı', ulke='Ülke', sehir='Şehir', belge_no='TÜRSAB belge no (yurt dışı için acenta lisans no)', vergi='Vergi dairesi / vergi no',
          yetkili='Yetkili ad soyad', aylik='Aylık tahmini transfer sayısı', f_belge='TÜRSAB belgesi / acenta lisansı', f_vergi='Vergi levhası (isteğe bağlı)',
          g1='Firma bilgileri', g2='Yetkili kişi', g3='Ek bilgiler'),
  ),
  'en': dict(
-  title='Agency Partner – Transfer Partnership for Travel Agencies | Antalya Airport VIP',
+  title='Agency Partner – Transfer Partnership | Antalya Airport VIP',
   desc='Antalya Airport VIP transfer partnership for travel agencies and tour operators. Apply online and upload your documents; we share terms after approval.',
   bc='Agency Partner', h1='Agency Partner: Transfer Partnership for Travel Agencies',
   lead='We partner with travel agencies and tour operators who want to offer their guests private VIP transfers between Antalya Airport and hotels, villas or homes. Send your application on this page; we will review your details and documents and then get in touch.',
@@ -154,14 +154,14 @@ ACENTA = {
        ('What is the commission or discount?', 'Working terms and pricing are shared with you after your application has been approved.'),
        ('How is my application assessed?', 'We review applications in the order they arrive. After checking your documents we contact you by phone or e-mail.'),
        ('How do payment and invoicing work?', 'The payment method and invoicing details are agreed with you after approval.'),
-       ('Are my documents safe?', 'The documents you upload are used only to assess your application and are not stored anywhere public.')],
+       ('Are my documents safe?', 'The documents you upload are not stored anywhere public. They are used to assess your application and, if it is approved, to run the partnership, and they are kept for as long as the law requires. For questions, write to info@antalyaairportvip.com.')],
   wa_metin='Hello, I would like information about the Agency Partner application.', foto_alt='Antalya Airport VIP transfer – family welcomed with a name sign',
   f=dict(firma='Company name', marka='Trade / brand name', ulke='Country', sehir='City', belge_no='TÜRSAB certificate no. (or agency licence no.)', vergi='Tax office / tax no.',
          yetkili='Contact person (full name)', aylik='Estimated transfers per month', f_belge='TÜRSAB certificate / agency licence', f_vergi='Tax certificate (optional)',
          g1='Company details', g2='Contact person', g3='Additional information'),
  ),
  'de': dict(
-  title='Agentur-Partner – Transfer-Partnerschaft für Reisebüros | Antalya Airport VIP',
+  title='Agentur-Partner für Reisebüros | Antalya Airport VIP',
   desc='VIP-Transfer-Partnerschaft am Flughafen Antalya für Reisebüros und Reiseveranstalter. Online bewerben, Unterlagen hochladen; Konditionen nach Freigabe.',
   bc='Agentur-Partner', h1='Agentur-Partner: Transfer-Partnerschaft für Reisebüros',
   lead='Wir arbeiten mit Reisebüros und Reiseveranstaltern zusammen, die ihren Gästen private VIP-Transfers zwischen dem Flughafen Antalya und Hotels, Villen oder Wohnungen anbieten möchten. Senden Sie Ihre Bewerbung über diese Seite; nach Prüfung Ihrer Angaben und Unterlagen melden wir uns.',
@@ -172,14 +172,14 @@ ACENTA = {
        ('Wie hoch sind Provision oder Rabatt?', 'Konditionen und Preise teilen wir Ihnen nach der Freigabe Ihrer Bewerbung mit.'),
        ('Wie wird meine Bewerbung geprüft?', 'Wir prüfen Bewerbungen in der Reihenfolge des Eingangs. Nach der Prüfung Ihrer Unterlagen melden wir uns telefonisch oder per E-Mail.'),
        ('Wie laufen Zahlung und Rechnung?', 'Zahlungsweise und Rechnungsdaten legen wir nach der Freigabe gemeinsam mit Ihnen fest.'),
-       ('Sind meine Unterlagen sicher?', 'Hochgeladene Unterlagen werden nur zur Prüfung Ihrer Bewerbung verwendet und nicht öffentlich gespeichert.')],
+       ('Sind meine Unterlagen sicher?', 'Hochgeladene Unterlagen werden nicht öffentlich gespeichert. Sie dienen der Prüfung Ihrer Bewerbung und – bei Freigabe – der Zusammenarbeit und werden so lange aufbewahrt, wie es gesetzlich vorgeschrieben ist. Fragen richten Sie bitte an info@antalyaairportvip.com.')],
   wa_metin='Hallo, ich möchte Informationen zur Bewerbung als Agentur-Partner.', foto_alt='VIP-Transfer Flughafen Antalya – Empfang einer Familie mit Namensschild',
   f=dict(firma='Firmenname', marka='Handels- / Markenname', ulke='Land', sehir='Stadt', belge_no='TÜRSAB-Nr. (oder Lizenznummer der Agentur)', vergi='Finanzamt / Steuernummer',
          yetkili='Ansprechperson (Vor- und Nachname)', aylik='Geschätzte Transfers pro Monat', f_belge='TÜRSAB-Zertifikat / Reisebürolizenz', f_vergi='Steuerbescheinigung (optional)',
          g1='Firmendaten', g2='Ansprechperson', g3='Weitere Angaben'),
  ),
  'ru': dict(
-  title='Партнёрам-агентствам – сотрудничество по трансферам | Antalya Airport VIP',
+  title='Партнёрам-агентствам – трансферы | Antalya Airport VIP',
   desc='Сотрудничество по VIP-трансферам из аэропорта Анталии для турагентств и туроператоров. Подайте заявку онлайн; условия сообщим после одобрения.',
   bc='Партнёрам-агентствам', h1='Партнёрам-агентствам: сотрудничество по трансферам',
   lead='Мы сотрудничаем с турагентствами и туроператорами, которые хотят предлагать своим гостям индивидуальные VIP-трансферы между аэропортом Анталии и отелями, виллами или домами. Отправьте заявку на этой странице — мы проверим данные и документы и свяжемся с вами.',
@@ -190,7 +190,7 @@ ACENTA = {
        ('Какая комиссия или скидка?', 'Условия работы и цены сообщаются после одобрения заявки.'),
        ('Как рассматривается заявка?', 'Мы рассматриваем заявки в порядке поступления. После проверки документов связываемся с вами по телефону или электронной почте.'),
        ('Как происходят оплата и выставление счетов?', 'Способ оплаты и данные для счетов согласуются с вами после одобрения.'),
-       ('Безопасны ли мои документы?', 'Загруженные документы используются только для рассмотрения заявки и не хранятся в открытом доступе.')],
+       ('Безопасны ли мои документы?', 'Загруженные документы не хранятся в открытом доступе. Они используются для рассмотрения заявки, а в случае одобрения — для сотрудничества, и хранятся в течение срока, установленного законом. Вопросы можно задать по адресу info@antalyaairportvip.com.')],
   wa_metin='Здравствуйте, хочу узнать о сотрудничестве для агентств.', foto_alt='VIP-трансфер из аэропорта Анталии – встреча семьи с табличкой',
   f=dict(firma='Название компании', marka='Торговая марка', ulke='Страна', sehir='Город', belge_no='Номер TÜRSAB (или номер лицензии агентства)', vergi='Налоговая инспекция / ИНН',
          yetkili='Контактное лицо (имя и фамилия)', aylik='Трансферов в месяц (примерно)', f_belge='Сертификат TÜRSAB / лицензия агентства', f_vergi='Налоговое свидетельство (по желанию)',
@@ -200,90 +200,90 @@ ACENTA = {
 
 SURUCU = {
  'tr': dict(
-  title='Sürücü Partner – VIP Transfer Sürücü İş Ortağı Antalya | Antalya Airport VIP',
+  title='Sürücü Partner – VIP Transfer Sürücüsü | Antalya Airport VIP',
   desc='Antalya’da VIP transfer sürücü iş ortağımız olun. Araç sahibi şahıs ve firmalar online başvurur, belgelerini yükler; koşullar onaydan sonra paylaşılır.',
   bc='Sürücü Partner', h1='Sürücü Partner: Antalya VIP Transfer Sürücü İş Ortağı',
   lead='Antalya’da kendi aracıyla yolcu taşıyan sürücüler ve araç tedarikçisi firmalarla çalışıyoruz. Aracınızın ve belgelerinizin bilgilerini bu sayfadan gönderin; incelemeden sonra sizinle iletişime geçelim.',
   adim=[('Başvuru', 'Formu doldurun, belgelerinizi ve aracınızın dış ve iç fotoğraflarını yükleyin.'), ('İnceleme', 'Belgelerinizi ve aracınızı kontrol ederiz; gerekirse sizi arayıp eksikleri sorarız.'),
         ('Onay', 'Başvurunuz onaylanınca çalışma koşullarını ve ücretlendirmeyi sizinle paylaşırız.'), ('Çalışmaya başlama', 'Onaylanan iş ortaklarımıza transfer işlerini iletmeye başlarız.')],
-  iste=['Araç ruhsatı', 'Sürücü belgesi (ehliyet) ve SRC belgesi', 'Zorunlu trafik sigortası ve koltuk ferdi kaza sigortası', 'D2 yetki belgesi ve psikoteknik belgesi (varsa)', 'Aracın dış ve iç fotoğrafları (en az 2, en fazla 6)'],
+  iste=['Araç ruhsatı', 'Sürücü belgesi (ehliyet) ve SRC belgesi', 'Zorunlu trafik sigortası ve koltuk ferdi kaza sigortası', 'D2 yetki belgesi (varsa) ve psikoteknik belgesi (varsa, isteğe bağlı)', 'Aracın dış ve iç fotoğrafları (en az 2, en fazla 6)'],
   sss=[('Hangi araçlarla başvurabilirim?', 'Yolcu taşımaya uygun binek, minivan (ör. Mercedes Vito) ve minibüs (ör. Mercedes Sprinter) sınıfı araçlarla başvurabilirsiniz. Uygunluk; belgeler ve aracın durumu incelenerek belirlenir.'),
        ('Şahıs olarak başvurabilir miyim?', 'Evet. Başvuru tipinde “Şahıs”ı seçerek kendi adınıza, “Şirket”i seçerek firmanız adına başvurabilirsiniz.'),
        ('Ücretlendirme nasıl?', 'Çalışma koşulları ve ücretlendirme, başvurunuz onaylandıktan sonra sizinle paylaşılır.'),
        ('D2 belgem yok, başvurabilir miyim?', 'Başvurabilirsiniz. D2 yetki belgesi ve psikoteknik belgesi varsa yükleyin; ruhsat, ehliyet, SRC ve sigorta belgeleri zorunludur.'),
-       ('Belgelerim güvende mi?', 'Yüklediğiniz belgeler yalnızca başvurunuzu değerlendirmek için kullanılır ve herkese açık bir yerde saklanmaz.')],
+       ('Belgelerim güvende mi?', 'Yüklediğiniz belgeler herkese açık bir yerde saklanmaz. Başvurunuzu değerlendirmek ve onaylanırsa iş ortaklığını yürütmek için kullanılır, yasal yükümlülükler gereği gerekli süre boyunca saklanır. Sorularınız için info@antalyaairportvip.com adresine yazabilirsiniz.')],
   wa_metin='Merhaba, Sürücü Partner başvurusu hakkında bilgi almak istiyorum.', foto_alt='Antalya Kaleiçi’nde Mercedes Vito ile VIP transfer',
-  f=dict(basvuru_tipi='Başvuru tipi', sahis='Şahıs', sirket='Şirket', ad='Ad soyad', firma='Firma ünvanı', bolge='Hizmet bölgeleri', arac_sayi='Araç sayısı',
+  f=dict(basvuru_tipi='Başvuru tipi', sahis='Şahıs', sirket='Şirket', ad='Ad soyad', firma='Firma unvanı', bolge='Hizmet bölgeleri', arac_sayi='Araç sayısı',
          araclar='Araçlarınız', marka='Marka-model', yil='Model yılı', koltuk='Koltuk sayısı', plaka='Plaka', ekle='+ Araç ekle', sil='Bu aracı kaldır',
          deneyim='Deneyim (yıl)', diller='Bildiği diller', diller_ph='ör. Türkçe, İngilizce, Rusça',
          f_ruhsat='Araç ruhsatı', f_ehliyet='Sürücü belgesi (ehliyet)', f_src='SRC belgesi', f_sigorta='Zorunlu trafik + koltuk ferdi kaza sigortası',
-         f_d2='D2 yetki belgesi (varsa)', f_psiko='Psikoteknik belgesi (varsa)', f_foto='Araç fotoğrafları (dış ve iç; en az 2, en fazla 6)',
+         f_d2='D2 yetki belgesi (varsa)', f_psiko='Psikoteknik belgesi (varsa, isteğe bağlı)', f_foto='Araç fotoğrafları (dış ve iç; en az 2, en fazla 6)',
          g1='Başvuran', g2='Hizmet ve araçlar', g3='Ek bilgiler', foto_ipucu='Telefonla çekilmiş fotoğraflar gönderilmeden önce otomatik küçültülür.'),
   bolge=['Antalya merkez', 'Lara-Kundu', 'Konyaaltı', 'Belek', 'Side-Manavgat', 'Alanya', 'Kemer', 'Kaş-Kalkan', 'Diğer'],
  ),
  'en': dict(
-  title='Driver Partner – VIP Transfer Driver Partnership in Antalya | Antalya Airport VIP',
+  title='Driver Partner – VIP Transfer Drivers | Antalya Airport VIP',
   desc='Become a VIP transfer driver partner in Antalya. Vehicle owners and companies apply online and upload documents; terms are shared after approval.',
   bc='Driver Partner', h1='Driver Partner: VIP Transfer Driver Partnership in Antalya',
   lead='We work with drivers who carry passengers in their own vehicles in Antalya and with vehicle supplier companies. Send us the details of your vehicle and documents on this page; we will get in touch after reviewing them.',
   adim=[('Application', 'Fill in the form and upload your documents and photos of the vehicle, outside and inside.'), ('Review', 'We check your documents and your vehicle and may call you if anything is missing.'),
         ('Approval', 'Once approved, we share the working terms and payment with you.'), ('Getting started', 'We start passing transfer jobs to our approved partners.')],
-  iste=['Vehicle registration certificate', 'Driving licence and SRC certificate (Turkish professional driver certificate)', 'Compulsory traffic insurance and passenger seat accident insurance', 'D2 authorisation certificate and psychotechnical certificate (if any)', 'Photos of the vehicle, outside and inside (2 to 6)'],
+  iste=['Vehicle registration certificate', 'Driving licence and SRC certificate (Turkish professional driver certificate)', 'Compulsory traffic insurance and passenger seat accident insurance', 'D2 authorisation certificate (if any) and psychotechnical certificate (if any, optional)', 'Photos of the vehicle, outside and inside (2 to 6)'],
   sss=[('Which vehicles can I apply with?', 'Cars, minivans (e.g. Mercedes Vito) and minibuses (e.g. Mercedes Sprinter) suitable for carrying passengers. Suitability is decided after reviewing the documents and the condition of the vehicle.'),
        ('Can I apply as an individual?', 'Yes. Choose “Individual” to apply in your own name or “Company” to apply on behalf of your company.'),
        ('How is payment arranged?', 'Working terms and payment are shared with you after your application has been approved.'),
        ('I don’t have a D2 certificate. Can I still apply?', 'Yes. Upload the D2 and psychotechnical certificates if you have them; registration, licence, SRC and insurance documents are required.'),
-       ('Are my documents safe?', 'The documents you upload are used only to assess your application and are not stored anywhere public.')],
+       ('Are my documents safe?', 'The documents you upload are not stored anywhere public. They are used to assess your application and, if it is approved, to run the partnership, and they are kept for as long as the law requires. For questions, write to info@antalyaairportvip.com.')],
   wa_metin='Hello, I would like information about the Driver Partner application.', foto_alt='VIP transfer with a Mercedes Vito in Kaleiçi, Antalya',
   f=dict(basvuru_tipi='Application type', sahis='Individual', sirket='Company', ad='Full name', firma='Company name', bolge='Service areas', arac_sayi='Number of vehicles',
          araclar='Your vehicles', marka='Make and model', yil='Model year', koltuk='Number of seats', plaka='Licence plate', ekle='+ Add vehicle', sil='Remove this vehicle',
          deneyim='Experience (years)', diller='Languages spoken', diller_ph='e.g. Turkish, English, Russian',
          f_ruhsat='Vehicle registration certificate', f_ehliyet='Driving licence', f_src='SRC certificate', f_sigorta='Traffic + passenger seat accident insurance',
-         f_d2='D2 authorisation certificate (if any)', f_psiko='Psychotechnical certificate (if any)', f_foto='Vehicle photos (outside and inside; 2 to 6)',
+         f_d2='D2 authorisation certificate (if any)', f_psiko='Psychotechnical certificate (if any, optional)', f_foto='Vehicle photos (outside and inside; 2 to 6)',
          g1='Applicant', g2='Service and vehicles', g3='Additional information', foto_ipucu='Photos taken with your phone are reduced in size automatically before sending.'),
   bolge=['Antalya city centre', 'Lara-Kundu', 'Konyaaltı', 'Belek', 'Side-Manavgat', 'Alanya', 'Kemer', 'Kaş-Kalkan', 'Other'],
  ),
  'de': dict(
-  title='Fahrer-Partner – VIP-Transfer-Fahrer werden in Antalya | Antalya Airport VIP',
+  title='Fahrer-Partner – VIP-Transfer-Fahrer | Antalya Airport VIP',
   desc='Werden Sie VIP-Transfer-Fahrer-Partner in Antalya. Fahrzeughalter und Firmen bewerben sich online mit Unterlagen; Konditionen nach der Freigabe.',
   bc='Fahrer-Partner', h1='Fahrer-Partner: VIP-Transfer-Fahrer in Antalya',
   lead='Wir arbeiten mit Fahrern, die in Antalya mit eigenem Fahrzeug Fahrgäste befördern, und mit Fahrzeuganbietern zusammen. Senden Sie uns die Angaben zu Fahrzeug und Unterlagen über diese Seite; nach der Prüfung melden wir uns.',
   adim=[('Bewerbung', 'Füllen Sie das Formular aus und laden Sie Unterlagen sowie Fotos des Fahrzeugs (außen und innen) hoch.'), ('Prüfung', 'Wir prüfen Ihre Unterlagen und Ihr Fahrzeug und rufen bei Bedarf an.'),
         ('Freigabe', 'Nach der Freigabe teilen wir Ihnen Konditionen und Vergütung mit.'), ('Start der Zusammenarbeit', 'Freigegebene Partner erhalten von uns Transferaufträge.')],
-  iste=['Fahrzeugschein', 'Führerschein und SRC-Bescheinigung (türkischer Berufskraftfahrer-Nachweis)', 'Kfz-Pflichtversicherung und Insassen-Unfallversicherung', 'D2-Genehmigung und psychotechnisches Gutachten (falls vorhanden)', 'Fotos des Fahrzeugs, außen und innen (2 bis 6)'],
+  iste=['Fahrzeugschein', 'Führerschein und SRC-Bescheinigung (türkischer Berufskraftfahrer-Nachweis)', 'Kfz-Pflichtversicherung und Insassen-Unfallversicherung', 'D2-Genehmigung (falls vorhanden) und psychotechnisches Gutachten (falls vorhanden, freiwillig)', 'Fotos des Fahrzeugs, außen und innen (2 bis 6)'],
   sss=[('Mit welchen Fahrzeugen kann ich mich bewerben?', 'Mit Pkw, Minivans (z. B. Mercedes Vito) und Kleinbussen (z. B. Mercedes Sprinter), die zur Personenbeförderung geeignet sind. Über die Eignung entscheiden wir nach Prüfung der Unterlagen und des Fahrzeugzustands.'),
        ('Kann ich mich als Privatperson bewerben?', 'Ja. Wählen Sie „Privatperson“ für eine Bewerbung im eigenen Namen oder „Firma“ für Ihr Unternehmen.'),
        ('Wie sieht die Vergütung aus?', 'Konditionen und Vergütung teilen wir Ihnen nach der Freigabe Ihrer Bewerbung mit.'),
        ('Ich habe keine D2-Genehmigung. Kann ich mich trotzdem bewerben?', 'Ja. Laden Sie D2-Genehmigung und psychotechnisches Gutachten hoch, falls vorhanden; Fahrzeugschein, Führerschein, SRC und Versicherungen sind Pflicht.'),
-       ('Sind meine Unterlagen sicher?', 'Hochgeladene Unterlagen werden nur zur Prüfung Ihrer Bewerbung verwendet und nicht öffentlich gespeichert.')],
+       ('Sind meine Unterlagen sicher?', 'Hochgeladene Unterlagen werden nicht öffentlich gespeichert. Sie dienen der Prüfung Ihrer Bewerbung und – bei Freigabe – der Zusammenarbeit und werden so lange aufbewahrt, wie es gesetzlich vorgeschrieben ist. Fragen richten Sie bitte an info@antalyaairportvip.com.')],
   wa_metin='Hallo, ich möchte Informationen zur Bewerbung als Fahrer-Partner.', foto_alt='VIP-Transfer mit Mercedes Vito in der Altstadt Kaleiçi, Antalya',
   f=dict(basvuru_tipi='Art der Bewerbung', sahis='Privatperson', sirket='Firma', ad='Vor- und Nachname', firma='Firmenname', bolge='Einsatzgebiete', arac_sayi='Anzahl Fahrzeuge',
          araclar='Ihre Fahrzeuge', marka='Marke und Modell', yil='Baujahr', koltuk='Anzahl Sitzplätze', plaka='Kennzeichen', ekle='+ Fahrzeug hinzufügen', sil='Dieses Fahrzeug entfernen',
          deneyim='Erfahrung (Jahre)', diller='Sprachkenntnisse', diller_ph='z. B. Türkisch, Englisch, Russisch',
          f_ruhsat='Fahrzeugschein', f_ehliyet='Führerschein', f_src='SRC-Bescheinigung', f_sigorta='Kfz-Pflicht- + Insassen-Unfallversicherung',
-         f_d2='D2-Genehmigung (falls vorhanden)', f_psiko='Psychotechnisches Gutachten (falls vorhanden)', f_foto='Fahrzeugfotos (außen und innen; 2 bis 6)',
+         f_d2='D2-Genehmigung (falls vorhanden)', f_psiko='Psychotechnisches Gutachten (falls vorhanden, freiwillig)', f_foto='Fahrzeugfotos (außen und innen; 2 bis 6)',
          g1='Bewerber', g2='Einsatz und Fahrzeuge', g3='Weitere Angaben', foto_ipucu='Mit dem Handy aufgenommene Fotos werden vor dem Senden automatisch verkleinert.'),
   bolge=['Stadtzentrum Antalya', 'Lara-Kundu', 'Konyaaltı', 'Belek', 'Side-Manavgat', 'Alanya', 'Kemer', 'Kaş-Kalkan', 'Sonstige'],
  ),
  'ru': dict(
-  title='Партнёрам-водителям – VIP-трансферы в Анталии | Antalya Airport VIP',
+  title='Партнёрам-водителям – VIP-трансферы | Antalya Airport VIP',
   desc='Станьте партнёром-водителем VIP-трансферов в Анталии. Владельцы авто и компании подают заявку онлайн с документами; условия — после одобрения.',
   bc='Партнёрам-водителям', h1='Партнёрам-водителям: VIP-трансферы в Анталии',
   lead='Мы сотрудничаем с водителями, которые перевозят пассажиров на собственных автомобилях в Анталии, и с компаниями — поставщиками автомобилей. Отправьте данные об автомобиле и документах на этой странице — после проверки мы свяжемся с вами.',
   adim=[('Заявка', 'Заполните форму и загрузите документы и фото автомобиля снаружи и внутри.'), ('Проверка', 'Мы проверяем документы и автомобиль и при необходимости звоним вам.'),
         ('Одобрение', 'После одобрения мы сообщаем условия работы и оплаты.'), ('Начало работы', 'Одобренным партнёрам мы начинаем передавать заказы на трансфер.')],
-  iste=['Свидетельство о регистрации автомобиля', 'Водительское удостоверение и сертификат SRC (турецкий сертификат профессионального водителя)', 'ОСАГО (zorunlu trafik sigortası) и страховка пассажиров от несчастного случая', 'Разрешение D2 и психотехническое заключение (если есть)', 'Фото автомобиля снаружи и внутри (от 2 до 6)'],
+  iste=['Свидетельство о регистрации автомобиля', 'Водительское удостоверение и сертификат SRC (турецкий сертификат профессионального водителя)', 'ОСАГО (zorunlu trafik sigortası) и страховка пассажиров от несчастного случая', 'Разрешение D2 (если есть) и психотехническое заключение (если есть, по желанию)', 'Фото автомобиля снаружи и внутри (от 2 до 6)'],
   sss=[('С какими автомобилями можно подать заявку?', 'С легковыми автомобилями, минивэнами (например, Mercedes Vito) и микроавтобусами (например, Mercedes Sprinter), пригодными для перевозки пассажиров. Решение принимается после проверки документов и состояния автомобиля.'),
        ('Можно ли подать заявку как частное лицо?', 'Да. Выберите «Частное лицо», чтобы подать заявку от своего имени, или «Компания» — от имени компании.'),
        ('Как устроена оплата?', 'Условия работы и оплаты сообщаются после одобрения заявки.'),
        ('У меня нет разрешения D2. Можно подать заявку?', 'Да. Загрузите разрешение D2 и психотехническое заключение, если они есть; свидетельство о регистрации, права, SRC и страховки обязательны.'),
-       ('Безопасны ли мои документы?', 'Загруженные документы используются только для рассмотрения заявки и не хранятся в открытом доступе.')],
+       ('Безопасны ли мои документы?', 'Загруженные документы не хранятся в открытом доступе. Они используются для рассмотрения заявки, а в случае одобрения — для сотрудничества, и хранятся в течение срока, установленного законом. Вопросы можно задать по адресу info@antalyaairportvip.com.')],
   wa_metin='Здравствуйте, хочу узнать о сотрудничестве для водителей.', foto_alt='VIP-трансфер на Mercedes Vito в старом городе Калеичи, Анталия',
   f=dict(basvuru_tipi='Тип заявки', sahis='Частное лицо', sirket='Компания', ad='Имя и фамилия', firma='Название компании', bolge='Районы работы', arac_sayi='Количество автомобилей',
          araclar='Ваши автомобили', marka='Марка и модель', yil='Год выпуска', koltuk='Количество мест', plaka='Госномер', ekle='+ Добавить автомобиль', sil='Удалить этот автомобиль',
          deneyim='Стаж (лет)', diller='Языки', diller_ph='например, турецкий, английский, русский',
          f_ruhsat='Свидетельство о регистрации', f_ehliyet='Водительское удостоверение', f_src='Сертификат SRC', f_sigorta='ОСАГО + страховка пассажиров',
-         f_d2='Разрешение D2 (если есть)', f_psiko='Психотехническое заключение (если есть)', f_foto='Фото автомобиля (снаружи и внутри; от 2 до 6)',
+         f_d2='Разрешение D2 (если есть)', f_psiko='Психотехническое заключение (если есть, по желанию)', f_foto='Фото автомобиля (снаружи и внутри; от 2 до 6)',
          g1='Заявитель', g2='Районы и автомобили', g3='Дополнительно', foto_ipucu='Фото с телефона автоматически уменьшаются перед отправкой.'),
   bolge=['Центр Анталии', 'Лара-Кунду', 'Коньяалты', 'Белек', 'Сиде-Манавгат', 'Аланья', 'Кемер', 'Каш-Калкан', 'Другое'],
  ),
@@ -312,15 +312,15 @@ STIL = ('<style id="partner-st">.p-hero.o2 .tx{display:flex;flex-direction:colum
         '.pf-m.ok{background:#E6F6EA;color:#12401F}.pf-m.er{background:#FDE8E6;color:#6B1209}.pf-m.bk{background:#F5E3B5;color:#2A0F45}.pf-giz{font-size:14px;color:var(--t4);margin:12px 0 0}'
         '.pf-giz a,.p-sec a.al{color:var(--t6)}</style>')
 
-JS = r'''(function(){var d=document,f=d.getElementById("pf");if(!f||!window.fetch||!window.FormData)return;var M=JSON.parse(d.getElementById("pf-msg").textContent),m=d.getElementById("pf-m"),b=f.querySelector(".gn"),tk=null,tp=null;
+JS = r'''(function(){var d=document,f=d.getElementById("pf");if(!f||!window.fetch||!window.FormData||!window.Promise)return;var M=JSON.parse(d.getElementById("pf-msg").textContent),m=d.getElementById("pf-m"),b=f.querySelector(".gn"),tp=null;
 function yaz(t,c){m.className="pf-m "+c;m.textContent=t;m.focus()}
-function bel(){if(!tp)tp=fetch("/partner-basvuru.php?islem=belirtec",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)tk=j;return tk}).catch(function(){tp=null;return null});return tp}
+function bel(){if(!tp)tp=fetch("/partner-basvuru.php?islem=belirtec",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)return j;tp=null;return null}).catch(function(){tp=null;return null});return tp}
 f.addEventListener("focusin",bel,{once:true});
 function et(id){var l=d.querySelector('label[for="'+id+'"]')||d.querySelector('[data-for="'+id+'"]');return l?l.textContent.replace(/\s*\*\s*$/,"").trim():id}
 function elm(k){var p=k.split("."),id="pf-"+p[0]+(p.length>1?"-"+p[1]:"");return d.getElementById(id)}
 function isaret(H){[].forEach.call(f.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});var g={},ilk=null;
 for(var k in H){var e=elm(k);if(!e)continue;e.setAttribute("aria-invalid","true");if(!ilk)ilk=e;var c=H[k];(g[c]=g[c]||[]).push(et(e.id))}
-var s=[];["eksik","eposta","tel","gecersiz","uzun","az","cok","tur","buyuk","yukleme"].forEach(function(c){if(g[c])s.push((M[c]||M.gecersiz).replace("{l}",g[c].join(", ")))});
+var s=[];["eksik","eposta","tel","gecersiz","uzun","az","cok","tur","buyuk","pdfbuyuk","heic","yukleme"].forEach(function(c){if(g[c])s.push((M[c]||M.gecersiz).replace("{l}",g[c].join(", ")))});
 yaz(s.join(" ")||M.ag,"er");if(ilk)try{ilk.focus({preventScroll:true})}catch(x){}}
 var tip=f.querySelectorAll('input[name="basvuru_tipi"]'),fw=d.getElementById("pf-firma-w");function tipf(){if(!fw)return;var s=f.querySelector('input[name="basvuru_tipi"]:checked'),o=s&&s.value==="sirket";fw.hidden=!o;d.getElementById("pf-firma").required=o}
 [].forEach.call(tip,function(x){x.addEventListener("change",tipf)});tipf();
@@ -328,28 +328,34 @@ var ac=d.getElementById("pf-araclar"),at=d.getElementById("pf-arac-t"),ae=d.getE
 function anum(){var r=ac.querySelectorAll(".ar");[].forEach.call(r,function(x,i){x.querySelector("legend").textContent=M.arac+" "+(i+1);[].forEach.call(x.querySelectorAll("[data-k]"),function(e){e.id="pf-a_"+e.getAttribute("data-k")+"-"+i});[].forEach.call(x.querySelectorAll("label"),function(l){var k=l.getAttribute("data-l");if(k)l.htmlFor="pf-a_"+k+"-"+i})});ae.hidden=r.length>=5}
 if(ac&&at&&ae){ae.addEventListener("click",function(){if(ac.querySelectorAll(".ar").length>=5)return;var n=d.importNode(at.content,true);ac.appendChild(n);anum();var y=ac.querySelectorAll(".ar");y[y.length-1].querySelector("input").focus()});
 ac.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest(".ar-sil");if(x){x.closest(".ar").remove();anum();ae.focus()}});anum()}
-function kucult(fl){return new Promise(function(ok){if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(fl.type)||!window.URL||!URL.createObjectURL){ok([fl,fl.name]);return}
-var u=URL.createObjectURL(fl),im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,1600/Math.max(w,h));
-if(k===1&&fl.size<700000&&/jpeg|png|webp/i.test(fl.type)){URL.revokeObjectURL(u);ok([fl,fl.name]);return}
-var c=d.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-if(!c.toBlob){ok([fl,fl.name]);return}c.toBlob(function(bl){if(bl&&(bl.size<fl.size||!/jpeg|png|webp/i.test(fl.type)))ok([bl,(fl.name||"foto").replace(/\.[^.]*$/,"")+".jpg"]);else ok([fl,fl.name])},"image/jpeg",.82)};
-im.onerror=function(){URL.revokeObjectURL(u);ok([fl,fl.name])};im.src=u})}
-f.addEventListener("submit",function(e){e.preventDefault();if(b.disabled)return;var H={};
+var YER=/^image\/(jpeg|png|webp)$/i,ADIM=[[1600,.82],[1280,.75],[1024,.7],[800,.62],[640,.55]];
+function coz(fl){return new Promise(function(ok){if(!window.URL||!URL.createObjectURL){ok(null);return}var u=URL.createObjectURL(fl),im=new Image();im.onload=function(){ok([im,u])};im.onerror=function(){URL.revokeObjectURL(u);ok(null)};im.src=u})}
+function ciz(im,k,q){return new Promise(function(ok){var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,k/Math.max(w,h)),c=d.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);if(!c.toBlob){ok(null);return}c.toBlob(function(z){ok(z)},"image/jpeg",q)})}
+function foto(fl,sin){var yer=YER.test(fl.type)||(!fl.type&&/\.(jpe?g|png|webp)$/i.test(fl.name));return coz(fl).then(function(r){
+if(!r)return yer&&fl.size<=sin?[fl,fl.name]:{kod:yer?"buyuk":"heic"};
+var im=r[0],u=r[1],i=0,ad=(fl.name||"foto").replace(/\.[^.]*$/,"")+".jpg";
+if(yer&&fl.size<=Math.min(sin,700000)&&Math.max(im.naturalWidth,im.naturalHeight)<=1600){URL.revokeObjectURL(u);return[fl,fl.name]}
+function dene(){if(i>=ADIM.length){URL.revokeObjectURL(u);return{kod:"buyuk"}}var a=ADIM[i++];return ciz(im,a[0],a[1]).then(function(z){if(z&&z.size<=sin){URL.revokeObjectURL(u);return[z,ad]}if(!z){URL.revokeObjectURL(u);return yer&&fl.size<=sin?[fl,fl.name]:{kod:"heic"}}return dene()})}
+return dene()})}
+f.addEventListener("submit",function(e){e.preventDefault();if(b.disabled)return;var H={},ky=function(x){return x.id.replace(/^pf-/,"").replace(/-(\d+)$/,".$1")};
 [].forEach.call(f.querySelectorAll("input,select,textarea"),function(x){if(!x.name||x.type==="file"||x.closest(".pf-hp")||x.closest("[hidden]"))return;var v=(x.value||"").trim();
-if(x.required&&!v&&x.type!=="radio"&&x.type!=="checkbox")H[x.id.replace(/^pf-/,"").replace(/-(\d+)$/,".$1")]="eksik";else if(v&&x.type==="email"&&x.validity&&x.validity.typeMismatch)H[x.id.replace(/^pf-/,"")]="eposta";else if(v&&x.validity&&!x.validity.valid)H[x.id.replace(/^pf-/,"").replace(/-(\d+)$/,".$1")]="gecersiz"});
+if(x.required&&!v&&x.type!=="radio"&&x.type!=="checkbox")H[ky(x)]="eksik";else if(v&&x.type==="email"&&x.validity&&x.validity.typeMismatch)H[ky(x)]="eposta";else if(v&&x.validity&&!x.validity.valid)H[ky(x)]="gecersiz"});
 var rt=f.querySelector('input[name="basvuru_tipi"]');if(rt&&!f.querySelector('input[name="basvuru_tipi"]:checked'))H.basvuru_tipi="eksik";
-var fis=f.querySelectorAll('input[type="file"]');[].forEach.call(fis,function(x){var n=x.files?x.files.length:0,mn=+x.getAttribute("data-min")||0,mx=+x.getAttribute("data-max")||1;var k=x.id.replace(/^pf-/,"");
-if(n<mn)H[k]=n?"az":"eksik";else if(n>mx)H[k]="cok";else[].forEach.call(x.files,function(z){if(!/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/i.test(z.type)&&!/\.(jpe?g|png|webp|pdf|heic|heif)$/i.test(z.name))H[k]="tur";else if(/pdf$/i.test(z.type||z.name)&&z.size>8388608)H[k]="buyuk"})});
+var fis=[].slice.call(f.querySelectorAll('input[type="file"]'));fis.forEach(function(x){var n=x.files?x.files.length:0,mn=+x.getAttribute("data-min")||0,mx=+x.getAttribute("data-max")||1,k=ky(x);
+if(n<mn)H[k]=n?"az":"eksik";else if(n>mx)H[k]="cok";else[].forEach.call(x.files,function(z){if(!/^(image\/|application\/pdf$)/i.test(z.type)&&!/\.(jpe?g|png|webp|pdf|heic|heif|avif)$/i.test(z.name))H[k]="tur"})});
 if(Object.keys(H).length){isaret(H);return}
-b.disabled=true;yaz(M.hazir,"bk");var fd=new FormData(),is=[];
-[].forEach.call(f.elements,function(x){if(!x.name||x.type==="file"||x.disabled||x.closest("[hidden]")&&!x.closest(".pf-hp"))return;if((x.type==="checkbox"||x.type==="radio")&&!x.checked)return;fd.append(x.name,x.value)});
-[].forEach.call(fis,function(x){[].forEach.call(x.files,function(z){is.push(kucult(z).then(function(r){return[x.name,r[0],r[1]]}))})});
-Promise.all(is).then(function(L){return bel().then(function(t){var top=0;L.forEach(function(r){top+=r[1].size;fd.append(r[0],r[1],r[2])});
-if(t&&t.post&&top>t.post*.95)throw{kod:"toplam"};if(!t)throw{kod:"ag"};fd.append("bt",t.t);fd.append("bs",t.s);
-var bek=Math.max(0,3200-(Date.now()/1000-t.t)*1000);return new Promise(function(ok){setTimeout(ok,bek)})})}).then(function(){yaz(M.gonder,"bk");
+b.disabled=true;yaz(M.hazir,"bk");
+bel().then(function(t){if(!t)throw{kod:"ag"};var post=t.post||1e12,ds=t.dosya||1e12,L=[],pdfT=0,nF=0,H2={};
+fis.forEach(function(x){[].forEach.call(x.files,function(z){var pdf=/pdf$/i.test(z.type)||/\.pdf$/i.test(z.name),cap=Math.min(ds,pdf?8388608:10485760);if(pdf){if(z.size>cap)H2[ky(x)]="pdfbuyuk";pdfT+=z.size}else nF++;L.push([x,z,pdf,cap])})});
+if(Object.keys(H2).length)throw{H:H2};if(t.adet&&L.length>t.adet)throw{kod:"toplam"};
+var bt=nF?Math.floor((post*.92-pdfT-40000)/nF):0;if(nF&&bt<80000)throw{kod:"toplam"};
+return Promise.all(L.map(function(q){if(q[2])return[q[0].name,q[1],q[1].name];return foto(q[1],Math.min(q[3],bt)).then(function(r){if(r&&r.kod){var o={};o[ky(q[0])]=r.kod;throw{H:o}}return[q[0].name,r[0],r[1]]})})).then(function(R){
+var fd=new FormData();[].forEach.call(f.elements,function(x){if(!x.name||x.type==="file"||x.disabled||x.closest("[hidden]")&&!x.closest(".pf-hp"))return;if((x.type==="checkbox"||x.type==="radio")&&!x.checked)return;fd.append(x.name,x.value)});
+R.forEach(function(r){fd.append(r[0],r[1],r[2])});fd.append("bt",t.t);fd.append("bs",t.s);
+var bek=Math.max(0,3200-(Date.now()/1000-t.t)*1000);return new Promise(function(ok){setTimeout(function(){ok(fd)},bek)})})}).then(function(fd){yaz(M.gonder,"bk");
 return fetch("/partner-basvuru.php",{method:"POST",body:fd,credentials:"same-origin"}).then(function(r){return r.json().catch(function(){throw{kod:r.status===413?"toplam":"ag"}})})}).then(function(j){
-if(j&&j.ok){f.hidden=true;yaz(j.id?M.ok.replace("{id}",j.id):M.ok0,"ok");return}var k=j&&j.kod||"ag";if(k==="belirtec"){tk=null;tp=null}
-if(j&&j.hatalar&&Object.keys(j.hatalar).length)isaret(j.hatalar);else yaz(M[k]||M.ag,"er");b.disabled=false}).catch(function(x){yaz(M[x&&x.kod]||M.ag,"er");b.disabled=false})})})();'''
+if(j&&j.ok){f.hidden=true;yaz(j.id?M.ok.replace("{id}",j.id):M.ok0,"ok");return}var k=j&&j.kod||"ag";if(k==="belirtec")tp=null;
+if(j&&j.hatalar&&Object.keys(j.hatalar).length)isaret(j.hatalar);else yaz(M[k]||M.ag,"er");b.disabled=false}).catch(function(x){if(x&&x.H)isaret(x.H);else yaz(M[x&&x.kod]||M.ag,"er");b.disabled=false})})})();'''
 
 
 def alan(id_, lab, tag='input', req=False, typ='text', ek='', ipucu='', icerik=''):
@@ -368,7 +374,7 @@ def alan(id_, lab, tag='input', req=False, typ='text', ek='', ipucu='', icerik='
 
 
 def dosya(id_, lab, req, ipucu, mn=1, mx=1, coklu=False, sadece_foto=False):
-    acc = 'image/jpeg,image/png,image/webp,image/heic,image/heif' if sadece_foto else 'application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif'
+    acc = 'image/*' if sadece_foto else 'image/*,application/pdf'  # HEIC vb. tarayicida JPEG'e cevrilir (asagidaki JS)
     nm = id_[3:] + ('[]' if coklu else '')
     r = ' <span class="req" aria-hidden="true">*</span>' if req else ''
     return ('<div><label for="%s">%s%s</label><input id="%s" name="%s" type="file" accept="%s"%s%s data-min="%d" data-max="%d" aria-describedby="%s-ip">'
@@ -435,7 +441,7 @@ def form(d, tip, L):
                  dosya('pf-f_d2', f['f_d2'], False, O['dosya_ipucu']), dosya('pf-f_psiko', f['f_psiko'], False, O['dosya_ipucu']),
                  dosya('pf-f_foto', f['f_foto'], True, f['foto_ipucu'], 2, 6, True, True)))
     s.append('<button type="submit" class="y-btn gn">%s</button>' % esc(O['gonder']))
-    s.append('<p class="pf-giz">%s <a href="%s">%s</a></p></form>' % (esc(O['giz']), GIZ[d], esc(O['giz_a'])))
+    s.append('<p class="pf-giz">%s <a href="mailto:info@antalyaairportvip.com">info@antalyaairportvip.com</a>%s <a href="%s">%s</a></p></form>' % (esc(O['giz']), esc(O['giz2']), GIZ[d], esc(O['giz_a'])))
     return ''.join(s)
 
 
@@ -445,6 +451,7 @@ def sayfa(d, tip):
     urls = {x: TB['alt'][x][tip][0] for x in DILLER}
     url = SITE + urls[d]
     assert len(L['desc']) <= 155, (d, tip, len(L['desc']))
+    assert len(L['title']) <= 60, (d, tip, len(L['title']))
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s">' % (x, SITE + urls[x]) for x in DILLER)
     alts += '<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + urls['tr'])
     g = GORSEL[tip]

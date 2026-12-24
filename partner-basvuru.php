@@ -53,19 +53,31 @@ $tip = isset($_POST['tip']) && is_string($_POST['tip']) && isset(APA_TIP[$_POST[
 $dil = isset($_POST['dil']) && is_string($_POST['dil']) && in_array($_POST['dil'], APA_DIL, true) ? $_POST['dil'] : 'tr';
 if ($tip === '') apb_hata('eksik', array('tip' => 'eksik'), 400);
 // tuzak alan (gercek kullanici gormez): doluysa bot; basarili gibi cevap ver, hicbir sey kaydetme
-if (isset($_POST['hp_web']) && $_POST['hp_web'] !== '') apb_cik(array('ok' => true, 'id' => ''));
+if (isset($_POST['hp_web']) && $_POST['hp_web'] !== '') { apa_log('tuzak alan dolu (bot), kaydedilmedi: ' . $tip); apb_cik(array('ok' => true, 'id' => '')); }
 
-// gonderim sikligi (IP ozeti; ham IP saklanmaz; sayaclar aav-veri/aav_rl/partner/ -> aylik yedege girmez): saatte en fazla 5 basvuru, 40 deneme; site geneli gunde en fazla 150 basvuru
+// gonderim sikligi (IP ozeti, IPv6 /64; ham IP saklanmaz; sayaclar aav-veri/aav_rl/partner/ -> aylik yedege girmez):
+// IP basina saatte en fazla 2, gunde 3 basvuru ve saatte 40 deneme; site geneli gunde en fazla 150 basvuru ve 300 MB belge; diskte 500 MB'tan az yer varsa kabul edilmez
+// (rezervasyon kayitlarinin yazilacagi yer hicbir zaman partner belgeleriyle dolmasin).
+const APB_SAAT = 2; const APB_GUN = 3; const APB_DENEME = 40; const APB_GUN_TOPLAM = 150; const APB_GUN_BAYT = 314572800; const APB_DISK_EN_AZ = 524288000;
+function apb_sinir($ad, $v) { $e = getenv('AAV_PARTNER_' . $ad); return is_string($e) && ctype_digit($e) ? (int)$e : $v; } // yalniz sunucu ortam degiskeniyle (yerel deneme)
+$now = time();
 $IPO = apa_ipOzet($IP);
 $LD = av_alt('aav_rl/partner'); $LY = $LD !== '' ? $LD . '/' . $IPO . '.json' : '';
-$L = $LY !== '' ? av_oku($LY) : null; if (!is_array($L)) $L = array('s' => array(), 'd' => array());
-$now = time();
-foreach (array('s', 'd') as $x) $L[$x] = array_values(array_filter((array)($L[$x] ?? array()), function ($t) use ($now) { return is_int($t) && $t > $now - 3600; }));
-if (count($L['s']) >= 5 || count($L['d']) >= 40) apb_hata('limit', array(), 429);
-$L['d'][] = $now; if ($LY !== '') av_yaz($LY, $L);
+if ($LD !== '' && mt_rand(1, 20) === 1) foreach ((array)glob($LD . '/*') as $f) if (is_file($f) && basename($f) !== 'index.html' && basename($f) !== '.htaccess' && @filemtime($f) < $now - 172800) @unlink($f); // 2 gunden eski sayaclar (.bak/.kilit dahil)
+function apb_sayac($LY, $now) { $L = $LY !== '' ? av_oku($LY) : null; if (!is_array($L)) $L = array('s' => array(), 'd' => array());
+  $L['s'] = array_values(array_filter((array)($L['s'] ?? array()), function ($t) use ($now) { return is_int($t) && $t > $now - 86400; }));
+  $L['d'] = array_values(array_filter((array)($L['d'] ?? array()), function ($t) use ($now) { return is_int($t) && $t > $now - 3600; }));
+  return $L; }
+$LH = apa_kilit($LY); $L = apb_sayac($LY, $now);
+$saat = count(array_filter($L['s'], function ($t) use ($now) { return $t > $now - 3600; }));
+if ($saat >= APB_SAAT || count($L['s']) >= APB_GUN || count($L['d']) >= APB_DENEME) { apa_kilitBirak($LH); apb_hata('limit', array(), 429); }
+$L['d'][] = $now; if ($LY !== '') av_yaz($LY, $L); apa_kilitBirak($LH);
+$GD = apa_gizliDir();
+$bos = $GD !== '' ? @disk_free_space($GD) : false;
+if ($GD === '' || ($bos !== false && $bos - $CL < apb_sinir('DISK_EN_AZ', APB_DISK_EN_AZ))) { apa_log('disk az: basvuru kabul edilmedi'); apb_hata('mesgul', array(), 503); }
 $BD = apa_dir('basvuru');
 if ($BD === '') apb_hata('sunucu', array(), 503);
-if (count((array)glob($BD . '/' . date('ymd') . '-*.json')) >= 150) apb_hata('limit', array(), 429);
+if (count((array)glob($BD . '/' . date('ymd') . '-*.json')) >= APB_GUN_TOPLAM) apb_hata('limit', array(), 429);
 
 // form doldurma suresi belirteci (sayfa acildiktan sonra sunucudan alinir; en az 3 sn, en cok 2 gun)
 $bt = isset($_POST['bt']) && is_string($_POST['bt']) && ctype_digit($_POST['bt']) ? (int)$_POST['bt'] : 0;
@@ -118,8 +130,8 @@ if ($tip === 'surucu') {
 function apb_dosyalar($ad) { // $_FILES[$ad] -> [[tmp, ad, boy, hata], ...]
   if (empty($_FILES[$ad]) || !is_array($_FILES[$ad])) return array();
   $f = $_FILES[$ad]; $o = array();
-  if (is_array($f['name'])) { foreach ($f['name'] as $i => $n) $o[] = array($f['tmp_name'][$i] ?? '', (string)$n, (int)($f['size'][$i] ?? 0), (int)($f['error'][$i] ?? UPLOAD_ERR_NO_FILE)); }
-  else $o[] = array((string)$f['tmp_name'], (string)$f['name'], (int)$f['size'], (int)$f['error']);
+  if (is_array($f['name'])) { foreach ($f['name'] as $i => $n) { if (!is_string($n) || !is_string($f['tmp_name'][$i] ?? null)) continue; $o[] = array($f['tmp_name'][$i], $n, (int)($f['size'][$i] ?? 0), (int)($f['error'][$i] ?? UPLOAD_ERR_NO_FILE)); } }
+  elseif (is_string($f['name']) && is_string($f['tmp_name'] ?? null)) $o[] = array($f['tmp_name'], $f['name'], (int)$f['size'], (int)$f['error']);
   return array_values(array_filter($o, function ($x) { return $x[3] !== UPLOAD_ERR_NO_FILE; }));
 }
 $MIME = APA_MIME;
@@ -147,6 +159,13 @@ if ($H) {
   apb_hata($kod, $H);
 }
 
+// ---- gunluk belge butcesi (site geneli) + disk payi
+$GY = $LD !== '' ? $LD . '/_gun-' . date('ymd') . '.json' : '';
+$GH = apa_kilit($GY); $G = $GY !== '' ? av_oku($GY) : null; if (!is_array($G)) $G = array('bayt' => 0, 'yanit' => array());
+$bos = @disk_free_space($GD);
+if ((int)$G['bayt'] + $toplam > apb_sinir('GUN_BAYT', APB_GUN_BAYT) || ($bos !== false && $bos - $toplam < apb_sinir('DISK_EN_AZ', APB_DISK_EN_AZ))) { apa_kilitBirak($GH); apa_log('gunluk belge butcesi/disk siniri: basvuru kabul edilmedi'); apb_hata('mesgul', array(), 503); }
+$G['bayt'] = (int)$G['bayt'] + $toplam; if ($GY !== '') av_yaz($GY, $G); apa_kilitBirak($GH);
+
 // ---- kayit
 $R = apa_yeniKayit($tip, $dil, $IPO);
 for ($i = 0; $i < 3 && is_file(apa_kayitYol($R['id'])); $i++) $R['id'] = apa_yeniId();
@@ -161,7 +180,7 @@ foreach ($DOS as $x) {
   $R['dosyalar'][] = array('alan' => $ad, 'ad' => $dn, 'tur' => $MIME[$tur], 'boyut' => $boy, 'orijinal' => $orj, 'eklenme' => $R['tarih'], 'ekleyen' => 'başvuru formu');
 }
 if (!apa_kaydet($R)) { apa_sil($R['id']); apb_hata('sunucu', array(), 500); }
-$L['s'][] = $now; if ($LY !== '') av_yaz($LY, $L);
+$LH = apa_kilit($LY); $L = apb_sayac($LY, $now); $L['s'][] = $now; if ($LY !== '') av_yaz($LY, $L); apa_kilitBirak($LH);
 apa_log('basvuru ' . $R['id'] . ' ' . $tip . ' kaydedildi, belge ' . count($R['dosyalar']));
 
 // ---- cevap simdi; bildirimler sonra (ziyaretci beklemez)
@@ -196,20 +215,30 @@ $metin = "Yeni $tipAd başvurusu\nNo: {$R['id']} · {$R['tarih']} · Dil: " . st
 $e1 = apm_gonder($MA['bildirim_eposta'], 'Yeni ' . $tipAd . ' başvurusu #' . $R['id'] . ' – ' . av_kes1(apa_basvuranAd($R), 60), $html, $metin, $A['eposta'] ?? '');
 // basvurana kisa otomatik cevap (kendi dilinde)
 $OY = array(
-  'tr' => array('Başvurunuz alındı – Antalya Airport VIP', 'Merhaba %s,', '%s başvurunuz bize ulaştı (No: %s). Bilgilerinizi ve belgelerinizi inceledikten sonra sizinle telefon veya e-posta ile iletişime geçeceğiz.', 'Sorularınız için WhatsApp: +90 543 344 20 72', array('acenta' => 'Acenta Partner', 'surucu' => 'Sürücü Partner')),
-  'en' => array('We have received your application – Antalya Airport VIP', 'Hello %s,', 'Your %s application has reached us (No: %s). We will review your details and documents and then contact you by phone or e-mail.', 'Questions? WhatsApp: +90 543 344 20 72', array('acenta' => 'Agency Partner', 'surucu' => 'Driver Partner')),
-  'de' => array('Ihre Bewerbung ist eingegangen – Antalya Airport VIP', 'Hallo %s,', 'Ihre Bewerbung als %s ist bei uns eingegangen (Nr.: %s). Wir prüfen Ihre Angaben und Unterlagen und melden uns anschließend telefonisch oder per E-Mail.', 'Fragen? WhatsApp: +90 543 344 20 72', array('acenta' => 'Agentur-Partner', 'surucu' => 'Fahrer-Partner')),
-  'ru' => array('Ваша заявка получена – Antalya Airport VIP', 'Здравствуйте, %s!', 'Ваша заявка «%s» получена (№ %s). Мы проверим данные и документы и свяжемся с вами по телефону или электронной почте.', 'Вопросы? WhatsApp: +90 543 344 20 72', array('acenta' => 'Партнёрам-агентствам', 'surucu' => 'Партнёрам-водителям')),
+  'tr' => array('Başvurunuz alındı – Antalya Airport VIP', 'Merhaba,', '%s başvurunuz bize ulaştı (No: %s). Bilgilerinizi ve belgelerinizi inceledikten sonra sizinle telefon veya e-posta ile iletişime geçeceğiz.', 'Sorularınız için WhatsApp: +90 543 344 20 72', array('acenta' => 'Acenta Partner', 'surucu' => 'Sürücü Partner')),
+  'en' => array('We have received your application – Antalya Airport VIP', 'Hello,', 'Your %s application has reached us (No: %s). We will review your details and documents and then contact you by phone or e-mail.', 'Questions? WhatsApp: +90 543 344 20 72', array('acenta' => 'Agency Partner', 'surucu' => 'Driver Partner')),
+  'de' => array('Ihre Bewerbung ist eingegangen – Antalya Airport VIP', 'Guten Tag,', 'Ihre Bewerbung als %s ist bei uns eingegangen (Nr.: %s). Wir prüfen Ihre Angaben und Unterlagen und melden uns anschließend telefonisch oder per E-Mail.', 'Fragen? WhatsApp: +90 543 344 20 72', array('acenta' => 'Agentur-Partner', 'surucu' => 'Fahrer-Partner')),
+  'ru' => array('Ваша заявка получена – Antalya Airport VIP', 'Здравствуйте!', 'Ваша заявка «%s» получена (№ %s). Мы проверим данные и документы и свяжемся с вами по телефону или электронной почте.', 'Вопросы? WhatsApp: +90 543 344 20 72', array('acenta' => 'Партнёрам-агентствам', 'surucu' => 'Партнёрам-водителям')),
 );
-$o = $OY[$dil]; $kim = $tip === 'acenta' ? ($A['yetkili'] ?? '') : ($A['ad'] ?? '');
-$p1 = sprintf($o[1], $kim); $p2 = sprintf($o[2], $o[4][$tip], $R['id']);
-$e2 = array(false, '', 'e-posta yok');
-if (($A['eposta'] ?? '') !== '') $e2 = apm_gonder($A['eposta'], $o[0],
+// sabit metin (basvuranin adi ya da yazdigi hicbir sey yok); ayni adrese gunde en fazla 1, site geneli gunde en fazla APB_GUN_TOPLAM yanit
+$o = $OY[$dil];
+$p1 = $o[1]; $p2 = sprintf($o[2], $o[4][$tip], $R['id']);
+$e2 = array(false, '', 'e-posta yok'); $yan = false;
+if (($A['eposta'] ?? '') !== '') {
+  $ah = substr(hash_hmac('sha256', strtolower($A['eposta']), apa_gizli() . 'eposta'), 0, 20);
+  $GH = apa_kilit($GY); $G = $GY !== '' ? av_oku($GY) : null; if (!is_array($G)) $G = array('bayt' => 0, 'yanit' => array());
+  $G['yanit'] = (array)($G['yanit'] ?? array());
+  if (!in_array($ah, $G['yanit'], true) && count($G['yanit']) < APB_GUN_TOPLAM) { $G['yanit'][] = $ah; if ($GY !== '') av_yaz($GY, $G); $yan = true; } else $e2 = array(false, '', 'bugun bu adrese yanit gitti (atlandi)');
+  apa_kilitBirak($GH);
+}
+if ($yan) $e2 = apm_gonder($A['eposta'], $o[0],
   '<div style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p>' . av_h($p1) . '</p><p>' . av_h($p2) . '</p><p>' . av_h($o[3]) . '</p><p>Antalya Airport VIP<br>antalyaairportvip.com</p></div>',
   "$p1\n\n$p2\n\n{$o[3]}\n\nAntalya Airport VIP\nantalyaairportvip.com\n", $MA['gonderen']);
 $w = apa_wa(apa_waMetin($R));
+$KH = apa_kilit(apa_kayitYol($R['id'])); // panel ile ayni anda yazilmasin
 $R2 = apa_kayit($R['id']); // bu arada panelden degistiyse onu koru; silindiyse yeniden yazma
 if (is_array($R2)) { $R2['bildirim'] = array('eposta' => $e1[0] ? 'ok ' . $e1[1] : 'hata ' . substr($e1[2], 0, 200), 'yanit' => $e2[0] ? 'ok ' . $e2[1] : 'hata ' . substr($e2[2], 0, 200),
   'whatsapp' => $w[1], 't' => date('Y-m-d H:i:s')); apa_kaydet($R2); }
+apa_kilitBirak($KH);
 apa_log('bildirim ' . $R['id'] . ' eposta=' . ($e1[0] ? 'ok' : 'hata') . ' yanit=' . ($e2[0] ? 'ok' : 'hata') . ' whatsapp=' . ($w[0] ? 'ok' : $w[1]));
 exit;
