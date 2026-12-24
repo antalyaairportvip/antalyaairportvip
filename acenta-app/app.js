@@ -11,7 +11,7 @@
       gonder:"Rezervasyonu gönder",tamam:"Rezervasyon alındı",tamamAc:"Rezervasyon Antalya Airport VIP’e iletildi. Durumunu ve atanan sürücüyü “Rezervasyonlarım” bölümünden izleyebilirsiniz.",yeniBir:"Yeni rezervasyon",
       liste:"Rezervasyonlarım",yenile:"Yenile",hesap:"Hesabım",bakAc:"Eksi bakiye: bize borcunuz; artı bakiye: alacağınız. İptal edilen transferler hesaba yansımaz.",bas:"Başlangıç",bit:"Bitiş",goster:"Göster",pdf:"Ekstre (PDF)",
       yeniK:"Yeni",listeK:"Rezervasyonlar",hesapK:"Hesabım",cikis:"Çıkış",ara:"En az 2 harf yazıp listeden seçin",secildi:"Seçildi: ",sonucYok:"Sonuç yok",
-      arac1:"Araç: Mercedes Vito (1–6 kişi)",arac2:"Araç: Mercedes Sprinter (7–11 kişi)",siteF:"Site fiyatı",indirim:"İndirim",acentaF:"Sizin fiyatınız",gidis:"gidiş",donus:"dönüş",toplam:"toplam",
+      arac1:"Araç: Mercedes Vito (1–6 kişi)",arac2:"Araç: Mercedes Sprinter (7–11 kişi)",arac3:"Araç: Midibüs (12–20 kişi)",pbL:"Ödeme para birimi",kurN:"Kur: 1 %c = %k TL · dövizde her transfer 5’in katına yukarı yuvarlanır (sitedeki gibi).",kurYok:"Güncel kur alınamadı; şimdilik yalnız TL seçilebilir.",kur_yok:"Güncel kur alınamadı. Lütfen TL seçin ya da biraz sonra tekrar deneyin.",fiyatSor:"Midibüs: fiyat sorunuz. Rezervasyon gönderilir; fiyatı Antalya Airport VIP belirler ve hesabınıza o zaman yazılır.",fBek:"Fiyat bekleniyor",siteF:"Site fiyatı",indirim:"İndirim",acentaF:"Sizin fiyatınız",gidis:"gidiş",donus:"dönüş",toplam:"toplam",
       cariNot:"Hesabınıza borç yazılacak: ",aracNot1:"Misafir araçta öder: ",aracNot2:" · Hesabınıza alacak: ",fiyatYok:"Bu güzergâh için fiyat hesaplanamadı. Lütfen bizimle iletişime geçin.",fiyatBek:"Fiyat hesaplanıyor…",
       e_nokta:"Nereden ve nereye için listeden bir yer seçin.",e_ayni:"Nereden ve nereye aynı olamaz.",e_pax:"Kişi sayısını kontrol edin.",e_odeme:"Ödeme türünü seçin.",e_name:"Misafirin adını yazın.",e_tel:"Telefonu ülke koduyla yazın (ör. +49…).",
       e_email:"E-posta geçersiz.",e_date:"Tarih ve saati kontrol edin: alınış en az %d saat sonra olmalı.",e_ftime:"Uçuş saati geçersiz.",e_rdate:"Dönüş tarih ve saatini kontrol edin.",e_rpick:"Dönüş alınış saati geçersiz.",e_flight:"Uçuş numarasını yazın.",
@@ -28,7 +28,7 @@
       gonder:"Send booking",tamam:"Booking received",tamamAc:"The booking was sent to Antalya Airport VIP. Follow its status and the assigned driver under “My bookings”.",yeniBir:"New booking",
       liste:"My bookings",yenile:"Refresh",hesap:"My account",bakAc:"Negative balance: you owe us; positive balance: we owe you. Cancelled transfers are not included.",bas:"From",bit:"To",goster:"Show",pdf:"Statement (PDF)",
       yeniK:"New",listeK:"Bookings",hesapK:"Account",cikis:"Sign out",ara:"Type at least 2 letters and pick from the list",secildi:"Selected: ",sonucYok:"No results",
-      arac1:"Vehicle: Mercedes Vito (1–6 passengers)",arac2:"Vehicle: Mercedes Sprinter (7–11 passengers)",siteF:"Website price",indirim:"Discount",acentaF:"Your price",gidis:"outbound",donus:"return",toplam:"total",
+      arac1:"Vehicle: Mercedes Vito (1–6 passengers)",arac2:"Vehicle: Mercedes Sprinter (7–11 passengers)",arac3:"Vehicle: Midibus (12–20 passengers)",pbL:"Payment currency",kurN:"Rate: 1 %c = %k TL · in foreign currency each transfer is rounded up to a multiple of 5 (as on the website).",kurYok:"No current exchange rate; only TL can be selected for now.",kur_yok:"No current exchange rate. Please choose TL or try again later.",fiyatSor:"Midibus: price on request. The booking is sent; Antalya Airport VIP sets the price and it is booked to your account then.",fBek:"Price to be confirmed",siteF:"Website price",indirim:"Discount",acentaF:"Your price",gidis:"outbound",donus:"return",toplam:"total",
       cariNot:"Debited to your account: ",aracNot1:"Guest pays in vehicle: ",aracNot2:" · Credited to you: ",fiyatYok:"No price could be calculated for this route. Please contact us.",fiyatBek:"Calculating price…",
       e_nokta:"Pick a place from the list for From and To.",e_ayni:"From and To cannot be the same.",e_pax:"Check the number of passengers.",e_odeme:"Choose a payment type.",e_name:"Enter the guest’s name.",e_tel:"Enter the phone with country code (e.g. +49…).",
       e_email:"Invalid e-mail.",e_date:"Check date and time: pick-up must be at least %d hours from now.",e_ftime:"Invalid flight time.",e_rdate:"Check the return date and time.",e_rpick:"Invalid return pick-up time.",e_flight:"Enter the flight number.",
@@ -45,7 +45,7 @@
       gonder:"Buchung senden",tamam:"Buchung eingegangen",tamamAc:"Die Buchung wurde an Antalya Airport VIP gesendet. Status und zugewiesenen Fahrer sehen Sie unter „Meine Buchungen“.",yeniBir:"Neue Buchung",
       liste:"Meine Buchungen",yenile:"Aktualisieren",hesap:"Mein Konto",bakAc:"Negativer Saldo: Sie schulden uns; positiver Saldo: wir schulden Ihnen. Stornierte Transfers sind nicht enthalten.",bas:"Von",bit:"Bis",goster:"Anzeigen",pdf:"Kontoauszug (PDF)",
       yeniK:"Neu",listeK:"Buchungen",hesapK:"Konto",cikis:"Abmelden",ara:"Mindestens 2 Buchstaben eingeben und aus der Liste wählen",secildi:"Gewählt: ",sonucYok:"Keine Treffer",
-      arac1:"Fahrzeug: Mercedes Vito (1–6 Personen)",arac2:"Fahrzeug: Mercedes Sprinter (7–11 Personen)",siteF:"Webpreis",indirim:"Rabatt",acentaF:"Ihr Preis",gidis:"Hinfahrt",donus:"Rückfahrt",toplam:"gesamt",
+      arac1:"Fahrzeug: Mercedes Vito (1–6 Personen)",arac2:"Fahrzeug: Mercedes Sprinter (7–11 Personen)",arac3:"Fahrzeug: Midibus (12–20 Personen)",pbL:"Zahlungswährung",kurN:"Kurs: 1 %c = %k TL · in Fremdwährung wird jeder Transfer auf ein Vielfaches von 5 aufgerundet (wie auf der Website).",kurYok:"Kein aktueller Wechselkurs; vorerst nur TL wählbar.",kur_yok:"Kein aktueller Wechselkurs. Bitte TL wählen oder später erneut versuchen.",fiyatSor:"Midibus: Preis auf Anfrage. Die Buchung wird gesendet; Antalya Airport VIP legt den Preis fest, erst dann wird er Ihrem Konto gebucht.",fBek:"Preis folgt",siteF:"Webpreis",indirim:"Rabatt",acentaF:"Ihr Preis",gidis:"Hinfahrt",donus:"Rückfahrt",toplam:"gesamt",
       cariNot:"Ihrem Konto belastet: ",aracNot1:"Gast zahlt im Fahrzeug: ",aracNot2:" · Ihnen gutgeschrieben: ",fiyatYok:"Für diese Strecke konnte kein Preis berechnet werden. Bitte kontaktieren Sie uns.",fiyatBek:"Preis wird berechnet…",
       e_nokta:"Wählen Sie für Von und Nach einen Ort aus der Liste.",e_ayni:"Von und Nach dürfen nicht gleich sein.",e_pax:"Personenzahl prüfen.",e_odeme:"Zahlungsart wählen.",e_name:"Namen des Gastes eingeben.",e_tel:"Telefon mit Ländervorwahl eingeben (z. B. +49…).",
       e_email:"Ungültige E-Mail.",e_date:"Datum und Uhrzeit prüfen: Abholung frühestens in %d Stunden.",e_ftime:"Ungültige Flugzeit.",e_rdate:"Rückfahrdatum und -zeit prüfen.",e_rpick:"Ungültige Abholzeit Rückfahrt.",e_flight:"Flugnummer eingeben.",
@@ -62,7 +62,7 @@
       gonder:"Отправить бронь",tamam:"Бронь получена",tamamAc:"Бронь отправлена в Antalya Airport VIP. Статус и назначенного водителя смотрите в разделе «Мои брони».",yeniBir:"Новая бронь",
       liste:"Мои брони",yenile:"Обновить",hesap:"Мой счёт",bakAc:"Минус: вы должны нам; плюс: мы должны вам. Отменённые трансферы не учитываются.",bas:"С",bit:"По",goster:"Показать",pdf:"Выписка (PDF)",
       yeniK:"Новая",listeK:"Брони",hesapK:"Счёт",cikis:"Выйти",ara:"Введите минимум 2 буквы и выберите из списка",secildi:"Выбрано: ",sonucYok:"Ничего не найдено",
-      arac1:"Машина: Mercedes Vito (1–6 пассажиров)",arac2:"Машина: Mercedes Sprinter (7–11 пассажиров)",siteF:"Цена сайта",indirim:"Скидка",acentaF:"Ваша цена",gidis:"туда",donus:"обратно",toplam:"итого",
+      arac1:"Машина: Mercedes Vito (1–6 пассажиров)",arac2:"Машина: Mercedes Sprinter (7–11 пассажиров)",arac3:"Машина: Микроавтобус (12–20 пассажиров)",pbL:"Валюта оплаты",kurN:"Курс: 1 %c = %k TL · в валюте каждый трансфер округляется вверх до кратного 5 (как на сайте).",kurYok:"Нет актуального курса; пока можно выбрать только TL.",kur_yok:"Нет актуального курса. Выберите TL или попробуйте позже.",fiyatSor:"Микроавтобус: цена по запросу. Бронь отправляется; Antalya Airport VIP назначит цену, и тогда она будет записана на ваш счёт.",fBek:"Цена уточняется",siteF:"Цена сайта",indirim:"Скидка",acentaF:"Ваша цена",gidis:"туда",donus:"обратно",toplam:"итого",
       cariNot:"В долг на ваш счёт: ",aracNot1:"Гость платит в машине: ",aracNot2:" · Вам зачисляется: ",fiyatYok:"Не удалось рассчитать цену для этого маршрута. Свяжитесь с нами.",fiyatBek:"Расчёт цены…",
       e_nokta:"Выберите места «Откуда» и «Куда» из списка.",e_ayni:"«Откуда» и «Куда» не могут совпадать.",e_pax:"Проверьте число пассажиров.",e_odeme:"Выберите способ оплаты.",e_name:"Введите имя гостя.",e_tel:"Введите телефон с кодом страны (напр. +7…).",
       e_email:"Неверный e-mail.",e_date:"Проверьте дату и время: подача не ранее чем через %d ч.",e_ftime:"Неверное время рейса.",e_rdate:"Проверьте дату и время обратного трансфера.",e_rpick:"Неверное время подачи обратно.",e_flight:"Введите номер рейса.",
@@ -73,12 +73,12 @@
       listeBos:"Броней пока нет.",hareketBos:"За этот период операций нет.",borc:"Дебет",alacak:"Кредит",bakiye:"Сальдо",bakSifir:"Сальдо: 0",refNo:"Ref: ",odemeCari:"По счёту",odemeArac:"Оплата в машине",
       cikisOk:"Вы вышли.",mesafe:"Расстояние"}
   };
-  var MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null;
+  var KUR = null, KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null;
   var P = {A: null, B: null}, FY = null, FYK = "";
   function $(i) { return document.getElementById(i); }
   function t(k) { return (T[D] && T[D][k]) || T.tr[k] || k; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = String(txt); return e; }
-  function para(n) { var s = (Math.round(Number(n) * 100) / 100).toFixed(2), p = s.split("."), ng = p[0].charAt(0) === "-", i = (ng ? p[0].slice(1) : p[0]).replace(/\B(?=(\d{3})+(?!\d))/g, D === "en" ? "," : (D === "ru" ? " " : ".")); return (ng ? "-" : "") + i + (D === "en" ? "." : ",") + p[1] + " TL"; }
+  function para(n, pb) { var s = (Math.round(Number(n) * 100) / 100).toFixed(2), p = s.split("."), ng = p[0].charAt(0) === "-", i = (ng ? p[0].slice(1) : p[0]).replace(/\B(?=(\d{3})+(?!\d))/g, D === "en" ? "," : (D === "ru" ? " " : ".")); return (ng ? "-" : "") + i + (D === "en" ? "." : ",") + p[1] + " " + (SYM[pb || "TRY"] || pb); }
   function tarih(s) { var p = String(s || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : String(s || ""); }
   function iki(n) { return (n < 10 ? "0" : "") + n; }
   function bugun() { var n = new Date(); return n.getFullYear() + "-" + iki(n.getMonth() + 1) + "-" + iki(n.getDate()); }
@@ -87,7 +87,7 @@
     document.documentElement.lang = D;
     [].forEach.call(document.querySelectorAll("[data-t]"), function (e) { e.textContent = t(e.getAttribute("data-t")); });
     $("nA").placeholder = t("ara"); $("nB").placeholder = t("ara"); $("dil").value = D;
-    saatEtiket(); aracYaz(); fiyatYaz();
+    saatEtiket(); aracYaz(); kurYaz(); fiyatYaz();
   }
   function api(islem, veri, q) {
     var o = {credentials: "same-origin", cache: "no-store", headers: {"Accept": "application/json"}};
@@ -140,17 +140,26 @@
   }
   // ---------------------------------------------------------------- fiyat
   function pax() { return +$("rPax").value || 1; }
-  function veh() { return pax() > 6 ? "sprinter" : "vito"; }
-  function aracYaz() { $("aracAd").textContent = t(veh() === "sprinter" ? "arac2" : "arac1"); }
+  var VEH = {vito: [1, 6], sprinter: [7, 11], midi: [12, 20]}; // sitedeki arac listesi (assets/app.js)
+  function veh() { var n = pax(); return n > 11 ? "midi" : (n > 6 ? "sprinter" : "vito"); }
+  function aracYaz() { $("aracAd").textContent = t({vito: "arac1", sprinter: "arac2", midi: "arac3"}[veh()]); }
   function bebekU(n) { var e = AYAR && AYAR.ekstra && AYAR.ekstra.baby; if (!e || !n) return 0; return Math.max(0, n - (+e[1] || 0)) * (+e[0] || 0); }
   function r2(n) { return Math.round(n * 100) / 100; }
   function hesapla() {
-    if (!FY || !FY.ok) return null;
+    if (!FY || !FY.ok || veh() === "midi") return null;
     var base = veh() === "sprinter" ? FY.psp : (pax() > 3 ? FY.p46 : FY.p13); if (base === null || base === undefined || isNaN(+base)) return null; base = +base;
     if (!AYAR && (+$("rBaby").value || ($("rGd").checked && +$("rBaby2").value))) return null;
     var gd = $("rGd").checked, l1 = r2(base + bebekU(+$("rBaby").value)), l2 = gd ? r2(base + bebekU(+$("rBaby2").value)) : null;
-    var ac = function (l) { return Math.round(l * (100 - ORAN)) / 100; };
-    return {l1: l1, l2: l2, a1: ac(l1), a2: l2 === null ? null : ac(l2)};
+    var pb = pbSec(), fx = function (l) { return pb === "TRY" ? l : Math.ceil(l / KUR[pb] / 5 - 1e-9) * 5; }; // sitedeki gibi: her transfer ayri, 5'in katina yukari
+    l1 = fx(l1); l2 = l2 === null ? null : fx(l2);
+    var ac = function (l) { var v = l * (100 - ORAN) / 100; return pb === "TRY" ? Math.round(v * 100) / 100 : Math.round(v); }; // TL kurus; dovizde tam birim
+    return {l1: l1, l2: l2, a1: ac(l1), a2: l2 === null ? null : ac(l2), pb: pb};
+  }
+  function pbSec() { var v = $("rPb").value; return v !== "TRY" && KUR && KUR[v] > 0 ? v : "TRY"; }
+  function kurYaz() {
+    var e = $("kurNot"), v = $("rPb").value; [].forEach.call($("rPb").options, function (o) { o.disabled = o.value !== "TRY" && !KUR; });
+    if (!KUR && v !== "TRY") $("rPb").value = "TRY";
+    e.textContent = !KUR ? t("kurYok") : (pbSec() === "TRY" ? "" : t("kurN").replace("%c", pbSec()).replace("%k", String(Math.round(KUR[pbSec()] * 100) / 100).replace(".", D === "en" ? "." : ",")));
   }
   function fiyatAl() {
     if (!P.A || !P.B || P.A.id === P.B.id) { FY = null; FYK = ""; fiyatYaz(); return; }
@@ -162,16 +171,17 @@
   function fiyatYaz() {
     var f = $("fiyat"); f.textContent = ""; if (!P.A || !P.B) return;
     if (FY === null) { f.textContent = t("fiyatBek"); return; }
+    if (veh() === "midi") { f.textContent = t("fiyatSor"); return; }
     var h = hesapla(); if (!h) { f.textContent = t("fiyatYok"); return; }
     var tb = el("table"), sat = function (a, b, cls) { var tr = el("tr", cls || ""); tr.appendChild(el("td", "", a)); tr.appendChild(el("td", "", b)); tb.appendChild(tr); };
     var gd = h.l2 !== null, site = r2(h.l1 + (gd ? h.l2 : 0)), ac = r2(h.a1 + (gd ? h.a2 : 0));
     if (FY.km) sat(t("mesafe"), String(FY.km).replace(".", D === "en" ? "." : ",") + " km");
-    sat(t("siteF") + (gd ? " (" + t("gidis") + " + " + t("donus") + ")" : ""), gd ? para(h.l1) + " + " + para(h.l2) : para(h.l1));
+    sat(t("siteF") + (gd ? " (" + t("gidis") + " + " + t("donus") + ")" : ""), gd ? para(h.l1, h.pb) + " + " + para(h.l2, h.pb) : para(h.l1, h.pb));
     if (ORAN > 0) sat(t("indirim"), "%" + String(ORAN).replace(".", ","));
-    sat(t("acentaF") + (gd ? " (" + t("toplam") + ")" : ""), para(ac), "top");
+    sat(t("acentaF") + (gd ? " (" + t("toplam") + ")" : ""), para(ac, h.pb), "top");
     f.appendChild(tb);
     var od = (document.querySelector("input[name=odeme]:checked") || {}).value;
-    f.appendChild(el("p", "", od === "arac" ? t("aracNot1") + para(site) + t("aracNot2") + para(r2(site - ac)) : t("cariNot") + para(ac)));
+    f.appendChild(el("p", "", od === "arac" ? t("aracNot1") + para(site, h.pb) + t("aracNot2") + para(r2(site - ac), h.pb) : t("cariNot") + para(ac, h.pb)));
   }
   // ---------------------------------------------------------------- rezervasyon gönder
   function rezGonder(e) {
@@ -179,12 +189,12 @@
     var h = hesapla(), gd = $("rGd").checked;
     if (!P.A || !P.B) return mesaj(t("e_nokta"), true);
     if (P.A.id === P.B.id) return mesaj(t("e_ayni"), true);
-    if (!h) return mesaj(t("fiyatYok"), true);
+    var mid = veh() === "midi"; if (!h && !mid) return mesaj(t("fiyatYok"), true);
     var od = (document.querySelector("input[name=odeme]:checked") || {}).value;
     var v = {a: P.A.id, b: P.B.id, veh: veh(), pax: pax(), gd: gd ? "1" : "0", date: $("rDate").value, time: $("rTime").value, ftime: $("kFtime").hidden ? "" : $("rFtime").value,
       flight: $("kFlight").hidden ? "" : $("rFlight").value.trim(), rdate: gd ? $("rRdate").value : "", rtime: gd ? $("rRtime").value : "", rpick: gd && !$("kRpick").hidden ? $("rRpick").value : "",
       baby: $("rBaby").value, baby2: gd ? $("rBaby2").value : "0", name: $("rName").value.trim(), tel: $("rTel").value.trim(), email: $("rEmail").value.trim(), gdil: $("rGdil").value,
-      adr: $("rAdr").value.trim(), aref: $("rAref").value.trim(), not: $("rNot").value.trim(), odeme: od, l1: h.l1, l2: gd ? h.l2 : ""};
+      adr: $("rAdr").value.trim(), aref: $("rAref").value.trim(), not: $("rNot").value.trim(), odeme: od, pb: mid ? "TRY" : h.pb, l1: mid ? "" : h.l1, l2: gd && !mid ? h.l2 : ""};
     if (v.name.length < 2) return mesaj(t("e_name"), true);
     if (!/^\+\d{8,15}$/.test(v.tel.replace(/[\s()\-]/g, ""))) return mesaj(t("e_tel"), true);
     if (!v.date || !v.time || v.date < bugun() || new Date(v.date + "T" + v.time + ":00").getTime() < Date.now() + MINDK * 60000) return mesaj(eDate(), true);
@@ -194,13 +204,13 @@
     api("rez", v).then(function (j) {
       b.disabled = false; b.textContent = t("gonder");
       if (j.ok) { $("tamamRef").textContent = j.ref; formTemizle(); ekran("ekTamam"); return; }
-      if (j.hata === "fiyat_degisti") { FYK = ""; fiyatAl(); return mesaj(t("fiyatDegisti"), true); }
+      if (j.hata === "fiyat_degisti") { if (j.kur && j.pb && j.pb !== "TRY" && KUR) KUR[j.pb] = +j.kur; FYK = ""; fiyatAl(); return mesaj(t("fiyatDegisti"), true); }
       if (j.hata === "alan" && j.alanlar) { var ak = Object.keys(j.alanlar)[0]; return mesaj(ak === "date" ? eDate() : t("e_" + ak), true); }
-      if (j.hata !== "oturum") mesaj(t(j.hata === "limit" ? "limit" : (j.hata === "fiyat_yok" ? "fiyat_yok" : "ag")), true);
+      if (j.hata !== "oturum") mesaj(t({limit: "limit", fiyat_yok: "fiyat_yok", kur_yok: "kur_yok"}[j.hata] || "ag"), true);
     }).catch(function () { b.disabled = false; b.textContent = t("gonder"); mesaj(t("ag"), true); });
   }
   function eDate() { return t("e_date").replace("%d", String(Math.round(MINDK / 6) / 10).replace(".", D === "en" ? "." : ",")); }
-  function formTemizle() { $("fRez").reset(); P.A = P.B = null; FY = null; FYK = ""; secYaz("A"); secYaz("B"); $("kDonus").hidden = true; saatEtiket(); aracYaz(); fiyatYaz(); }
+  function formTemizle() { $("fRez").reset(); P.A = P.B = null; FY = null; FYK = ""; secYaz("A"); secYaz("B"); $("kDonus").hidden = true; saatEtiket(); aracYaz(); kurYaz(); fiyatYaz(); }
   // ---------------------------------------------------------------- listeler
   function listeYukle() {
     var ul = $("liste"); ul.textContent = "";
@@ -214,7 +224,7 @@
         li.appendChild(el("p", "", tarih(x.tarih) + (x.saat ? " · " + x.saat : "") + (x.ucus_no ? " · " + x.ucus_no : "")));
         li.appendChild(el("p", "k", x.nereden + " → " + x.nereye));
         li.appendChild(el("p", "k", x.misafir + " · " + x.kisi + t("kisiK") + " · " + x.arac + (x.aref ? " · " + t("refNo") + x.aref : "")));
-        li.appendChild(el("p", "k", (x.odeme === "cari" ? t("odemeCari") : t("odemeArac")) + " · " + t("siteF") + " " + para(x.site_fiyat) + " · " + t("acentaF") + " " + para(x.acenta_fiyat)));
+        li.appendChild(el("p", "k", (x.odeme === "cari" ? t("odemeCari") : t("odemeArac")) + " · " + (x.fiyat_bekliyor ? t("fBek") : t("siteF") + " " + para(x.site_fiyat, x.pb) + " · " + t("acentaF") + " " + para(x.acenta_fiyat, x.pb))));
         if (x.surucu) li.appendChild(el("p", "surucu", t("surucu") + x.surucu + (x.plaka ? " · " + t("plaka") + x.plaka : "")));
         if (x.iptal_talep && x.durum !== "iptal") { var pp = el("p"); pp.appendChild(el("span", "rz talep", t("talep"))); li.appendChild(pp); }
         if (x.iptal_ok) {
@@ -249,7 +259,7 @@
   // ---------------------------------------------------------------- başlat
   function baslat() {
     try { var s = localStorage.getItem("aav_acenta_dil"); if (T[s]) D = s; else { var n = (navigator.language || "").slice(0, 2).toLowerCase(); if (T[n]) D = n; else DOTO = true; } } catch (x) { DOTO = true; }
-    var ps = $("rPax"); for (var i = 1; i <= 11; i++) { var o = el("option", "", i); o.value = String(i); ps.appendChild(o); }
+    var ps = $("rPax"); for (var i = 1; i <= 20; i++) { var o = el("option", "", i); o.value = String(i); ps.appendChild(o); }
     uygula();
     $("dil").addEventListener("change", function () { D = this.value; try { localStorage.setItem("aav_acenta_dil", D); } catch (x) {} uygula(); if (!$("ekListe").hidden) listeYukle(); if (!$("ekHesap").hidden) hesapYukle(); });
     $("fGiris").addEventListener("submit", function (e) {
@@ -266,6 +276,8 @@
     $("rGd").addEventListener("change", function () { $("kDonus").hidden = !this.checked; saatEtiket(); fiyatYaz(); });
     ["rPax", "rBaby", "rBaby2"].forEach(function (i) { $(i).addEventListener("change", function () { aracYaz(); fiyatYaz(); }); });
     [].forEach.call(document.querySelectorAll("input[name=odeme]"), function (r) { r.addEventListener("change", fiyatYaz); });
+    $("rPb").addEventListener("change", function () { kurYaz(); fiyatYaz(); });
+    fetch(HM + "?islem=kur", {credentials: "omit"}).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && j.kur && j.kur.EUR > 0 && j.kur.USD > 0 && j.kur.GBP > 0) { KUR = {TRY: 1, EUR: +j.kur.EUR, USD: +j.kur.USD, GBP: +j.kur.GBP}; KURT = j.tarih || ""; } kurYaz(); fiyatYaz(); }).catch(function () { kurYaz(); });
     $("rDate").min = bugun(); $("rRdate").min = bugun();
     $("fRez").addEventListener("submit", rezGonder);
     $("yeniBir").addEventListener("click", function () { ekran("ekYeni"); });

@@ -106,7 +106,7 @@ function apd_acentaHareket($hid) {
   $o = array();
   foreach (apd_tumu() as $x) {
     $p = $x['partner'] ?? null;
-    if (!is_array($p) || ($p['acenta'] ?? '') !== $hid || ($x['durum'] ?? '') === 'iptal') continue;
+    if (!is_array($p) || ($p['acenta'] ?? '') !== $hid || ($x['durum'] ?? '') === 'iptal' || !empty($p['fiyat_bekliyor'])) continue; // fiyat sorunuz (midibus): sahip fiyat girene kadar hareket yok
     $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'; $site = round((float)($p['site_fiyat'] ?? 0), 2); $af = round((float)($p['acenta_fiyat'] ?? 0), 2);
     $ay = (int)($x['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)($x['ayak'] ?? 1) . '/' . (int)$x['ayak_toplam'] . ')' : '';
     $rota = av_kes1((string)($x['nereden'] ?? ''), 60) . ' → ' . av_kes1((string)($x['nereye'] ?? ''), 60);
@@ -282,4 +282,6 @@ function apd_acentaOranYaz($oran) {
   $ok = av_yaz($y, $a); apa_kilitBirak($K);
   return $ok;
 }
-function apd_acentaFiyat($site, $oran) { return round((float)$site * (100 - (float)$oran) / 100, 2); }
+// Acenta fiyati = site fiyati x (100 - oran) / 100. Site fiyati secilen para birimindedir (dovizde sitedeki gibi 5'in katina yukari yuvarlanmis).
+// Yuvarlama: TL kurus hassasiyetinde (2 hane); EUR/USD/GBP tam birime (yarim yukari), ornek 45 EUR %10 -> 40,50 -> 41 EUR.
+function apd_acentaFiyat($site, $oran, $pb = 'TRY') { $v = (float)$site * (100 - (float)$oran) / 100; return $pb === 'TRY' ? round($v, 2) : (float)round($v, 0); }

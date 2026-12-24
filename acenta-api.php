@@ -72,21 +72,24 @@ function aca_rota($a, $b, $veh, $pax) {
   if (aca_islevVar()) {
     $NA = av_nokta($a); $NB = av_nokta($b); if (!$NA || !$NB || !empty($NA['disi']) || !empty($NB['disi'])) return null;
     $ap = (string)av_havalimaniId(); $aH = (string)$NA['id'] === $ap; $bH = (string)$NB['id'] === $ap;
-    $g = av_guzergah((string)$NA['id'], (string)$NB['id'], $veh, $pax); if (!$g || !isset($g['tutar']) || $g['tutar'] === null) return null;
+    $g = av_guzergah((string)$NA['id'], (string)$NB['id'], $veh, $pax); if (!$g || ($veh !== 'midi' && (!isset($g['tutar']) || $g['tutar'] === null))) return null; // midibus: sitedeki gibi fiyat yok (fiyat sorunuz)
     $ll = function ($N) { return ($N['lat'] ?? null) !== null ? round((float)$N['lat'], 6) . ',' . round((float)$N['lon'], 6) : ''; };
     return array('a' => (string)$NA['id'], 'b' => (string)$NB['id'], 'alab' => $aH ? 'Antalya Havalimanı (AYT)' : av_noktaEtiket($NA), 'blab' => $bH ? 'Antalya Havalimanı (AYT)' : av_noktaEtiket($NB),
       'all' => $ll($NA), 'bll' => $ll($NB), 'asev' => $NA['seviye'] ?? 'tam', 'bsev' => $NB['seviye'] ?? 'tam', 'aH' => $aH ? 1 : 0, 'bH' => $bH ? 1 : 0,
-      'km' => $g['km'] ?? null, 'dk' => $g['dk'] ?? null, 'yol' => (float)$g['tutar']);
+      'km' => $g['km'] ?? null, 'dk' => $g['dk'] ?? null, 'yol' => $veh === 'midi' || !isset($g['tutar']) || $g['tutar'] === null ? null : (float)$g['tutar']);
   }
   $f = aca_haritaGet('islem=fiyat&a=' . rawurlencode($a) . '&b=' . rawurlencode($b)); $ay = aca_ayar();
   if (!$f || !$ay || !isset($f['p13'], $f['p46'], $f['psp'])) return null;
-  $yol = $veh === 'sprinter' ? $f['psp'] : ($pax > 3 ? $f['p46'] : $f['p13']); if ($yol === null || !is_numeric($yol)) return null;
+  $yol = $veh === 'midi' ? null : ($veh === 'sprinter' ? $f['psp'] : ($pax > 3 ? $f['p46'] : $f['p13'])); if ($veh !== 'midi' && ($yol === null || !is_numeric($yol))) return null;
   $ap = (string)($ay['havalimani'] ?? ''); $aH = $ap !== '' && (string)($f['aid'] ?? '') === $ap; $bH = $ap !== '' && (string)($f['bid'] ?? '') === $ap;
   $ll = function ($la, $lo) { return is_numeric($la) && is_numeric($lo) ? round((float)$la, 6) . ',' . round((float)$lo, 6) : ''; };
   return array('a' => (string)($f['aid'] ?? $a), 'b' => (string)($f['bid'] ?? $b), 'alab' => $aH ? 'Antalya Havalimanı (AYT)' : av_kes1((string)($f['a'] ?? ''), 160), 'blab' => $bH ? 'Antalya Havalimanı (AYT)' : av_kes1((string)($f['b'] ?? ''), 160),
     'all' => $ll($f['alat'] ?? null, $f['alon'] ?? null), 'bll' => $ll($f['blat'] ?? null, $f['blon'] ?? null), 'asev' => 'tam', 'bsev' => 'tam', 'aH' => $aH ? 1 : 0, 'bH' => $bH ? 1 : 0,
-    'km' => $f['km'] ?? null, 'dk' => $f['dk'] ?? null, 'yol' => (float)$yol);
+    'km' => $f['km'] ?? null, 'dk' => $f['dk'] ?? null, 'yol' => $yol === null ? null : (float)$yol);
 }
+// Para birimi: sitedeki gibi (rezervasyon.php): TL tutar sunucu kuruyla (av_kurlar, TCMB) her transfer icin ayri, 5'in katina YUKARI yuvarlanir.
+const ACA_PB = array('TRY', 'EUR', 'USD', 'GBP');
+function aca_pbYuvarla($tl, $kur) { return ceil($tl / $kur / 5 - 1e-9) * 5; }
 function aca_ekstra($bebek) { // bebek koltugu (ilk koltuk ucretsiz kurali sitedeki fiyat ayarindan)
   $B = array('baby' => $bebek, 'beer' => 0, 'redbull' => 0, 'flower' => 0, 'champ' => 0);
   if (aca_islevVar()) { $e = av_ekstraHesap($B); return is_array($e) ? array('kalem' => (array)($e['kalem'] ?? array()), 'toplam' => (float)($e['toplam'] ?? 0)) : null; }
@@ -130,7 +133,7 @@ function aca_satir($x) {
     'tarih' => (string)($x['tarih'] ?? ''), 'saat' => (string)($x['saat'] ?? ''), 'ucus_saat' => (string)($x['ucus_saat'] ?? ''), 'ucus_no' => (string)($x['ucus_no'] ?? ''),
     'nereden' => (string)($x['nereden'] ?? ''), 'nereye' => (string)($x['nereye'] ?? ''), 'misafir' => (string)($x['misafir'] ?? ''), 'kisi' => (int)($x['kisi'] ?? 0),
     'arac' => AV_ARAC[$x['arac_turu'] ?? ''] ?? '', 'durum' => isset(AV_DURUM[$d]) ? $d : 'bekliyor', 'odeme' => (string)($p['odeme'] ?? ''),
-    'site_fiyat' => (float)($p['site_fiyat'] ?? 0), 'acenta_fiyat' => (float)($p['acenta_fiyat'] ?? 0), 'pb' => (string)($p['pb'] ?? 'TRY'), 'aref' => (string)($p['acenta_ref'] ?? ''),
+    'site_fiyat' => (float)($p['site_fiyat'] ?? 0), 'acenta_fiyat' => (float)($p['acenta_fiyat'] ?? 0), 'pb' => (string)($p['pb'] ?? 'TRY'), 'fiyat_bekliyor' => !empty($p['fiyat_bekliyor']), 'aref' => (string)($p['acenta_ref'] ?? ''),
     'surucu' => $s ? (string)$x['surucu_ad'] : '', 'plaka' => $s ? (string)($x['plaka'] ?? '') : '',
     'iptal_talep' => (string)($p['iptal_talep'] ?? ''), 'iptal_ok' => in_array($d, array('bekliyor', 'atandi', 'gonderildi'), true) && empty($p['iptal_talep']));
 }
@@ -191,7 +194,8 @@ if ($islem === 'rez' && $POST) {
     'email' => aca_in('email', 120), 'adr' => aca_in('adr', 160));
   $bebek = max(0, min(4, (int)aca_in('baby', 1))); $bebek2 = $gd ? max(0, min(4, (int)aca_in('baby2', 1))) : 0;
   $not = av_kes(is_string($_POST['not'] ?? null) ? $_POST['not'] : '', 300); $aref = aca_in('aref', 40); $gdil = aca_dil(aca_in('gdil', 2));
-  $E = array(); $VR = array('vito' => array(1, 6), 'sprinter' => array(7, 11));
+  $pbk = aca_in('pb', 3); if (!in_array($pbk, ACA_PB, true)) $pbk = 'TRY';
+  $E = array(); $VR = array('vito' => array(1, 6), 'sprinter' => array(7, 11), 'midi' => array(12, 20)); // sitedeki arac listesi (assets/app.js VEH)
   if (!preg_match('/^[\p{L}\p{N}:|._ -]{1,100}$/u', $a) || !preg_match('/^[\p{L}\p{N}:|._ -]{1,100}$/u', $b)) $E['nokta'] = 1; elseif ($a === $b) $E['ayni'] = 1; // nokta kimligi harita.php'nin verdigi gibi (sayi ya da b:/o: bicimi)
   if (!isset($VR[$veh]) || $pax < $VR[$veh][0] || $pax > $VR[$veh][1]) $E['pax'] = 1;
   if (!in_array($odeme, array('cari', 'arac'), true)) $E['odeme'] = 1;
@@ -210,17 +214,28 @@ if ($islem === 'rez' && $POST) {
   if (!$gd || !$G['aH']) $R['rpick'] = '';
   $e1 = aca_ekstra($bebek); $e2 = $gd ? aca_ekstra($bebek2) : array('kalem' => array(), 'toplam' => 0);
   if (!$e1 || !$e2) aca_hata('fiyat_yok', 422);
-  $l1 = round($G['yol'] + $e1['toplam'], 2); $l2 = $gd ? round($G['yol'] + $e2['toplam'], 2) : null;
-  $c1 = is_string($_POST['l1'] ?? null) ? round((float)$_POST['l1'], 2) : -1; $c2 = $gd ? (is_string($_POST['l2'] ?? null) ? round((float)$_POST['l2'], 2) : -1) : null;
-  if ($c1 !== $l1 || $c2 !== $l2) aca_hata('fiyat_degisti', 409, array('l1' => $l1, 'l2' => $l2));
+  $bekle = $G['yol'] === null; // midibus: fiyat sorunuz -> sahip Partner Yonetim'de fiyat girer; o zamana kadar hesaba hareket yazilmaz
+  $l1 = $bekle ? null : round($G['yol'] + $e1['toplam'], 2); $l2 = ($bekle || !$gd) ? null : round($G['yol'] + $e2['toplam'], 2);
+  $PB = null; // sitedeki $F['pb'] yapisi (av_transferKaydet tahsil/tahsil_pb'yi bundan yazar)
+  if ($pbk !== 'TRY' && !$bekle) {
+    $kr = function_exists('av_kurlar') ? av_kurlar() : null;
+    if (!$kr || !isset($kr[$pbk]) || !($kr[$pbk] > 0)) aca_hata('kur_yok', 503);
+    $p1 = aca_pbYuvarla($l1, $kr[$pbk]); $p2 = $l2 === null ? null : aca_pbYuvarla($l2, $kr[$pbk]);
+    $PB = array('kod' => $pbk, 'kur' => (float)$kr[$pbk], 'l1' => $p1, 'l2' => $p2, 'toplam' => $p1 + ($p2 === null ? 0 : $p2), 'tarih' => (string)($kr['tarih'] ?? ''), 'kaynak' => '');
+  }
+  $s1 = $bekle ? null : ($PB ? (float)$PB['l1'] : $l1); $s2 = ($bekle || !$gd) ? null : ($PB ? (float)$PB['l2'] : $l2); // secilen para biriminde site fiyati
+  if (!$bekle) {
+    $c1 = is_string($_POST['l1'] ?? null) ? round((float)$_POST['l1'], 2) : -1; $c2 = $gd ? (is_string($_POST['l2'] ?? null) ? round((float)$_POST['l2'], 2) : -1) : null;
+    if ($c1 !== round($s1, 2) || $c2 !== ($s2 === null ? null : round($s2, 2))) aca_hata('fiyat_degisti', 409, array('l1' => $s1, 'l2' => $s2, 'pb' => $pbk, 'kur' => $PB ? $PB['kur'] : 1));
+  }
   $oran = apd_acentaOran();
   $ref = av_yeniRef();
   $B = array('ref' => $ref, 'a' => $G['a'], 'b' => $G['b'], 'alab' => $G['alab'], 'blab' => $G['blab'], 'disi' => 0, 'uz' => null, 'uzk' => '', 'aH' => $G['aH'], 'bH' => $G['bH'],
     'asev' => $G['asev'], 'bsev' => $G['bsev'], 'all' => $G['all'], 'bll' => $G['bll'], 'adr' => $R['adr'], 'gd' => $gd ? 1 : 0, 'name' => $R['name'], 'pax' => $pax, 'veh' => $veh,
     'tel' => $R['tel'], 'email' => $R['email'], 'flight' => $R['flight'], 'date' => $R['date'], 'time' => $R['time'], 'ftime' => $R['ftime'],
     'rdate' => $gd ? $R['rdate'] : '', 'rtime' => $gd ? $R['rtime'] : '', 'rpick' => $R['rpick'],
-    'baby' => $bebek, 'beer' => 0, 'redbull' => 0, 'flower' => 0, 'champ' => 0, 'baby2' => $bebek2, 'others' => array(), 'dil' => $gdil, 'pb' => null);
-  $F = array('km' => $G['km'], 'dk' => $G['dk'], 'yol' => $G['yol'], 'e1' => $e1, 'e2' => $e2, 'l1' => $l1, 'l2' => $l2, 'toplam' => $l1 + ($gd ? $l2 : 0), 'pb' => null);
+    'baby' => $bebek, 'beer' => 0, 'redbull' => 0, 'flower' => 0, 'champ' => 0, 'baby2' => $bebek2, 'others' => array(), 'dil' => $gdil, 'pb' => $PB);
+  $F = array('km' => $G['km'], 'dk' => $G['dk'], 'yol' => $G['yol'], 'e1' => $e1, 'e2' => $e2, 'l1' => $l1, 'l2' => $l2, 'toplam' => $bekle ? null : $l1 + ($gd ? $l2 : 0), 'pb' => $PB);
   $n = av_transferKaydet($B, $F);
   $ayakN = $gd ? 2 : 1; $idx = av_alt('idx'); $kayitlar = array();
   for ($i = 1; $i <= $ayakN; $i++) {
@@ -229,13 +244,15 @@ if ($islem === 'rez' && $POST) {
     $y = av_trYol($tok); $fh = @fopen($y . '.lock', 'c'); if ($fh) @flock($fh, LOCK_EX);
     $x = av_transfer($tok);
     if ($x) {
-      $site = $i === 1 ? $l1 : $l2; $af = apd_acentaFiyat($site, $oran);
+      $site = $bekle ? 0 : ($i === 1 ? $s1 : $s2); $af = $bekle ? 0 : apd_acentaFiyat($site, $oran, $pbk);
       $x['kaynak'] = 'acenta'; $x['not'] = $not; $x['guncelleme'] = date('c');
       if ($i === 1 && $R['ftime'] !== '' && trim((string)($x['ucus_saat'] ?? '')) === '') $x['ucus_saat'] = $R['ftime']; // havalimanina giden 1. yon: ucus kalkis saati (aav-ortak saat yamasi oncesi de kaybolmasin)
-      if ($odeme === 'cari') { $x['odeme'] = 'odendi'; $x['tahsil'] = ''; } else { $x['odeme'] = 'arac'; $x['tahsil'] = av_para((string)$site); }
-      $x['tahsil_pb'] = 'TRY';
-      $x['partner'] = array('acenta' => $hid, 'acenta_ad' => $H['ad'], 'odeme' => $odeme, 'site_fiyat' => $site, 'indirim_oran' => $oran, 'acenta_fiyat' => $af, 'pb' => 'TRY',
+      if ($odeme === 'cari') { $x['odeme'] = 'odendi'; $x['tahsil'] = ''; } else { $x['odeme'] = 'arac'; $x['tahsil'] = $bekle ? '' : av_para((string)$site); }
+      $x['tahsil_pb'] = $pbk;
+      $x['partner'] = array('acenta' => $hid, 'acenta_ad' => $H['ad'], 'odeme' => $odeme, 'site_fiyat' => $site, 'indirim_oran' => $oran, 'acenta_fiyat' => $af, 'pb' => $pbk,
         'acenta_ref' => $aref, 'olusturma' => date('Y-m-d H:i:s'));
+      if ($PB) $x['partner']['kur'] = $PB['kur'];
+      if ($bekle) $x['partner']['fiyat_bekliyor'] = 1;
       if (av_kaydet($x)) $kayitlar[] = $x;
     }
     if ($fh) { @flock($fh, LOCK_UN); @fclose($fh); }
@@ -249,13 +266,14 @@ if ($islem === 'rez' && $POST) {
     foreach ($kayitlar as $x) {
       $k = (int)$x['ayak_toplam'] > 1 ? ' ' . (int)$x['ayak'] . '/' . (int)$x['ayak_toplam'] : '';
       $s['Transfer' . $k] = av_tarih($x['tarih']) . ' ' . $x['saat'] . ' · ' . $x['nereden'] . ' → ' . $x['nereye'] . ' · ' . (int)$x['kisi'] . ' kişi · ' . (AV_ARAC[$x['arac_turu']] ?? '')
-        . "\nSite fiyatı " . apd_para($x['partner']['site_fiyat'], 'TRY') . ' · acenta fiyatı ' . apd_para($x['partner']['acenta_fiyat'], 'TRY');
+        . (!empty($x['partner']['fiyat_bekliyor']) ? "\nFiyat sorunuz (midibüs): fiyatı Partner Yönetim > Acenta Muhasebe > " . $H['ad'] . ' sayfasından girin; girilene kadar hesaba yazılmaz.'
+          : "\nSite fiyatı " . apd_para($x['partner']['site_fiyat'], $x['partner']['pb']) . ' · acenta fiyatı ' . apd_para($x['partner']['acenta_fiyat'], $x['partner']['pb']));
     }
     $s['Misafir'] = $kayitlar[0]['misafir'];
     if ($kayitlar[0]['partner']['acenta_ref'] !== '') $s['Acenta referansı'] = $kayitlar[0]['partner']['acenta_ref'];
     if ($kayitlar[0]['not'] !== '') $s['Acenta notu'] = $kayitlar[0]['not'];
     $s['Not'] = 'Misafire otomatik e-posta gitmedi. Onayı yönetim panelinden gönderebilirsiniz.';
-    aca_bildir('Yeni acenta rezervasyonu – ' . $ref . ' – ' . $H['ad'], '🆕 Yeni acenta rezervasyonu: ' . $ref . ' – Panel: ' . APA_SITE . '/yonetim.php', $s);
+    aca_bildir('Yeni acenta rezervasyonu – ' . $ref . ' – ' . $H['ad'], '🆕 Yeni acenta rezervasyonu: ' . $ref . (!empty($kayitlar[0]['partner']['fiyat_bekliyor']) ? ' (fiyat bekliyor)' : '') . ' – Panel: ' . APA_SITE . '/yonetim.php', $s);
   });
 }
 aca_hata('islem', 400);

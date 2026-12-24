@@ -14,7 +14,7 @@
 <link rel="icon" href="/acenta-app/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/acenta-app/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acenta Partner">
-<link rel="stylesheet" href="/acenta-app/app.css?v=1">
+<link rel="stylesheet" href="/acenta-app/app.css?v=2">
 </head>
 <body>
 <header class="ust">
@@ -83,6 +83,8 @@
         <label class="ck"><input type="radio" name="odeme" value="cari" checked> <span><b data-t="cari">Cari hesap</b><br><small data-t="cariAc">İndirimli fiyat hesabınıza borç yazılır; araçta ödeme alınmaz.</small></span></label>
         <label class="ck"><input type="radio" name="odeme" value="arac"> <span><b data-t="arac">Araçta ödeme</b><br><small data-t="aracAc">Misafir site fiyatını araçta sürücüye öder; indirim payınız hesabınıza alacak yazılır.</small></span></label>
       </fieldset>
+      <label for="rPb" data-t="pbL">Ödeme para birimi</label><select id="rPb"><option value="TRY">TL (₺)</option><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option></select>
+      <p class="ac" id="kurNot"></p>
       <div id="fiyat" class="fiyat" aria-live="polite"></div>
       <button class="bt tam" type="submit" id="gonder" data-t="gonder">Rezervasyonu gönder</button>
     </form>
@@ -120,6 +122,6 @@
   <button type="button" data-ek="ekHesap" data-t="hesapK">Hesabım</button>
   <button type="button" id="cikis" data-t="cikis">Çıkış</button>
 </nav>
-<script src="/acenta-app/app.js?v=1"></script>
+<script src="/acenta-app/app.js?v=2"></script>
 </body>
 </html>
