@@ -92,7 +92,27 @@ function ais_hostOk($e) {
 function ais_abone($kod, $endpoint) {
   if (!is_string($endpoint) || strlen($endpoint) > 800 || !ais_hostOk($endpoint)) return false;
   foreach (ais_cihazlar() as $k => $c) if ($k !== $kod && ($c['push'] ?? '') === $endpoint) ais_degistir($k, function ($c) { $c['push'] = null; return $c; }); // aynı telefon yeniden giriş yaptıysa çift bildirim olmasın
-  return ais_degistir($kod, function ($c) use ($endpoint) { $c['push'] = $endpoint; return $c; });
+  $once = ais_cihaz($kod); $ok = ais_degistir($kod, function ($c) use ($endpoint) { $c['push'] = $endpoint; return $c; });
+  if ($ok && $once && empty($once['push'])) ais_kuyruk(ais_kacan(), $kod); // bildirim kapalıyken gelen rezervasyonlar kaybolmasın
+  return $ok;
+}
+// Telefonda gösterildiği onaylanan bildirimler (id => zaman). Oturumdan ayrı durur: yeniden girişte aynı bildirim tekrarlanmasın.
+function ais_gosterilen() { $d = ais_dir(); $a = $d !== '' && is_file($d . '/gosterilen.durum') ? av_oku($d . '/gosterilen.durum') : null; return is_array($a) ? $a : array(); }
+function ais_gosterildi($id) {
+  $d = ais_dir(); if ($d === '' || !$id) return; $y = $d . '/gosterilen.durum'; $K = apa_kilit($y); $a = ais_gosterilen(); $s = ais_simdi();
+  foreach ($id as $i) if (preg_match('/^[a-f0-9]{16}$/', $i) && !isset($a[$i])) $a[$i] = $s;
+  av_yaz($y, array_filter($a, function ($t) use ($s) { return (int)$t > $s - 4 * 86400; })); apa_kilitBirak($K);
+}
+function ais_durum() { $y = ais_zamanYol(); $a = $y !== '' && is_file($y) ? av_oku($y) : null; return is_array($a) ? $a : array(); }
+function ais_kacan() { // son 24 saatte algılanan, hiçbir telefonda gösterilmemiş yeni rezervasyon bildirimleri
+  $g = ais_gosterilen(); $s = ais_simdi();
+  return array_values(array_filter((array)(ais_durum()['kayit'] ?? array()), function ($o) use ($g, $s) { return is_array($o) && (int)($o['bitis'] ?? 0) > $s && !isset($g[$o['id'] ?? '']); }));
+}
+function ais_kayitlar() { // Ayarlar'daki "Son rezervasyon bildirimleri"
+  $g = ais_gosterilen(); $o = array(); $acik = false; foreach (ais_cihazlar() as $c) if (!empty($c['push'])) $acik = true;
+  foreach (array_reverse((array)(ais_durum()['kayit'] ?? array())) as $k) $o[] = array('saat' => date('d.m H:i', (int)$k['z']), 'metin' => (string)$k['govde'], 'ok' => isset($g[$k['id']]),
+    'durum' => isset($g[$k['id']]) ? 'Telefonda gösterildi ' . date('H:i', (int)$g[$k['id']]) : ($acik ? 'Telefonda gösterilmedi' : 'Bekliyor: bildirimi açık telefon yok'));
+  return $o;
 }
 function ais_olaylar($c) { $s = ais_simdi(); return array_values(array_filter((array)($c['olay'] ?? array()), function ($o) use ($s) { return is_array($o) && (int)($o['bitis'] ?? 0) > $s; })); }
 function ais_olay($id, $baslik, $govde, $bitis) { return array('id' => substr(hash('sha256', $id), 0, 16), 'baslik' => $baslik, 'govde' => $govde, 'bitis' => (int)$bitis); }
@@ -101,7 +121,7 @@ function ais_kuyruk($L, $yalniz = null) {
   if (!$L) return;
   foreach (ais_cihazlar() as $kod => $c) {
     if (empty($c['push']) || ($yalniz !== null && $kod !== $yalniz)) continue;
-    ais_degistir($kod, function ($c) use ($L) { $c['olay'] = array_slice(array_merge(ais_olaylar($c), $L), -20); $c['gonder'] = 1; return $c; });
+    ais_degistir($kod, function ($c) use ($L) { $c['olay'] = array_slice(array_values(array_column(array_merge(ais_olaylar($c), $L), null, 'id')), -20); $c['gonder'] = 1; return $c; });
   }
 }
 // Sırada bildirimi olan telefonlara tek içeriksiz push. Ulaşmazsa işaret kalır, sonraki dakikada yeniden denenir. Döner: array(ok, hata)
@@ -171,6 +191,7 @@ function ais_calistir() {
     usort($G, function ($a, $b) { return ais_zaman($a) <=> ais_zaman($b); }); $ac = ais_acenta($G[0]);
     $L[] = ais_olay('yeni' . $ref . $G[0]['token'], 'Yeni rezervasyon' . ($ac !== '' ? ' (' . av_kes1($ac, 30) . ')' : ''), implode("\n", array_map('ais_satir', array_slice($G, 0, 3))), $s + 86400);
   }
+  $D['kayit'] = array_slice(array_filter(array_merge((array)($D['kayit'] ?? array()), array_map(function ($e) use ($s) { return $e + array('z' => $s); }, $L)), function ($k) use ($s) { return is_array($k) && (int)($k['z'] ?? 0) > $s - 3 * 86400; }), -10);
   $Y = ais_yaklasan();
   foreach ($Y as $r) {
     if (in_array($r['durum'] ?? '', array('tamam', 'alindi'), true) || ais_saat($r) === '') continue;
@@ -191,7 +212,8 @@ function ais_calistir() {
   $D['son'] = $s;
   // Önce sıraya koy, sonra durumu yaz: yarıda kesilirse bildirim kaybolmaz, en kötü ikinci kez gelir
   ais_kuyruk($L); $o['ok'] = (bool)av_yaz($y, $D);
-  ais_gonder();
+  $g = ais_gonder();
+  if ($g[0] || $g[1]) { $D['gonderim'] = array('z' => $s, 'ok' => $g[0], 'hata' => $g[1]); av_yaz($y, $D); }
   flock($kh, LOCK_UN); fclose($kh);
   return $o;
 }
