@@ -11,6 +11,8 @@
 //  3) sitemap.xml: 8 yeni adres (hreflang'li) </urlset> oncesine; 8'i de varsa "zaten", bir kismi varsa HATA (dokunulmaz).
 //  4) Uygulama (/app/), ya ucu birden ya hicbiri: app/app.js PG listelerinin (tr/en/de/ru) sonuna iki adres, app/i18n2.js 10 dilde mn8 + mn9
 //     (mn7'nin ardina), app/sw.js SHELL +1. Zaten ekliyse dokunulmaz.
+//  5) 4 ana sayfa (/, /en/, /de/, /ru/): alt bilginin ustune "Is ortagimiz olun" bolumu (partner/ana.json; capa '</section>\n<footer class="y-ft">' tam 1 kez).
+//  6) /app/ ana ekrani: fiyatlarin altina kucuk is ortagi karti (index.html + app.js baglanti + i18n2 pt0/pt1 + sw +1; ya hepsi ya hicbiri).
 // Form, assets/app.js + data.js ve ?v= anahtarlari, JSON-LD, hreflang, canonical, PHP, paneller, yonlendirmeler DEGISMEZ (her sayfada once/sonra denetlenir).
 // Gecici dosya hedefin yaninda (<dosya>.partner-yeni.PID), izinler korunur, rename, diskte md5 ile dogrulanir. Yedek: YEDEK_DIZINI/<goreli yol>
 // (yalniz gercekten degisen dosyalar). Cikti: ozet + her hata icin "HATA ..." satiri. Cikis: 0 sorunsuz, 2 hata var, 3 kullanim.
@@ -166,6 +168,60 @@ if ($IS === 'yama') {
         $yapilan[] = $x[0];
       }
       if ($yapilan !== null) $deg[] = "app/app.js PG + app/i18n2.js mn8/mn9 ($nd dil) + app/sw.js (aav-shell-v$n -> v" . ($n + 1) . ')';
+    }
+  }
+}
+if ($IS === 'yama') {
+  // ---------------- 5) ana sayfalar (4 dil): alt bilginin hemen USTUNE "Is ortagimiz olun" bolumu (partner/ana.json). Sayfanin geri kalani DEGISMEZ.
+  $AN = json_decode((string)@file_get_contents(__DIR__ . '/ana.json'), true);
+  if (!is_array($AN)) $hata[] = 'partner/ana.json okunamadi; ana sayfalara ve uygulama kartina dokunulmadi';
+  else {
+    $ad = 0;
+    foreach ($AN['sayfalar'] as $rel => $d) {
+      $s = oku("$PUB/$rel"); if ($s === false) { $hata[] = "$rel (ana sayfa) yok/okunamiyor; dokunulmadi"; continue; }
+      $ni = substr_count($s, $AN['isaret']);
+      if ($ni === 1 && substr_count($s, $AN['bolum'][$d]) === 1) { $zaten++; continue; }
+      if ($ni !== 0) { $hata[] = "$rel: is ortagi bolumu var ama guncel metinle ayni degil ya da birden fazla; dokunulmadi"; continue; }
+      if (substr_count($s, $AN['capa']) !== 1) { $hata[] = "$rel: alt bilgi oncesi capa tam 1 kez degil (" . substr_count($s, $AN['capa']) . "); dokunulmadi"; continue; }
+      $y = str_replace($AN['capa'], "</section>\n" . $AN['bolum'][$d] . '<footer class="y-ft">', $s);
+      if (strlen($y) !== strlen($s) + strlen($AN['bolum'][$d]) || iz($y) !== iz($s) || substr_count($y, '<footer') !== substr_count($s, '<footer')) { $hata[] = "$rel: yeni hal dogrulanamadi; dokunulmadi"; continue; }
+      $e = yaz("$PUB/$rel", $y, $rel); if ($e) $hata[] = "$rel: $e"; else $ad++;
+    }
+    if ($ad) $deg[] = "ana sayfa is ortagi bolumu $ad";
+    // ---------------- 6) uygulama ana ekrani: fiyatlarin altina kucuk "Is Ortagimiz Olun" karti (app/index.html + app/app.js baglanti + app/i18n2.js pt0/pt1 + sw +1); ya hepsi ya hicbiri
+    $P = $AN['app'];
+    $xi = oku("$PUB/app/index.html"); $xj = oku("$PUB/app/app.js"); $xn = oku("$PUB/app/i18n2.js"); $xs = oku("$PUB/app/sw.js");
+    if ($xi === false || $xj === false || $xn === false || $xs === false) $hata[] = 'app/index.html, app.js, i18n2.js ya da sw.js okunamiyor; uygulama kartina dokunulmadi';
+    else {
+      $ki = substr_count($xi, $P['isaret']); $kj = substr_count($xj, $P['js_yeni']); $kn = 0; $ne = '';
+      $yn = $xn;
+      foreach ($P['i18n']['pt0'] as $d => $v0) {
+        $ek = 'pt0:' . json_encode($v0, JSON_UNESCAPED_UNICODE) . ',pt1:' . json_encode($P['i18n']['pt1'][$d], JSON_UNESCAPED_UNICODE) . ',';
+        if (preg_match_all('/^' . $d . ':\{.*$/m', $yn, $m) !== 1) { $ne = "$d satiri tam 1 kez degil"; break; }
+        $sat = $m[0][0];
+        if (substr_count($sat, $ek) === 1) { $kn++; continue; }
+        if (strpos($sat, 'pt0:') !== false || strpos($sat, 'pt1:') !== false) { $ne = "$d satirinda pt0/pt1 yarim"; break; }
+        if (preg_match_all('/mn9:"[^"\\\\]*",/', $sat, $m9) !== 1) { $ne = "$d satirinda mn9 tam 1 kez degil (once menu adimi)"; break; }
+        if (substr_count($yn, $sat) !== 1) { $ne = "$d satiri benzersiz degil"; break; }
+        $yn = str_replace($sat, str_replace($m9[0][0], $m9[0][0] . $ek, $sat), $yn);
+      }
+      $nd = count($P['i18n']['pt0']);
+      if ($ki === 1 && $kj === 1 && $kn === $nd) $zaten++;
+      elseif ($ki !== 0 || $kj !== 0 || $kn !== 0 || $ne !== '') $hata[] = "uygulama kartina dokunulmadi: yarim hal ya da capa sorunu (index $ki, app.js $kj, i18n2 $kn/$nd" . ($ne !== '' ? ", $ne" : '') . ')';
+      elseif (substr_count($xi, $P['capa']) !== 1 || substr_count($xj, $P['js_eski']) !== 1) $hata[] = 'uygulama kartina dokunulmadi: app/index.html ya da app.js capasi tam 1 kez degil';
+      elseif (preg_match_all('#var SHELL = "aav-shell-v(\d+)";#', $xs, $m) !== 1) $hata[] = 'app/sw.js: SHELL tam 1 kez degil; uygulama kartina dokunulmadi';
+      else {
+        $yi = str_replace($P['capa'], substr($P['capa'], 0, -strlen("</main>")) . $P['kart'] . '</main>', $xi);
+        $yj = str_replace($P['js_eski'], $P['js_yeni'], $xj);
+        $n = (int)$m[1][0]; $ys = str_replace($m[0][0], 'var SHELL = "aav-shell-v' . ($n + 1) . '";', $xs);
+        $yapilan = [];
+        foreach ([['app/index.html', $yi], ['app/app.js', $yj], ['app/i18n2.js', $yn], ['app/sw.js', $ys]] as $x) {
+          $e = yaz("$PUB/$x[0]", $x[1], $x[0]);
+          if ($e) { foreach ($yapilan as $g) @copy("$BAK/$g", "$PUB/$g"); $hata[] = "$x[0]: $e; once yazilanlar yedekten geri kondu"; $yapilan = null; break; }
+          $yapilan[] = $x[0];
+        }
+        if ($yapilan !== null) $deg[] = "uygulama karti (app/index.html + app.js + i18n2 pt0/pt1 $nd dil + sw aav-shell-v$n -> v" . ($n + 1) . ')';
+      }
     }
   }
 }
