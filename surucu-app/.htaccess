@@ -1,0 +1,9 @@
+# Surucu Partner uygulamasi: arama motorlarina kapali, cerceveye konmaz, kabuk dosyalari her acilista sunucuya sorulur (oturumlu veri burada yok; o surucu-api.php'de).
+Options -Indexes
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "same-origin"
+Header always set Cache-Control "no-cache"
+</IfModule>

@@ -1,0 +1,16 @@
+{
+ "name": "Sürücü Partner – Antalya Airport VIP",
+ "short_name": "Sürücü Partner",
+ "id": "/surucu-app/",
+ "start_url": "/surucu-app/",
+ "scope": "/surucu-app/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "tr",
+ "background_color": "#f3eef8",
+ "theme_color": "#5b2a86",
+ "icons": [
+  {"src": "/img/logo/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/img/logo/partner-yonetim-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+ ]
+}
