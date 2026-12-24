@@ -37,6 +37,15 @@ deployment:
     - /bin/cp de/agentur-partner.html de/fahrer-partner.html ${DEPLOYPATH}de/
     - /bin/cp ru/agentstvo-partner.html ru/voditel-partner.html ${DEPLOYPATH}ru/
     - /bin/cp partner-basvuru.php partner-yonetim.php aav-partner.php aav-partner-mail.php partner-yonetim.webmanifest partner-yonetim-sw.js ${DEPLOYPATH}
+    # Partner 2. asama (2026-12-24): Acenta Partner uygulamasi /acenta-app/ (PWA 4 dil; kendi manifest'i, kapsami yalniz /acenta-app/ olan ve girisli veriyi
+    # HIC onbellege almayan sw; sitenin /app/'ine dokunmaz) + sunucu ucu acenta-api.php + ortak hesap/defter kutuphaneleri + Partner Yonetim bolumleri
+    # (Partner hesaplari, Acenta Muhasebe). Hepsi YENI dosya; sifre/kisisel veri ICERMEZ (veri aav-veri/partner/). Mevcut muhasebeden AYRI.
+    - /bin/cp acenta-api.php aav-partner-hesap.php aav-partner-defter.php partner-yonetim-acenta.php ${DEPLOYPATH}
+    - /bin/mkdir -p ${DEPLOYPATH}acenta-app
+    - /bin/cp -R acenta-app/. ${DEPLOYPATH}acenta-app/
+    # yonetim.php: muhasebe ekrani/Excel'i partner islerini atlar (normal kayitlarda cikti ayni) + listede "Acenta: <ad>" rozeti. Bir kez, yedekli
+    # (~/yedek-panel-partner-TARIH); tekrar icin ~/.panel-partner-yonetim-eklendi silinir. panel-pb/panel-saat'ten bagimsiz.
+    - /bin/bash panel-partner-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml

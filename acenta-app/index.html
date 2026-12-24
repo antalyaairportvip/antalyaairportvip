@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Acenta Partner – Antalya Airport VIP</title>
+<meta name="description" content="Antalya Airport VIP Acenta Partner uygulaması">
+<meta name="theme-color" content="#5b2a86">
+<link rel="manifest" href="/acenta-app/manifest.webmanifest">
+<link rel="icon" href="/acenta-app/icons/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/acenta-app/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/acenta-app/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acenta Partner">
+<link rel="stylesheet" href="/acenta-app/app.css?v=1">
+</head>
+<body>
+<header class="ust">
+  <div class="satir">
+    <img src="/acenta-app/icons/icon-108.png" width="36" height="36" alt="">
+    <h1><span data-t="baslik">Acenta Partner</span><small id="hesapAd"></small></h1>
+    <label class="dilsec"><span class="gz" data-t="dil">Dil</span><select id="dil"><option value="tr">TR</option><option value="en">EN</option><option value="de">DE</option><option value="ru">RU</option></select></label>
+  </div>
+</header>
+<main id="ana">
+  <p id="mesaj" class="mesaj" role="status" aria-live="polite" hidden></p>
+
+  <section id="ekGiris" class="kart" hidden>
+    <h2 data-t="giris">Giriş</h2>
+    <p class="ac" data-t="girisAc">Antalya Airport VIP’in size gönderdiği kullanıcı adı ve şifreyle giriş yapın.</p>
+    <form id="fGiris" novalidate>
+      <label for="gU" data-t="kul">Kullanıcı adı</label><input id="gU" name="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required>
+      <label for="gP" data-t="sifre">Şifre</label><input id="gP" name="p" type="password" autocomplete="current-password" maxlength="200" required>
+      <button class="bt tam" type="submit" data-t="girisYap">Giriş yap</button>
+    </form>
+  </section>
+
+  <section id="ekYeni" class="kart" hidden>
+    <h2 data-t="yeni">Yeni rezervasyon</h2>
+    <form id="fRez" novalidate>
+      <div class="yer">
+        <label for="nA" data-t="nereden">Nereden</label>
+        <div class="ara"><input id="nA" type="text" autocomplete="off" maxlength="80" aria-describedby="nAs" required><button type="button" class="bt ik kucuk" data-hv="A" data-t="havalimani">Havalimanı</button></div>
+        <p id="nAs" class="secili"></p><ul class="oneri" id="nAo"></ul>
+      </div>
+      <button type="button" class="bt ik tam" id="degis" data-t="degis">⇅ Yönü değiştir</button>
+      <div class="yer">
+        <label for="nB" data-t="nereye">Nereye</label>
+        <div class="ara"><input id="nB" type="text" autocomplete="off" maxlength="80" aria-describedby="nBs" required><button type="button" class="bt ik kucuk" data-hv="B" data-t="havalimani">Havalimanı</button></div>
+        <p id="nBs" class="secili"></p><ul class="oneri" id="nBo"></ul>
+      </div>
+      <div class="iki">
+        <div><label for="rDate" data-t="tarih">Tarih</label><input id="rDate" type="date" required></div>
+        <div><label for="rTime" id="lTime" data-t="saatAl">Alınış saati</label><input id="rTime" type="time" required></div>
+      </div>
+      <div id="kFtime" hidden><label for="rFtime" data-t="ucusKalkis">Uçuş kalkış saati (isteğe bağlı)</label><input id="rFtime" type="time"></div>
+      <div id="kFlight" hidden><label for="rFlight" data-t="ucusNo">Uçuş numarası</label><input id="rFlight" type="text" maxlength="20" autocapitalize="characters" placeholder="TK 1234"></div>
+      <div class="iki">
+        <div><label for="rPax" data-t="kisi">Kişi sayısı</label><select id="rPax"></select></div>
+        <div><label for="rBaby" data-t="bebek">Bebek koltuğu</label><select id="rBaby"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <p class="ac" id="aracAd"></p>
+      <label class="ck"><input id="rGd" type="checkbox"> <span data-t="gd">Gidiş-dönüş (dönüş transferi de ekle)</span></label>
+      <div id="kDonus" hidden>
+        <div class="iki">
+          <div><label for="rRdate" data-t="dTarih">Dönüş tarihi</label><input id="rRdate" type="date"></div>
+          <div><label for="rRtime" id="lRtime" data-t="saatAl">Alınış saati</label><input id="rRtime" type="time"></div>
+        </div>
+        <div id="kRpick" hidden><label for="rRpick" data-t="dAlis">Dönüşte alınış saati (isteğe bağlı)</label><input id="rRpick" type="time"></div>
+        <label for="rBaby2" data-t="bebek2">Dönüşte bebek koltuğu</label><select id="rBaby2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <h3 data-t="misafir">Misafir</h3>
+      <label for="rName" data-t="ad">Ad soyad</label><input id="rName" type="text" maxlength="80" autocomplete="off" required>
+      <label for="rTel" data-t="tel">Telefon (ülke koduyla)</label><input id="rTel" type="tel" inputmode="tel" maxlength="24" placeholder="+49 151 2345678" required>
+      <label for="rEmail" data-t="eposta">E-posta (isteğe bağlı)</label><input id="rEmail" type="email" maxlength="120" autocomplete="off">
+      <label for="rGdil" data-t="mDil">Misafirin dili</label><select id="rGdil"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ru">Русский</option></select>
+      <label for="rAdr" data-t="adres">Otel / adres notu (isteğe bağlı)</label><input id="rAdr" type="text" maxlength="160">
+      <label for="rAref" data-t="aref">Sizin referans numaranız (isteğe bağlı)</label><input id="rAref" type="text" maxlength="40">
+      <label for="rNot" data-t="not">Not (isteğe bağlı)</label><textarea id="rNot" maxlength="300" rows="2"></textarea>
+      <fieldset class="odeme"><legend data-t="odeme">Ödeme</legend>
+        <label class="ck"><input type="radio" name="odeme" value="cari" checked> <span><b data-t="cari">Cari hesap</b><br><small data-t="cariAc">İndirimli fiyat hesabınıza borç yazılır; araçta ödeme alınmaz.</small></span></label>
+        <label class="ck"><input type="radio" name="odeme" value="arac"> <span><b data-t="arac">Araçta ödeme</b><br><small data-t="aracAc">Misafir site fiyatını araçta sürücüye öder; indirim payınız hesabınıza alacak yazılır.</small></span></label>
+      </fieldset>
+      <div id="fiyat" class="fiyat" aria-live="polite"></div>
+      <button class="bt tam" type="submit" id="gonder" data-t="gonder">Rezervasyonu gönder</button>
+    </form>
+  </section>
+
+  <section id="ekTamam" class="kart" hidden>
+    <h2 data-t="tamam">Rezervasyon alındı</h2>
+    <p class="buyuk" id="tamamRef"></p>
+    <p class="ac" data-t="tamamAc">Rezervasyon Antalya Airport VIP’e iletildi. Durumunu ve atanan sürücüyü “Rezervasyonlarım” bölümünden izleyebilirsiniz.</p>
+    <button class="bt tam" type="button" id="yeniBir" data-t="yeniBir">Yeni rezervasyon</button>
+  </section>
+
+  <section id="ekListe" hidden>
+    <div class="baslik2"><h2 data-t="liste">Rezervasyonlarım</h2><button class="bt ik kucuk" type="button" id="yenile" data-t="yenile">Yenile</button></div>
+    <ul id="liste" class="kartlar"></ul>
+  </section>
+
+  <section id="ekHesap" hidden>
+    <h2 data-t="hesap">Hesabım</h2>
+    <div id="bakiye" class="bakiye"></div>
+    <p class="ac" data-t="bakAc">Eksi bakiye: bize borcunuz; artı bakiye: alacağınız. İptal edilen transferler hesaba yansımaz.</p>
+    <form id="fDonem" class="kart" novalidate>
+      <div class="iki">
+        <div><label for="hBas" data-t="bas">Başlangıç</label><input id="hBas" type="date"></div>
+        <div><label for="hBit" data-t="bit">Bitiş</label><input id="hBit" type="date"></div>
+      </div>
+      <div class="dg"><button class="bt" type="submit" data-t="goster">Göster</button><a class="bt ik" id="pdf" href="/acenta-api.php?islem=pdf" target="_blank" rel="noopener" data-t="pdf">Ekstre (PDF)</a></div>
+    </form>
+    <ul id="hareket" class="kartlar"></ul>
+  </section>
+</main>
+<nav class="alt" id="altNav" aria-label="Menü" hidden>
+  <button type="button" data-ek="ekYeni" data-t="yeniK">Yeni</button>
+  <button type="button" data-ek="ekListe" data-t="listeK">Rezervasyonlar</button>
+  <button type="button" data-ek="ekHesap" data-t="hesapK">Hesabım</button>
+  <button type="button" id="cikis" data-t="cikis">Çıkış</button>
+</nav>
+<script src="/acenta-app/app.js?v=1"></script>
+</body>
+</html>

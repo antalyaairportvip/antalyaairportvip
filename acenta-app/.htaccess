@@ -1,0 +1,9 @@
+# Acenta Partner uygulamasi: arama motorlarina kapali, cerceveye alinamaz; kabuk dosyalari her acilista yeniden denetlenir.
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "no-referrer"
+Header set Cache-Control "no-cache"
+</IfModule>
+Options -Indexes

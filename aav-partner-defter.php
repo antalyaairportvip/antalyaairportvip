@@ -1,0 +1,283 @@
+<?php
+// Antalya Airport VIP – partner hesap defteri (Acenta + Surucu ortak). Mevcut muhasebeden (yonetim.php / muhasebe.php) TAMAMEN AYRIDIR.
+// aav-ortak.php, aav-partner.php, aav-partner-hesap.php'den SONRA yuklenir.
+// Hareket: {id, tarih (Y-m-d), tur ('borc'|'alacak'), tutar (float), pb, aciklama, ref (REZ no ya da ''), kaynak ('oto'|'manuel'), iptal?}
+//   borc = partner bize borclu; alacak = biz partnere borcluyuz. Bakiye (para birimine gore) = alacak - borc (arti: partnere borcluyuz, eksi: partner bize borclu).
+// Elle girilen hareketler: aav-veri/partner/defter/<hid>.json (yalniz eklenir; silmek = 'iptal' isareti + islem kaydi, kayit hic kaldirilmaz).
+// Otomatik hareketler kayitli DEGILDIR: her okumada transfer kayitlarindan (av_tumu, $r['partner']) hesaplanir: apd_kaynakEkle($tip, fn($hid) => [hareket...]).
+//   Iptal edilen transfer hareket uretmez. Acenta saglayicisi bu dosyanin sonunda; surucu saglayicisi kendi dosyasinda kaydolur.
+// Ekstre PDF: apd_pdf() kendi kucuk PDF yazicimizla (dis kutuphane / zip eklentisi yok); yazi tipi sitedeki assets/pdf/ (DejaVu alt kumesi,
+//   rezervasyon voucher'iyla ayni dosyalar; Turkce, Almanca, Rusca harfler ve € ₺ var). Metin kopyalanabilir/aranabilir (ToUnicode).
+if (defined('AAV_PARTNER_DEFTER')) return;
+define('AAV_PARTNER_DEFTER', 1);
+require_once __DIR__ . '/aav-partner-hesap.php';
+
+$GLOBALS['APD_KAYNAK'] = isset($GLOBALS['APD_KAYNAK']) && is_array($GLOBALS['APD_KAYNAK']) ? $GLOBALS['APD_KAYNAK'] : array();
+function apd_kaynakEkle($tip, callable $fn) { $GLOBALS['APD_KAYNAK'][$tip][] = $fn; }
+function apd_yol($hid) { $d = apa_dir('defter'); return ($d !== '' && aph_hidOk($hid)) ? $d . '/' . $hid . '.json' : ''; }
+function apd_dosya($hid) { $y = apd_yol($hid); $a = $y !== '' ? av_oku($y) : null; return is_array($a) ? $a + array('hid' => $hid, 'kayitlar' => array(), 'islemler' => array()) : array('hid' => $hid, 'kayitlar' => array(), 'islemler' => array()); }
+function apd_tarihOk($t) { return is_string($t) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $t, $m) === 1 && checkdate((int)$m[2], (int)$m[3], (int)$m[1]); }
+function apd_pbOk($p) { return is_string($p) && isset(AV_PB[$p]); }
+function apd_tutar($s) { // "1.250,50" / "1250.5" -> float (0 = gecersiz)
+  $s = trim(str_replace(array(' ', "\xC2\xA0"), '', (string)$s));
+  if (strpos($s, ',') !== false) $s = str_replace(',', '.', str_replace('.', '', $s)); elseif (preg_match('/^\d{1,3}(\.\d{3})+$/', $s)) $s = str_replace('.', '', $s);
+  if (!preg_match('/^\d{1,8}(\.\d{1,2})?$/', $s)) return 0.0;
+  $n = round((float)$s, 2); return ($n > 0 && $n <= 99999999) ? $n : 0.0;
+}
+// Elle hareket ekle. $e: tarih, tur, tutar, pb, aciklama. Doner: yeni id ya da ''.
+function apd_manuelEkle($hid, $e) {
+  $h = aph_hesap($hid); if (!$h || !is_array($e)) return '';
+  $tarih = (string)($e['tarih'] ?? ''); $tur = (string)($e['tur'] ?? ''); $pb = (string)($e['pb'] ?? ''); $tutar = is_float($e['tutar'] ?? null) || is_int($e['tutar'] ?? null) ? round((float)$e['tutar'], 2) : apd_tutar($e['tutar'] ?? '');
+  if (!apd_tarihOk($tarih) || !in_array($tur, array('borc', 'alacak'), true) || !apd_pbOk($pb) || !($tutar > 0) || $tutar > 99999999) return '';
+  $y = apd_yol($hid); if ($y === '') return '';
+  $K = apa_kilit($y); $D = apd_dosya($hid);
+  $id = 'm' . date('ymdHis') . bin2hex(random_bytes(3));
+  $k = array('id' => $id, 'tarih' => $tarih, 'tur' => $tur, 'tutar' => $tutar, 'pb' => $pb, 'aciklama' => av_kes1((string)($e['aciklama'] ?? ''), 160), 'ref' => '', 'kaynak' => 'manuel', 'eklendi' => date('Y-m-d H:i:s'));
+  $D['kayitlar'][] = $k;
+  apa_iz($D, 'Elle hareket eklendi', '', $tarih . ' ' . ($tur === 'borc' ? 'borç' : 'alacak') . ' ' . $tutar . ' ' . $pb . ($k['aciklama'] !== '' ? ' – ' . $k['aciklama'] : '') . ' (' . $id . ')');
+  $ok = av_yaz($y, $D); apa_kilitBirak($K);
+  return $ok ? $id : '';
+}
+function apd_manuelIptal($hid, $id) {
+  $y = apd_yol($hid); if ($y === '' || !is_string($id) || !preg_match('/^m\d{12}[a-f0-9]{6}$/', $id)) return false;
+  $K = apa_kilit($y); $D = apd_dosya($hid); $bul = false;
+  foreach ($D['kayitlar'] as $i => $k) if (($k['id'] ?? '') === $id && empty($k['iptal'])) { $D['kayitlar'][$i]['iptal'] = date('Y-m-d H:i:s'); $bul = $k; }
+  if (!$bul) { apa_kilitBirak($K); return false; }
+  apa_iz($D, 'Elle hareket iptal edildi', $bul['tarih'] . ' ' . ($bul['tur'] === 'borc' ? 'borç' : 'alacak') . ' ' . $bul['tutar'] . ' ' . $bul['pb'] . ' (' . $id . ')', 'iptal');
+  $ok = av_yaz($y, $D); apa_kilitBirak($K);
+  return $ok;
+}
+function apd_manuelTumu($hid) { $D = apd_dosya($hid); return array_values(array_filter((array)$D['kayitlar'], 'is_array')); } // iptaller dahil (panelde gosterim)
+function apd_norm($e, $kaynak) {
+  if (!is_array($e) || !apd_tarihOk($e['tarih'] ?? '') || !in_array($e['tur'] ?? '', array('borc', 'alacak'), true) || !apd_pbOk($e['pb'] ?? '')) return null;
+  $t = round((float)($e['tutar'] ?? 0), 2); if (!($t > 0)) return null;
+  $o = array('id' => (string)($e['id'] ?? ''), 'tarih' => $e['tarih'], 'tur' => $e['tur'], 'tutar' => $t, 'pb' => $e['pb'], 'aciklama' => (string)($e['aciklama'] ?? ''), 'ref' => (string)($e['ref'] ?? ''), 'kaynak' => $kaynak);
+  foreach (array('konu', 'site', 'eklendi') as $k) if (isset($e[$k])) $o[$k] = $e[$k];
+  return $o;
+}
+// Gecerli hareketler (iptal edilmis elle hareketler HARIC), tarihe gore. $bas/$bit: Y-m-d (bos = sinirsiz)
+function apd_hareketler($hid, $bas = '', $bit = '') {
+  $h = aph_hesap($hid); if (!$h) return array();
+  $o = array();
+  foreach ((array)($GLOBALS['APD_KAYNAK'][$h['tip']] ?? array()) as $fn) foreach ((array)call_user_func($fn, $hid) as $e) { $x = apd_norm($e, 'oto'); if ($x) $o[] = $x; }
+  foreach (apd_manuelTumu($hid) as $e) { if (!empty($e['iptal'])) continue; $x = apd_norm($e, 'manuel'); if ($x) $o[] = $x; }
+  if ($bas !== '' || $bit !== '') $o = array_values(array_filter($o, function ($x) use ($bas, $bit) { return ($bas === '' || $x['tarih'] >= $bas) && ($bit === '' || $x['tarih'] <= $bit); }));
+  usort($o, function ($a, $b) { return strcmp($a['tarih'], $b['tarih']) ?: (strcmp($a['kaynak'], $b['kaynak']) ?: strcmp($a['ref'] . $a['id'], $b['ref'] . $b['id'])); });
+  return $o;
+}
+function apd_topla($liste) { $t = array(); foreach ($liste as $x) $t[$x['pb']] = round(($t[$x['pb']] ?? 0) + ($x['tur'] === 'alacak' ? $x['tutar'] : -$x['tutar']), 2); return $t; }
+function apd_bakiye($hid) { $t = apd_topla(apd_hareketler($hid)); $o = array(); foreach (array('TRY', 'EUR', 'USD', 'GBP') as $pb) if (isset($t[$pb])) $o[$pb] = $t[$pb]; return $o; }
+function apd_para($n, $pb, $dil = 'tr') {
+  $n = round((float)$n, 2); $z = $n < 0 ? '-' : '';
+  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : ($dil === 'ru' ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
+  return $z . $s . ' ' . (AV_PB[$pb] ?? $pb);
+}
+// Hareket aciklamasi (otomatik hareketlerde dile gore)
+const APD_DIL = array(
+  'tr' => array('baslik' => 'Hesap ekstresi', 'acenta' => 'Acenta Partner', 'surucu' => 'Sürücü Partner', 'donem' => 'Dönem', 'hazir' => 'Hazırlanma', 'tumu' => 'tüm zamanlar',
+    'tarih' => 'Tarih', 'acik' => 'Açıklama', 'ref' => 'Rez. no', 'borc' => 'Borç', 'alacak' => 'Alacak', 'bakiye' => 'Bakiye', 'devir' => 'Dönem başı bakiye (devir)', 'son' => 'Dönem sonu bakiye',
+    'pb' => 'Para birimi', 'yok' => 'Bu dönemde hareket yok.', 'cari' => 'Transfer – cari (indirimli fiyat)', 'indirim' => 'İndirim payı – araçta ödeme (site fiyatı', 'manuel' => 'Elle girilen',
+    'not' => 'Bakiye = alacak − borç. Artı bakiye: Antalya Airport VIP partnere borçlu; eksi bakiye: partner Antalya Airport VIP’e borçlu. İptal edilen transferler hesaba katılmaz.', 'sayfa' => 'Sayfa', 'guncel' => 'Güncel bakiye'),
+  'en' => array('baslik' => 'Account statement', 'acenta' => 'Agency Partner', 'surucu' => 'Driver Partner', 'donem' => 'Period', 'hazir' => 'Prepared', 'tumu' => 'all time',
+    'tarih' => 'Date', 'acik' => 'Description', 'ref' => 'Booking', 'borc' => 'Debit', 'alacak' => 'Credit', 'bakiye' => 'Balance', 'devir' => 'Opening balance', 'son' => 'Closing balance',
+    'pb' => 'Currency', 'yok' => 'No transactions in this period.', 'cari' => 'Transfer – on account (discounted price)', 'indirim' => 'Discount share – paid in vehicle (site price', 'manuel' => 'Manual entry',
+    'not' => 'Balance = credit − debit. Positive: Antalya Airport VIP owes the partner; negative: the partner owes Antalya Airport VIP. Cancelled transfers are not included.', 'sayfa' => 'Page', 'guncel' => 'Current balance'),
+  'de' => array('baslik' => 'Kontoauszug', 'acenta' => 'Agentur-Partner', 'surucu' => 'Fahrer-Partner', 'donem' => 'Zeitraum', 'hazir' => 'Erstellt', 'tumu' => 'gesamter Zeitraum',
+    'tarih' => 'Datum', 'acik' => 'Beschreibung', 'ref' => 'Buchung', 'borc' => 'Soll', 'alacak' => 'Haben', 'bakiye' => 'Saldo', 'devir' => 'Anfangssaldo', 'son' => 'Endsaldo',
+    'pb' => 'Währung', 'yok' => 'Keine Buchungen in diesem Zeitraum.', 'cari' => 'Transfer – auf Rechnung (rabattierter Preis)', 'indirim' => 'Rabattanteil – Zahlung im Fahrzeug (Webpreis', 'manuel' => 'Manuelle Buchung',
+    'not' => 'Saldo = Haben − Soll. Positiv: Antalya Airport VIP schuldet dem Partner; negativ: der Partner schuldet Antalya Airport VIP. Stornierte Transfers sind nicht enthalten.', 'sayfa' => 'Seite', 'guncel' => 'Aktueller Saldo'),
+  'ru' => array('baslik' => 'Выписка по счёту', 'acenta' => 'Агентство-партнёр', 'surucu' => 'Водитель-партнёр', 'donem' => 'Период', 'hazir' => 'Сформировано', 'tumu' => 'за всё время',
+    'tarih' => 'Дата', 'acik' => 'Описание', 'ref' => 'Бронь', 'borc' => 'Дебет', 'alacak' => 'Кредит', 'bakiye' => 'Сальдо', 'devir' => 'Начальное сальдо', 'son' => 'Конечное сальдо',
+    'pb' => 'Валюта', 'yok' => 'За этот период операций нет.', 'cari' => 'Трансфер – по счёту (цена со скидкой)', 'indirim' => 'Доля скидки – оплата в машине (цена сайта', 'manuel' => 'Ручная запись',
+    'not' => 'Сальдо = кредит − дебет. Плюс: Antalya Airport VIP должен партнёру; минус: партнёр должен Antalya Airport VIP. Отменённые трансферы не учитываются.', 'sayfa' => 'Стр.', 'guncel' => 'Текущее сальдо'));
+function apd_aciklama($x, $dil = 'tr') {
+  $L = APD_DIL[$dil] ?? APD_DIL['tr']; $k = (string)($x['konu'] ?? '');
+  if ($k === 'cari') return $L['cari'] . ($x['aciklama'] !== '' ? ': ' . $x['aciklama'] : '');
+  if ($k === 'indirim') return $L['indirim'] . ' ' . apd_para((float)($x['site'] ?? 0), $x['pb'], $dil) . ')' . ($x['aciklama'] !== '' ? ': ' . $x['aciklama'] : '');
+  return $x['aciklama'] !== '' ? $x['aciklama'] : ($x['kaynak'] === 'manuel' ? $L['manuel'] : '');
+}
+
+// ------------------------------------------------------------ Acenta saglayicisi (Partner 2. asama)
+// Transfer kaydinda $r['partner'] = {acenta (hid), acenta_ad, odeme ('cari'|'arac'), site_fiyat, indirim_oran, acenta_fiyat, pb, ...} (acenta-api.php yazar).
+//   cari: acenta indirimli fiyati BORCLANIR. arac: misafir site fiyatini araçta soforumuze oder; acentanin payi (site - acenta fiyati) ALACAK yazilir.
+//   Iptal edilen transfer hareket uretmez. Hareket tarihi = transfer tarihi.
+function apd_acentaHareket($hid) {
+  $o = array();
+  foreach (av_tumu() as $x) {
+    $p = $x['partner'] ?? null;
+    if (!is_array($p) || ($p['acenta'] ?? '') !== $hid || ($x['durum'] ?? '') === 'iptal') continue;
+    $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'; $site = round((float)($p['site_fiyat'] ?? 0), 2); $af = round((float)($p['acenta_fiyat'] ?? 0), 2);
+    $ay = (int)($x['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)($x['ayak'] ?? 1) . '/' . (int)$x['ayak_toplam'] . ')' : '';
+    $rota = av_kes1((string)($x['nereden'] ?? ''), 60) . ' → ' . av_kes1((string)($x['nereye'] ?? ''), 60);
+    $id = 'o' . substr((string)$x['token'], 0, 12);
+    if (($p['odeme'] ?? '') === 'cari' && $af > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'borc', 'tutar' => $af, 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'cari');
+    elseif (($p['odeme'] ?? '') === 'arac' && round($site - $af, 2) > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'alacak', 'tutar' => round($site - $af, 2), 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'indirim', 'site' => $site);
+  }
+  return $o;
+}
+apd_kaynakEkle('acenta', 'apd_acentaHareket');
+// ------------------------------------------------------------ PDF (kendi kucuk yazicimiz: Type0 / CIDFontType2 / Identity-H + ToUnicode, A4)
+function apd_u8($s) {
+  $o = array(); $s = (string)$s; $n = strlen($s);
+  for ($i = 0; $i < $n;) {
+    $c = ord($s[$i]);
+    if ($c < 0x80) { $o[] = $c; $i++; }
+    elseif ($c >= 0xC2 && $c < 0xE0 && $i + 1 < $n) { $o[] = (($c & 0x1F) << 6) | (ord($s[$i + 1]) & 0x3F); $i += 2; }
+    elseif ($c >= 0xE0 && $c < 0xF0 && $i + 2 < $n) { $o[] = (($c & 0x0F) << 12) | ((ord($s[$i + 1]) & 0x3F) << 6) | (ord($s[$i + 2]) & 0x3F); $i += 3; }
+    elseif ($c >= 0xF0 && $c < 0xF5 && $i + 3 < $n) { $o[] = 63; $i += 4; }
+    else { $o[] = 63; $i++; }
+  }
+  return $o;
+}
+class ApdPdf {
+  public $W = 595.28; public $H = 841.89; public $F = array(); public $P = array(); public $c = -1;
+  function __construct($F) { $this->F = $F; foreach ($this->F as $k => $v) $this->F[$k]['u'] = array(); }
+  function sayfa() { $this->P[] = ''; $this->c = count($this->P) - 1; }
+  function g($k, $s) { $o = array(); $m = $this->F[$k]['c']; foreach (apd_u8($s) as $cp) { if ($cp === 0xA0 || $cp === 9) $cp = 32; if ($cp < 32) continue; if ($cp === 0x2212) $cp = 45; if (!isset($m[$cp])) $cp = 63; if (!isset($m[$cp])) continue; $o[] = array((int)$m[$cp], $cp); } return $o; }
+  function gen($k, $s, $pt) { $w = 0; foreach ($this->g($k, $s) as $x) $w += (int)($this->F[$k]['w'][$x[0]] ?? 600); return $w * $pt / 1000; }
+  function renk($c) { return sprintf('%.3F %.3F %.3F', $c[0], $c[1], $c[2]); }
+  function yaz($x, $y, $k, $pt, $s, $rgb, $hiza = 'l') {
+    $hex = ''; foreach ($this->g($k, $s) as $z) { $this->F[$k]['u'][$z[0]] = $z[1]; $hex .= sprintf('%04X', $z[0]); }
+    if ($hex === '') return;
+    if ($hiza === 'r') $x -= $this->gen($k, $s, $pt);
+    $this->P[$this->c] .= sprintf("BT /%s %.2F Tf %s rg 1 0 0 1 %.2F %.2F Tm <%s> Tj ET\n", $k === 'b' ? 'F2' : 'F1', $pt, $this->renk($rgb), $x, $this->H - $y, $hex);
+  }
+  function kutu($x, $y, $w, $h, $rgb) { $this->P[$this->c] .= sprintf("%s rg %.2F %.2F %.2F %.2F re f\n", $this->renk($rgb), $x, $this->H - $y - $h, $w, $h); }
+  function cizgi($x1, $x2, $y, $rgb, $lw) { $this->P[$this->c] .= sprintf("q %s RG %.2F w %.2F %.2F m %.2F %.2F l S Q\n", $this->renk($rgb), $lw, $x1, $this->H - $y, $x2, $this->H - $y); }
+  function sar($k, $s, $pt, $max) { // kelime kelime satirlara bol
+    $L = array(); $cur = '';
+    foreach (preg_split('/\s+/u', trim((string)$s)) ?: array() as $w) {
+      if ($w === '') continue; $t = $cur === '' ? $w : $cur . ' ' . $w;
+      if ($this->gen($k, $t, $pt) <= $max) { $cur = $t; continue; }
+      if ($cur !== '') $L[] = $cur;
+      $cur = $w;
+      while ($this->gen($k, $cur, $pt) > $max && av_len($cur) > 1) { $n = av_len($cur); $i = $n - 1; while ($i > 1 && $this->gen($k, av_sub($cur, $i), $pt) > $max) $i--; $L[] = av_sub($cur, $i); $cur = function_exists('mb_substr') ? mb_substr($cur, $i, null, 'UTF-8') : substr($cur, $i); }
+    }
+    if ($cur !== '' || !$L) $L[] = $cur;
+    return $L;
+  }
+  function stm($d, $v) { $f = ''; if (function_exists('gzcompress')) { $z = @gzcompress($v, 6); if ($z !== false && $z !== '') { $v = $z; $f = ' /Filter /FlateDecode'; } } return '<< ' . $d . $f . ' /Length ' . strlen($v) . " >>\nstream\n" . $v . "\nendstream"; }
+  function us($s) { $h = ''; foreach (apd_u8($s) as $cp) $h .= sprintf('%04X', $cp > 0xFFFF ? 63 : $cp); return '<FEFF' . $h . '>'; }
+  function cikti($baslik) {
+    $o = array('', ''); $ek = function ($b) use (&$o) { $o[] = $b; return count($o); }; $R = array();
+    foreach ($this->F as $k => $f) {
+      $u = $f['u']; ksort($u); $ad = ($k === 'b' ? 'AAVSTB' : 'AAVSTR') . '+DejaVuSans' . ($k === 'b' ? '-Bold' : '');
+      $ff = $ek($this->stm('/Length1 ' . strlen($f['ttf']), $f['ttf']));
+      $fd = $ek('<< /Type /FontDescriptor /FontName /' . $ad . ' /Flags 4 /FontBBox [' . implode(' ', array_map('intval', $f['bbox'])) . '] /ItalicAngle 0 /Ascent ' . (int)$f['asc'] . ' /Descent ' . (int)$f['desc'] . ' /CapHeight 729 /StemV ' . ($k === 'b' ? 150 : 80) . ' /FontFile2 ' . $ff . ' 0 R >>');
+      $w = ''; foreach ($u as $gid => $cp) $w .= $gid . ' [' . (int)($f['w'][$gid] ?? 600) . '] ';
+      $cid = $ek('<< /Type /Font /Subtype /CIDFontType2 /BaseFont /' . $ad . ' /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ' . $fd . ' 0 R /CIDToGIDMap /Identity /DW 600 /W [' . $w . '] >>');
+      $cm = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
+      foreach (array_chunk($u, 100, true) as $ch) { $cm .= count($ch) . " beginbfchar\n"; foreach ($ch as $gid => $cp) $cm .= sprintf("<%04X> <%04X>\n", $gid, $cp); $cm .= "endbfchar\n"; }
+      $cm .= "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend";
+      $tu = $ek($this->stm('', $cm));
+      $R[$k] = $ek('<< /Type /Font /Subtype /Type0 /BaseFont /' . $ad . ' /Encoding /Identity-H /DescendantFonts [' . $cid . ' 0 R] /ToUnicode ' . $tu . ' 0 R >>');
+    }
+    $kids = array();
+    foreach ($this->P as $c) { $cs = $ek($this->stm('', $c)); $kids[] = $ek('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' . $this->W . ' ' . $this->H . '] /Resources << /Font << /F1 ' . $R['r'] . ' 0 R /F2 ' . $R['b'] . ' 0 R >> >> /Contents ' . $cs . ' 0 R >>') . ' 0 R'; }
+    $info = $ek('<< /Title ' . $this->us($baslik) . ' /Author ' . $this->us('Antalya Airport VIP') . ' /Creator ' . $this->us('Antalya Airport VIP') . ' /CreationDate (D:' . date('YmdHis') . ') >>');
+    $o[0] = '<< /Type /Catalog /Pages 2 0 R >>'; $o[1] = '<< /Type /Pages /Kids [' . implode(' ', $kids) . '] /Count ' . count($kids) . ' >>';
+    $b = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"; $off = array();
+    foreach ($o as $i => $v) { $off[$i] = strlen($b); $b .= ($i + 1) . " 0 obj\n" . $v . "\nendobj\n"; }
+    $x = strlen($b); $b .= "xref\n0 " . (count($o) + 1) . "\n0000000000 65535 f \n"; foreach ($off as $f) $b .= sprintf("%010d 00000 n \n", $f);
+    return $b . "trailer\n<< /Size " . (count($o) + 1) . ' /Root 1 0 R /Info ' . $info . " 0 R >>\nstartxref\n" . $x . "\n%%EOF\n";
+  }
+}
+function apd_yaziTipi() {
+  $d = __DIR__ . '/assets/pdf'; $e = getenv('AAV_PDF_DIZIN'); if (is_string($e) && $e !== '' && is_dir($e)) $d = $e; // yalniz yerel deneme
+  $m = @json_decode((string)@file_get_contents($d . '/dejavu-map.json'), true);
+  if (!is_array($m) || !isset($m['r']['c'], $m['b']['c'])) return null;
+  $F = array();
+  foreach (array('r', 'b') as $k) {
+    $f = basename((string)($m[$k]['file'] ?? '')); $ttf = $f !== '' ? @file_get_contents($d . '/' . $f) : false;
+    if ($ttf === false || $ttf === '') return null;
+    $c = array(); foreach ($m[$k]['c'] as $cp => $gid) $c[(int)$cp] = (int)$gid;
+    $F[$k] = array('c' => $c, 'w' => $m[$k]['w'], 'asc' => (int)$m[$k]['asc'], 'desc' => (int)$m[$k]['desc'], 'bbox' => $m[$k]['bbox'], 'ttf' => $ttf);
+  }
+  return $F;
+}
+// Ekstre PDF baytlari ya da '' (yazi tipi dosyalari yoksa). $bas/$bit: Y-m-d ya da ''.
+function apd_pdfVeri($hid, $bas, $bit, $dil = 'tr') {
+  $h = aph_hesap($hid); $F = apd_yaziTipi(); if (!$h || !$F) return '';
+  $dil = isset(APD_DIL[$dil]) ? $dil : 'tr'; $L = APD_DIL[$dil];
+  $bas = apd_tarihOk($bas) ? $bas : ''; $bit = apd_tarihOk($bit) ? $bit : ''; if ($bas !== '' && $bit !== '' && $bas > $bit) { $t = $bas; $bas = $bit; $bit = $t; }
+  $TUM = apd_hareketler($hid); $pbs = array();
+  foreach ($TUM as $x) $pbs[$x['pb']] = 1;
+  $p = new ApdPdf($F); $Lx = 40; $Rx = $p->W - 40; $BOT = $p->H - 48;
+  $MOR = array(.357, .165, .525); $KOYU = array(.133, .086, .184); $GRI = array(.38, .33, .43); $ACIK = array(.953, .933, .973); $CIZ = array(.84, .80, .88); $KIR = array(.62, .1, .08); $YES = array(.08, .4, .2);
+  $tf = function ($t) { return av_tarih($t); };
+  $donem = ($bas === '' && $bit === '') ? $L['tumu'] : (($bas !== '' ? $tf($bas) : '…') . ' – ' . ($bit !== '' ? $tf($bit) : '…'));
+  $C = array(array($Lx, 58, 'l'), array($Lx + 58, 0, 'l'), array(0, 64, 'l'), array(0, 70, 'r'), array(0, 70, 'r'), array(0, 80, 'r')); // tarih, aciklama, ref, borc, alacak, bakiye
+  $C[5][0] = $Rx; $C[4][0] = $Rx - 84; $C[3][0] = $C[4][0] - 72; $C[2][0] = $C[3][0] - 70 - 64; $C[1][1] = $C[2][0] - $C[1][0] - 8;
+  $y = 0;
+  $ust = function () use ($p, &$y, $Lx, $Rx, $L, $h, $donem, $MOR, $KOYU, $GRI, $CIZ) {
+    $p->sayfa(); $p->kutu(0, 0, $p->W, 6, $MOR);
+    $p->yaz($Lx, 40, 'b', 17, 'Antalya Airport VIP', $MOR); $p->yaz($Rx, 40, 'b', 13, $L['baslik'], $KOYU, 'r');
+    $p->yaz($Lx, 58, 'r', 9, 'antalyaairportvip.com · info@antalyaairportvip.com · ' . AV_TEL_FIRMA, $GRI);
+    $p->yaz($Lx, 82, 'b', 11.5, $h['ad'], $KOYU); $p->yaz($Rx, 82, 'r', 9.5, $L[$h['tip']] . ' · ' . $h['kullanici'], $GRI, 'r');
+    $p->yaz($Lx, 98, 'r', 9.5, $L['donem'] . ': ' . $donem, $KOYU); $p->yaz($Rx, 98, 'r', 9, $L['hazir'] . ': ' . date('d.m.Y H:i') . ' · ' . $L['sayfa'] . ' ' . (count($p->P)), $GRI, 'r');
+    $p->cizgi($Lx, $Rx, 108, $CIZ, .8); $y = 126;
+  };
+  $ust();
+  $baslikSatir = function () use ($p, &$y, $C, $L, $ACIK, $KOYU) {
+    $p->kutu($C[0][0] - 4, $y - 11, $C[5][0] - $C[0][0] + 8, 16, $ACIK);
+    foreach (array('tarih', 'acik', 'ref', 'borc', 'alacak', 'bakiye') as $i => $k) $p->yaz($C[$i][0], $y, 'b', 8.5, $L[$k], $KOYU, $C[$i][2]);
+    $y += 16;
+  };
+  $yer = function ($gerek) use (&$y, $BOT, $ust, $baslikSatir) { if ($y + $gerek > $BOT) { $ust(); $baslikSatir(); } };
+  if (!$pbs) { $p->yaz($Lx, $y, 'r', 10, $L['yok'], $KOYU); $y += 20; }
+  foreach (array('TRY', 'EUR', 'USD', 'GBP') as $pb) {
+    if (!isset($pbs[$pb])) continue;
+    $dev = 0.0; $don = array();
+    foreach ($TUM as $x) { if ($x['pb'] !== $pb) continue; $v = $x['tur'] === 'alacak' ? $x['tutar'] : -$x['tutar']; if ($bas !== '' && $x['tarih'] < $bas) $dev += $v; elseif ($bit === '' || $x['tarih'] <= $bit) $don[] = $x; }
+    $yer(70);
+    $p->yaz($Lx, $y + 4, 'b', 11, $L['pb'] . ': ' . (AV_PB[$pb] ?? $pb) . ' (' . $pb . ')', $MOR); $y += 20;
+    $baslikSatir();
+    $bk = round($dev, 2);
+    $p->yaz($C[1][0], $y, 'r', 8.5, $L['devir'], $GRI); $p->yaz($C[5][0], $y, 'b', 8.5, apd_para($bk, $pb, $dil), $bk < 0 ? $KIR : $KOYU, 'r'); $y += 14;
+    if (!$don) { $p->yaz($C[1][0], $y, 'r', 8.5, $L['yok'], $GRI); $y += 14; }
+    foreach ($don as $x) {
+      $bk = round($bk + ($x['tur'] === 'alacak' ? $x['tutar'] : -$x['tutar']), 2);
+      $sat = $p->sar('r', apd_aciklama($x, $dil), 8.5, $C[1][1]); $yuk = 11 * count($sat) + 4;
+      $yer($yuk + 4);
+      $p->yaz($C[0][0], $y, 'r', 8.5, $tf($x['tarih']), $KOYU);
+      foreach ($sat as $i => $s) $p->yaz($C[1][0], $y + 11 * $i, 'r', 8.5, $s, $KOYU);
+      $p->yaz($C[2][0], $y, 'r', 8.5, $x['ref'], $KOYU);
+      $p->yaz($C[$x['tur'] === 'borc' ? 3 : 4][0], $y, 'r', 8.5, apd_para($x['tutar'], $pb, $dil), $KOYU, 'r');
+      $p->yaz($C[5][0], $y, 'b', 8.5, apd_para($bk, $pb, $dil), $bk < 0 ? $KIR : $KOYU, 'r');
+      $p->cizgi($C[0][0] - 4, $C[5][0] + 4, $y + $yuk - 8, $CIZ, .4); $y += $yuk;
+    }
+    $yer(30);
+    $p->yaz($C[1][0], $y + 4, 'b', 9.5, $L['son'] . ' (' . $pb . ')', $KOYU); $p->yaz($C[5][0], $y + 4, 'b', 10, apd_para($bk, $pb, $dil), $bk < 0 ? $KIR : $YES, 'r'); $y += 30;
+  }
+  $yer(50);
+  foreach ($p->sar('r', $L['not'], 8.5, $Rx - $Lx) as $s) { $p->yaz($Lx, $y, 'r', 8.5, $s, $GRI); $y += 11; }
+  return $p->cikti('Antalya Airport VIP – ' . $L['baslik'] . ' – ' . $h['ad']);
+}
+// Ekstreyi tarayiciya gonderir (cikmaz; cagiran exit eder). Doner: true/false
+function apd_pdf($hid, $bas, $bit, $dil = 'tr') {
+  $v = apd_pdfVeri($hid, $bas, $bit, $dil); if ($v === '') return false;
+  $h = aph_hesap($hid);
+  while (ob_get_level()) @ob_end_clean();
+  header('Content-Type: application/pdf');
+  header('Content-Disposition: inline; filename="ekstre-' . preg_replace('/[^a-z0-9]/', '', (string)$h['kullanici']) . '-' . date('Ymd') . '.pdf"');
+  header('Content-Length: ' . strlen($v));
+  header('Cache-Control: private, no-store, max-age=0');
+  header('X-Content-Type-Options: nosniff');
+  header('X-Robots-Tag: noindex, nofollow');
+  echo $v;
+  return true;
+}
+// Acenta indirim orani (TUM acentalar icin tek oran, %; sahip Partner Yonetim > Acenta Muhasebe'de girer). Girilmediyse 0 (uydurma deger yok).
+// aav-veri/partner/acenta-ayar.json {indirim_oran, islemler[]}. Oran rezervasyon aninda kayda yazilir; sonradan degismesi eski isleri etkilemez.
+function apd_acentaAyarYol() { $d = apa_dir(); return $d !== '' ? $d . '/acenta-ayar.json' : ''; }
+function apd_acentaOran() { $y = apd_acentaAyarYol(); $a = $y !== '' ? av_oku($y) : null; $o = is_array($a) ? (float)($a['indirim_oran'] ?? 0) : 0.0; return ($o >= 0 && $o < 100) ? round($o, 2) : 0.0; }
+function apd_acentaOranYaz($oran) {
+  $oran = round((float)$oran, 2); if ($oran < 0 || $oran >= 100) return false;
+  $y = apd_acentaAyarYol(); if ($y === '') return false;
+  $K = apa_kilit($y); $a = av_oku($y); if (!is_array($a)) $a = array('indirim_oran' => 0, 'islemler' => array());
+  $eski = (float)($a['indirim_oran'] ?? 0); $a['indirim_oran'] = $oran;
+  if ($eski != $oran) apa_iz($a, 'Acenta indirim oranı', '%' . $eski, '%' . $oran);
+  $ok = av_yaz($y, $a); apa_kilitBirak($K);
+  return $ok;
+}
+function apd_acentaFiyat($site, $oran) { return round((float)$site * (100 - (float)$oran) / 100, 2); }

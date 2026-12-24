@@ -46,6 +46,7 @@ function apy_c() { return '<input type="hidden" name="c" value="' . av_h($_SESSI
 function apy_boy($b) { return $b >= 1048576 ? number_format($b / 1048576, 1, ',', '.') . ' MB' : max(1, round($b / 1024)) . ' KB'; }
 function apy_belgeAd($tip, $alan) { $b = apa_belgeSema($tip); return $alan === 'diger' ? 'Diğer belge' : ($b[$alan][0] ?? $alan); }
 function apy_tarih($t) { $p = explode(' ', (string)$t); return av_tarih($p[0] ?? '') . (isset($p[1]) ? ' ' . substr($p[1], 0, 5) : ''); }
+require __DIR__ . '/partner-yonetim-acenta.php'; // 2. aşama: Partner hesapları + Acenta Muhasebe (bölümler $BOLUM'a eklenir)
 
 // ------------------------------------------------------------ belge görüntüleme (yalnız girişli; sıkı ad denetimi)
 if (isset($_GET['dosya'])) {
