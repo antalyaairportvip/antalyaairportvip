@@ -111,8 +111,9 @@ function apd_acentaHareket($hid) {
     $ay = (int)($x['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)($x['ayak'] ?? 1) . '/' . (int)$x['ayak_toplam'] . ')' : '';
     $rota = av_kes1((string)($x['nereden'] ?? ''), 60) . ' → ' . av_kes1((string)($x['nereye'] ?? ''), 60);
     $id = 'o' . substr((string)$x['token'], 0, 12);
+    // arac: sahip 2026-12-24 - misafir gelmez / odemezse acentaya pay yazilmaz; pay yalniz is tamamlanip (durum tamam) aracta odeme alindiysa (surucu_odeme alindi)
     if (($p['odeme'] ?? '') === 'cari' && $af > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'borc', 'tutar' => $af, 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'cari');
-    elseif (($p['odeme'] ?? '') === 'arac' && round($site - $af, 2) > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'alacak', 'tutar' => round($site - $af, 2), 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'indirim', 'site' => $site);
+    elseif (($p['odeme'] ?? '') === 'arac' && ($x['durum'] ?? '') === 'tamam' && ($x['surucu_odeme'] ?? '') === 'alindi' && round($site - $af, 2) > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'alacak', 'tutar' => round($site - $af, 2), 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'indirim', 'site' => $site);
   }
   return $o;
 }

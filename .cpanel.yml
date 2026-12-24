@@ -213,9 +213,9 @@ deployment:
     # (app/app.js PG + app/i18n2.js mn8/mn9 10 dil + app/sw.js SHELL +1). Capa tam 1 kez degilse o dosyaya dokunulmaz (HATA). Yalniz degisen dosyalar
     # tek dosya yedek ~/yedek-partner-alt-TARIH.tar.gz. Form, assets/app.js/data.js ve ?v=, PHP, paneller DEGISMEZ. panel-saat'ten SONRA, html-onbellek'ten ONCE.
     - /bin/bash partner-alt-calistir.sh
-    # Gizlilik politikasi sayfalarina "Partner basvurulari" paragrafi (4 dil; metin partner/gizlilik.json). SAHIP ONAYI BEKLIYOR: KAPALI.
-    # Acmak icin asagidaki satirin basindaki "# " kaldirilir. Idempotent; yedek ~/yedek-partner-gizlilik-TARIH.
-    # - /bin/bash partner-gizlilik-calistir.sh
+    # Gizlilik politikasi sayfalarina "Partner basvurulari" paragrafi (4 dil; metin partner/gizlilik.json). Sahip 2026-12-24 onayladi: ACIK.
+    # Kapatmak icin asagidaki satirin basina "# " konur. Idempotent; yedek ~/yedek-partner-gizlilik-TARIH.
+    - /bin/bash partner-gizlilik-calistir.sh
     - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
