@@ -36,6 +36,12 @@ deployment:
     - /bin/cp en/agency-partner.html en/driver-partner.html ${DEPLOYPATH}en/
     - /bin/cp de/agentur-partner.html de/fahrer-partner.html ${DEPLOYPATH}de/
     - /bin/cp ru/agentstvo-partner.html ru/voditel-partner.html ${DEPLOYPATH}ru/
+    # Partner 3. asama (Surucu Partner uygulamasi + is havuzu + Surucu Muhasebe): hepsi YENI dosya, partner-yonetim.php'den ONCE kopyalanir (o bunlari yukler).
+    # /surucu-app/ (TR+EN PWA; sw kapsami yalniz /surucu-app/, oturumlu veri/API onbellege alinmaz; .htaccess noindex), surucu-api.php, aav-partner-havuz.php, partner-yonetim-surucu.php.
+    # aav-partner-hesap.php ve aav-partner-defter.php 2. asamanin dosyalaridir. yonetim/sofor/surucu/aav-ortak DEGISMEZ.
+    - /bin/mkdir -p ${DEPLOYPATH}surucu-app
+    - /bin/cp -R surucu-app/. ${DEPLOYPATH}surucu-app/
+    - /bin/cp surucu-api.php aav-partner-havuz.php partner-yonetim-surucu.php ${DEPLOYPATH}
     - /bin/cp partner-basvuru.php partner-yonetim.php aav-partner.php aav-partner-mail.php partner-yonetim.webmanifest partner-yonetim-sw.js ${DEPLOYPATH}
     # Partner 2. asama (2026-12-24): Acenta Partner uygulamasi /acenta-app/ (PWA 4 dil; kendi manifest'i, kapsami yalniz /acenta-app/ olan ve girisli veriyi
     # HIC onbellege almayan sw; sitenin /app/'ine dokunmaz) + sunucu ucu acenta-api.php + ortak hesap/defter kutuphaneleri + Partner Yonetim bolumleri

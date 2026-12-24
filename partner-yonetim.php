@@ -48,6 +48,9 @@ function apy_belgeAd($tip, $alan) { $b = apa_belgeSema($tip); return $alan === '
 function apy_tarih($t) { $p = explode(' ', (string)$t); return av_tarih($p[0] ?? '') . (isset($p[1]) ? ' ' . substr($p[1], 0, 5) : ''); }
 require __DIR__ . '/partner-yonetim-acenta.php'; // 2. aşama: Partner hesapları + Acenta Muhasebe (bölümler $BOLUM'a eklenir)
 
+// ------------------------------------------------------------ aşama eklentileri: her aşama kendi bölümlerini ($BOLUM + apy_bolum_<ad>() + kendi POST işlemleri) ayrı dosyada kaydeder. Bir satır = bir aşama.
+require __DIR__ . '/partner-yonetim-surucu.php'; // 3. aşama: Havuz + Sürücü Muhasebe
+
 // ------------------------------------------------------------ belge görüntüleme (yalnız girişli; sıkı ad denetimi)
 if (isset($_GET['dosya'])) {
   $id = isset($_GET['b']) && is_string($_GET['b']) ? $_GET['b'] : ''; $dn = is_string($_GET['dosya']) ? $_GET['dosya'] : '';

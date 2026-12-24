@@ -1,0 +1,163 @@
+<?php
+// Partner Yönetim – 3. aşama bölümleri: "Havuz" (sürücü iş havuzu) ve "Sürücü Muhasebe". partner-yonetim.php tek satırla yükler.
+// Burada: $BOLUM kaydı, bu bölümlerin POST işlemleri (CSRF + giriş denetimi partner-yonetim.php'nin apy_* yardımcılarıyla) ve görünüm işlevleri.
+// Sürücü muhasebesi ANA muhasebeden AYRIDIR (aav-partner-defter.php); havuza konan her kayıt 'partner' işaretini taşır.
+if (!isset($BOLUM) || !function_exists('apy_csrf')) return;
+require_once __DIR__ . '/aav-partner-havuz.php';
+
+$BOLUM['havuz'] = 'Havuz';
+$BOLUM['surucu_muhasebe'] = 'Sürücü Muhasebe';
+
+function apys_pb($sec) { $o = ''; foreach (AHV_PB as $pb) $o .= '<option value="' . $pb . '"' . ($pb === $sec ? ' selected' : '') . '>' . av_h(AV_PB[$pb] ?? $pb) . '</option>'; return $o; }
+function apys_tarihOk($v) { return is_string($v) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]); }
+function apys_bakiyeHtml($B) {
+  $o = array();
+  foreach ((array)$B as $pb => $v) { $v = round((float)$v, 2); if (abs($v) < 0.005) continue; $o[] = '<b class="' . ($v < 0 ? 'eksi' : 'arti') . '">' . ($v < 0 ? '−' : '') . av_h(ahv_paraYaz(abs($v), $pb)) . '</b>'; }
+  return $o ? implode(' · ', $o) : '<span class="kc">0</span>';
+}
+
+// ------------------------------------------------------------ ekstre PDF (yalnız girişli; GET, salt okuma)
+if (isset($_GET['s'], $_GET['pdf']) && $_GET['s'] === 'surucu_muhasebe') {
+  $h = isset($_GET['h']) && is_string($_GET['h']) ? $_GET['h'] : '';
+  if (empty($giris)) { http_response_code(403); header('Content-Type: text/plain; charset=utf-8'); exit('Giriş gerekli.'); }
+  if (!ahv_surucu($h)) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); exit('Hesap bulunamadı.'); }
+  $bas = isset($_GET['bas']) && apys_tarihOk($_GET['bas']) ? $_GET['bas'] : date('Y-m-01');
+  $bit = isset($_GET['bit']) && apys_tarihOk($_GET['bit']) ? $_GET['bit'] : date('Y-m-d');
+  if ($bas > $bit) { $x = $bas; $bas = $bit; $bit = $x; }
+  apa_log('surucu ekstre ' . $h . ' ' . $bas . ' ' . $bit);
+  apd_pdf($h, $bas, $bit); exit;
+}
+
+// ------------------------------------------------------------ işlemler (yalnız bu bölümlerin işlem adları)
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['islem']) && in_array($_POST['islem'], array('hv_koy', 'hv_geri', 'sm_ekle', 'sm_iptal'), true)) {
+  $isl = $_POST['islem'];
+  if (!apy_csrf()) { apy_flash('Oturum doğrulaması başarısız. Sayfayı yenileyip tekrar deneyin.', 'hata'); apy_git(); }
+  if (empty($giris)) { apy_flash('Oturum süresi doldu. Lütfen tekrar giriş yapın.', 'hata'); apy_git(); }
+  if ($isl === 'hv_koy' || $isl === 'hv_geri') {
+    $k = isset($_POST['k']) && is_string($_POST['k']) ? $_POST['k'] : '';
+    $s = $isl === 'hv_koy' ? ahv_havuzaKoy($k, apy_in('ucret', 12), apy_in('pb', 3)) : ahv_geriAl($k);
+    apa_log('havuz ' . $isl . ' ' . ($s[0] ? 'ok' : 'hata'));
+    apy_flash($s[1], $s[0] ? 'ok' : 'hata'); apy_git('s=havuz');
+  }
+  $h = isset($_POST['h']) && is_string($_POST['h']) ? $_POST['h'] : ''; $S = ahv_surucu($h);
+  if (!$S) { apy_flash('Sürücü hesabı bulunamadı.', 'hata'); apy_git('s=surucu_muhasebe'); }
+  $q = 's=surucu_muhasebe&h=' . rawurlencode($h);
+  if ($isl === 'sm_ekle') {
+    $tur = apy_in('tur', 10); $t = av_para(apy_in('tutar', 12)); $pb = apy_in('pb', 3); $tr = apy_in('tarih', 10); $ac = av_kes1(apy_in('aciklama', 200), 200);
+    if (!in_array($tur, array('odedik', 'aldik'), true) || $t === '' || (float)$t <= 0 || !in_array($pb, AHV_PB, true) || !apys_tarihOk($tr)) { apy_flash('Tür, tutar, para birimi ve tarih gerekli (tutar ör. 1500 veya 45,50).', 'hata'); apy_git($q . '#ekle'); }
+    // borc = sürücü bize borçlu (biz ödeyince alacağı azalır); alacak = biz borçluyuz (sürücü bize nakit teslim edince borcu azalır)
+    $e = array('tarih' => $tr, 'tur' => $tur === 'odedik' ? 'borc' : 'alacak', 'tutar' => (float)$t, 'pb' => $pb,
+      'aciklama' => ($tur === 'odedik' ? 'Sürücüye ödeme' : 'Sürücüden alınan ödeme') . ($ac !== '' ? ' – ' . $ac : ''), 'ref' => '');
+    $id = apd_manuelEkle($h, $e);
+    apa_log('surucu muhasebe ekle ' . $h . ' ' . $e['tur'] . ' ' . $t . ' ' . $pb . ' ' . ($id ? 'ok' : 'hata'));
+    apy_flash($id ? 'Ödeme kaydedildi: ' . av_paraYaz($t, $pb) . '.' : 'Kaydedilemedi.', $id ? 'ok' : 'hata'); apy_git($q);
+  }
+  if ($isl === 'sm_iptal') {
+    $id = apy_in('id', 64);
+    $ok = $id !== '' && apd_manuelIptal($h, $id);
+    apa_log('surucu muhasebe iptal ' . $h . ' ' . $id . ' ' . ($ok ? 'ok' : 'hata'));
+    apy_flash($ok ? 'Kayıt iptal edildi (silinmez, iptal olarak kalır).' : 'İptal edilemedi.', $ok ? 'ok' : 'hata'); apy_git($q);
+  }
+}
+
+// ------------------------------------------------------------ görünüm: Havuz
+function apys_paylasMetni($L) {
+  $m = '🚐 Antalya Airport VIP – açık işler (' . date('d.m.Y H:i') . ")\n"; $i = 0;
+  foreach ($L as $r) { $o = ahv_ozet($r); $i++;
+    $m .= "\n" . $i . ') ' . av_tarih($o['tarih']) . ($o['saat'] !== '' ? ' ' . $o['saat'] : '') . ' · ' . $o['nereden'] . ' → ' . $o['nereye'] . ' · ' . $o['kisi'] . ' kişi · ' . $o['arac'] . ' · ' . ahv_paraYaz($o['ucret'], $o['pb']); }
+  return $m . "\n\nİşi ilk alan sürücü yapar. Sürücü uygulaması: " . APA_SITE . '/surucu-app/';
+}
+function apy_bolum_havuz() {
+  global $nonce;
+  $c = apy_c(); $L = ahv_panelListe(); $acik = array(); $li = '';
+  foreach ($L as $r) {
+    $d = ahv_durum($r); $p = ahv_p($r); $o = ahv_ozet($r); $tok = av_h($r['token']);
+    $ust = '<span class="ust"><b>' . av_h(av_tarih($o['tarih']) . ($o['saat'] !== '' ? ' ' . $o['saat'] : '')) . ' · ' . av_h($o['nereden'] . ' → ' . $o['nereye']) . '</b>';
+    $alt = av_h(($r['ref'] ?? '') . ((int)($r['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)$r['ayak'] . '/' . (int)$r['ayak_toplam'] . ')' : '') . ' · ' . $o['kisi'] . ' kişi · ' . $o['arac'] . ' · ' . (AV_DURUM[$r['durum'] ?? ''] ?? ($r['durum'] ?? '')))
+      . (!empty($p['acenta_ad']) ? ' · Acenta: ' . av_h($p['acenta_ad']) : '');
+    $f = '';
+    if ($d === 'acik') {
+      $uyar = trim((string)($r['surucu_ad'] ?? '')) !== '' ? '<p class="fs hata">Yönetim panelinde sürücü atanmış (' . av_h($r['surucu_ad']) . '); havuz sürücüleri bu işi alamaz. Havuzdan geri alın.</p>'
+        : (($r['durum'] ?? '') === 'iptal' ? '<p class="fs hata">Transfer iptal edildi; havuzdan geri alın.</p>' : (ahv_gecti($r) ? '<p class="fs uy">Zamanı geçti; havuzdan geri alın.</p>' : ''));
+      if ($uyar === '') $acik[] = $r;
+      $ust .= '<span class="rz r-y">Havuzda · ' . av_h(ahv_paraYaz($p['ucret'] ?? '', (string)($p['ucret_pb'] ?? 'TRY'))) . '</span></span>';
+      $f = $uyar . '<form method="post" action="partner-yonetim.php" class="hv">' . $c . '<input type="hidden" name="islem" value="hv_koy"><input type="hidden" name="k" value="' . $tok . '">'
+        . '<label for="u-' . $tok . '">Ücret</label><input id="u-' . $tok . '" name="ucret" type="text" inputmode="decimal" maxlength="12" required value="' . av_h($p['ucret'] ?? '') . '">'
+        . '<label for="p-' . $tok . '">Para birimi</label><select id="p-' . $tok . '" name="pb">' . apys_pb((string)($p['ucret_pb'] ?? 'TRY')) . '</select>'
+        . '<button class="bt ik" type="submit">Ücreti güncelle</button></form>'
+        . '<form method="post" action="partner-yonetim.php" data-onay="Bu iş havuzdan geri alınsın mı?">' . $c . '<input type="hidden" name="islem" value="hv_geri"><input type="hidden" name="k" value="' . $tok . '"><button class="bt sil" type="submit">Havuzdan geri al</button></form>';
+    } elseif ($d === 'alindi') {
+      $s = ahv_surucu((string)($p['surucu'] ?? '')); $sad = $s ? $s['ad'] : '(hesap bulunamadı)';
+      $ust .= '<span class="rz r-o">Alındı · ' . av_h($sad) . '</span></span>';
+      $alt .= ' · Ücret ' . av_h(ahv_paraYaz($p['ucret'] ?? '', (string)($p['ucret_pb'] ?? 'TRY'))) . ' · Plaka ' . av_h($r['plaka'] ?? '') . ' · Alış ' . av_h(apy_tarih(str_replace('T', ' ', substr((string)($p['alis_tarih'] ?? ''), 0, 16))));
+      if ($s && av_adN($r['surucu_ad'] ?? '') !== av_adN($s['ad'])) $f .= '<p class="fs uy">Yönetim panelinde sürücü adı değişmiş (' . av_h($r['surucu_ad'] ?? '') . '). Sürücü muhasebesinde bu iş hâlâ ' . av_h($sad) . ' adına görünür.</p>';
+      if (!in_array($r['durum'] ?? '', array('alindi', 'tamam'), true))
+        $f .= '<form method="post" action="partner-yonetim.php" data-onay="Bu iş sürücüden geri alınsın mı? Sürücü bilgileri yönetim kaydından silinir.">' . $c . '<input type="hidden" name="islem" value="hv_geri"><input type="hidden" name="k" value="' . $tok . '"><button class="bt sil" type="submit">Sürücüden geri al</button></form>';
+    } else {
+      $ust .= '</span>';
+      $f = '<form method="post" action="partner-yonetim.php" class="hv">' . $c . '<input type="hidden" name="islem" value="hv_koy"><input type="hidden" name="k" value="' . $tok . '">'
+        . '<label for="u-' . $tok . '">Sürücüye ödenecek ücret</label><input id="u-' . $tok . '" name="ucret" type="text" inputmode="decimal" maxlength="12" required placeholder="ör. 1500">'
+        . '<label for="p-' . $tok . '">Para birimi</label><select id="p-' . $tok . '" name="pb">' . apys_pb('TRY') . '</select>'
+        . '<button class="bt" type="submit">Havuza koy</button></form>';
+    }
+    $li .= '<li class="kt hk">' . $ust . '<span class="alt">' . $alt . '</span>' . $f . '</li>';
+  }
+  $m = apys_paylasMetni($acik);
+  $o = '<section class="kart"><h2>Sürücü iş havuzu</h2><p class="kc">Sürücüsü olmayan gelecek transferler. Ücreti yazıp “Havuza koy” deyin; onaylı Sürücü Partnerler işi uygulamada görür (misafir adı ve telefonu görünmez), ilk kabul eden alır. '
+    . 'Alınan iş yönetim panelinde atanmış sürücü olarak görünür. Havuzdaki işler ana muhasebeye girmez; ücret Sürücü Muhasebe’de izlenir.</p></section>';
+  $o .= $li !== '' ? '<ul class="ls">' . $li . '</ul>' : '<p class="bos">Sürücüsü olmayan gelecek transfer yok.</p>';
+  $o .= '<section class="kart" style="margin-top:14px"><h2>Havuz listesini paylaş</h2><p class="kc">WhatsApp grubunuza yapıştırmak için (misafir bilgisi yok). Açık iş: ' . count($acik) . '.</p>'
+    . '<label for="paylas">Paylaşım metni</label><textarea id="paylas" rows="8" readonly>' . av_h($m) . '</textarea>'
+    . '<div class="ak"><button class="bt ik" type="button" id="kopyala">Metni kopyala</button><a class="bt wa" href="https://wa.me/?text=' . rawurlencode($m) . '" target="_blank" rel="noopener">WhatsApp’ta paylaş</a></div></section>'
+    . '<script nonce="' . av_h($nonce) . '">(function(){var b=document.getElementById("kopyala"),t=document.getElementById("paylas");if(!b||!t)return;b.addEventListener("click",function(){t.select();var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(t.value);ok=true}else ok=document.execCommand("copy")}catch(e){}b.textContent=ok?"Kopyalandı ✓":"Metni seçip kopyalayın"})})();</script>'
+    . '<style>.hk form{margin-top:8px}.hk .hv{display:grid;grid-template-columns:1fr;gap:0 10px}@media(min-width:700px){.hk .hv{grid-template-columns:1fr 160px auto;align-items:end}.hk .hv label{grid-row:1}.hk .hv input,.hk .hv select,.hk .hv .bt{grid-row:2}}</style>';
+  return $o;
+}
+
+// ------------------------------------------------------------ görünüm: Sürücü Muhasebe
+function apy_bolum_surucu_muhasebe() {
+  $h = isset($_GET['h']) && is_string($_GET['h']) ? $_GET['h'] : '';
+  $css = '<style>.eksi{color:#a3261b}.arti{color:#14532d}td.n{text-align:right;white-space:nowrap}tr.ip td{color:#8a8091;text-decoration:line-through}.tf{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.tf>div{flex:1 1 140px}</style>';
+  if ($h === '') {
+    $L = aph_liste('surucu'); $o = $css . '<section class="kart"><h2>Sürücü Muhasebe</h2><p class="kc">Yalnız Sürücü Partner hesapları; ana muhasebeden ayrıdır. Bakiye <b class="arti">artı</b>: biz sürücüye borçluyuz · <b class="eksi">eksi</b>: sürücü bize borçlu (araçta aldığı ödemeler).</p></section>';
+    if (!$L) return $o . '<p class="bos">Henüz Sürücü Partner hesabı yok (Hesaplar bölümünden onaylı başvuruya hesap açılır).</p>';
+    $o .= '<ul class="ls">';
+    foreach ($L as $x) { $hid = (string)($x['hid'] ?? ''); if (!ahv_hidOk($hid)) continue; $s = ahv_surucu($hid);
+      $o .= '<li><a class="kt" href="partner-yonetim.php?s=surucu_muhasebe&amp;h=' . av_h(rawurlencode($hid)) . '"><span class="ust"><b>' . av_h($s ? $s['ad'] : $hid) . '</b><span>' . apys_bakiyeHtml(apd_bakiye($hid)) . '</span></span>'
+        . '<span class="alt">' . av_h((string)($x['kullanici'] ?? '')) . (empty($x['aktif']) ? ' · pasif' : '') . '</span></a></li>'; }
+    return $o . '</ul>';
+  }
+  $S = ahv_surucu($h);
+  if (!$S) return '<p class="bos">Sürücü hesabı bulunamadı.</p><p><a class="bt ik" href="partner-yonetim.php?s=surucu_muhasebe">← Sürücü Muhasebe</a></p>';
+  $bas = isset($_GET['bas']) && apys_tarihOk($_GET['bas']) ? $_GET['bas'] : date('Y-m-01', strtotime('-2 months', strtotime(date('Y-m-01'))));
+  $bit = isset($_GET['bit']) && apys_tarihOk($_GET['bit']) ? $_GET['bit'] : date('Y-m-d', strtotime('+60 days'));
+  if ($bas > $bit) { $x = $bas; $bas = $bit; $bit = $x; }
+  $c = apy_c(); $hq = av_h(rawurlencode($h));
+  $o = $css . '<p><a class="bt ik" href="partner-yonetim.php?s=surucu_muhasebe">← Sürücü Muhasebe</a></p>'
+    . '<section class="kart"><h2>' . av_h($S['ad']) . '</h2><p class="kc">' . av_h((string)($S['hesap']['kullanici'] ?? '')) . ($S['onayli'] ? '' : ' · iş almaya kapalı (hesap pasif ya da başvuru onaylı değil)') . '</p>'
+    . '<p>Bakiye: ' . apys_bakiyeHtml(apd_bakiye($h)) . '</p><p class="kc">Artı: biz sürücüye borçluyuz · eksi: sürücü bize borçlu.</p></section>';
+  $o .= '<section class="kart"><h2>Hareketler</h2><form method="get" action="partner-yonetim.php" class="tf"><input type="hidden" name="s" value="surucu_muhasebe"><input type="hidden" name="h" value="' . av_h($h) . '">'
+    . '<div><label for="bas">Başlangıç</label><input id="bas" name="bas" type="date" value="' . av_h($bas) . '"></div><div><label for="bit">Bitiş</label><input id="bit" name="bit" type="date" value="' . av_h($bit) . '"></div>'
+    . '<button class="bt ik" type="submit">Göster</button><a class="bt" href="partner-yonetim.php?s=surucu_muhasebe&amp;h=' . $hq . '&amp;pdf=1&amp;bas=' . av_h($bas) . '&amp;bit=' . av_h($bit) . '">Ekstre PDF</a></form>';
+  $L = apd_hareketler($h, $bas, $bit);
+  if (!$L) $o .= '<p class="kc">Bu aralıkta hareket yok.</p>';
+  else {
+    $o .= '<div class="tw"><table><thead><tr><th scope="col">Tarih</th><th scope="col">Açıklama</th><th scope="col">Rez.</th><th scope="col">Borç</th><th scope="col">Alacak</th><th scope="col"><span class="kc">İşlem</span></th></tr></thead><tbody>';
+    foreach ($L as $e) {
+      $ip = !empty($e['iptal']); $tt = av_h(ahv_paraYaz($e['tutar'], (string)$e['pb']));
+      $o .= '<tr' . ($ip ? ' class="ip"' : '') . '><td>' . av_h(av_tarih((string)$e['tarih'])) . '</td><td>' . av_h((string)$e['aciklama']) . (($e['kaynak'] ?? '') === 'manuel' ? ' <span class="rz">elle</span>' : '') . ($ip ? ' <span class="rz r-r">iptal</span>' : '') . '</td><td>' . av_h((string)($e['ref'] ?? '')) . '</td>'
+        . '<td class="n">' . ($e['tur'] === 'borc' ? $tt : '') . '</td><td class="n">' . ($e['tur'] === 'alacak' ? $tt : '') . '</td><td>';
+      if (($e['kaynak'] ?? '') === 'manuel' && !$ip)
+        $o .= '<form method="post" action="partner-yonetim.php" data-onay="Bu elle girilen kayıt iptal edilsin mi? (Silinmez, iptal olarak görünür.)">' . $c . '<input type="hidden" name="islem" value="sm_iptal"><input type="hidden" name="h" value="' . av_h($h) . '"><input type="hidden" name="id" value="' . av_h((string)$e['id']) . '"><button class="bt ik" type="submit" style="margin:0">İptal</button></form>';
+      $o .= '</td></tr>';
+    }
+    $o .= '</tbody></table></div>';
+  }
+  $o .= '</section><section class="kart" id="ekle"><h2>Ödeme gir</h2><form method="post" action="partner-yonetim.php">' . $c . '<input type="hidden" name="islem" value="sm_ekle"><input type="hidden" name="h" value="' . av_h($h) . '">'
+    . '<label for="tur">Tür</label><select id="tur" name="tur" required><option value="odedik">Sürücüye ödedik (bakiyeden düşer)</option><option value="aldik">Sürücüden aldık (araçta aldığı parayı teslim etti)</option></select>'
+    . '<div class="g2"><div><label for="tutar">Tutar</label><input id="tutar" name="tutar" type="text" inputmode="decimal" maxlength="12" required placeholder="ör. 1500"></div><div><label for="pb">Para birimi</label><select id="pb" name="pb">' . apys_pb('TRY') . '</select></div></div>'
+    . '<label for="tarih">Tarih</label><input id="tarih" name="tarih" type="date" required value="' . date('Y-m-d') . '">'
+    . '<label for="aciklama">Açıklama (isteğe bağlı)</label><input id="aciklama" name="aciklama" type="text" maxlength="200" placeholder="ör. havale, nakit">'
+    . '<button class="bt" type="submit">Kaydet</button></form><p class="kc">Kayıtlar silinmez; yanlış kayıt “İptal” ile işaretlenir ve işlem kaydında kalır.</p></section>';
+  return $o;
+}
