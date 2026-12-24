@@ -1,0 +1,28 @@
+{
+ "surum": "partner-20261224",
+ "lastmod": "2026-12-24",
+ "alt": {
+  "tr": {"app": "Uygulamayı Yükle", "acenta": ["/acenta-partner.html", "Acenta Partner"], "surucu": ["/surucu-partner.html", "Sürücü Partner"]},
+  "en": {"app": "Install the App", "acenta": ["/en/agency-partner.html", "Agency Partner"], "surucu": ["/en/driver-partner.html", "Driver Partner"]},
+  "de": {"app": "App installieren", "acenta": ["/de/agentur-partner.html", "Agentur-Partner"], "surucu": ["/de/fahrer-partner.html", "Fahrer-Partner"]},
+  "ru": {"app": "Установить приложение", "acenta": ["/ru/agentstvo-partner.html", "Партнёрам-агентствам"], "surucu": ["/ru/voditel-partner.html", "Партнёрам-водителям"]}
+ },
+ "harita": {
+  "site-haritasi.html": ["tr", "<li><a href=\"/gizlilik-ve-cerez-politikasi.html\">Gizlilik ve Çerez Politikası</a></li></ul>"],
+  "en/sitemap.html": ["en", "<li><a href=\"/en/privacy-policy.html\">Privacy and Cookie Policy</a></li></ul>"],
+  "de/sitemap.html": ["de", "<li><a href=\"/de/datenschutz.html\">Datenschutz- und Cookie-Richtlinie</a></li></ul>"],
+  "ru/karta-sajta.html": ["ru", "<li><a href=\"/ru/konfidencialnost.html\">Политика конфиденциальности и cookie</a></li></ul>"]
+ },
+ "app_etiket": {
+  "tr": ["Acenta Partner", "Sürücü Partner"],
+  "en": ["Agency Partner", "Driver Partner"],
+  "de": ["Agentur-Partner", "Fahrer-Partner"],
+  "ru": ["Партнёрам-агентствам", "Партнёрам-водителям"],
+  "pl": ["Partner – biura podróży", "Partner – kierowcy"],
+  "nl": ["Partner – reisbureaus", "Partner – chauffeurs"],
+  "uk": ["Партнерам-агенціям", "Партнерам-водіям"],
+  "ar": ["شراكة الوكالات", "شراكة السائقين"],
+  "fr": ["Partenaire agence", "Partenaire chauffeur"],
+  "cs": ["Partner – cestovní kanceláře", "Partner – řidiči"]
+ }
+}

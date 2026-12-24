@@ -28,6 +28,15 @@ deployment:
     - /bin/cp -R en/about-us/. ${DEPLOYPATH}en/about-us/
     - /bin/cp -R de/ueber-uns/. ${DEPLOYPATH}de/ueber-uns/
     - /bin/cp -R ru/o-nas/. ${DEPLOYPATH}ru/o-nas/
+    # Acenta Partner + Surucu Partner (sahibin istegi 2026-12-24): 8 YENI sayfa (4 dil; uretici kaynak/partner_olustur.py), basvuru alici (partner-basvuru.php),
+    # Partner Yonetim paneli (partner-yonetim.php + telefona eklenebilir uygulama: .webmanifest + kapsami yalniz panel olan, onbellek tutmayan sw), ortak dosyalar.
+    # Hepsi YENI dosya; sifre/apikey/kisisel veri ICERMEZ (veri public_html DISINDA aav-veri/partner/; SMTP sifresi calisirken mail-ayar.php'den okunur).
+    # Rezervasyon formu, rezervasyon.php, yonetim/muhasebe/sofor/surucu ve aav-ortak.php DEGISMEZ. Panel simgesi img/logo/ kopyasiyla gelir.
+    - /bin/cp acenta-partner.html surucu-partner.html ${DEPLOYPATH}
+    - /bin/cp en/agency-partner.html en/driver-partner.html ${DEPLOYPATH}en/
+    - /bin/cp de/agentur-partner.html de/fahrer-partner.html ${DEPLOYPATH}de/
+    - /bin/cp ru/agentstvo-partner.html ru/voditel-partner.html ${DEPLOYPATH}ru/
+    - /bin/cp partner-basvuru.php partner-yonetim.php aav-partner.php aav-partner-mail.php partner-yonetim.webmanifest partner-yonetim-sw.js ${DEPLOYPATH}
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
@@ -187,6 +196,11 @@ deployment:
     - /bin/bash panel-saat-calistir.sh
     # HTML pages: browsers ask for a fresh copy each time (Cache-Control: no-cache, 304 if unchanged); owner request 2026-12-24.
     # Adds a BEGIN/END block to the end of .htaccess once, with a backup (~/yedek-htaccess-onbellek-TARIH). No redirect, no URL change.
+    # Acenta Partner + Surucu Partner baglantilari (2026-12-24), HER deploy'da, idempotent: tum sayfalarin alt bilgisinde "Uygulamayi Yukle"nin ardina
+    # iki baglanti (4 dil; depodaki sayfalar zaten baglantili gelir -> "zaten"), 4 site haritasi sayfasi, sitemap.xml +8 adres, /app/ menusu
+    # (app/app.js PG + app/i18n2.js mn8/mn9 10 dil + app/sw.js SHELL +1). Capa tam 1 kez degilse o dosyaya dokunulmaz (HATA). Yalniz degisen dosyalar
+    # tek dosya yedek ~/yedek-partner-alt-TARIH.tar.gz. Form, assets/app.js/data.js ve ?v=, PHP, paneller DEGISMEZ. panel-saat'ten SONRA, html-onbellek'ten ONCE.
+    - /bin/bash partner-alt-calistir.sh
     - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
