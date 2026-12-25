@@ -224,6 +224,10 @@ deployment:
     # Gizlilik politikasi sayfalarina "Partner basvurulari" paragrafi (4 dil; metin partner/gizlilik.json). Sahip 2026-12-24 onayladi: ACIK.
     # Kapatmak icin asagidaki satirin basina "# " konur. Idempotent; yedek ~/yedek-partner-gizlilik-TARIH.
     - /bin/bash partner-gizlilik-calistir.sh
+    # 6 bolge sayfasi (Belek, Lara, Kundu, Kemer, Side, Manavgat; 4 dil), sahibin onayi 2026-12-25: otel adlari kendi sayfasina baglanti, bolgeye ozel
+    # karsilama metni + SSS, yanlis otel kayitlari cikar, sitemap.xml'de bu 24 sayfanin tarihi. Bir kez, yedekli (~/yedek-bolge-guclendir-TARIH);
+    # tekrar icin ~/.bolge-guclendir-20261225-eklendi silinir. Form, fiyatlar, app.js/data.js, PHP ve paneller DEGISMEZ.
+    - /bin/bash bolge-guclendir-calistir.sh
     - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
