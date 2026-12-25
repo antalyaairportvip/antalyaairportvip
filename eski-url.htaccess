@@ -1,0 +1,33 @@
+# BEGIN eski-url
+# Eski WordPress adresleri -> yeni sayfalar (301). Ayrinti: eski-url-ekle.sh
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*/)?(?:feed|wp-json|wp-admin|wp-login)(?:[/.].*)?$ - [L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteCond %{REQUEST_URI} flughafen
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*[-/])?(titreyen-gol|dosemealti|kemeragzi|konyaalti|bogazkent|evrenseki|kizilagac|okurcalar|mahmutlar|korkuteli|tekirova|manavgat|avsallar|cikcilli|beldibi|camyuva|colakli|kizilot|turkler|konakli|olimpos|adrasan|kumluca|goynuk|cirali|kumkoy|sorgun|alanya|tosmur|kestel|finike|kalkan|elmali|akseki|kundu|kepez|belek|serik|kemer|kiris|ilica|demre|lara|aksu|side|oba|kas)(?:[-/].*)?$ /de/flughafen-antalya-$1-transfer.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*[-/])?(titreyen-gol|dosemealti|kemeragzi|konyaalti|bogazkent|evrenseki|kizilagac|okurcalar|mahmutlar|korkuteli|tekirova|manavgat|avsallar|cikcilli|beldibi|camyuva|colakli|kizilot|turkler|konakli|olimpos|adrasan|kumluca|goynuk|cirali|kumkoy|sorgun|alanya|tosmur|kestel|finike|kalkan|elmali|akseki|kundu|kepez|belek|serik|kemer|kiris|ilica|demre|lara|aksu|side|oba|kas)(?:[-/].*)?$ /antalya-havalimani-$1-transfer.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*[-/])?(?:titreyengol)(?:[-/].*)?$ /antalya-havalimani-titreyen-gol-transfer.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*[-/])?(?:olympos)(?:[-/].*)?$ /antalya-havalimani-olimpos-transfer.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*[-/])?(?:kadriye|land-of-legends)(?:[-/].*)?$ /antalya-havalimani-belek-transfer.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*[-/])?(?:kaleici|muratpasa|sehir-ici|sehir-merkezi)(?:[-/].*)?$ /antalya-havalimani-sehir-ici-transfer.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*/)?(?:iletisim|contact|contact-us|kontakt)/?$ /iletisim.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*/)?(?:hakkimizda|biz-kimiz|about|about-us|ueber-uns)/?$ /hakkimizda.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*/)?(?:gizlilik|gizlilik-politikasi|privacy|privacy-policy|cerez-politikasi|kvkk)/?$ /gizlilik-ve-cerez-politikasi.html [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php|20[0-9][0-9]/[01][0-9](?:/[0-3][0-9])?)/(?:.*/)?(?:turlar|tours)/?$ /turlar/ [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^index\.php/blog/?$ /blog/ [R=301,L]
+RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) /(?:index\.php|20[0-9][0-9]/)"
+RewriteRule ^(?:index\.php(?:/.*)?|20[0-9][0-9]/[01][0-9](?:/.*)?)$ / [R=301,L]
+</IfModule>
+# END eski-url
