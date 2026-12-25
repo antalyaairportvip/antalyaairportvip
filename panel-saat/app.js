@@ -320,9 +320,42 @@ function ilAra(q){var o={ex:[],dg:[]};if(!ILV)return o;q=disTemiz(q);var n=nm(q)
   ys.forEach(function(y){if(nm(y[1])===n)ek(o.ex,ilceSatir(y[0],y[1],y[2]))});
   if(p.length===1){ILV.forEach(function(x){if(nm(x[0]).indexOf(n)===0)ek(o.dg,ilSatir(x[0]))});ys.forEach(function(y){if(nm(y[1]).indexOf(n)===0)ek(o.dg,ilceSatir(y[0],y[1],y[2]))})}
   return o}
+/* ---------- Fethiye, Ölüdeniz, Göcek, Faralya konaklama yerleri (2026-12-25) ----------
+   Liste: /assets/komsu-otel.js (arama kutusuna ilk dokunuşta yüklenir; haftada bir tazelenir). Bu oteller Antalya ili DIŞIDIR:
+   fiyat, sabit fiyat listesindeki (uzak-fiyatlar.json) bölge satırından gelir. Faralya / Kabak listede olmadığı için "Fiyat sorunuz". */
+var KO=null,KOY=0,KOCB=[],KOB=["Fethiye","\u00d6l\u00fcdeniz","G\u00f6cek",""],KOG=/^(otel|oteli|oteller|otelleri|hotel|hotels|resort|the|ve|and|de|da|mugla|turkiye|turkey|turkei|turtsiya)$/;
+function koS(x){return nm(x).replace(/[^a-z0-9]+/g," ").trim()}
+function koYukle(cb){if(KO){if(cb)cb();return}if(cb)KOCB.push(cb);if(KOY)return;KOY=1;
+  var sc=document.createElement("script");sc.src="/assets/komsu-otel.js?h="+Math.floor(Date.now()/6048e5);sc.async=true;
+  function bit(){var c=KOCB;KOCB=[];c.forEach(function(f){f()})}
+  sc.onload=function(){KO=(window.TR_KO||[]).map(function(x){var b=x[1],y=b===2?"G\u00f6cek":(x[2]?x[2]+", ":"")+(b===1?"\u00d6l\u00fcdeniz":"Fethiye");
+    return{ad:x[0],yer:y+" / Mu\u011fla",b:b,ll:x[3]+","+x[4],n:koS(x[0]),o:x[5]?0:1,w:koS(x[0]+" "+(x[5]||"")).split(" "),p:koS(b===3?y.replace("Fethiye",""):y).split(" ")}});bit()};
+  sc.onerror=function(){KOY=0;bit()};document.head.appendChild(sc)}
+function koSatir(o){var lab=o.ad+" ("+o.yer+")",u=KOB[o.b]?uzBul("Mu\u011fla",KOB[o.b]):null;
+  return{id:"x:ko:"+nm(lab),ad:o.ad,lab:lab,alt:o.yer,disi:1,ll:o.ll,g:o.ad+", "+o.yer.replace(" / ",", "),uz:u}}
+/* seçilen otelin bölge fiyatı (fiyat listesi otelden sonra yüklendiyse) */
+function koUz(p){if(!p||!KO||String(p.id).indexOf("x:ko:")!==0)return null;for(var i=0;i<KO.length;i++)if("x:ko:"+nm(KO[i].ad+" ("+KO[i].yer+")")===p.id)return KOB[KO[i].b]?uzBul("Mu\u011fla",KOB[KO[i].b]):null;return null}
+/* ad: yazılan kelimelerden en az biri otelin adında (hepsi ad + yer içinde). Yalnız bölge adı yazıldıysa ("Ölüdeniz otel"):
+   yer = o bölgenin otelleri, b = bölge (0 Fethiye 1 Ölüdeniz 2 Göcek 3 Faralya / Kabak), ad boş kalır */
+function koAra(q){var r={ad:[],yer:[],b:-1,w:[]},t=koS(q);if(!KO||t.replace(/ /g,"").length<3||/antalya/.test(t))return r;
+  var w=t.split(" ").filter(function(x){return x&&!KOG.test(x)}),s=w.join(" ");if(!w.length)return r;r.w=w;
+  function var_(d,x){return d.some(function(y){return y.indexOf(x)===0})}
+  var y=w.filter(function(x){return x!=="fethiye"}),z=y.length?KO.filter(function(o){return y.every(function(x){return o.p.indexOf(x)>=0})}):KO.filter(function(o){return o.b===0});
+  if(z.length)r.b=z[0].b;
+  (z.length?z:KO).forEach(function(o){if(z.length){r.yer.push([o.o,o.n.length,o]);return}
+    var a=0;for(var i=0;i<w.length;i++){if(var_(o.w,w[i]))a++;else if(!var_(o.p,w[i])&&w[i]!=="fethiye")return}
+    if(a)r.ad.push([o.n===t?0:o.n.indexOf(t)===0||o.n.indexOf(s)===0?1:a===w.length?2:3,o.n.length,o])});
+  function sr(d){return d.sort(function(x,y){return x[0]-y[0]||x[1]-y[1]}).map(function(x){return x[2]})}
+  r.ad=sr(r.ad).slice(0,6);r.yer=sr(r.yer).slice(0,8);return r}
+/* bölge adı yazıldı ve kendi (Antalya) sonuçlarımızda o kelime tam olarak yok: bölge satırı öne geçer */
+function koYer(own,K){return K.b>=0&&!own.some(function(x){var d=koS(x.lab).split(" ");return K.w.every(function(y){return d.indexOf(y)>=0})})}
+/* kendi (Antalya) sonuçlarımız yazılanı içermiyorsa (ör. harf yanlışı araması) Fethiye tarafındaki otel öne geçer; içeriyorsa sıra eskisi gibi */
+function koOn(own,K,q){if(!K.ad.length)return false;var w=koS(q).split(" ").filter(function(x){return x&&!KOG.test(x)});
+  return!own.some(function(x){if(x.ayt)return false;var d=koS(x.lab).split(" ");return w.every(function(y){return d.some(function(z){return z.indexOf(y)===0})})})}
 /* misafir listeden seçmeden alandan çıkarsa seçilecek satır (Antalya içi davranış eskisi gibi: kendi verimizin ilk sonucu) */
-function ilkSecim(q,own){var Y=ilAra(q),oe=adVar(own,q);
-  if(Y.ex.length&&!oe)return Y.ex[0];if(ilDisi(q))return serbest(q);return own[0]||Y.ex[0]||yok(q)}
+function ilkSecim(q,own){var Y=ilAra(q),oe=adVar(own,q),K=koAra(q);
+  if(Y.ex.length&&!oe)return Y.ex[0];if(koOn(own,K,q))return koSatir(K.ad[0]);
+  if(koYer(own,K))return (KOB[K.b]?ilceSatir("Mu\u011fla",KOB[K.b],K.b):serbest(q));if(ilDisi(q))return serbest(q);return own[0]||Y.ex[0]||yok(q)}
 function haritaYaz(u){if(!LIVE)return;var g=$("gmap");if(!g)return;g.dataset.u=u;
   if(mapOn){if(g.getAttribute("src")!==u)g.src=u;g.hidden=false;document.querySelector(".map").hidden=true}}
 function acKur(k){
@@ -348,10 +381,10 @@ function acKur(k){
     if(act>=0){inp.setAttribute("aria-activedescendant",k+"o"+act);ul.children[act].scrollIntoView({block:"nearest"})}}
   /* liste: [elle yazılan başka il] + kendi verimiz (Antalya, fiyatlı) + Photon (Antalya dışı, yakın olan önce) */
   /* tam il / ilçe adı yazıldıysa önce o il ve ilçeleri; yoksa il / ilçe satırları otel ve Antalya sonuçlarının arkasında; en çok 10 satır */
-  function birles(q){var Y=ilAra(q),oe=adVar(own,q),o=[],gor={},y;
-    if(Y.ex.length&&!oe)o=o.concat(Y.ex);else if(ilDisi(q))o.push(serbest(q));
-    else if(resQ===q&&!own.length&&!Y.ex.length&&!Y.dg.length&&(y=yok(q)))o.push(y); // listede yok: "Fiyat sorunuz" sat\u0131r\u0131 (alandan \u00e7\u0131k\u0131nca da bu se\u00e7ilir)
-    o=o.concat(own);if(Y.ex.length&&oe)o=o.concat(Y.ex);o=o.concat(Y.dg);if(phQ===q)o=o.concat(ph);
+  function birles(q){var Y=ilAra(q),oe=adVar(own,q),o=[],gor={},y,K=koAra(q),ka=K.ad.map(koSatir),ky=K.yer.map(koSatir),ex=Y.ex.length&&!oe,kf=ka.length&&(ex||koOn(own,K,q));
+    if(Y.ex.length&&!oe)o=o.concat(Y.ex);else if(kf);else if(koYer(own,K))o.push((KOB[K.b]?ilceSatir("Mu\u011fla",KOB[K.b],K.b):serbest(q)));else if(ilDisi(q))o.push(serbest(q));
+    else if(resQ===q&&!own.length&&!Y.ex.length&&!Y.dg.length&&!ka.length&&(y=yok(q)))o.push(y); // listede yok: "Fiyat sorunuz" sat\u0131r\u0131 (alandan \u00e7\u0131k\u0131nca da bu se\u00e7ilir)
+    if(kf)o=o.concat(ka);if(ex||koYer(own,K))o=o.concat(ky.slice(0,5));o=o.concat(own);if(!kf)o=o.concat(ka);if(Y.ex.length&&oe)o=o.concat(Y.ex);o=o.concat(Y.dg,ky);if(phQ===q)o=o.concat(ph);
     res=o.filter(function(h){var k=h.id+"|"+h.lab;if(gor[k])return false;gor[k]=1;return true}).slice(0,10);not(!res.length)}
   function not(g){var e=$("onote");if(!e)return;if(g){e.textContent=T[L].nf;e.dataset.k=k;e.hidden=false}else if(e.dataset.k===k)e.hidden=true}
   function pick(h){hide();not(false);noktaAyarla(k,h.disi?{id:h.id,lab:h.lab,disi:1,ll:h.ll||"",g:h.g||h.lab,uz:h.uz||null,bil:h.bil?1:0}:{id:h.id,lab:h.lab},false);if(document.activeElement===inp)inp.blur()} // klavye kapan\u0131r; tekrar dokununca do\u011frudan yaz\u0131l\u0131r
@@ -383,11 +416,12 @@ function acKur(k){
     var q=inp.value.trim();clearTimeout(tm);clearTimeout(tmp);
     if(q.length<2){not(false);own=[];res=!q||aytMi(q)?[ayt()]:[];resQ=q;show();return}
     ilYukle(function(){if(resQ===q){birles(q);if(document.activeElement===inp)show()}});
+    if(!KO)koYukle(function(){if(resQ===q&&inp.value.trim()===q){birles(q);if(document.activeElement===inp)show()}});
     tm=setTimeout(function(){ara(q,function(a){if(a===null||inp.value.trim()!==q)return;own=a;resQ=q;birles(q);if(document.activeElement===inp)show()})},220);
     if(q.length>=3)tmp=setTimeout(function(){var my=++pseq;phAra(q,function(a){if(my!==pseq||inp.value.trim()!==q)return;ph=a;phQ=q;
       if(resQ===q){birles(q);if(document.activeElement===inp)show()}})},350)});
   inp.addEventListener("focus",function(){
-    var sel=k==="nf"?PA:PB;ilYukle();
+    var sel=k==="nf"?PA:PB;ilYukle();koYukle();
     if(sel&&!SOFT[k]){SOFT[k]=true;DEF[k]=sel;alanGoster(k)} // se\u00e7ili yer yer tutucuya ge\u00e7er: misafir silmeden yazar, bo\u015f b\u0131rak\u0131rsa ayn\u0131 yer kal\u0131r
     if(!inp.value.trim()){own=[];res=[ayt()];resQ="";show()}});
   inp.addEventListener("keydown",function(e){

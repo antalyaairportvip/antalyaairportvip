@@ -165,6 +165,10 @@ deployment:
     # (yd/tema.css), 4 ana sayfa tema/ana/*.html (yalniz canli md5 tutarsa), /app/ renkleri + altin logo + sw.js +1. Form, app.js/data.js, PHP ve paneller DEGISMEZ.
     # Bir kez (~/.tema-20261222-eklendi; yedek ~/yedek-tema-TARIH). hiz-calistir.sh'tan SONRA olmali.
     - /bin/bash tema-calistir.sh
+    # Fethiye, Oludeniz, Gocek, Faralya / Kabak otelleri formun aramasinda (sahibin istegi 2026-12-25): assets/komsu-otel.js (yeni dosya, her deploy'da ayni yapilir)
+    # + assets/app.js, app/app.js, app/sw.js SHELL +1 (ya hepsi ya hicbiri, yalniz canli md5 tutarsa; yedek ~/yedek-komsu-otel-TARIH). Fiyat tablosu, PHP,
+    # paneller DEGISMEZ. app.js?v= anahtarini sonraki form-js / panel-saat adimlari yazar: form-js-calistir.sh'tan ONCE olmali.
+    - /bin/bash komsu-otel-calistir.sh
     # Rezervasyon formu JS duzeltmesi (2026-12-22): canli assets/app.js ve app/app.js -> tema/form-js/app.js, app-app.js (form id/name ve POST verisi DEGISMEZ).
     # Ya ikisi birden ya hicbiri: yalniz ikisinin md5'i de tema/form-js/md5.txt'teki canli md5 ise; + app/sw.js SHELL +1. Bir kez (~/.form-js-20261222-eklendi;
     # yedek ~/yedek-form-js-TARIH). HER deploy'da: sayfalarda assets/app.js?v= -> yeni app.js md5'inin ilk 10 hanesi (diskte dogrulanmissa; degilse geri 20261221a).

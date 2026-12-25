@@ -60,3 +60,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - **Bildirim:** WhatsApp (CallMeBot, sahibin numarası) + e-posta; sürücülere Web Push. 3 saat kala alınmamış iş uyarısı **kapalı** (`APZ_ACIK_UYARI=false`): o uyarıyı VIP uygulaması (`aav-isler.php`, "Sürücü atanmadı") verir — sahip tek bildirim istedi. Zamanlayıcı: `partner-zamanli.php` (cron 10 dk; ayrıca sözde cron).
 - **Sunucu:** CloudLinux "PHP Sürüm Seçici" → Options: upload_max_filesize 16M, post_max_size 64M, max_file_uploads 20 (2026-12-24 ayarlandı).
 
+## 8. Formda Fethiye tarafı otelleri (2026-12-25)
+- `assets/komsu-otel.js` (`window.TR_KO`): Fethiye, Ölüdeniz, Göcek, Faralya/Kabak konaklama yerleri. Üretici `kaynak/komsu_otel.py`; her deploy'da `komsu-otel-calistir.sh` koyar. Liste değişince app.js'e dokunmak gerekmez (adres haftada bir yenilenir).
+- Fiyat otelden değil, sabit fiyat listesindeki (`uzak-fiyatlar.json`) bölge satırından gelir. Faralya/Kabak listede yok → "Fiyat sorunuz".
+- `assets/app.js?v=` anahtarı `panel-saat/md5.txt`'teki yeni md5'in ilk 10 hanesi. app.js değişirse `komsu-otel/` ve `panel-saat/` kopyaları + iki md5.txt birlikte güncellenir.
+- Kaş otelleri Antalya içidir: `antalya-harita` deposu `betik/oteller.json`.
