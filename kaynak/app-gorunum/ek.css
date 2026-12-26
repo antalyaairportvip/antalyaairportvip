@@ -66,3 +66,6 @@ html.kurulu [data-yukle]{display:none!important}@media(display-mode:standalone){
 [dir=rtl] .y-hero h1,[dir=rtl] .y-h,[dir=rtl] .y-h span,[dir=rtl] .y-seo h2,[dir=rtl] .lf h2{line-height:1.45;padding-bottom:.12em}
 [dir=rtl] .y-svc b,[dir=rtl] .y-eye,[dir=rtl] .y-kick{letter-spacing:0}
 .lf .rpw{grid-column:1/-1}.lf .rpw[hidden]{display:none}.lf .rpw label{margin-top:10px}
+/* telefonda kisa alt bilgi (sayfa-kisa/blok.html ile ayni) */
+.y-fg .fh button{all:unset;box-sizing:border-box;display:block;width:100%}
+@media(max-width:700px){.y-fg.kis{gap:0}.y-fg.kis .fbrand{margin-bottom:18px}.y-fg.kis>div:not(.fbrand){border-top:1px solid var(--cc)}.y-fg.kis h2.fh{margin:0}.y-fg.kis .fh button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;cursor:pointer}.y-fg.kis .fh button::after{content:"+";flex:0 0 24px;height:24px;border-radius:50%;background:var(--altin);color:var(--ink);font:700 18px/24px Barlow,"Barlow Fallback",sans-serif;text-align:center}.y-fg.kis .ac .fh button::after{content:"−"}.y-fg.kis .fh button:focus-visible{outline:3px solid var(--t6);outline-offset:2px}.y-fg.kis>div:not(.fbrand):not(.ac)>:not(.fh){display:none!important}.y-fg.kis>.ac{padding-bottom:14px}}

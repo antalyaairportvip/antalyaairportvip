@@ -1,7 +1,7 @@
 <?php
 /* Uygulama (/app/) gorunumu = sitenin mobil gorunumu (sahibin istegi 2026-12-26). php uygula.php <public_html> <yedek klasoru>
    Yeni dosyalar: app/gorunum.css, gorunum.js, icerik/*.json. Degisen: app/index.html, app/sw.js (SHELL +1, FILES), robots.txt (+Disallow /app/icerik/).
-   app.js: tek yer (rpick-eski.txt -> rpick-yeni.txt: donuste otelden alinis saati gonderilir).
+   app.js: iki yer (rpick-*.txt: donuste otelden alinis saati; bdil-*.txt: rezervasyon belgesinin dili, bkz. voucher-dil/).
    i18n.js, i18n2.js, style.css, PHP ve paneller DEGISMEZ. index.html yalniz taninan surumse (eski canli md5 ya da bu aracin uretimi) degisir.
    Idempotent. Bir adim olmazsa index.html ve sw.js eski halinde kalir. */
 error_reporting(E_ALL); ini_set('display_errors','1');
@@ -22,9 +22,9 @@ foreach($DIL as $l) $yeni[]="icerik/$l.json";
 foreach(array_merge($yeni,['index.html']) as $f) if(!is_file("$D/$f")||filesize("$D/$f")<1000) bit("HATA: depoda $f eksik; dokunulmadi",1);
 $ix=file_get_contents("$A/index.html"); $iy=file_get_contents("$D/index.html"); $sw=file_get_contents("$A/sw.js");
 $fark=0; foreach($yeni as $f) if(!is_file("$A/$f")||md5_file("$A/$f")!==md5_file("$D/$f")) $fark++;
-$js=file_get_contents("$A/app.js"); $je=trim(file_get_contents(__DIR__.'/rpick-eski.txt')); $jy=trim(file_get_contents(__DIR__.'/rpick-yeni.txt'));
-$jt=substr_count($js,$jy)===1; if(!$jt&&substr_count($js,$je)!==1) bit('HATA: app.js rpick capasi tam 1 degil; dokunulmadi',1);
-$jn=$jt?$js:str_replace($je,$jy,$js);
+$js=$jn=file_get_contents("$A/app.js"); $jt=true;
+foreach(['rpick','bdil'] as $c){ $je=trim(file_get_contents(__DIR__."/$c-eski.txt")); $jy=trim(file_get_contents(__DIR__."/$c-yeni.txt"));
+  if(substr_count($jn,$jy)===1) continue; if(substr_count($jn,$je)!==1) bit("HATA: app.js $c capasi tam 1 degil; dokunulmadi",1); $jt=false; $jn=str_replace($je,$jy,$jn); }
 $tam=$jt&&strpos($sw,'"gorunum.css"')!==false;
 if($ix===$iy&&!$fark&&$tam) bit("zaten (degisiklik yok; robots $rob)",strncmp($rob,'HATA',4)?0:1);
 if(!in_array(md5($ix),$ESKI,true)&&strpos($ix,'kaynak/app-gorunum/uret.py')===false) bit('HATA: canli app/index.html taninmiyor ('.md5($ix)."); dokunulmadi; robots $rob",1);

@@ -1,0 +1,8 @@
+<!-- kisa-2026-12-26: telefonda kisa sayfa -->
+<style>@media(max-width:350px){.y-trust div{min-width:0;padding-inline:8px}.y-trust span{min-width:0;overflow-wrap:anywhere;hyphens:auto}}
+.y-fg .fh button{all:unset;box-sizing:border-box;display:block;width:100%}
+@media(max-width:700px){.y-fg.kis{gap:0}.y-fg.kis .fbrand{margin-bottom:18px}.y-fg.kis>div:not(.fbrand){border-top:1px solid var(--cc)}.y-fg.kis h2.fh{margin:0}.y-fg.kis .fh button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;cursor:pointer}.y-fg.kis .fh button::after{content:"+";flex:0 0 24px;height:24px;border-radius:50%;background:var(--altin);color:var(--ink);font:700 18px/24px Barlow,"Barlow Fallback",sans-serif;text-align:center}.y-fg.kis .ac .fh button::after{content:"−"}.y-fg.kis .fh button:focus-visible{outline:3px solid var(--t6);outline-offset:2px}.y-fg.kis>div:not(.fbrand):not(.ac)>:not(.fh){display:none!important}.y-fg.kis>.ac{padding-bottom:14px}}</style>
+<script>(function(){var d=document,m=window.matchMedia&&matchMedia("(max-width:700px)"),y=0;function kis(){if(y||!m.matches)return;y=1;var g=d.querySelector(".y-fg");
+[].forEach.call(d.querySelectorAll(".y-faq details.fq"),function(x,i){if(i)x.open=false});if(!g)return;var k=g.querySelectorAll("h2.fh");
+[].forEach.call(k,function(b,i){var p=b.parentNode,a=i===k.length-1,t=d.createElement("button");t.type="button";t.textContent=b.textContent;b.textContent="";b.appendChild(t);p.classList.toggle("ac",a);t.setAttribute("aria-expanded",a);t.addEventListener("click",function(){t.setAttribute("aria-expanded",p.classList.toggle("ac"))})});
+g.classList.add("kis")}if(m){kis();m.addEventListener?m.addEventListener("change",kis):m.addListener(kis)}})();</script>

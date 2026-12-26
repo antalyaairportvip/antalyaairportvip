@@ -223,6 +223,8 @@ h2.y-h span{background:linear-gradient(180deg,var(--br1),var(--br2));-webkit-bac
 .y-fab .app{display:flex;align-items:center;justify-content:center;gap:0;width:auto;min-width:54px;padding:0 13px;border-radius:27px;transition:padding .35s ease,gap .35s ease,transform .2s}
 .y-fab .app svg{flex:0 0 28px}
 .y-fab .app .al{max-width:0;overflow:hidden;white-space:nowrap;font:700 16px/1 'Barlow Condensed',"Barlow Condensed Fallback",Barlow,"Barlow Fallback",sans-serif;letter-spacing:.02em;text-transform:uppercase;transition:max-width .35s ease,opacity .25s;opacity:0}
+.y-fab .app.acik{padding:0 20px 0 14px;gap:9px;animation:yapp 1.6s ease 2}
+.y-fab .app.acik .al{max-width:230px;opacity:1}
 @keyframes yapp{50%{box-shadow:0 0 0 7px rgba(242,213,140,.35),0 8px 20px rgba(42,15,69,.4)}}
 .y-info{position:relative}
 @media(max-width:1480px){
@@ -267,6 +269,7 @@ body{padding-bottom:62px}
 .y-fab{left:0;right:0;bottom:0;flex-direction:row;gap:0;align-items:stretch;background:var(--mor);border-top:1px solid var(--cc)}
 .y-fab a{flex:1;width:auto;height:58px;border-radius:0;box-shadow:none}
 .y-fab .app{flex:1;padding:0;border-radius:0;transition:flex .35s ease}
+.y-fab .app.acik{flex:3.2;padding:0 10px;gap:7px;animation:none}
 .y-fab .app .al{font-size:14.5px}
 }
 @media(max-width:1100px){
@@ -344,10 +347,10 @@ body{padding-bottom:62px}
 @media(max-width:1339px){
 :lang(ru) .y-right>.y-tursab,:lang(ru) .y-right>.y-soc{display:none}
 }
-.y-fab .app{width:54px;min-width:0;padding:0;gap:0;border-radius:50%;animation:none}
+.y-fab .app,.y-fab .app.acik{width:54px;min-width:0;padding:0;gap:0;border-radius:50%;animation:none}
 .y-fab .app .al{display:none}
 @media(max-width:700px){
-.y-fab .app{flex:1;width:auto;border-radius:0;padding:0}
+.y-fab .app,.y-fab .app.acik{flex:1;width:auto;border-radius:0;padding:0}
 }
 @media(min-width:701px){
 .y-fb{padding-right:max(28px,calc(84px - max(0px,(100vw - 1440px) / 2)))}
@@ -628,3 +631,6 @@ html.kurulu [data-yukle]{display:none!important}@media(display-mode:standalone){
 [dir=rtl] .y-hero h1,[dir=rtl] .y-h,[dir=rtl] .y-h span,[dir=rtl] .y-seo h2,[dir=rtl] .lf h2{line-height:1.45;padding-bottom:.12em}
 [dir=rtl] .y-svc b,[dir=rtl] .y-eye,[dir=rtl] .y-kick{letter-spacing:0}
 .lf .rpw{grid-column:1/-1}.lf .rpw[hidden]{display:none}.lf .rpw label{margin-top:10px}
+/* telefonda kisa alt bilgi (sayfa-kisa/blok.html ile ayni) */
+.y-fg .fh button{all:unset;box-sizing:border-box;display:block;width:100%}
+@media(max-width:700px){.y-fg.kis{gap:0}.y-fg.kis .fbrand{margin-bottom:18px}.y-fg.kis>div:not(.fbrand){border-top:1px solid var(--cc)}.y-fg.kis h2.fh{margin:0}.y-fg.kis .fh button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;cursor:pointer}.y-fg.kis .fh button::after{content:"+";flex:0 0 24px;height:24px;border-radius:50%;background:var(--altin);color:var(--ink);font:700 18px/24px Barlow,"Barlow Fallback",sans-serif;text-align:center}.y-fg.kis .ac .fh button::after{content:"−"}.y-fg.kis .fh button:focus-visible{outline:3px solid var(--t6);outline-offset:2px}.y-fg.kis>div:not(.fbrand):not(.ac)>:not(.fh){display:none!important}.y-fg.kis>.ac{padding-bottom:14px}}
