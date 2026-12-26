@@ -1,0 +1,21 @@
+{
+ "isaret": "id=\"cerezsiz-sayac\"",
+ "sayfalar": {
+  "gizlilik-ve-cerez-politikasi.html": {
+   "capa": "<h2>7. Haklarınız",
+   "html": "<h3 id=\"cerezsiz-sayac\">Çerezsiz ziyaret sayacı</h3><p>Sitenin kullanımını görmek ve reklamlarımıza yapılan geçersiz tıklamaları fark etmek için kendi sunucumuzda çalışan, çerez kullanmayan ve tarayıcınıza hiçbir şey kaydetmeyen bir sayaç kullanırız. Açılan sayfa ve saati, siteye gelinen adres, cihaz türü, IP adresinden tahmin edilen şehir ve ülke ile WhatsApp, Telegram, telefon, e-posta ve rezervasyon tıklamaları kaydedilir. IP adresiniz yalnızca bu işlem sırasında kullanılır, sayaç kayıtlarına yazılmaz; yerine her gün değişen, karıştırılmış bir kod tutulur. Google reklamıyla geldiyseniz tekrarlanan tıklamaları ayırt etmek için bu kod en fazla 30 gün aynı kalır. Kayıtlar 30 gün sonra silinir ve kimseyle paylaşılmaz. Hukuki sebep: meşru menfaat (KVKK m.5/2-f, GDPR m.6/1-f). İtiraz için: <a href=\"mailto:info@antalyaairportvip.com\">info@antalyaairportvip.com</a></p>"
+  },
+  "en/privacy-policy.html": {
+   "capa": "<h2>7. Your rights",
+   "html": "<h3 id=\"cerezsiz-sayac\">Cookie-free visit counter</h3><p>To see how the site is used and to notice invalid clicks on our ads, we run a counter on our own server that uses no cookies and stores nothing in your browser. It records the page opened and the time, the site you came from, the device type, the city and country estimated from the IP address, and clicks on WhatsApp, Telegram, phone, e-mail and booking. Your IP address is used only at that moment and is not written to the counter’s records; a scrambled code that changes every day is kept instead. If you came through a Google ad, this code stays the same for up to 30 days so that repeated clicks can be recognised. Records are deleted after 30 days and are not shared with anyone. Legal basis: legitimate interest (GDPR Art. 6(1)(f), KVKK Art. 5/2-f). To object: <a href=\"mailto:info@antalyaairportvip.com\">info@antalyaairportvip.com</a></p>"
+  },
+  "de/datenschutz.html": {
+   "capa": "<h2>7. Ihre Rechte",
+   "html": "<h3 id=\"cerezsiz-sayac\">Besucherzähler ohne Cookies</h3><p>Um zu sehen, wie die Website genutzt wird, und um ungültige Klicks auf unsere Anzeigen zu erkennen, betreiben wir auf unserem eigenen Server einen Zähler, der keine Cookies verwendet und nichts in Ihrem Browser speichert. Erfasst werden die geöffnete Seite und die Uhrzeit, die Website, von der Sie kommen, der Gerätetyp, die aus der IP-Adresse geschätzte Stadt und das Land sowie Klicks auf WhatsApp, Telegram, Telefon, E-Mail und Buchung. Ihre IP-Adresse wird nur in diesem Moment verwendet und nicht in die Zählerdaten geschrieben; stattdessen wird ein täglich wechselnder, verschlüsselter Code gespeichert. Wenn Sie über eine Google-Anzeige kommen, bleibt dieser Code bis zu 30 Tage gleich, damit wiederholte Klicks erkannt werden. Die Daten werden nach 30 Tagen gelöscht und nicht weitergegeben. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Widerspruch: <a href=\"mailto:info@antalyaairportvip.com\">info@antalyaairportvip.com</a></p>"
+  },
+  "ru/konfidencialnost.html": {
+   "capa": "<h2>7. Ваши права",
+   "html": "<h3 id=\"cerezsiz-sayac\">Счётчик посещений без cookie</h3><p>Чтобы видеть, как используется сайт, и замечать недействительные клики по нашей рекламе, на нашем собственном сервере работает счётчик, который не использует cookie и ничего не сохраняет в вашем браузере. Записываются открытая страница и время, сайт, с которого вы пришли, тип устройства, город и страна, определённые приблизительно по IP-адресу, а также нажатия на WhatsApp, Telegram, телефон, e-mail и бронирование. Ваш IP-адрес используется только в этот момент и не записывается в данные счётчика; вместо него хранится зашифрованный код, который меняется каждый день. Если вы пришли по рекламе Google, этот код остаётся неизменным до 30 дней, чтобы распознавать повторные клики. Записи удаляются через 30 дней и никому не передаются. Правовое основание: законный интерес (ст. 6(1)(f) GDPR). Возражения: <a href=\"mailto:info@antalyaairportvip.com\">info@antalyaairportvip.com</a></p>"
+  }
+ }
+}

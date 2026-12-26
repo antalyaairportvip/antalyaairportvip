@@ -889,3 +889,22 @@ document.addEventListener("click",function(e){
     new MutationObserver(bak).observe(fe,{childList:true,characterData:true,subtree:true});
     window.addEventListener("resize",function(){clearTimeout(bak.z);bak.z=setTimeout(bak,200)});bak()}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",kur);else kur()})();
+
+/* ---------- Analiz sayacı (sahibin isteği 2026-12-26) ----------
+   Çerezsiz: tarayıcıya hiçbir şey yazmaz. Yalnız açılan sayfa, gelinen site, WhatsApp/telefon/rezervasyon tıklaması ve (reklamdan gelindiyse) reklam tıklama kodu /sayac.php'ye gider;
+   yönetim panelindeki "Analiz" ekranı bunu gösterir. Form, fiyat ve Google etiketlerinden bağımsızdır; hata verse de sayfayı etkilemez. */
+(function(){try{
+  if(!/(^|\.)antalyaairportvip\.com$/.test(location.hostname)||!navigator.sendBeacon)return;
+  var g=(location.search.match(/[?&](?:gclid|gbraid|wbraid)=([\w\-]{6,200})/)||[])[1]||"",h="",son=Date.now(),D=document;
+  try{h=D.referrer?new URL(D.referrer).hostname:""}catch(e){}
+  function yolla(o){try{var x={o:o,s:location.pathname};if(o==="ac"){x.r=h;if(g)x.g=g}navigator.sendBeacon("/sayac.php",new Blob([JSON.stringify(x)],{type:"text/plain"}))}catch(e){}}
+  function nabiz(){if(!D.hidden&&Date.now()-son<900000)yolla("nb")}
+  function basla(){yolla("ac");setInterval(nabiz,20000)}
+  ["scroll","click","keydown","touchstart","mousemove"].forEach(function(e){addEventListener(e,function(){son=Date.now()},{passive:true,capture:true})});
+  D.addEventListener("visibilitychange",function(){if(!D.hidden){son=Date.now();nabiz()}});
+  addEventListener("pageshow",function(e){if(e.persisted){g="";yolla("ac")}});
+  D.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null,u=a?a.getAttribute("href")||"":"";
+    var k=/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(u)?"wa":/^https:\/\/t\.me\//.test(u)?"tg":/^tel:/i.test(u)?"tel":/^mailto:/i.test(u)?"mail":"";if(k)yolla(k)},true);
+  if(typeof adsEv==="function"){var E=adsEv;adsEv=function(k,x){E(k,x);if(k==="book")yolla("rez")}}
+  if(D.prerendering)D.addEventListener("prerenderingchange",basla,{once:true});else basla()
+}catch(e){}})();

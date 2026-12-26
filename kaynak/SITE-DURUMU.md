@@ -65,3 +65,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Fiyat otelden değil, sabit fiyat listesindeki (`uzak-fiyatlar.json`) bölge satırından gelir. Faralya/Kabak listede yok → "Fiyat sorunuz".
 - `assets/app.js?v=` anahtarı `panel-saat/md5.txt`'teki yeni md5'in ilk 10 hanesi. app.js değişirse `komsu-otel/` ve `panel-saat/` kopyaları + iki md5.txt birlikte güncellenir.
 - Kaş otelleri Antalya içidir: `antalya-harita` deposu `betik/oteller.json`.
+
+## 9. Analiz (2026-12-26)
+- Yeni PHP: `sayac.php` (kayıt), `aav-sayac.php` (ortak), `aav-analiz.php` (ekran). `yonetim.php`'ye 4 küçük ek: `panel-analiz/yonetim.kural.php`, `panel-analiz-calistir.sh` (bir kez, işaret `~/.panel-analiz-yonetim-eklendi`).
+- Şehir tablosu `~/aav-analiz/sehir.bin` (66 MB; depoda `analiz/sehir.bin.gz`, üretici `kaynak/sehir_olustur.py`, kaynak DB-IP City Lite, CC BY 4.0 → ekrandaki DB-IP bağlantısı kaldırılmaz). Yenilemek için: tabloyu üret, `.gz` + `analiz/sehir.md5` güncelle, deploy.
+- `~/aav-analiz/` bilerek `aav-veri` DIŞINDA: aylık e-posta yedeğine girmez.
+- Durdurmak için `public_html/sayac.php` silinir; site etkilenmez.

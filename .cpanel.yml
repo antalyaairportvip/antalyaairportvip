@@ -54,6 +54,13 @@ deployment:
     # Bildirim icin cPanel Cron (dakikada bir) isler-zamanli.php; satir uygulamada Ayarlar'da yazar. aav-partner-push.php'den SONRA kopyalanir.
     - /bin/cp aav-isler.php ${DEPLOYPATH}
     - /bin/cp isler-zamanli.php isler.webmanifest isler-sw.js isler.php ${DEPLOYPATH}
+    # Analiz (sahibin istegi 2026-12-26): yonetim panelinde "Analiz" dugmesi: su an sitede kim var (sehir, sayfa, nereden geldi), gunluk sayilar, rakip (tekrar eden
+    # reklam tiklamasi) kontrolu. YENI dosyalar aav-sayac.php, sayac.php (cerezsiz kayit; IP SAKLANMAZ), aav-analiz.php (ekran). Veri ~/aav-analiz/ (public_html ve
+    # aav-veri DISINDA; e-posta yedegine girmez; 30 gun). panel-analiz-calistir.sh: sehir tablosu + yonetim.php'ye 4 kucuk ek (bir kez, yedekli). Muhasebe, form,
+    # rezervasyon.php, aav-ortak DEGISMEZ. Sayfalardaki sayac kodu app.js'te: komsu-otel-calistir.sh adimi koyar (site + /app/ birlikte).
+    - /bin/cp aav-sayac.php ${DEPLOYPATH}
+    - /bin/cp sayac.php aav-analiz.php ${DEPLOYPATH}
+    - /bin/bash panel-analiz-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
@@ -228,6 +235,8 @@ deployment:
     # Gizlilik politikasi sayfalarina "Partner basvurulari" paragrafi (4 dil; metin partner/gizlilik.json). Sahip 2026-12-24 onayladi: ACIK.
     # Kapatmak icin asagidaki satirin basina "# " konur. Idempotent; yedek ~/yedek-partner-gizlilik-TARIH.
     - /bin/bash partner-gizlilik-calistir.sh
+    # Gizlilik politikasina "Cerezsiz ziyaret sayaci" paragrafi (4 dil; analiz/gizlilik.json), idempotent; yedek ~/yedek-analiz-gizlilik-TARIH
+    - /bin/bash analiz-gizlilik-calistir.sh
     # 6 bolge sayfasi (Belek, Lara, Kundu, Kemer, Side, Manavgat; 4 dil), sahibin onayi 2026-12-25: otel adlari kendi sayfasina baglanti, bolgeye ozel
     # karsilama metni + SSS, yanlis otel kayitlari cikar, sitemap.xml'de bu 24 sayfanin tarihi. Bir kez, yedekli (~/yedek-bolge-guclendir-TARIH);
     # tekrar icin ~/.bolge-guclendir-20261225-eklendi silinir. Form, fiyatlar, app.js/data.js, PHP ve paneller DEGISMEZ.
