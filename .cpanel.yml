@@ -61,6 +61,10 @@ deployment:
     - /bin/cp aav-sayac.php ${DEPLOYPATH}
     - /bin/cp sayac.php aav-analiz.php ${DEPLOYPATH}
     - /bin/bash panel-analiz-calistir.sh
+    # Muhasebe duzeltmeleri (sahibin onayi 2026-12-26), bir kez, yedekli (~/yedek-panel-muh-TARIH): yonetim.php (muhasebe ekrani: "Odeme yok"/"No show" sayilmaz,
+    # odeme etiketi, tikli genel masraf da kapanir, okunamayan tutar silmez, Excel + surucu tablosu genel masrafli) ve surucu.php (is bitince odeme kilitli).
+    # Kayitlara, forma, fiyatlara, partner hesaplarina DOKUNMAZ. panel-analiz'den SONRA.
+    - /bin/bash panel-muh-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml

@@ -71,3 +71,11 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Şehir tablosu `~/aav-analiz/sehir.bin` (66 MB; depoda `analiz/sehir.bin.gz`, üretici `kaynak/sehir_olustur.py`, kaynak DB-IP City Lite, CC BY 4.0 → ekrandaki DB-IP bağlantısı kaldırılmaz). Yenilemek için: tabloyu üret, `.gz` + `analiz/sehir.md5` güncelle, deploy.
 - `~/aav-analiz/` bilerek `aav-veri` DIŞINDA: aylık e-posta yedeğine girmez.
 - Durdurmak için `public_html/sayac.php` silinir; site etkilenmez.
+
+## 10. Muhasebe düzeltmeleri (2026-12-26)
+- `panel-muh/yonetim.kural.php` + `panel-muh/surucu.kural.php`, `panel-muh-calistir.sh` (bir kez; işaret `~/.panel-muh-AD-eklendi`, yedek `~/yedek-panel-muh-TARIH/`). Kayıtlara dokunmaz.
+- **Alınan tutar:** araçta ödemeli işte sürücü "Ödeme yok" dediyse ya da ödeme durumu "No show" ise 0 sayılır (`mh_alinan`). Gidiş-dönüşte 1. yönde alınmadıysa 2. yönün sürücüsünde toplam görünür (`av_tahsilGoster`, voucher ile aynı). "Bildirilmedi" = alındı sayılır. Önceden ödenen / ilk transferde alınan işler eskisi gibi.
+- **Ödeme etiketi:** her satırda; araçta ödemeli işte muhasebeden düzeltilir (`surucu_odeme`, `odeme_durum`; `surucu_odeme_kaynak` = 'muhasebe').
+- Tikli genel masraflar "Hesap görüldü" ile birlikte kapanır. "Hesap görüldü" düğmesi yalnız tik konunca görünür. Okunamayan tutar kaydı silmez. Tik/yazı varken sayfa kendini yenilemez.
+- Excel ve "Sürücü bazında" genel masrafları içerir; Excel'de AÇIK / GÖRÜLEN / TOPLAM satırları ekranla aynıdır.
+- `surucu.php`: misafir bırakıldıktan sonra ödeme durumu kilitli (sofor.php ile aynı). "Hesaplar" ekranı ve sürücü panelindeki toplam (`av_toplamlar`, aav-ortak.php) değiştirilmedi.
