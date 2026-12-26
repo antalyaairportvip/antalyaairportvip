@@ -245,6 +245,10 @@ deployment:
     # karsilama metni + SSS, yanlis otel kayitlari cikar, sitemap.xml'de bu 24 sayfanin tarihi. Bir kez, yedekli (~/yedek-bolge-guclendir-TARIH);
     # tekrar icin ~/.bolge-guclendir-20261225-eklendi silinir. Form, fiyatlar, app.js/data.js, PHP ve paneller DEGISMEZ.
     - /bin/bash bolge-guclendir-calistir.sh
+    # Mobil uygulama (/app/) = sitenin telefondaki gorunumu (sahibin istegi 2026-12-26), HER deploy'da idempotent: app/gorunum.css, gorunum.js, icerik/*.json,
+    # index.html (yalniz canli md5 taninirsa) + sw.js SHELL +1 + robots.txt "Disallow: /app/icerik/" + app.js tek yer (rpick: donuste otelden alinis saati). i18n, style.css, form, PHP, paneller DEGISMEZ.
+    # Tum diger /app/ betiklerinden SONRA. Yedek ~/yedek-app-gorunum-TARIH. Uretici: kaynak/app-gorunum/uret.py
+    - /bin/bash app-gorunum-calistir.sh
     - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh

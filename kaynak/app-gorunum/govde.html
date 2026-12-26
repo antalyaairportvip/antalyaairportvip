@@ -1,0 +1,118 @@
+<body>
+<!-- Gorunum: sitenin mobil gorunumu (kaynak/app-gorunum/uret.py ile uretilir). Form id'leri ve app.js mantigi eskisiyle ayni.
+     tursab-dds betigi icin isaret: class="fmap" (alt bilgi haritasi yerine formdaki yol haritasi kullanilir) -->
+<div class="y-info" id="ginfo">{{T:ginfo}}</div>
+<header class="y-top" id="gtop"><div class="y-bar">
+<a class="y-brand" href="#main" aria-label="Antalya Airport VIP"><img class="ql" src="img/logo-altin-120.webp" width="120" height="76" alt="Antalya Airport VIP"><span><b>ANTALYA AIRPORT VIP</b></span></a>
+<nav class="y-nav" id="gnav" data-ta="mn0" aria-label="Menü"></nav>
+<div class="y-right"><div class="y-langs" id="glangs"><button type="button" data-c="tr" lang="tr">TR</button><button type="button" data-c="en" lang="en">EN</button><button type="button" data-c="de" lang="de">DE</button><button type="button" data-c="ru" lang="ru">RU</button><button type="button" id="gdil" aria-label="Language" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button></div>
+<button class="y-hb" id="ghb" type="button" data-ta="mn0" aria-label="Menü" aria-expanded="false" aria-controls="gnav">☰</button></div>
+</div></header>
+
+<main class="y-main" id="main">
+<div class="y-left">
+<section class="y-hero" aria-label="Antalya Airport VIP">
+{{SLAYT}}
+<div class="y-dots" id="ydots"></div>
+<div class="y-hin">
+<div class="y-eye" data-t="geye">{{T:geye}}</div>
+<h1 data-t="h1">Antalya Havalimanı VIP Transfer</h1>
+<p data-t="hs">{{T:hs}}</p>
+<div class="y-cta"><a class="y-btn" href="#rezervasyon" data-t="gc1">{{T:gc1}}</a><a class="y-btn ol" href="https://wa.me/905433442072" target="_blank" rel="noopener">{{WA}} <span data-t="gc2">{{T:gc2}}</span></a></div>
+<a class="y-hot" href="tel:+905433442072"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span><small data-t="ghot">{{T:ghot}}</small><b dir="ltr">+90 543 344 20 72</b></span></a>
+</div>
+<div class="y-trust">{{GUVEN}}</div>
+</section>
+<div id="g1"></div>
+</div>
+<aside class="y-right-col lf">
+  <section id="rezervasyon" class="card">
+    <h2 data-t="bt">Rezervasyon</h2>
+    <p class="sub" data-t="bs">Bilgileri doldurun, rezervasyon belgeniz e-postanıza gelsin.</p>
+    <form id="frm" class="form" novalidate autocomplete="on">
+      <p class="rqn" data-t="grq">{{T:grq}}</p>
+      <div class="ac"><label class="rq" for="nf" id="lf" data-t="glnf">{{T:glnf}}</label><input id="nf" class="acin" type="text" maxlength="80" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nfl" aria-autocomplete="list" data-ph="ph"><ul id="nfl" class="acl" role="listbox" aria-labelledby="lf" hidden></ul></div>
+      <div class="swr"><button type="button" class="swp" id="swp" aria-label="Swap"><span aria-hidden="true">⇅</span> <span data-t="sw">Yönü değiştir</span></button></div>
+      <div class="ac"><label class="rq" for="nt" id="ltt" data-t="glnt">{{T:glnt}}</label><input id="nt" class="acin" type="text" maxlength="80" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ntl" aria-autocomplete="list" data-ph="ph"><ul id="ntl" class="acl" role="listbox" aria-labelledby="ltt" hidden></ul></div>
+      <p class="onote" id="onote" role="status" hidden></p>
+      <div class="kprow"><div class="kp"><label class="rq" for="kisi" data-t="gpx">{{T:gpx}}</label><select id="kisi"></select></div>
+        <div class="kp"><label id="ltop" data-t="gtu">{{T:gtu}}</label><div class="ust-f" aria-live="polite"><small id="yon2"></small><strong id="fiyat2">–</strong></div></div></div>
+      <div class="route" id="groute"><div class="map" id="gmapy">{{HARITA}}<i class="pin p1"></i><i class="pin p2"></i></div>
+        <iframe id="gmap" class="gmap" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+        <div class="rinfo"><span id="ra">–</span><div class="rs"><small data-t="grm">{{T:grm}}</small><strong id="rmin">–</strong><small id="rkm2"></small></div><span id="rb">–</span></div></div>
+      <fieldset class="veh"><legend data-t="glv">{{T:glv}}</legend><div class="vsel" id="gveh">
+        <label class="vopt"><input type="radio" name="gveh" value="1" checked>{{ARAC0}}<b>Mercedes Vito</b><small>1–6 <u data-t="gpp">{{T:gpp}}</u></small></label>
+        <label class="vopt"><input type="radio" name="gveh" value="7">{{ARAC1}}<b>Mercedes Sprinter</b><small>7–11 <u data-t="gpp">{{T:gpp}}</u></small></label>
+        <label class="vopt"><input type="radio" name="gveh" value="12">{{ARAC2}}<b data-t="gvmb">{{T:gvmb}}</b><small>12–20 <u data-t="gpp">{{T:gpp}}</u></small></label></div></fieldset>
+      <div><label class="rq" for="ad" data-t="nm">Ad Soyad</label><input id="ad" data-ph="gpa" type="text" maxlength="80" autocomplete="name" aria-describedby="err"></div>
+      <div id="oth" hidden><div id="othl"></div><button type="button" class="rpb" id="othb" data-t="oa">+ Yolcu adı ekle</button></div>
+      <div><label class="rq" for="tel" data-t="tel">Telefon</label><div class="tel2"><select id="tkod" aria-label="Country code"></select><input id="tel" type="tel" maxlength="20" inputmode="tel" autocomplete="tel-national" placeholder="5xx xxx xx xx" aria-describedby="err"></div></div>
+      <div><label class="rq" for="eposta" data-t="em">E-posta</label><input id="eposta" data-ph="gpe" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="err"><p class="hint" data-t="geh">{{T:geh}}</p></div>
+      <div id="flw"><label class="rq" for="ucus" data-t="fl">Uçuş numarası</label><input id="ucus" type="text" maxlength="20" autocapitalize="characters" placeholder="TK 2314"></div>
+      <div class="two">
+        <div><label class="rq" for="tarih" data-t="dt">Tarih</label><input id="tarih" type="date" aria-describedby="err"></div>
+        <div><label class="rq" for="saat_s" id="ls" data-t="t2">Saat</label><div class="tsec" id="saat_w"><select id="saat_s" aria-label="Saat" data-ta="hh"></select><b aria-hidden="true">:</b><select id="saat_d" aria-label="Dakika" data-ta="mm"></select><input type="hidden" id="saat"></div></div>
+      </div>
+      <label class="chk"><input id="gd" type="checkbox"><span data-t="gd">Gidiş-dönüş</span></label>
+      <div class="two" id="rd" hidden>
+        <div><label class="rq" for="rtar" data-t="rd">Dönüş tarihi</label><input id="rtar" type="date" aria-describedby="err"></div>
+        <div><label for="rsaat_s" id="glrs" data-t="rt">Dönüş saati</label><div class="tsec" id="rsaat_w"><select id="rsaat_s" aria-label="Saat" data-ta="hh"></select><b aria-hidden="true">:</b><select id="rsaat_d" aria-label="Dakika" data-ta="mm"></select><input type="hidden" id="rsaat"></div></div>
+        <div id="grpw" class="rpw" hidden><button type="button" class="rpb" id="grpb" aria-expanded="false" aria-controls="grpf">{{T:grpb}}</button>
+          <div id="grpf" hidden><label for="rpick_s" data-t="grpl">{{T:grpl}}</label><div class="tsec" id="rpick_w"><select id="rpick_s" data-ta="hh"></select><b aria-hidden="true">:</b><select id="rpick_d" data-ta="mm"></select><input type="hidden" id="rpick"></div></div></div>
+      </div>
+      <details class="extras exd"><summary data-t="gek">{{T:gek}}</summary><ul class="xl2" id="xl"></ul></details>
+      <div class="price"><div><span data-t="np">Net ücret</span><br><small id="yon"></small></div><div class="r"><strong id="fiyat">—</strong></div></div>
+      <div class="legs" id="legs" hidden></div>
+      <div class="curw"><span class="curl" id="gcurl" data-t="cu">Ödeme para birimi</span><div class="seg cur4" id="curopts" role="radiogroup" aria-labelledby="gcurl"></div><p class="hint" id="kur" role="status" hidden></p></div>
+      <p class="fnote" data-t="gpfn">{{T:gpfn}}</p>
+      <p class="fnote warn" id="gpfn2" data-t="gpfn2" role="note" hidden>{{T:gpfn2}}</p>
+      <p class="hint" id="gvqn" data-t="gvqn" hidden>{{T:gvqn}}</p>
+      <p class="err" id="err" role="alert"></p>
+      <input id="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <button class="btn p" id="send" type="button" data-t="sd">{{T:sd}}</button>
+    </form>
+    <div class="okp" id="ok" hidden role="status" tabindex="-1">
+      <div class="tick">✓</div>
+      <h3 id="okh" data-t="o1"></h3>
+      <p class="rno"><span data-t="o2">Rezervasyon No</span>: <b id="okno"></b></p>
+      <div class="sum" id="oksum"></div>
+      <p class="okmail" id="okmail"></p>
+      <button class="btn p" type="button" id="yeni" data-t="on">Yeni rezervasyon</button>
+    </div>
+  </section>
+</aside>
+</main>
+
+<section class="y-full" id="fiyatlar">
+<div id="g2"><h2 class="y-h"><span data-t="bd">Transfer Fiyatları</span></h2></div>
+<details class="gtum lf"><summary data-t="gbr">{{T:gbr}}</summary><p class="sub" data-t="bds"></p><div class="dg" id="board"></div></details>
+<div id="g3"></div>
+</section>
+<section class="y-full" id="ptn">
+<h2 class="y-h"><span data-t="pt0">İş Ortağımız Olun</span></h2>
+<p class="y-sub" data-t="pt1">Antalya’da seyahat acentaları ve transfer araç sahipleriyle uzun soluklu iş birlikleri kuruyoruz.</p>
+<div class="y-links"><a class="y-lk" data-pg="7" data-t="mn8" href="https://antalyaairportvip.com/acenta-partner.html" target="_blank" rel="noopener">Acenta Partner</a><a class="y-lk" data-pg="8" data-t="mn9" href="https://antalyaairportvip.com/surucu-partner.html" target="_blank" rel="noopener">Sürücü Partner</a></div>
+</section>
+<footer class="y-ft" id="gft"><div class="y-fg"><div class="fbrand"><b>Antalya Airport VIP</b><br><span data-t="ft"></span><br><a href="https://www.tursab.org.tr/tr/ddsv" target="_blank" rel="noopener nofollow" referrerpolicy="origin">TÜRSAB</a><a href="mailto:info@antalyaairportvip.com">info@antalyaairportvip.com</a></div></div></footer>
+
+<nav class="y-fab" id="yfab" aria-label="Contact">
+<a class="app" id="gapp" href="#" role="button" data-yukle aria-label="Uygulamayı yükle">{{FAB0}}</a>
+<a class="tg" id="fabtg" href="https://t.me/Antalyaairportvip" target="_blank" rel="noopener" aria-label="Telegram">{{FAB1}}</a>
+<a class="wa" id="fabwa" href="https://wa.me/905433442072" target="_blank" rel="noopener" aria-label="WhatsApp">{{FAB2}}</a>
+<a class="tel" href="tel:+905433442072" aria-label="+90 543 344 20 72">{{FAB3}}</a>
+</nav>
+
+<div class="lgd lf" id="lgd" hidden><div class="lgs" role="dialog" aria-modal="true" aria-labelledby="lgh"><div class="lgh"><h2 id="lgh">Language</h2><button type="button" id="lgx" aria-label="Close">✕</button></div><ul id="lgl" class="lgl"></ul></div></div>
+<div class="lgd lf" id="ind" hidden><div class="lgs" role="dialog" aria-modal="true" aria-labelledby="inh"><div class="lgh"><h2 id="inh" data-t="i1">Uygulamayı yükle</h2><button type="button" id="inx" aria-label="Close">✕</button></div>
+  <p class="sub" data-t="i2"></p><button class="btn g" type="button" id="inad2" data-t="ina">Android için yükle</button><button class="btn g" type="button" id="inio2" data-t="ini">iPhone / iPad için yükle</button><p class="onote" id="insn2" role="status" hidden></p></div></div>
+
+<!-- app.js'in bekledigi, yeni gorunumde gosterilmeyen ogeler -->
+<div hidden id="ggizli">
+<button type="button" id="lgb"><span id="lgt">Language</span><small id="lgc">TR</small></button><button type="button" id="mnb"></button>
+<div id="route" hidden><span id="rkm"></span></div><input id="arac" type="text" readonly tabindex="-1">
+<div id="inst" hidden><button type="button" id="inad"></button><button type="button" id="inio"></button></div><p id="insn" hidden></p>
+<button type="button" id="xbtn"></button><small id="xsum"></small><div id="xd" hidden><h2 id="xh"></h2><button type="button" id="xx"></button><button type="button" id="xok"></button></div>
+<div id="mnd" hidden><h2 id="mnh"></h2><button type="button" id="mnx"></button><ul id="mnl"></ul></div>
+</div>
+</body>
+</html>

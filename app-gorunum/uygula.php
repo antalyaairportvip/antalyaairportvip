@@ -1,0 +1,41 @@
+<?php
+/* Uygulama (/app/) gorunumu = sitenin mobil gorunumu (sahibin istegi 2026-12-26). php uygula.php <public_html> <yedek klasoru>
+   Yeni dosyalar: app/gorunum.css, gorunum.js, icerik/*.json. Degisen: app/index.html, app/sw.js (SHELL +1, FILES), robots.txt (+Disallow /app/icerik/).
+   app.js: tek yer (rpick-eski.txt -> rpick-yeni.txt: donuste otelden alinis saati gonderilir).
+   i18n.js, i18n2.js, style.css, PHP ve paneller DEGISMEZ. index.html yalniz taninan surumse (eski canli md5 ya da bu aracin uretimi) degisir.
+   Idempotent. Bir adim olmazsa index.html ve sw.js eski halinde kalir. */
+error_reporting(E_ALL); ini_set('display_errors','1');
+list(,$PUB,$BAK)=$argv; $A="$PUB/app"; $D=__DIR__.'/dosya'; $ESKI=['192feee7efd9b850f4ddccde0b3e13c8'];
+function bit($m,$k=0){echo "$m\n";exit($k);}
+function yaz($f,$s){ $t="$f.gorunum-yeni.".getmypid(); $m=is_file($f)?(fileperms($f)&0777):0644;
+  if(@file_put_contents($t,$s)!==strlen($s)||md5_file($t)!==md5($s)){@unlink($t);return false;}
+  @chmod($t,$m); if(!@rename($t,$f)){@unlink($t);return false;} clearstatcache(); return md5_file($f)===md5($s);}
+function yedek($f){global $PUB,$BAK; $h=$BAK.substr($f,strlen($PUB)); @mkdir(dirname($h),0700,true); return @copy($f,$h)&&md5_file($h)===md5_file($f);}
+foreach(['index.html','sw.js','app.js','i18n.js','i18n2.js'] as $f) if(!is_file("$A/$f")) bit("HATA: app/$f yok; dokunulmadi",1);
+// robots.txt (bagimsiz)
+$r="$PUB/robots.txt"; $s=(string)@file_get_contents($r); $c="Disallow: /harita.php\n";
+if(strpos($s,'Disallow: /app/icerik/')!==false) $rob='zaten';
+elseif(substr_count($s,$c)!==1) $rob='HATA: capa yok, dokunulmadi';
+else $rob=(yedek($r)&&yaz($r,str_replace($c,$c."Disallow: /app/icerik/\n",$s)))?'eklendi':'HATA: yazilamadi';
+$DIL=['tr','en','de','ru','pl','nl','uk','ar','fr','cs']; $yeni=['gorunum.css','gorunum.js'];
+foreach($DIL as $l) $yeni[]="icerik/$l.json";
+foreach(array_merge($yeni,['index.html']) as $f) if(!is_file("$D/$f")||filesize("$D/$f")<1000) bit("HATA: depoda $f eksik; dokunulmadi",1);
+$ix=file_get_contents("$A/index.html"); $iy=file_get_contents("$D/index.html"); $sw=file_get_contents("$A/sw.js");
+$fark=0; foreach($yeni as $f) if(!is_file("$A/$f")||md5_file("$A/$f")!==md5_file("$D/$f")) $fark++;
+$js=file_get_contents("$A/app.js"); $je=trim(file_get_contents(__DIR__.'/rpick-eski.txt')); $jy=trim(file_get_contents(__DIR__.'/rpick-yeni.txt'));
+$jt=substr_count($js,$jy)===1; if(!$jt&&substr_count($js,$je)!==1) bit('HATA: app.js rpick capasi tam 1 degil; dokunulmadi',1);
+$jn=$jt?$js:str_replace($je,$jy,$js);
+$tam=$jt&&strpos($sw,'"gorunum.css"')!==false;
+if($ix===$iy&&!$fark&&$tam) bit("zaten (degisiklik yok; robots $rob)",strncmp($rob,'HATA',4)?0:1);
+if(!in_array(md5($ix),$ESKI,true)&&strpos($ix,'kaynak/app-gorunum/uret.py')===false) bit('HATA: canli app/index.html taninmiyor ('.md5($ix)."); dokunulmadi; robots $rob",1);
+$re='/var SHELL = "aav-shell-v(\d+)";/'; if(preg_match_all($re,$sw,$m)!==1) bit('HATA: sw.js SHELL satiri tam 1 degil; dokunulmadi',1);
+$v=$m[1][0]+1; $sy=preg_replace($re,'var SHELL = "aav-shell-v'.$v.'";',$sw);
+if(strpos($sw,'"gorunum.css"')===false){ $c='"style.css", "app.js",'; if(substr_count($sy,$c)!==1) bit('HATA: sw.js FILES capasi yok; dokunulmadi',1);
+  $sy=str_replace($c,'"style.css", "'.implode('", "',$yeni).'", "app.js",',$sy); }
+foreach(['index.html','sw.js','app.js'] as $f) if(!yedek("$A/$f")) bit('HATA: yedek alinamadi; dokunulmadi',1);
+if(!is_dir("$A/icerik")&&!@mkdir("$A/icerik",0755)) bit('HATA: app/icerik acilamadi',1);
+foreach($yeni as $f){ if(is_file("$A/$f")) yedek("$A/$f"); if(!yaz("$A/$f",file_get_contents("$D/$f"))) bit("HATA: app/$f yazilamadi; index.html ve sw.js eski halinde",1); }
+if(!$jt&&!yaz("$A/app.js",$jn)){ yaz("$A/app.js",$js); bit('HATA: app.js yazilamadi; eskisi geri kondu',1); }
+if(!yaz("$A/index.html",$iy)){ yaz("$A/app.js",$js); yaz("$A/index.html",$ix); bit('HATA: index.html yazilamadi; eskisi geri kondu',1); }
+if(!yaz("$A/sw.js",$sy)){ yaz("$A/sw.js",$sw); yaz("$A/index.html",$ix); yaz("$A/app.js",$js); bit('HATA: sw.js yazilamadi; hepsi geri kondu',1); }
+bit("TAMAM yeni gorunum kondu (sw v$v, ".count($yeni)." dosya + index.html; robots $rob)",strncmp($rob,'HATA',4)?0:1);
