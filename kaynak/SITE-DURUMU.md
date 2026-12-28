@@ -102,3 +102,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - `/nl/`: ana sayfa, 48 bölge, bölge listesi; form Felemenkçe, ilk para birimi euro, belge Felemenkçe. Ayrıntı `kaynak/yeni-dil/README.md`.
 - Dil düğmeleri: TR EN DE RU + 5. düğme (açılır liste: Polski, Nederlands). Eski tek "PL" düğmesi listeye taşındı. Sıradaki diller: uk, ro; cs, fr, lt, sv; hu, it, el.
 - Uygulama: Felemenkçede bölge bağlantıları ve menüdeki bölge listesi `/nl/`; "nettoprijs" yerine "eindprijs".
+
+## 15. Ukraynaca site (2026-12-28)
+- `/uk/`: ana sayfa, 48 bölge (`/uk/transfer-aeroport-antaliya-*.html`), `/uk/populyarni-transfery.html`; form Ukraynaca, ilk para birimi euro, belge Ukraynaca. Düğmede kod "UA", listede "Українська".
+- Ukraynaca yazılan yer adları (Сіде, Аланія, Чам’юва, Туреччина) sitede ve uygulamada aranınca bulunur: `EKDIL.yer`, `app-gorunum/ukyer-*.txt`.
+- Uygulamada Felemenkçe kalan iki "nettoprijs" düzeltildi. Sıradaki dil: ro.

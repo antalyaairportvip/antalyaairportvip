@@ -1,5 +1,5 @@
 import re,json,sys,xml.etree.ElementTree as ET
-U='https://antalyaairportvip.com'; K=sys.argv[1]; E='ev_nl0/public_html'
+U='https://antalyaairportvip.com'; K=sys.argv[1]; E=sys.argv[2]
 D=json.load(open('/home/user/antalyaairportvip/antalyaairportvip/yeni-dil/tablo.json'))['diller']; G={}
 for l,d in D.items():
     for r in d['sayfa']: G.setdefault(r[1],dict(zip(['tr','en','de','ru'],r[1:])))[l]=r[0]

@@ -1,7 +1,7 @@
 import re,json,html,os,sys
 import yap as Y
 from yap import cev,U,V,M,DIL
-from ortak import CSS_DL,secici,hrefler,temizle
+from ortak import PK,CSS_DL,secici,hrefler,temizle
 B=M.B
 ana=Y.s
 ENS={'centrum':'city-centre'}; TRS={v:k for k,v in ENS.items()}
@@ -22,10 +22,10 @@ def veri(k):
     komsu=[TRS.get(x,x) for x in dict.fromkeys(re.findall(r'href="/en/antalya-airport-([a-z-]+)-transfer\.html"',s[s.index('Nearby Areas'):s.index('</article>')]))]
     cm=html.unescape(re.search(r'Is there a price difference between (.*?)\?',re.sub('<[^>]+>','',s))[1]).split(' and ')[1]
     return dict(s=s,reg=reg,f=f,km=km.replace('.',','),dk=dk,komsu=komsu,cmp=cm)
-D={k:veri(k) for k in B}; ENAD={'Antalya City Centre':'centrum','Olympos':'olimpos'}
-def kod(n): return ENAD.get(n) or next(k for k in B if B[k]['ad']==n)
+D={k:veri(k) for k in B}; ENAD={'Antalya City Centre':'centrum','Olympos':'olimpos'}; LAT={v['ad']:k for k,v in PK['nl'].B.items()}   # Latin yer adı → kod
+def kod(n): return ENAD.get(n) or LAT[n]
 L=M.adres
-tl=lambda n:Y.tl(n)
+tl=lambda n:Y.tl(n); KM,DK=Y.KM,Y.DK; IL=getattr(M,'IL','Antalya')
 P=lambda *a:''.join(f'<p>{x}</p>\n' for x in a)
 IY=lambda k:M.IY(k,B[k])
 OZET={}
@@ -43,7 +43,7 @@ def yap(k):
     bc=[(M.ANASAYFA,U+f"/{DIL}/"),(M.POP,U+M.LISTE),(g['ad'],U+AD)]
     LD=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":n+1,"name":x,"item":y} for n,(x,y) in enumerate(bc)]},
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":x,"acceptedAnswer":{"@type":"Answer","text":y}} for x,y in FAQ]},
-    {"@context":"https://schema.org","@type":"Service","name":m['h1'],"serviceType":M.HIZMET,"provider":org,"areaServed":"Antalya" if k=='centrum' else g['ad']+", Antalya","url":U+AD,"offers":[q(M.TEK[0],a),q(M.TEK[1],b6),q(M.TEK[2],sp)]}]
+    {"@context":"https://schema.org","@type":"Service","name":m['h1'],"serviceType":M.HIZMET,"provider":org,"areaServed":IL if k=='centrum' else g['ad']+", "+IL,"url":U+AD,"offers":[q(M.TEK[0],a),q(M.TEK[1],b6),q(M.TEK[2],sp)]}]
     s=s[:i]+'\n'.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False,separators=(',',':'))+'</script>' for x in LD)+s[j:]
     s=kafa(s,k,TIT,DES,AD)
     R=d['reg']; fb=lambda fk,v:f'<span data-fb="{R}" data-fk="{fk}">{tl(v)}</span>'
@@ -71,7 +71,7 @@ def yap(k):
     <nav class="bc" aria-label="{M.KIRINTI}"><a href="/{DIL}/">{M.ANASAYFA}</a><i>›</i><a href="{M.LISTE}">{M.POP}</a><i>›</i><span aria-current="page">{g['ad']}</span></nav>
     <h1>{m['h1']}</h1>
     <p>{g['lead']}</p>
-    <div class="stats"><div class="stat"><b>{km} km</b><span>{M.MESAFE2}</span></div><div class="stat"><b>≈{dk} min</b><span>{M.SURE}</span></div><div class="stat"><b>{fb('p13',a)}</b><span>{M.Y13}</span></div><div class="stat"><b>{fb('p46',b6)}</b><span>{M.Y46}</span></div></div>
+    <div class="stats"><div class="stat"><b>{km} {KM}</b><span>{M.MESAFE2}</span></div><div class="stat"><b>≈{dk} {DK}</b><span>{M.SURE}</span></div><div class="stat"><b>{fb('p13',a)}</b><span>{M.Y13}</span></div><div class="stat"><b>{fb('p46',b6)}</b><span>{M.Y46}</span></div></div>
     <div class="cta"><a class="btn p" href="#rezervasyon">{M.REZ_SIMDI}</a><a class="btn g" href="https://wa.me/905433442072" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
   {form.strip()}
@@ -98,7 +98,7 @@ def yap(k):
 <ul class="chips">{''.join(f'<li><a href="{L(x)}">{IY(x)}</a></li>' for x in d['komsu'])}<li><a href="{M.LISTE}">{M.TUM}</a></li></ul>
 </article>
 <aside class="side" aria-label="{M.ONEMLI}">
-<div class="box"><h2>{M.KISACA}</h2><dl><dt>{M.BOLGE_DT}</dt><dd>{g['ad']}</dd><dt>{M.MESAFE}</dt><dd>≈ {km} km</dd><dt>{M.SURE}</dt><dd>≈ {dk} min</dd><dt>{M.Y1346}</dt><dd>{fb('p13',a)} / {fb('p46',b6)}</dd><dt>{M.ODEME}</dt><dd>{M.ODEME2}</dd></dl>
+<div class="box"><h2>{M.KISACA}</h2><dl><dt>{M.BOLGE_DT}</dt><dd>{g['ad']}</dd><dt>{M.MESAFE}</dt><dd>≈ {km} {KM}</dd><dt>{M.SURE}</dt><dd>≈ {dk} {DK}</dd><dt>{M.Y1346}</dt><dd>{fb('p13',a)} / {fb('p46',b6)}</dd><dt>{M.ODEME}</dt><dd>{M.ODEME2}</dd></dl>
 <a class="btn p" href="#rezervasyon">{M.REZ_SIMDI}</a><a class="btn g" href="https://wa.me/905433442072" target="_blank" rel="noopener">{M.WAYAZ}</a></div>
 <div class="box"><h2>{M.YAKIN}</h2>{''.join(f'<a class="lk" href="{L(x)}">{IY(x)}</a>' for x in d['komsu'])}<a class="lk" href="{M.LISTE}">{M.TUM}</a></div>
 </aside>
@@ -143,7 +143,7 @@ def liste():
         ks=[TRS.get(x,x) for x in re.findall(r'href="/en/antalya-airport-([a-z-]+)-transfer',body)]; gr.append((html.unescape(h),ks))
     assert sum(len(x) for _,x in gr)==48,gr
     assert not [h for h,_ in gr if h not in G]
-    kart=lambda k:f'<a class="rc" href="{L(k)}"><b>{B[k]["ad"]}</b><small>{D[k]["km"]} km · ≈{D[k]["dk"]} min</small><div class="pr"><span>{M.Y13}<i data-fb="{D[k]["reg"]}" data-fk="p13">{tl(D[k]["f"]["p13"])}</i></span><span>{M.Y46}<i data-fb="{D[k]["reg"]}" data-fk="p46">{tl(D[k]["f"]["p46"])}</i></span></div><span class="go">{IY(k)} →</span></a>'
+    kart=lambda k:f'<a class="rc" href="{L(k)}"><b>{B[k]["ad"]}</b><small>{D[k]["km"]} {KM} · ≈{D[k]["dk"]} {DK}</small><div class="pr"><span>{M.Y13}<i data-fb="{D[k]["reg"]}" data-fk="p13">{tl(D[k]["f"]["p13"])}</i></span><span>{M.Y46}<i data-fb="{D[k]["reg"]}" data-fk="p46">{tl(D[k]["f"]["p46"])}</i></span></div><span class="go">{IY(k)} →</span></a>'
     i,j=s.index('<script type="application/ld+json">'),s.rindex('</script>',0,s.index('</head>'))+9
     LD=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":M.ANASAYFA,"item":U+f"/{DIL}/"},{"@type":"ListItem","position":2,"name":M.POP,"item":U+AD}]},
     {"@context":"https://schema.org","@type":"ItemList","name":M.LAD,"itemListElement":[{"@type":"ListItem","position":n+1,"name":M.h1(B[k]),"url":U+L(k)} for n,k in enumerate(k for _,x in gr for k in x)]}]
