@@ -154,3 +154,11 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Tüm sayfaların alt bilgisinde Instagram, Facebook ve TripAdvisor simgeleri TÜRSAB ve D2 logolarının altında tek sırada (`<div style="display:flex…">`). Simge `yd/img/tripadvisor.svg`. Üst bant ve İletişim sayfasının gövdesi değişmedi.
 - Depodaki sayfalar ve `kaynak/sablon/` güncel; yalnız canlıda duran sayfaları `tripadvisor-calistir.sh` yamalar (her deploy'da, idempotent). `tema/ana/` md5 ile denetlendiği için DEĞİŞTİRİLMEZ.
 - Uygulama: `app-gorunum/dosya/` (üretici `kaynak/app-gorunum/tripadvisor.py`, ardından `yeni_dil.py`), `app/sw.js` v41. Acenta ve sürücü uygulamalarında sosyal medya simgesi yoktur, değişmedi.
+
+## 24. Otomatik sayfa fiyatları, telefon diline göre para birimi, Tur mesajında yorum ricası (2026-12-28)
+- **Sayfa fiyatları:** 14 dildeki sayfalarda yazılı fiyatlar (kart, tablo, SSS, meta açıklama, JSON-LD) artık elle değiştirilmez. `fiyat-sayfa/aav-fiyat-sayfa.php` + `aav-fiyat-veri.php` (üretici `kaynak/fiyat-sayfa/veri.py`) public_html'e konur; fiyatı `harita.php?islem=liste|ayar` cevabından alır. Çalışma zamanı: her deploy (`fiyat-sayfa-calistir.sh`), panelde `aav-veri/fiyat-ayar.json` değişince ve saatte bir imza denetimiyle (`isler-zamanli.php`, `partner-zamanli.php`).
+- Fiyat okunamaz ya da saçma çıkarsa hiçbir sayfaya dokunulmaz. Günlük `aav-veri/fiyat-sayfa/gunluk.txt`, durum `durum.json`; ilk yedek `~/yedek-fiyat-sayfa-TARİH.tar.gz`.
+- Sayfalarda gövde fiyatları `<span data-fb data-fk>`, ek hizmet fiyatları `<span data-ex>` ile işaretlidir; yeni sayfa türü eklenirse `afs_plan` da güncellenir.
+- **Para birimi:** ilk para birimi telefonun dilinden: ru → USD, tr → TL, diğer → EUR (site `assets/app.js` ve `/app/`). Misafirin seçimi (`aav.cur`) önce gelir; sunucu kuru yoksa TL. Ek hizmetler "250 TL ≈ €5" yazılır. app.js anahtarı `92a9ab70c2`, `app/sw.js` v42.
+- **Tur mesajı:** `panel-yorum-calistir.sh` yönetim panelindeki "Tur" WhatsApp mesajının sonuna TripAdvisor yorum ricası ve bağlantısını ekler (tr/en/de/ru).
+- Ana sayfada yorum bölümü henüz YOK; sahibin seçeceği gerçek 5 yıldızlı yorumlar bekleniyor.
