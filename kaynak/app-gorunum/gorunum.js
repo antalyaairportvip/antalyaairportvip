@@ -8,7 +8,7 @@ if(navigator.standalone===true)H.classList.add("kurulu");
 /* ---- dile gore site bolumleri (icerik/<dil>.json); gelmezse sayfa form + fiyat listesiyle calisir ---- */
 var SON="",BEK={},DN=0;
 function koy(c,j){if(c!==H.lang)return;SON=c;
-  $("gnav").innerHTML=j.nav;$("g1").innerHTML=j.g1;$("g2").innerHTML=j.g2;$("g3").innerHTML=j.g3;$("ptn").innerHTML=j.ptn;$("gft").innerHTML=j.ft;kisalt();fiyatlar()}
+  $("gnav").innerHTML=j.nav;$("g1").innerHTML=j.g1;$("g2").innerHTML=j.g2;$("g3").innerHTML=j.g3;$("ptn").innerHTML=j.ptn;$("yorumlar").innerHTML=j.yr||"";$("gft").innerHTML=j.ft;kisalt();fiyatlar()}
 /* telefonda kisa sayfa (sitedeki sayfa-kisa/blok.html ile ayni): SSS yalniz ilki acik, alt bilgi basliklari dokununca acilir, Iletisim acik */
 var DAR=window.matchMedia&&matchMedia("(max-width:700px)");
 function kisalt(){var g=d.querySelector("#gft .y-fg"),k;if(!g||!DAR||!DAR.matches||g.classList.contains("kis"))return;

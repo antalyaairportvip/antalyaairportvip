@@ -31,7 +31,8 @@ def cev(s,l,K):
     return re.sub(r'>([^<>]+)<',g,'>'+s+'<')[1:-1]
 BEB=re.compile(r'<span data-ex="baby">(\d+ TL)</span>')   # SSS'deki bebek koltugu fiyati: gorunum.js formdaki guncel fiyati yazar; ceviri isaretsiz metinle yapilir, sonra isaret geri konur
 def icerik(l,K):
-    o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),re.sub(r'\b200 TL',r'<span data-ex="baby">\g<0></span>',cev(BEB.sub(r'\1',v),l,K))) for k,v in json.loads(oku(f'{D}/icerik/en.json')).items()}
+    o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),re.sub(r'\b200 TL',r'<span data-ex="baby">\g<0></span>',cev(BEB.sub(r'\1',v),l,K))) for k,v in json.loads(oku(f'{D}/icerik/en.json')).items() if k!='yr'}
+    f=f'{D}/icerik/{l}.json'; o['yr']=json.loads(oku(f)).get('yr','') if os.path.exists(f) else ''   # misafir yorumlari: kaynak/yorumlar/olustur.js yazar, burada cevrilmez
     return json.dumps(o,ensure_ascii=False,separators=(',',':'))+'\n'
 def gmetin(l,G):
     # G.en'deki her anahtar: ceviri.json (Ingilizce karsiligi) ya da form.json
@@ -53,7 +54,7 @@ for l,K in KONTROL.items():
     g=gmetin(l,G); assert g==G[l],[(k,g[k],G[l][k]) for k in g if g[k]!=G[l][k]]
 ozel=set(eks); eks.clear()   # nl/cs'de de cevrilmeyenler: otel, yer ve hesap adlari
 for l,K in EK.items():
-    open(f'{D}/icerik/{l}.json','w',encoding='utf-8').write(icerik(l,K)); G[l]=gmetin(l,G)
+    ic=icerik(l,K); open(f'{D}/icerik/{l}.json','w',encoding='utf-8').write(ic); G[l]=gmetin(l,G)
 if eks-ozel: print('CEVRILMEYEN:',sorted(eks-ozel)); sys.exit(1)
 j=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
 js=js.replace(m[1],j(G),1)
