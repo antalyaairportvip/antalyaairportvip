@@ -69,6 +69,9 @@ deployment:
     - /bin/bash panel-yorum-calistir.sh
     # "Tur" mesajinda yorum icin iki secenek, TripAdvisor + Yandex (sahibin istegi 2026-12-28): panel-yorum'un metnini degistirir, bir kez, yedek ~/yedek-panel-yandex-TARIH. panel-yorum'dan SONRA.
     - /bin/bash panel-yandex-calistir.sh
+    # Google reklami isareti (sahibin istegi 2026-12-29): yonetim.php listesinde ve kayit basliginda reklamla gelen rezervasyona turuncu "Google" rozeti.
+    # SALT OKUNUR (kayit/form/rezervasyon.php/muhasebe DEGISMEZ), bilgi ~/aav-analiz (30 gun). Bir kez, yedek ~/yedek-panel-reklam-TARIH. panel-partner ve panel-yandex'ten SONRA.
+    - /bin/bash panel-reklam-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
