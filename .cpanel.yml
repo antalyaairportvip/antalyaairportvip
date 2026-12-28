@@ -286,3 +286,6 @@ deployment:
     - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh
+    # YENI tek dosya TAM YEDEK 2026-12-29 (sahibin istegi): 18 Aralik'tan sonraki her sey (14 dil, partner, Analiz, Google rozeti, aav-veri, aav-analiz).
+    # Tek sefer (~/.site-tam-yedek-20261229-eklendi), cikti ~/yedek-TAM-site-2026-12-29.tar.gz (chmod 600, public_html DISINDA). EN SON adim kalmali.
+    - /bin/bash site-tam-yedek-20261229-calistir.sh

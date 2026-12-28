@@ -42,14 +42,15 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 
 ## 5. Yedekler
 1. **Tek dosya TAM yedek (sunucuda):** `~/yedek-TAM-site-2026-12-18.tar.gz` — public_html'in tamamı (292 sayfa, blog, turlar, uygulama, stil/js, resimler, TÜM PHP panelleri) + `aav-veri` (ayarlar, tarifeler, kayıtlar) + bu dosya. `site-tam-yedek-calistir.sh` deploy'da bir kez üretir (bu yedek GA4 öncesi haldir; GA4 yamasının kendi yedeği `~/yedek-ga4-TARIH`); günlükte `site-tam-yedek: tamam`. İçinde şifre/IBAN/müşteri bilgisi var: sahip bilgisayarına/Drive'ına indirir, kimseyle paylaşmaz, GitHub'a konmaz.
+1b. **YENİ tek dosya TAM yedek (2026-12-29, sahibin isteği):** `~/yedek-TAM-site-2026-12-29.tar.gz` — 18 Aralık'tan sonraki her şey dahil: 14 dil, oteller, `/app/`, `/acenta-app/`, `/surucu-app/`, partner sistemi, muhasebe düzeltmeleri, Analiz, Google rozeti (bütün PHP panelleri) + `aav-veri` (kayıtlar, partnerler) + `aav-analiz` (sayaç kayıtları) + bu dosya. `site-tam-yedek-20261229-calistir.sh` deploy'un EN SON adımında bir kez üretir; günlükte `site-tam-yedek-2: tamam`. 18 Aralık yedeğine dokunmaz. Aynı gizlilik kuralı: yalnız sahipte durur, kimseyle paylaşılmaz, GitHub'a konmaz.
 2. Her değişikliğin kendi yedeği: `~/yedek-<ad>-<TARİH>/` (değişmeden önceki dosyalar).
 3. Panel verisi: `aav-yedek.php` cron yedeği.
 4. Bu depo (GitHub `antalyaairportvip/antalyaairportvip`): deploy betikleri, blog/tur üreticisi, kurallar, beceriler.
 
 ## 6. Geri dönüş (bir şey bozulursa)
 - Tek dosya, tek sayfa: ilgili `~/yedek-<ad>-<TARİH>/<göreli yol>` dosyasını `public_html/` altına geri kopyala.
-- Tamamı: cPanel Dosya Yöneticisi'nde `yedek-TAM-site-2026-12-18.tar.gz` → Extract (ana klasöre) → `public_html` ve `aav-veri` bu hale döner. Bunu yalnız sahip, Claude'un adım adım tarifiyle yapar; önce o anki hal de yedeklenir.
-- **ESKİ ZIP'LER (`public_html-TAM.zip`, `sadece-php.zip`, `antalyaairportvip-site-TAM-2026-12-18.zip`) bu halden ESKİDİR, asla yüklenmez.** Doğru tam yedek yalnızca yukarıdaki `yedek-TAM-site-2026-12-18.tar.gz`'dir.
+- Tamamı: cPanel Dosya Yöneticisi'nde EN YENİ tam yedek (`yedek-TAM-site-2026-12-29.tar.gz`; o yoksa `yedek-TAM-site-2026-12-18.tar.gz`) → Extract (ana klasöre) → `public_html` ve `aav-veri` bu hale döner. Bunu yalnız sahip, Claude'un adım adım tarifiyle yapar; önce o anki hal de yedeklenir.
+- **ESKİ ZIP'LER (`public_html-TAM.zip`, `sadece-php.zip`, `antalyaairportvip-site-TAM-2026-12-18.zip`) bu halden ESKİDİR, asla yüklenmez.** Doğru tam yedekler yalnızca yukarıdaki `yedek-TAM-site-2026-12-29.tar.gz` (en yeni) ve `yedek-TAM-site-2026-12-18.tar.gz`'dir.
 
 ## 7. Partner sistemi (canlı 2026-12-24, `main` 14657930; + tek bildirim)
 - **Herkese açık:** alt bilgide "Acenta Partner" / "Sürücü Partner" bağlantıları (tüm sayfalar + `/app/` menüsü), 8 başvuru sayfası (4 dil; üretici `kaynak/partner_olustur.py`), ana sayfalarda alt bilginin üstünde "İş Ortağımız Olun" bölümü (`partner/uygula.php` + `partner/ana.json`). **Herkese açık metinlerde ticari koşul (indirim, cari, ödeme, komisyon) YAZILMAZ** — sahip: misafirler de görüyor.
@@ -177,7 +178,14 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - 14 ana sayfada alt bilginin hemen üstünde, `/app/` içinde 15 dilde. Kaynak `kaynak/yorumlar/yorumlar.json`, üretici `kaynak/yorumlar/olustur.js` (yeni yorum ekleme komutları başlığında), deploy `yorumlar-calistir.sh`.
 - Yalnız gerçek, sahibin seçtiği 5 yıldızlı yorum; çeviride "çeviri" yazar; işletme sahibinin adıyla yazılmış yorum konmaz. Yıldız işaretlemesi (schema.org) konmaz.
 - Boş kutular "Lütfen siz de yorum bırakın" der: biri TripAdvisor, biri Yandex (Rusçada Yandex önce). Yeni yorum boş kutunun yerini alır.
+- Başlığın altındaki "5 yıldızlı yorumlardan seçtiklerimiz" cümlesi kaldırıldı (`main` a16361c1, 14 ana sayfa ve `/app/`).
 
 ## 28. Dil şeridi (2026-12-28)
 - Yalnız Türkçe ana sayfa (`/`): telefonu Türkçe olmayan ziyaretçiye en üstte kendi dilinde "bu sayfayı ... gör" bağlantısı (13 dil, diğerleri İngilizce). Otomatik yönlendirme yapmaz.
 - ✕ ile kapatan ya da TR düğmesini seçmiş olan bir daha görmez. Metin `data-nosnippet`. `dil-serit/blok.html`, deploy `dil-serit-calistir.sh`. `/app/` zaten telefonun dilinde açılır.
+
+## 29. Yönetim panelinde "Google" rozeti (2026-12-29)
+- Sahibin isteği: "panelde rezervasyon Google'dan geldiğinde bir işaret olsun". `yonetim.php` listesinde (3 yer) ve kayıt başlığında, Acenta rozetinin yanında turuncu noktalı **"Google"** etiketi. `main` 94c73003; canlıda, sahip gördü.
+- SALT OKUNUR: form, `rezervasyon.php`, kayıtlar, muhasebe, mesajlar değişmez. Kural dosyası `panel-reklam/yonetim.kural.php` (`ym_reklamRozet`, `ym_reklamEslestir`), deploy `panel-reklam-calistir.sh` (bir kez, yedek `~/yedek-panel-reklam-TARIH`, işaret `~/.panel-reklam-yonetim-eklendi`), panel-partner ve panel-yandex'ten sonra.
+- Eşleştirme: `~/aav-analiz/gun/*.jsonl` içinde o gün reklamla gelmiş (`rk`) ziyaretçi kodunun `rez` satırı, site rezervasyonunun `olusturma` saatinden 1 dk önce ile 10 dk sonra arasındaysa, en yakın çift. Manuel ve acenta kayıtları, panel kullanıcısının tarayıcısı (`sa`) sayılmaz.
+- Sınırlar: sayaç kayıtları 30 gün tutulduğu için rozet 30 gün görünür; reklama tıklayıp BAŞKA bir gün dönerek rezervasyon yapanı Google sayar ama rozet çıkmaz.
