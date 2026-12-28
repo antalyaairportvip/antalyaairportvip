@@ -43,6 +43,11 @@ foreach ($MD as $rel => $m) {
   $c = md5($s); $Y[$rel] = $y; $d[$rel] = $c === $m[2] ? 'zaten' : ($c === $m[1] ? 'eski' : "farkli ($c)");
 }
 if ($d['assets/app.js'] === 'zaten' && $d['app/app.js'] === 'zaten') { echo ($is ? implode(', ', $is) . '; ' : '') . "form dosyalari zaten yeni\n"; exit(0); }
+// app/app.js'e app-gorunum da dokunur (2026-12-26'dan beri md5'i farkli); otel listesi ozelligi icindeyse uygulama tarafi tamamdir (2026-12-28)
+if (strncmp($d['app/app.js'], 'farkli', 6) === 0 && strpos((string)oku("$PUB/app/app.js"), '"/assets/komsu-otel.js?h="') !== false) {
+  if ($d['assets/app.js'] === 'zaten') { echo ($is ? implode(', ', $is) . '; ' : '') . "form dosyalari zaten yeni\n"; exit(0); }
+  if ($d['assets/app.js'] === 'eski') { $e = yaz("$PUB/assets/app.js", $Y['assets/app.js'], 'assets/app.js'); if ($e) dur("assets/app.js: $e"); $is[] = 'assets/app.js degisti (uygulama tarafi zaten tamam)'; echo implode(', ', $is) . "\n"; exit(0); }
+}
 if ($d['assets/app.js'] !== 'eski' || $d['app/app.js'] !== 'eski') dur("beklenen hal yok: assets/app.js {$d['assets/app.js']}, app/app.js {$d['app/app.js']}; form dosyalarina dokunulmadi");
 $sw = oku("$PUB/app/sw.js");
 if ($sw === false || preg_match_all('/var SHELL = "aav-shell-v(\d+)";/', $sw, $m) !== 1) dur('app/sw.js SHELL surumu tam 1 kez degil; form dosyalarina dokunulmadi');

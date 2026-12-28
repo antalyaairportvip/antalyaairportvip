@@ -147,7 +147,7 @@ def kafa(s,k,TIT,DES,AD):
     hd=hd.replace(f'<a href="{AD}">',f'<a href="{AD}" class="on" aria-current="page">')
     s=s.replace(bol(s,'<a class="skip"','</header>'),hd)
     for x,y in (('<footer','</footer>'),('<div class="y-fab"','</div>'),('<div class="ck" id="ck"','</a></div>')): s=s.replace(bol(s,x,y),bol(ana,x,y))
-    tek('<script src="/assets/app.js?v=e13341d3fb"></script>','<script src="/assets/dil/pl.js?v=fd3a9eb9"></script>\n<script src="/assets/app.js?v=e13341d3fb"></script>\n<script src="/assets/dil/ortak.js?v=a7225dad"></script>')
+    tek('<script src="/assets/app.js?v=235699ae93"></script>','<script src="/assets/dil/pl.js?v=0d0678f9"></script>\n<script src="/assets/app.js?v=235699ae93"></script>\n<script src="/assets/dil/ortak.js?v=a7225dad"></script>')
     return s
 from PIL import Image
 VW,VH=Image.open('varlik/_img_antalya-havalimani-vip-transfer-siyah-mercedes-vito-800.webp').size

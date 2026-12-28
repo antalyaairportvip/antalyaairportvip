@@ -1,7 +1,7 @@
 # Yeni site dilleri (ilk dil: Lehçe, 2026-12-28)
 
 - Yayındaki sayfalar: `pl/` (50 dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json`.
-- Dil dosyaları: `yeni-dil/js/pl.js` (form metinleri, `window.EKDIL` + `T.pl`), `yeni-dil/js/ortak.js` (tüm yeni diller için ortak). `assets/app.js` ve `data.js` değişmez.
+- Dil dosyaları: `yeni-dil/js/pl.js` (form metinleri, `window.EKDIL` + `T.pl`), `yeni-dil/js/ortak.js` (tüm yeni diller için ortak). Yer türleri `EKDIL.tur` içinde; yeni dilde `kaynak/yer-turu/tur.py` tablosuna sütun eklenir. `assets/app.js` ve `data.js` değişmez.
 - Sunucuya giden istek: `lang:"en"` + `bdil:"pl"` (belge Lehçe, panel İngilizce kayıt).
 - Fiyatlar sayfada TL yazılıdır, `data-fb` alanları canlı hesapla yenilenir; ilk para birimi euro.
 

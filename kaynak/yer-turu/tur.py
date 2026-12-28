@@ -1,0 +1,28 @@
+# tür: (EN, DE, RU, PL)
+T={
+"Adres":("Address","Adresse","Адрес","Adres"),"Sokak / cadde":("Street","Straße","Улица","Ulica"),"Otel":("Hotel","Hotel","Отель","Hotel"),
+"Dükkân":("Shop","Geschäft","Магазин","Sklep"),"Restoran":("Restaurant","Restaurant","Ресторан","Restauracja"),"Market":("Supermarket","Supermarkt","Супермаркет","Supermarket"),
+"Eczane":("Pharmacy","Apotheke","Аптека","Apteka"),"Tesis":("Facility","Einrichtung","Комплекс","Obiekt"),"Kafe":("Café","Café","Кафе","Kawiarnia"),
+"Cadde / yol":("Road","Straße","Дорога","Droga"),"Apartman / site":("Apartment building","Wohngebäude","Жилой дом","Budynek mieszkalny"),"İbadethane":("Place of worship","Gebetsstätte","Место поклонения","Miejsce kultu"),
+"Bakkal / market":("Grocery store","Lebensmittelladen","Продуктовый магазин","Sklep spożywczy"),"Ofis":("Office","Büro","Офис","Biuro"),"Ana yol":("Main road","Hauptstraße","Главная дорога","Droga główna"),
+"Site / konut alanı":("Residential complex","Wohnanlage","Жилой комплекс","Osiedle"),"Tarihi yer":("Historic site","Historische Stätte","Историческое место","Zabytek"),"Fast food":("Fast food","Fast Food","Фастфуд","Fast food"),
+"Eğlence / spor":("Leisure / sports","Freizeit / Sport","Отдых / спорт","Rozrywka / sport"),"Okul":("School","Schule","Школа","Szkoła"),"Bar":("Bar","Bar","Бар","Bar"),
+"Akaryakıt":("Petrol station","Tankstelle","АЗС","Stacja paliw"),"Giyim":("Clothing shop","Modegeschäft","Магазин одежды","Sklep odzieżowy"),"Banka":("Bank","Bank","Банк","Bank"),
+"Park":("Park","Park","Парк","Park"),"Pansiyon":("Guest house","Pension","Пансион","Pensjonat"),"Tepe":("Hill","Hügel","Холм","Wzgórze"),
+"Gezilecek yer":("Sight","Sehenswürdigkeit","Достопримечательность","Atrakcja"),"Kamp":("Campsite","Campingplatz","Кемпинг","Kemping"),"Kuaför":("Hairdresser","Friseur","Парикмахерская","Fryzjer"),
+"Apart":("Aparthotel","Aparthotel","Апарт-отель","Aparthotel"),"Plaj":("Beach","Strand","Пляж","Plaża"),"Fırın":("Bakery","Bäckerei","Пекарня","Piekarnia"),
+"Turistik yer":("Tourist attraction","Touristenattraktion","Туристическое место","Atrakcja turystyczna"),"Araç kiralama":("Car rental","Autovermietung","Прокат авто","Wypożyczalnia samochodów"),"Mezra":("Hamlet","Weiler","Хутор","Przysiółek"),
+"PTT":("Post office","Post","Почта","Poczta"),"Pazar yeri":("Marketplace","Marktplatz","Рынок","Targowisko"),"Atölye":("Workshop","Werkstatt","Мастерская","Warsztat"),
+"Hastane":("Hospital","Krankenhaus","Больница","Szpital"),"Polis / jandarma":("Police","Polizei","Полиция","Policja"),"Kasap":("Butcher","Metzgerei","Мясная лавка","Sklep mięsny"),
+"Diş hekimi":("Dentist","Zahnarzt","Стоматолог","Dentysta"),"AVM":("Shopping centre","Einkaufszentrum","Торговый центр","Centrum handlowe"),"Klinik":("Clinic","Klinik","Клиника","Klinika"),
+"Spor tesisi":("Sports centre","Sportanlage","Спорткомплекс","Obiekt sportowy"),"Pub":("Pub","Pub","Паб","Pub"),"Otopark":("Car park","Parkplatz","Парковка","Parking"),
+"Manav":("Greengrocer","Obst- und Gemüseladen","Овощи и фрукты","Warzywniak"),"Mağaza":("Store","Geschäft","Магазин","Sklep"),"Seyir yeri":("Viewpoint","Aussichtspunkt","Смотровая площадка","Punkt widokowy"),
+"Hostel":("Hostel","Hostel","Хостел","Hostel"),"Otogar":("Bus station","Busbahnhof","Автовокзал","Dworzec autobusowy"),"Plaj tesisi":("Beach club","Strandclub","Пляжный клуб","Klub plażowy"),
+"Anaokulu":("Kindergarten","Kindergarten","Детский сад","Przedszkole"),"Motel":("Motel","Motel","Мотель","Motel"),"Tatil köyü":("Holiday village","Feriendorf","Курортный комплекс","Ośrodek wypoczynkowy"),
+"Müze":("Museum","Museum","Музей","Muzeum"),"Belediye / muhtarlık":("Municipal office","Gemeindeamt","Муниципалитет","Urząd gminy"),"Su parkı":("Water park","Wasserpark","Аквапарк","Park wodny"),
+"Doktor":("Doctor","Arztpraxis","Врач","Lekarz"),"Büfe":("Kiosk","Kiosk","Киоск","Kiosk"),"Sağlık":("Health centre","Gesundheitszentrum","Медицинский центр","Placówka medyczna"),
+"Marina":("Marina","Jachthafen","Марина","Marina"),"Üniversite":("University","Universität","Университет","Uniwersytet"),"Golf":("Golf","Golf","Гольф","Golf"),
+"Bungalov":("Bungalow","Bungalow","Бунгало","Bungalow"),"Stadyum":("Stadium","Stadion","Стадион","Stadion"),"Durak / istasyon":("Stop / station","Haltestelle / Bahnhof","Остановка / станция","Przystanek / stacja"),
+"Terminal":("Terminal","Terminal","Терминал","Terminal"),"Ada":("Island","Insel","Остров","Wyspa"),"Havalimanı":("Airport","Flughafen","Аэропорт","Lotnisko"),"Otoyol":("Motorway","Autobahn","Автомагистраль","Autostrada"),"İskele":("Pier","Anleger","Причал","Przystań"),"İstasyon":("Station","Bahnhof","Станция","Stacja"),"Meydan":("Square","Platz","Площадь","Plac"),
+}
+YER={"Köy","Semt","Mahalle","Mahalle / semt","İlçe merkezi / kasaba","Şehir","Mevki","Eklenen yer"}

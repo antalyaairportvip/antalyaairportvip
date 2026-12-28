@@ -85,3 +85,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Her deploy'da `yeni-dil-calistir.sh` (idempotent): `assets/dil/*.js`, `pl/`, 200 TR/EN/DE/RU sayfasında yalnız hreflang + "PL" düğmesi, `sitemap.xml` (408 → 458 adres). Ayrıntı ve üretim: `kaynak/yeni-dil/README.md`.
 - Uygulama Lehçede bölge bağlantılarını `/pl/` sayfalarına açar (`app-gorunum/pgdil-*.txt`, `icerik/pl.json`).
 - `partner/uygula.php` yeni dil klasörlerini atlar (iş ortağı sayfalarının o dillerde karşılığı yok; o sayfalara bağlantı eklenmez).
+
+## 12. Arama listesinde yer türü (2026-12-28)
+- Formun arama listesindeki "Otel", "Otogar", "Tarihi yer" gibi türler misafirin dilinde. Tablo: `kaynak/yer-turu/tur.py` (EN, DE, RU, PL). EN/DE/RU `assets/app.js` içindeki `TUR`, yeni diller `yeni-dil/js/<kod>.js` içindeki `EKDIL.tur`. TR aynen; tabloda olmayan tür yazılmaz.
+- Yalnız görünen yazı değişir: harita servisi, sonuç sırası ve rezervasyonla giden bilgi aynı. Uygulamanın (/app/) listesi tür yazmaz.
+- `komsu-otel/uygula.php`: app/app.js'e app-gorunum da dokunduğu için site dosyası artık ondan bağımsız yenilenir.
