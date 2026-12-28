@@ -13,12 +13,12 @@ const css=oku(__dirname+'/bolum.css').trim().replace(/\n/g,''),D=Object.keys(V.y
 for(const y of V.yorumlar){dur(y.puan===5,y.ad+': yalniz 5 yildiz');dur(/^20\d\d-(0[1-9]|1[0-2])$/.test(y.tarih),y.ad+': tarih');dur(['yandex','tripadvisor'].includes(y.kaynak),y.ad+': kaynak');
   for(const l of D){dur(y.metin[l],y.ad+': '+l+' metni yok');dur(!/\d\s*(TL|₺|€|\$|£|EUR|USD|TRY)|[€$£₺]\s*\d/i.test(y.metin[l]),y.ad+': '+l+' metninde fiyat var')}}
 const TA=l=>['https://www.tripadvisor.com'+(l==='tr'?'.tr':'')+'/Attraction_Review-g297962-d34870934-Reviews-Antalyaairportvip-Antalya_Turkish_Mediterranean_Coast.html','tripadvisor','TripAdvisor'],
-  YX=l=>['https://yandex.'+({tr:'com.tr',ru:'ru'}[l]||'com')+'/maps/org/161594202753/reviews/?add-review=true','yandex',V.yazi[l][4]];
+  YX=l=>['https://yandex.'+({tr:'com.tr',ru:'ru'}[l]||'com')+'/maps/org/161594202753/reviews/?add-review=true','yandex',V.yazi[l][3]];
 const dgm=([u,r,ad],e)=>`<${e}><img src="/yd/img/${r}.svg" width="26" height="26" alt="" loading="lazy" decoding="async">${esc(ad)}</${e.split(' ')[0]}>`,HR=u=>`href="${esc(u)}" target="_blank" rel="noopener"`;
-const bos=l=>{const P=l==='ru'?[YX(l),TA(l)]:[TA(l),YX(l)],k=(3-n%3)%3,ust=`<span class="yr-y" aria-hidden="true">☆☆☆☆☆</span><b>${esc(V.yazi[l][5])}</b>`;
+const bos=l=>{const P=l==='ru'?[YX(l),TA(l)]:[TA(l),YX(l)],k=(3-n%3)%3,ust=`<span class="yr-y" aria-hidden="true">☆☆☆☆☆</span><b>${esc(V.yazi[l][4])}</b>`;
   return k===2?P.map(x=>`<a class="yr-k yr-b" ${HR(x[0])}>${ust}${dgm(x,'span class="yr-d"')}</a>`).join(''):k===1?`<div class="yr-k yr-b">${ust}${P.map(x=>dgm(x,`a class="yr-d" ${HR(x[0])}`)).join('')}</div>`:''};
-const ic=l=>{const [b,a,p,c,yx]=V.yazi[l];
-  return `<h2 class="y-h" id="yorumlar-b"><span>${esc(b)}</span></h2><p class="y-sub">${esc(a)}</p><div class="yr-g${n===1?' yr-tek':''}">`+V.yorumlar.map(y=>{
+const ic=l=>{const [b,p,c,yx]=V.yazi[l];
+  return `<h2 class="y-h" id="yorumlar-b"><span>${esc(b)}</span></h2><div class="yr-g${n===1?' yr-tek':''}">`+V.yorumlar.map(y=>{
     const t=new Date(y.tarih+'-15T12:00:00Z').toLocaleDateString(l==='ar'?'ar-u-nu-latn':l,{month:'long',year:'numeric',timeZone:'UTC'});
     return `<figure class="yr-k"><div class="yr-y" role="img" aria-label="${esc(p)}">★★★★★</div><blockquote>${esc(y.metin[l])}</blockquote><figcaption>${esc(y.ad)}<small>${y.kaynak==='yandex'?esc(yx):'TripAdvisor'} · ${esc(t)}${l===y.dil?'':' · '+esc(c)}</small></figcaption></figure>`}).join('')+bos(l)+'</div>'};
 for(const l of D){

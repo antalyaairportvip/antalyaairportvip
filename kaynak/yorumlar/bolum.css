@@ -1,4 +1,4 @@
-#yorumlar{padding-bottom:34px}#yorumlar .yr-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 34px;margin-bottom:-24px;scrollbar-width:thin}
+#yorumlar{padding-bottom:34px}#yorumlar .y-h{margin-bottom:18px}#yorumlar .yr-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 34px;margin-bottom:-24px;scrollbar-width:thin}
 #yorumlar .yr-k{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--mork);border:1px solid var(--cc);border-radius:14px;padding:18px;box-shadow:var(--gol);box-sizing:border-box;margin:0}
 @media(min-width:760px){#yorumlar .yr-g{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:0;margin:0}}
 #yorumlar .yr-y{color:var(--t6);font-size:19px;letter-spacing:3px;line-height:1}#yorumlar blockquote{flex:1;margin:12px 0 14px;color:var(--t1);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
