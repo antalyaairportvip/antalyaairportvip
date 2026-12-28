@@ -19,7 +19,7 @@ define('AAV_PARTNER', 1);
 const APA_TIP = array('acenta' => 'Acenta Partner', 'surucu' => 'Sürücü Partner');
 const APA_DURUM = array('yeni' => 'Yeni', 'inceleniyor' => 'İnceleniyor', 'onaylandi' => 'Onaylandı', 'reddedildi' => 'Reddedildi', 'pasif' => 'Pasif / Arşiv');
 const APA_DIL = array('tr', 'en', 'de', 'ru');
-const APA_DIL_EK = array('pl', 'nl', 'uk', 'ro', 'cs', 'fr'); // yalniz Acenta Partner uygulamasi (ekran, ekstre, voucher); basvuru, hesap ve transfer kaydinin 'dil' alani APA_DIL'de kalir
+const APA_DIL_EK = array('pl', 'nl', 'uk', 'ro', 'cs', 'fr', 'lt'); // yalniz Acenta Partner uygulamasi (ekran, ekstre, voucher); basvuru, hesap ve transfer kaydinin 'dil' alani APA_DIL'de kalir
 const APA_WA_URL = 'https://api.callmebot.com/whatsapp.php';
 const APA_SITE = 'https://antalyaairportvip.com'; // e-posta/WhatsApp panel baglantilari sabit adrese gider (HTTP_HOST'a guvenilmez)
 
