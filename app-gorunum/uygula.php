@@ -1,8 +1,8 @@
 <?php
 /* Uygulama (/app/) gorunumu = sitenin mobil gorunumu (sahibin istegi 2026-12-26). php uygula.php <public_html> <yedek klasoru>
    Yeni dosyalar: app/gorunum.css, gorunum.js, icerik/*.json. Degisen: app/index.html, app/sw.js (SHELL +1, FILES), robots.txt (+Disallow /app/icerik/).
-   app.js: uc yer (pgdil-*.txt: menude Lehce bolge listesi; rpick-*.txt: donuste otelden alinis saati; bdil-*.txt: rezervasyon belgesinin dili, bkz. voucher-dil/).
-   i18n.js: yalniz Lehce iki fiyat metni ("netto" -> "koncowa"). i18n2.js, style.css, PHP ve paneller DEGISMEZ. index.html yalniz taninan surumse (eski canli md5 ya da bu aracin uretimi) degisir.
+   app.js: dort yer (pgdil-*.txt, pgnl-*.txt: menude Lehce ve Felemenkce bolge listesi; rpick-*.txt: donuste otelden alinis saati; bdil-*.txt: rezervasyon belgesinin dili, bkz. voucher-dil/).
+   i18n.js: yalniz Lehce ve Felemenkce ikiser fiyat metni ("netto" -> son fiyat). i18n2.js, style.css, PHP ve paneller DEGISMEZ. index.html yalniz taninan surumse (eski canli md5 ya da bu aracin uretimi) degisir.
    Idempotent. Bir adim olmazsa index.html ve sw.js eski halinde kalir. */
 error_reporting(E_ALL); ini_set('display_errors','1');
 list(,$PUB,$BAK)=$argv; $A="$PUB/app"; $D=__DIR__.'/dosya'; $ESKI=['192feee7efd9b850f4ddccde0b3e13c8'];
@@ -17,9 +17,10 @@ $r="$PUB/robots.txt"; $s=(string)@file_get_contents($r); $c="Disallow: /harita.p
 if(strpos($s,'Disallow: /app/icerik/')!==false) $rob='zaten';
 elseif(substr_count($s,$c)!==1) $rob='HATA: capa yok, dokunulmadi';
 else $rob=(yedek($r)&&yaz($r,str_replace($c,$c."Disallow: /app/icerik/\n",$s)))?'eklendi':'HATA: yazilamadi';
-// i18n.js (bagimsiz): Lehcede "cena netto" = vergi haric demek; iki metin duzeltilir (sahibin onayi 2026-12-28). Her metin tam 1 kez degilse dokunulmaz.
+// i18n.js (bagimsiz): Lehcede "cena netto" = vergi haric demek; iki metin duzeltilir (sahibin onayi 2026-12-28); Felemenkcede ayni, sitedeki yaziyla esit. Her metin tam 1 kez degilse dokunulmaz.
 $i0=$i1=file_get_contents("$A/i18n.js"); $i18='zaten';
-foreach(['Stałe ceny netto i bezpłatne powitanie na lotnisku.'=>'Stała cena za pojazd i bezpłatne powitanie na lotnisku.','np:"Cena netto"'=>'np:"Cena końcowa"'] as $e=>$y){
+foreach(['Stałe ceny netto i bezpłatne powitanie na lotnisku.'=>'Stała cena za pojazd i bezpłatne powitanie na lotnisku.','np:"Cena netto"'=>'np:"Cena końcowa"',
+  'Privétransfer vanaf de luchthaven. Vaste nettoprijzen en gratis ontvangst op de luchthaven.'=>'Privétransfer vanaf de luchthaven. Een vaste prijs per voertuig en gratis ontvangst op de luchthaven.','np:"Nettoprijs"'=>'np:"Eindprijs"'] as $e=>$y){
   if(substr_count($i1,$y)===1&&!substr_count($i1,$e)) continue; if(substr_count($i1,$e)!==1){$i18='HATA: metin tam 1 degil, dokunulmadi';$i1=$i0;break;} $i1=str_replace($e,$y,$i1); }
 $i2=$i1!==$i0;
 $DIL=['tr','en','de','ru','pl','nl','uk','ar','fr','cs']; $yeni=['gorunum.css','gorunum.js'];
@@ -28,7 +29,7 @@ foreach(array_merge($yeni,['index.html']) as $f) if(!is_file("$D/$f")||filesize(
 $ix=file_get_contents("$A/index.html"); $iy=file_get_contents("$D/index.html"); $sw=file_get_contents("$A/sw.js");
 $fark=0; foreach($yeni as $f) if(!is_file("$A/$f")||md5_file("$A/$f")!==md5_file("$D/$f")) $fark++;
 $js=$jn=file_get_contents("$A/app.js"); $jt=true;
-foreach(['rpick','bdil','pgdil'] as $c){ $je=trim(file_get_contents(__DIR__."/$c-eski.txt")); $jy=trim(file_get_contents(__DIR__."/$c-yeni.txt"));
+foreach(['rpick','bdil','pgdil','pgnl'] as $c){ $je=trim(file_get_contents(__DIR__."/$c-eski.txt")); $jy=trim(file_get_contents(__DIR__."/$c-yeni.txt"));
   if(substr_count($jn,$jy)===1) continue; if(substr_count($jn,$je)!==1) bit("HATA: app.js $c capasi tam 1 degil; dokunulmadi",1); $jt=false; $jn=str_replace($je,$jy,$jn); }
 $tam=$jt&&strpos($sw,'"gorunum.css"')!==false;
 if($ix===$iy&&!$fark&&$tam&&!$i2) bit("zaten (degisiklik yok; robots $rob; i18n $i18)",strncmp($rob,'HATA',4)?0:1);

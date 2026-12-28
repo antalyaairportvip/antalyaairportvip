@@ -247,8 +247,8 @@ deployment:
     # karsilama metni + SSS, yanlis otel kayitlari cikar, sitemap.xml'de bu 24 sayfanin tarihi. Bir kez, yedekli (~/yedek-bolge-guclendir-TARIH);
     # tekrar icin ~/.bolge-guclendir-20261225-eklendi silinir. Form, fiyatlar, app.js/data.js, PHP ve paneller DEGISMEZ.
     - /bin/bash bolge-guclendir-calistir.sh
-    # Yeni site dilleri (sahibin istegi 2026-12-28; ilk dil Lehce /pl/: ana sayfa + 48 bolge + bolge listesi), HER deploy'da, idempotent: assets/dil/*.js, pl/*.html,
-    # TR/EN/DE/RU karsiliklarinda (200 sayfa) yalniz hreflang satiri + "PL" dugmesi, sitemap.xml. Sayfalar eksiksiz konmadan baglanti eklenmez. Yedek ~/yedek-yeni-dil-TARIH.
+    # Yeni site dilleri (sahibin istegi 2026-12-28; Lehce /pl/, Felemenkce /nl/: ana sayfa + 48 bolge + bolge listesi), HER deploy'da, idempotent: assets/dil/*.js, pl/*.html, nl/*.html,
+    # TR/EN/DE/RU karsiliklarinda (200 sayfa) yalniz hreflang satirlari + 5. dil dugmesi (acilir liste), sitemap.xml. Sayfalar eksiksiz konmadan baglanti eklenmez. Yedek ~/yedek-yeni-dil-TARIH.
     # Form, fiyat, app.js/data.js, PHP, paneller, .htaccess DEGISMEZ. panel-saat'ten SONRA (app.js?v= anahtari Ingilizce sayfadan alinir), app-gorunum'dan ONCE.
     - /bin/bash yeni-dil-calistir.sh
     # Mobil uygulama (/app/) = sitenin telefondaki gorunumu (sahibin istegi 2026-12-26), HER deploy'da idempotent: app/gorunum.css, gorunum.js, icerik/*.json,

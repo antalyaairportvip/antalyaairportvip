@@ -4,7 +4,7 @@ D={
 "Private VIP transfer from Antalya Airport to your hotel in Lara, Belek, Kemer, Side, Alanya, Kaş: net price per vehicle, free meet & greet, pay in the car.":"Prywatny transfer z lotniska Antalya do hotelu: Lara, Belek, Kemer, Side, Alanya. Stała cena za pojazd, bezpłatne powitanie, płatność u kierowcy.",
 "en_GB":"pl_PL",
 "Skip to content":"Przejdź do treści",
-"24/7 booking • Free meet & greet •":"Rezerwacje 24/7 • Bezpłatne powitanie •",
+"24/7 booking •":"Rezerwacje 24/7 •","Free meet & greet":"Bezpłatne powitanie",
 "• Pay in the vehicle":"• Płatność w pojeździe",
 "Antalya Airport VIP logo":"Logo Antalya Airport VIP",
 "Your first stop is your hotel.":"Pierwszy przystanek: Twój hotel.",

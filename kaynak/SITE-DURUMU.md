@@ -97,3 +97,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Karar: online kart isteğe bağlı olacak, "araçta ödeme" kalır. Online ödeme açılana kadar "ön ödeme yok" yazıları doğru, dokunulmaz.
 - Acenta sözleşmesindeki 12 saat kuralı (`aav-partner-hesap.php`, `acenta-api.php`) ayrıdır, değişmedi.
 - Açık iş: rezervasyon belgesi (PDF, e-posta) hâlâ "iptal ücretsizdir" diyor: `rezervasyon.php` (TR, EN, DE, RU; yalnız sunucuda) ve `voucher-dil/aav-voucher-dil.php` (pl, nl, uk, ar, fr, cs). İkisi birlikte değişecek.
+
+## 14. Felemenkçe site ve dil listesi (2026-12-28)
+- `/nl/`: ana sayfa, 48 bölge, bölge listesi; form Felemenkçe, ilk para birimi euro, belge Felemenkçe. Ayrıntı `kaynak/yeni-dil/README.md`.
+- Dil düğmeleri: TR EN DE RU + 5. düğme (açılır liste: Polski, Nederlands). Eski tek "PL" düğmesi listeye taşındı. Sıradaki diller: uk, ro; cs, fr, lt, sv; hu, it, el.
+- Uygulama: Felemenkçede bölge bağlantıları ve menüdeki bölge listesi `/nl/`; "nettoprijs" yerine "eindprijs".

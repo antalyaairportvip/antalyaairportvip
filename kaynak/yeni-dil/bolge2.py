@@ -177,3 +177,10 @@ b('akseki','Akseki','do Akseki','w Akseki',
 "Lata są tu przyjemnie chłodne, a zimy śnieżne. W zimie górski odcinek za Manavgat może zająć więcej czasu, zależnie od pogody."],
 ["Jaskinia Altınbeşik (İbradı)","Lasy cedrowe Akseki","Zabytkowe kamienne domy"],
 "Wieczorem w górach jest chłodniej niż na wybrzeżu, dlatego także latem warto mieć lekką kurtkę. Za nocny przylot nie doliczamy dopłaty.")
+b('side','Side','do Side','w Side',"Prywatnym samochodem z lotniska prosto do hotelu w Side, mieście antycznych ruin i szerokich plaż. Cenę za cały pojazd znasz przed rezerwacją.",
+"Z lotniska jedziemy na wschód drogą D400, która prowadzi z Antalyi w stronę Alanyi.",
+['Side należy do dystryktu Manavgat i słynie z antycznych ruin oraz drobnego piasku na plażach. Stare miasto leży na półwyspie, a wokół niego ciągnie się pas nowoczesnych hoteli, więc łatwo połączyć zwiedzanie z wypoczynkiem nad morzem.','Świątynia Apollina, antyczny teatr i Muzeum Side znajdują się blisko siebie, na półwyspie. Plaże zachodnia i wschodnia leżą po obu jego stronach, a świątynia najpiękniej wygląda o zachodzie słońca. Na północ od Side znajduje się wodospad Manavgat.','Część uliczek starego miasta jest zamknięta dla samochodów. Jeśli nocujesz w pensjonacie lub hotelu butikowym w obrębie starówki, wysadzimy Cię w najbliższym miejscu, do którego może dojechać samochód.'],
+["Świątynia Apollina","Teatr antyczny w Side","Muzeum Side","Wodospad Manavgat"],
+'W lipcu i sierpniu, zwłaszcza w dni wymiany gości w hotelach, na D400 bywa tłoczno. Lądujesz po północy? Cena jest taka sama, a godzinę lądowania sprawdzamy na podstawie numeru lotu.',
+('Jak to wygląda po przylocie','W formularzu podaj numer lotu i nazwę hotelu lub pensjonatu w Side. Zanim wylądujesz, kierowca zna już adres i czeka przy wyjściu z tabliczką z Twoim nazwiskiem. Jeśli numer lotu się zmieni, po prostu wyślij nam nowy. Powitanie na lotnisku jest bezpłatne.'),
+[("Czy fotelik dziecięcy można dodać już po rezerwacji?","Tak, napisz do nas na WhatsAppie i podaj numer rezerwacji. Im wcześniej dasz znać, tym łatwiej go przygotować. Pierwszy fotelik w rezerwacji jest bezpłatny.")])

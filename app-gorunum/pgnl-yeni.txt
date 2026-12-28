@@ -1,0 +1,1 @@
+PG.pl=["/pl/popularne-transfery.html"].concat(PG.en.slice(1));PG.nl=["/nl/populaire-transfers.html"].concat(PG.en.slice(1));

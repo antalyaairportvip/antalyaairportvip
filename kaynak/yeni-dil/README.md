@@ -1,14 +1,18 @@
-# Yeni site dilleri (ilk dil: Lehçe, 2026-12-28)
+# Yeni site dilleri (Lehçe 2026-12-28, Felemenkçe 2026-12-28)
 
-- Yayındaki sayfalar: `pl/` (50 dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json`.
-- Dil dosyaları: `yeni-dil/js/pl.js` (form metinleri, `window.EKDIL` + `T.pl`), `yeni-dil/js/ortak.js` (tüm yeni diller için ortak). Yer türleri `EKDIL.tur` içinde; yeni dilde `kaynak/yer-turu/tur.py` tablosuna sütun eklenir. `assets/app.js` ve `data.js` değişmez.
-- Sunucuya giden istek: `lang:"en"` + `bdil:"pl"` (belge Lehçe, panel İngilizce kayıt).
+- Yayındaki sayfalar: `pl/`, `nl/` (50'şer dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json` (sıra = listedeki sıra), dil seçicinin biçimi `yeni-dil/secici.json`.
+- Dil seçici: TR EN DE RU düğmeleri + 5. düğme (dünya simgesi; yeni dildeki sayfada o dilin kodu) → açılır liste. Bütün yeni diller listeye girer, üst bandın yeri değişmez. Yalnız karşılığı olan 200 sayfada ve yeni dil sayfalarında vardır.
+- Dil dosyaları: `yeni-dil/js/<dil>.js` (form metinleri, `window.EKDIL` + `T.<dil>`; yer türleri `EKDIL.tur`), `yeni-dil/js/ortak.js` ortaktır. `assets/app.js` ve `data.js` değişmez.
+- Sunucuya giden istek: `lang:"en"` + `bdil:"<dil>"` (belge o dilde, panel İngilizce kayıt).
 - Fiyatlar sayfada TL yazılıdır, `data-fb` alanları canlı hesapla yenilenir; ilk para birimi euro.
 
-## Sayfaları yeniden üretmek
-Boş bir çalışma klasöründe `pl/` içine bu klasörün dosyaları + `yeni-dil/js/pl.js` → `dil-pl.js`, `ortak.js` → `dil-ortak.js`; yanına `canli/` (canlı `home-en.html`, `app.js`, `data.js`, `tema.css`, `bolge/en_*.html`, `bolge/en_popular.html`), `pl/varlik/` (canlı resimler) ve `pl/cikti/site/pl/`.
-`python3 yap_bolge.py` → `cikti/site/pl/*.html` → depodaki `pl/`. Metinler `bolge1.py`, `bolge2.py`, `sozluk.py`. `kayit/yanit.json` = canlı fiyat yanıtlarının kaydı (fiyat tarifesi değişince yenilenir).
-`dil-*.js` değişince sayfalardaki `/assets/dil/*.js?v=` anahtarı (md5'in ilk 8 hanesi) de değişmeli; tutmazsa `uygula.php` hiçbir sayfayı koymaz.
+## Üretici
+Çalışma klasöründe `canli/` (canlı `home-en.html`, `app.js`, `data.js`, `tema.css`, `bolge/en_<İngilizce dosya adı>` 49 sayfa) ve `varlik/` (canlı resimler; `/` yerine `_`) bulunur. O klasörde:
+`DIL=nl python3 <depo>/kaynak/yeni-dil/yap_bolge.py` → `cikti/site/nl/*.html` → depodaki `nl/`. Dil başına dosyalar:
+- `paket_<dil>.py`: menü, başlık, SSS, tablo kalıpları ve adres biçimi. `ana_<dil>.txt`: ana sayfa metinleri (`sozluk_en.txt` ile satır satır aynı sıra). `bolge_<dil>.txt`: 48 bölge metni (biçim `oku.py` başında). Lehçede `sozluk.py`, `bolge1.py`, `bolge2.py`.
+- `ortak.py`: `DILLER` listesi, seçici, hreflang. `kayit/yanit.json` = canlı fiyat yanıtlarının kaydı (fiyat tarifesi değişince yenilenir).
+- Dil dosyası değişince sayfalar yeniden üretilir (`?v=` anahtarı md5'ten gelir; tutmazsa `uygula.php` o dilin sayfalarını koymaz).
 
 ## Yeni dil eklerken
-1. Sayfalar + `js/<dil>.js` + `tablo.json` kaydı (sıra = düğme sırası). 2. Önceki yeni dillerin sayfalarına da karşılıklı hreflang ve düğme. 3. `aav-analiz.php` dil listesi, `app-gorunum/pgdil-yeni.txt` ve uygulama içerikleri (`kaynak/app-gorunum/uret.py`). 4. Dil düğmesi sayısı telefonda 5'i geçince açılır liste gerekir (320 px'te 5 düğme tam sığıyor).
+1. `paket_`, `ana_`, `bolge_` dosyaları + `yeni-dil/js/<dil>.js` + `ortak.py` `DILLER` + `tablo.json` kaydı. 2. BÜTÜN dillerin sayfaları yeniden üretilir (karşılıklı hreflang ve liste). 3. `aav-analiz.php` dil listesi; `app-gorunum/pg<dil>-*.txt` + `uygula.php`; `icerik/<dil>.json` içindeki `/en/` bağlantıları, ardından `AAV_ICERIK` ve `gorunum.js?v=`. 4. `yeni-dil-calistir.sh` klasör listesi. 5. Belge dili `voucher-dil/` (hu, ro, sv, lt, it, el eksik).
+Denetim: `denet3.py` (hreflang, canonical, sitemap), `say.js` (tüm sayfalar + form gönderimi), `ust3.js` (üst bant 14 genişlik + liste).
