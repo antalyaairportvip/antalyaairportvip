@@ -90,3 +90,10 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Formun arama listesindeki "Otel", "Otogar", "Tarihi yer" gibi türler misafirin dilinde. Tablo: `kaynak/yer-turu/tur.py` (EN, DE, RU, PL). EN/DE/RU `assets/app.js` içindeki `TUR`, yeni diller `yeni-dil/js/<kod>.js` içindeki `EKDIL.tur`. TR aynen; tabloda olmayan tür yazılmaz.
 - Yalnız görünen yazı değişir: harita servisi, sonuç sırası ve rezervasyonla giden bilgi aynı. Uygulamanın (/app/) listesi tür yazmaz.
 - `komsu-otel/uygula.php`: app/app.js'e app-gorunum da dokunduğu için site dosyası artık ondan bağımsız yenilenir.
+
+## 13. "Ücretsiz iptal" kalktı (2026-12-28)
+- Sahip online ödemeye hazırlanıyor; "ücretsiz iptal" yazısı site ve uygulamadan kaldırıldı. Geçerli kural `/iptal-ve-iade-politikasi.html`: 24 saat ve öncesi tam iade, 24 saatten az %50, 4 saatten az ya da gelmeme iade yok; değişiklik 12 saat önceye kadar ücretsiz. Yeni metinlerde "ücretsiz iptal" YAZILMAZ.
+- Metinler `kaynak/iptal-yazi/uret.py` → `iptal-yazi/tablo.json`; her deploy'da `iptal-yazi-calistir.sh` (idempotent, `bolge-guclendir`'den önce). Uygulama metinleri `app-gorunum/dosya/` içinde.
+- Karar: online kart isteğe bağlı olacak, "araçta ödeme" kalır. Online ödeme açılana kadar "ön ödeme yok" yazıları doğru, dokunulmaz.
+- Acenta sözleşmesindeki 12 saat kuralı (`aav-partner-hesap.php`, `acenta-api.php`) ayrıdır, değişmedi.
+- Açık iş: rezervasyon belgesi (PDF, e-posta) hâlâ "iptal ücretsizdir" diyor: `rezervasyon.php` (TR, EN, DE, RU; yalnız sunucuda) ve `voucher-dil/aav-voucher-dil.php` (pl, nl, uk, ar, fr, cs). İkisi birlikte değişecek.

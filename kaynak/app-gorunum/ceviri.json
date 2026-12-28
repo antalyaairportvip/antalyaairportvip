@@ -7,14 +7,6 @@
 "fr": "Réservation 24h/24 • Accueil gratuit •",
 "cs": "Rezervace 24/7 • Uvítání zdarma •"
 },
-"Free cancellation": {
-"pl": "Bezpłatne anulowanie",
-"nl": "Gratis annuleren",
-"uk": "Безкоштовне скасування",
-"ar": "إلغاء مجاني",
-"fr": "Annulation gratuite",
-"cs": "Zrušení zdarma"
-},
 "• Pay in the vehicle": {
 "pl": "• Płatność w pojeździe",
 "nl": "• Betalen in het voertuig",
@@ -711,13 +703,13 @@
 "fr": "Que se passe-t-il si j’annule ?",
 "cs": "Co když rezervaci zruším?"
 },
-"Cancellation is free, and since there is no prepayment nothing is deducted. Please let us know about any change or cancellation on WhatsApp as soon as possible. Details are on the Cancellation and Refund Policy page.": {
-"pl": "Anulowanie jest bezpłatne, a ponieważ nie ma przedpłaty, nic nie potrącamy. O zmianie lub anulowaniu poinformuj nas jak najszybciej na WhatsApp. Szczegóły znajdziesz na stronie zasad anulowania i zwrotów.",
-"nl": "Annuleren is gratis en omdat er geen vooruitbetaling is, wordt er niets ingehouden. Laat een wijziging of annulering zo snel mogelijk weten via WhatsApp. Details staan op de pagina over annulering en terugbetaling.",
-"uk": "Скасування безкоштовне, а оскільки передоплати немає, нічого не утримується. Про зміни чи скасування повідомте якнайшвидше у WhatsApp. Подробиці — на сторінці правил скасування та повернення.",
-"ar": "الإلغاء مجاني، ولأنه لا يوجد دفع مسبق فلا يُخصم أي مبلغ. يرجى إبلاغنا بأي تغيير أو إلغاء عبر واتساب في أقرب وقت. التفاصيل في صفحة سياسة الإلغاء والاسترداد.",
-"fr": "L’annulation est gratuite et, sans prépaiement, rien n’est retenu. Prévenez-nous de tout changement ou annulation sur WhatsApp dès que possible. Les détails figurent sur la page Politique d’annulation et de remboursement.",
-"cs": "Zrušení je zdarma a protože se nic neplatí předem, nic se nestrhává. O změně nebo zrušení nám dejte co nejdříve vědět na WhatsApp. Podrobnosti jsou na stránce o zrušení a vrácení peněz."
+"If you cancel at least 24 hours before the transfer, the amount paid is refunded in full; with less than 24 hours left, 50% is refunded. There is no refund if you cancel less than 4 hours before the transfer or do not show up. Please let us know about any change or cancellation on WhatsApp as soon as possible. Details are on the Cancellation and Refund Policy page.": {
+"pl": "Przy anulowaniu co najmniej 24 godziny przed transferem zwracamy całą wpłaconą kwotę, a gdy zostało mniej niż 24 godziny – 50%. Przy anulowaniu mniej niż 4 godziny przed transferem lub w razie niestawienia się zwrotu nie ma. O zmianie lub anulowaniu poinformuj nas jak najszybciej na WhatsApp. Szczegóły znajdziesz na stronie zasad anulowania i zwrotów.",
+"nl": "Annuleert u minstens 24 uur voor de transfer, dan krijgt u het betaalde bedrag volledig terug; bij minder dan 24 uur 50%. Bij annulering minder dan 4 uur van tevoren of als u niet komt opdagen, is er geen terugbetaling. Laat een wijziging of annulering zo snel mogelijk weten via WhatsApp. Details staan op de pagina over annulering en terugbetaling.",
+"uk": "Якщо скасувати щонайменше за 24 години до трансферу, сплачена сума повертається повністю, менш ніж за 24 години — 50 %. При скасуванні менш ніж за 4 години або неявці кошти не повертаються. Про зміни чи скасування повідомте якнайшвидше у WhatsApp. Подробиці — на сторінці правил скасування та повернення.",
+"ar": "عند الإلغاء قبل موعد النقل بـ24 ساعة على الأقل يُعاد المبلغ المدفوع كاملاً، وعند الإلغاء قبل أقل من 24 ساعة يُعاد 50% منه. ولا يُعاد أي مبلغ عند الإلغاء قبل أقل من 4 ساعات أو عند عدم الحضور. يرجى إبلاغنا بأي تغيير أو إلغاء عبر واتساب في أقرب وقت. التفاصيل في صفحة سياسة الإلغاء والاسترداد.",
+"fr": "Pour une annulation au moins 24 heures avant le transfert, le montant payé est remboursé en totalité ; à moins de 24 heures, 50 % est remboursé. À moins de 4 heures ou en cas d’absence, il n’y a pas de remboursement. Prévenez-nous de tout changement ou annulation sur WhatsApp dès que possible. Les détails figurent sur la page Politique d’annulation et de remboursement.",
+"cs": "Při zrušení nejméně 24 hodin před transferem vracíme celou zaplacenou částku, při zrušení méně než 24 hodin předem 50 %. Při zrušení méně než 4 hodiny předem nebo pokud nedorazíte, se peníze nevracejí. O změně nebo zrušení nám dejte co nejdříve vědět na WhatsApp. Podrobnosti jsou na stránce o zrušení a vrácení peněz."
 },
 "How many passengers can you carry?": {
 "pl": "Ilu pasażerów możecie przewieźć?",
