@@ -135,7 +135,11 @@ const APD_DIL = array(
   'hu' => array('baslik' => 'Számlakivonat', 'acenta' => 'Partner – utazási iroda', 'surucu' => 'Partner – sofőr', 'donem' => 'Időszak', 'hazir' => 'Készült', 'tumu' => 'teljes időszak',
     'tarih' => 'Dátum', 'acik' => 'Leírás', 'ref' => 'Foglalás', 'borc' => 'Tartozik', 'alacak' => 'Követel', 'bakiye' => 'Egyenleg', 'devir' => 'Nyitó egyenleg', 'son' => 'Záró egyenleg',
     'pb' => 'Pénznem', 'yok' => 'Ebben az időszakban nincs tétel.', 'cari' => 'Transzfer – számláról (kedvezményes ár)', 'indirim' => 'Kedvezmény – fizetés az autóban (ár a weboldalon', 'manuel' => 'Kézi tétel',
-    'not' => 'Egyenleg = követel − tartozik. Pozitív: az Antalya Airport VIP tartozik a partnernek. Negatív: a partner tartozik az Antalya Airport VIP-nek. A lemondott transzferek nem számítanak bele.', 'sayfa' => 'Oldal', 'guncel' => 'Aktuális egyenleg'));
+    'not' => 'Egyenleg = követel − tartozik. Pozitív: az Antalya Airport VIP tartozik a partnernek. Negatív: a partner tartozik az Antalya Airport VIP-nek. A lemondott transzferek nem számítanak bele.', 'sayfa' => 'Oldal', 'guncel' => 'Aktuális egyenleg'),
+  'it' => array('baslik' => 'Estratto conto', 'acenta' => 'Partner – agenzia di viaggi', 'surucu' => 'Partner – autista', 'donem' => 'Periodo', 'hazir' => 'Emesso il', 'tumu' => 'intero periodo',
+    'tarih' => 'Data', 'acik' => 'Descrizione', 'ref' => 'Prenotazione', 'borc' => 'Dare', 'alacak' => 'Avere', 'bakiye' => 'Saldo', 'devir' => 'Saldo iniziale', 'son' => 'Saldo finale',
+    'pb' => 'Valuta', 'yok' => 'Nessun movimento in questo periodo.', 'cari' => 'Transfer – sul conto (prezzo scontato)', 'indirim' => 'Sconto – pagamento in auto (prezzo del sito', 'manuel' => 'Registrazione manuale',
+    'not' => 'Saldo = avere − dare. Positivo: Antalya Airport VIP deve l’importo al partner. Negativo: il partner deve l’importo ad Antalya Airport VIP. I transfer annullati non vengono conteggiati.', 'sayfa' => 'Pagina', 'guncel' => 'Saldo attuale'));
 function apd_aciklama($x, $dil = 'tr') {
   $L = APD_DIL[$dil] ?? APD_DIL['tr']; $k = (string)($x['konu'] ?? '');
   if ($k === 'cari') return $L['cari'] . ($x['aciklama'] !== '' ? apd_iki($dil) . $x['aciklama'] : '');
@@ -361,7 +365,11 @@ const APD_VDIL = array(
   'hu' => array('hava' => 'Antalyai repülőtér (AYT)', 'baslik' => 'Transzfervoucher', 'ref' => 'Foglalási szám', 'tarih' => 'Dátum', 'saatAl' => 'Felvétel ideje', 'saatInis' => 'Leszállás időpontja', 'kalkis' => 'Felszállás időpontja',
     'nereden' => 'Honnan', 'nereye' => 'Hová', 'ucus' => 'Járat', 'kisi' => 'Utasok száma', 'arac' => 'Autó', 'misafir' => 'Vendég', 'odeme' => 'Fizetés', 'yapan' => 'Foglalta',
     'aref' => 'Az iroda hivatkozási száma', 'odendi' => 'Fizetve (előre)', 'aracOde' => 'Fizetés az autóban – a vendég a sofőrnek fizet', 'bildirilecek' => 'Fizetés az autóban – az összeget az Antalya Airport VIP közli',
-    'iletisim' => 'Kapcsolat (éjjel-nappal)', 'yon' => 'Transzfer', 'midi' => 'Midibusz', 'iptal' => 'LEMONDVA'));
+    'iletisim' => 'Kapcsolat (éjjel-nappal)', 'yon' => 'Transzfer', 'midi' => 'Midibusz', 'iptal' => 'LEMONDVA'),
+  'it' => array('hava' => 'Aeroporto di Antalya (AYT)', 'baslik' => 'Voucher del transfer', 'ref' => 'Numero di prenotazione', 'tarih' => 'Data', 'saatAl' => 'Ora di partenza', 'saatInis' => 'Ora di atterraggio', 'kalkis' => 'Ora di decollo',
+    'nereden' => 'Da', 'nereye' => 'A', 'ucus' => 'Volo', 'kisi' => 'Passeggeri', 'arac' => 'Veicolo', 'misafir' => 'Ospite', 'odeme' => 'Pagamento', 'yapan' => 'Prenotato da',
+    'aref' => 'Riferimento dell’agenzia', 'odendi' => 'Pagato (in anticipo)', 'aracOde' => 'Pagamento in auto – l’ospite paga all’autista', 'bildirilecek' => 'Pagamento in auto – l’importo sarà comunicato da Antalya Airport VIP',
+    'iletisim' => 'Contatti (24 ore su 24)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'ANNULLATO'));
 // $x: transfer kaydi (partner isareti olan). Doner: PDF baytlari ya da '' (yazi tipi yoksa)
 function apd_voucherVeri($x, $dil = 'en') {
   $F = apd_yaziTipi(); $p = is_array($x['partner'] ?? null) ? $x['partner'] : null; if (!$F || !$p) return '';
