@@ -79,7 +79,7 @@ function apd_kullanilabilir($hid, $tazele = false) {
 function apd_iki($dil) { return $dil === 'fr' ? ' : ' : ': '; } // Fransizcada iki noktadan once bosluk
 function apd_para($n, $pb, $dil = 'tr') {
   $n = round((float)$n, 2); $z = $n < 0 ? '-' : '';
-  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : (in_array($dil, array('ru', 'pl', 'uk', 'cs', 'fr', 'lt', 'sv'), true) ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
+  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : (in_array($dil, array('ru', 'pl', 'uk', 'cs', 'fr', 'lt', 'sv', 'hu'), true) ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
   return $z . $s . ' ' . (AV_PB[$pb] ?? $pb);
 }
 // Hareket aciklamasi (otomatik hareketlerde dile gore)
@@ -131,7 +131,11 @@ const APD_DIL = array(
   'sv' => array('baslik' => 'Kontoutdrag', 'acenta' => 'Partner – resebyrå', 'surucu' => 'Partner – chaufför', 'donem' => 'Period', 'hazir' => 'Skapat', 'tumu' => 'hela perioden',
     'tarih' => 'Datum', 'acik' => 'Beskrivning', 'ref' => 'Bokning', 'borc' => 'Debet', 'alacak' => 'Kredit', 'bakiye' => 'Saldo', 'devir' => 'Ingående saldo', 'son' => 'Utgående saldo',
     'pb' => 'Valuta', 'yok' => 'Inga transaktioner under perioden.', 'cari' => 'Transfer – från kontot (rabatterat pris)', 'indirim' => 'Rabatt – betalning i bilen (pris på webbplatsen', 'manuel' => 'Manuell post',
-    'not' => 'Saldo = kredit − debet. Positivt: Antalya Airport VIP är skyldigt partnern pengar. Negativt: partnern är skyldig Antalya Airport VIP pengar. Avbokade transfers räknas inte med.', 'sayfa' => 'Sida', 'guncel' => 'Aktuellt saldo'));
+    'not' => 'Saldo = kredit − debet. Positivt: Antalya Airport VIP är skyldigt partnern pengar. Negativt: partnern är skyldig Antalya Airport VIP pengar. Avbokade transfers räknas inte med.', 'sayfa' => 'Sida', 'guncel' => 'Aktuellt saldo'),
+  'hu' => array('baslik' => 'Számlakivonat', 'acenta' => 'Partner – utazási iroda', 'surucu' => 'Partner – sofőr', 'donem' => 'Időszak', 'hazir' => 'Készült', 'tumu' => 'teljes időszak',
+    'tarih' => 'Dátum', 'acik' => 'Leírás', 'ref' => 'Foglalás', 'borc' => 'Tartozik', 'alacak' => 'Követel', 'bakiye' => 'Egyenleg', 'devir' => 'Nyitó egyenleg', 'son' => 'Záró egyenleg',
+    'pb' => 'Pénznem', 'yok' => 'Ebben az időszakban nincs tétel.', 'cari' => 'Transzfer – számláról (kedvezményes ár)', 'indirim' => 'Kedvezmény – fizetés az autóban (ár a weboldalon', 'manuel' => 'Kézi tétel',
+    'not' => 'Egyenleg = követel − tartozik. Pozitív: az Antalya Airport VIP tartozik a partnernek. Negatív: a partner tartozik az Antalya Airport VIP-nek. A lemondott transzferek nem számítanak bele.', 'sayfa' => 'Oldal', 'guncel' => 'Aktuális egyenleg'));
 function apd_aciklama($x, $dil = 'tr') {
   $L = APD_DIL[$dil] ?? APD_DIL['tr']; $k = (string)($x['konu'] ?? '');
   if ($k === 'cari') return $L['cari'] . ($x['aciklama'] !== '' ? apd_iki($dil) . $x['aciklama'] : '');
@@ -353,7 +357,11 @@ const APD_VDIL = array(
   'sv' => array('hava' => 'Antalya flygplats (AYT)', 'baslik' => 'Transfervoucher', 'ref' => 'Bokningsnummer', 'tarih' => 'Datum', 'saatAl' => 'Upphämtningstid', 'saatInis' => 'Landningstid', 'kalkis' => 'Flygets avgångstid',
     'nereden' => 'Från', 'nereye' => 'Till', 'ucus' => 'Flyg', 'kisi' => 'Antal passagerare', 'arac' => 'Bil', 'misafir' => 'Gäst', 'odeme' => 'Betalning', 'yapan' => 'Bokat av',
     'aref' => 'Resebyråns referens', 'odendi' => 'Betalt (i förskott)', 'aracOde' => 'Betalning i bilen – gästen betalar till chauffören', 'bildirilecek' => 'Betalning i bilen – Antalya Airport VIP meddelar beloppet',
-    'iletisim' => 'Kontakt (dygnet runt)', 'yon' => 'Transfer', 'midi' => 'Midibuss', 'iptal' => 'AVBOKAD'));
+    'iletisim' => 'Kontakt (dygnet runt)', 'yon' => 'Transfer', 'midi' => 'Midibuss', 'iptal' => 'AVBOKAD'),
+  'hu' => array('hava' => 'Antalyai repülőtér (AYT)', 'baslik' => 'Transzfervoucher', 'ref' => 'Foglalási szám', 'tarih' => 'Dátum', 'saatAl' => 'Felvétel ideje', 'saatInis' => 'Leszállás időpontja', 'kalkis' => 'Felszállás időpontja',
+    'nereden' => 'Honnan', 'nereye' => 'Hová', 'ucus' => 'Járat', 'kisi' => 'Utasok száma', 'arac' => 'Autó', 'misafir' => 'Vendég', 'odeme' => 'Fizetés', 'yapan' => 'Foglalta',
+    'aref' => 'Az iroda hivatkozási száma', 'odendi' => 'Fizetve (előre)', 'aracOde' => 'Fizetés az autóban – a vendég a sofőrnek fizet', 'bildirilecek' => 'Fizetés az autóban – az összeget az Antalya Airport VIP közli',
+    'iletisim' => 'Kapcsolat (éjjel-nappal)', 'yon' => 'Transzfer', 'midi' => 'Midibusz', 'iptal' => 'LEMONDVA'));
 // $x: transfer kaydi (partner isareti olan). Doner: PDF baytlari ya da '' (yazi tipi yoksa)
 function apd_voucherVeri($x, $dil = 'en') {
   $F = apd_yaziTipi(); $p = is_array($x['partner'] ?? null) ? $x['partner'] : null; if (!$F || !$p) return '';

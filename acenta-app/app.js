@@ -103,7 +103,7 @@
   T.tr.hvAd = "Antalya Havalimanı (AYT)"; T.en.hvAd = "Antalya Airport (AYT)"; T.de.hvAd = "Flughafen Antalya (AYT)"; T.ru.hvAd = "Аэропорт Анталии (AYT)";
   function yerAd(s) { return s === T.tr.hvAd ? t("hvAd") : s; } // kayitta havalimani hep Turkce adiyla durur
   var EKD = window.AAV_ACENTA_DIL || {}; Object.keys(EKD).forEach(function (d) { T[d] = EKD[d]; }); // sitenin yeni dilleri (diller.js)
-  var BOSLUK = {ru: 1, pl: 1, uk: 1, cs: 1, fr: 1, lt: 1, sv: 1}; // binlik ayraci bosluk olan diller
+  var BOSLUK = {ru: 1, pl: 1, uk: 1, cs: 1, fr: 1, lt: 1, sv: 1, hu: 1}; // binlik ayraci bosluk olan diller
   var KUR = null, KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null, CARI = {}, GECS = 12, SOZ = null;
   var P = {A: null, B: null}, FY = null, FYK = "";
   function $(i) { return document.getElementById(i); }
