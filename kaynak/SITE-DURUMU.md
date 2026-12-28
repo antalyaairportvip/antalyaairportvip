@@ -116,4 +116,10 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 17. Çekçe site (2026-12-28)
 - `/cs/`: ana sayfa, 48 bölge (`/cs/transfer-letiste-antalya-*.html`), `/cs/oblibene-transfery.html`; form Çekçe, ilk para birimi euro. Belge Çekçesi zaten vardı (`voucher-dil`).
 - Uygulamada Çekçe zaten vardı; bölge bağlantıları ve menüdeki bölge listesi `/cs/` oldu. "letiště", "Turecko" ve çekimli yer adları (Alanye, Kemeru, Laře) sitede ve uygulamada aranınca bulunur: `EKDIL.yer`, `app-gorunum/csyer-*.txt`, `csulke-*.txt`.
-- Sıradaki diller: fr, lt, sv; sonra hu, it, el.
+
+## 18. Fransızca site ve acenta uygulamasında diller (2026-12-28)
+- `/fr/`: ana sayfa, 48 bölge (`/fr/transfert-aeroport-antalya-*.html`), `/fr/transferts-populaires.html`; form Fransızca, ilk para birimi euro. Belge ve uygulama Fransızcası zaten vardı; uygulamadaki bölge bağlantıları `/fr/` oldu. "aéroport d’Antalya", "Turquie" aramaları sitede ve uygulamada çalışır (`EKDIL.yer`, `app-gorunum/fryer-*.txt`).
+- Acenta Partner uygulaması artık 10 dilde: TR, EN, DE, RU + PL, NL, UK, RO, CS, FR (ekran, hesap ekstresi, voucher). Havalimanı ve bölge adları yabancı yazımlarıyla aranır, havalimanı adı kartlarda ve voucher'da seçilen dilde görünür.
+- Kural: sitedeki her değişiklik `/acenta-app/` içinde de yapılır; `/surucu-app/` için dil çalışması yapılmaz (sürücüler Türkçe bilir).
+- Acenta sözleşmesi TR/EN/DE/RU; öteki dillerde İngilizce metin gösterilir. Başvuru sayfaları da bu 4 dildedir.
+- Sıradaki diller: lt, sv; sonra hu, it, el.

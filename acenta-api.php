@@ -34,7 +34,8 @@ function aca_in($k, $n) { $v = $_POST[$k] ?? ''; return is_string($v) ? av_kes1(
 function aca_get($k, $n) { $v = $_GET[$k] ?? ''; return is_string($v) ? av_kes1($v, $n) : ''; }
 function aca_tarihOk($s) { return apd_tarihOk($s); }
 function aca_saatOk($s) { return is_string($s) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $s) === 1; }
-function aca_dil($d) { return in_array($d, APA_DIL, true) ? $d : 'tr'; }
+function aca_dilOk($d) { return in_array($d, APA_DIL, true) || in_array($d, APA_DIL_EK, true); }
+function aca_dil($d) { return aca_dilOk($d) ? $d : 'tr'; }
 // Kaydin acentaya gosterilen kimligi (transfer belirteci DEGIL; ondan turetilen, geri cevrilemeyen kisa ozet)
 function aca_kid($tok) { return substr(hash_hmac('sha256', (string)$tok, apa_gizli() . 'acenta-kayit'), 0, 20); }
 function aca_cari($hid, $dil, $tazele = false) { $o = array(); foreach (apd_kullanilabilir($hid, $tazele) as $pb => $v) $o[] = array('pb' => $pb, 'tutar' => $v, 'metin' => apd_para($v, $pb, $dil)); return $o; }
@@ -137,6 +138,7 @@ $SZ = aph_sozlesmeIslem(ACA_TIP, $H, $islem, $POST); if ($SZ !== null) aca_cik($
 if (aph_sozlesmeGerekli($hid)) aca_hata('sozlesme', 403);
 
 // ---- liste (yalniz bu acentanin kayitlari)
+function aca_gdil($x) { return aca_dil((string)($x['partner']['gdil'] ?? $x['dil'] ?? 'en')); } // misafirin dili (ek diller yalniz partner.gdil'de)
 function aca_satir($x) {
   $p = $x['partner']; $s = trim((string)($x['surucu_ad'] ?? '')) !== '' && ($x['durum'] ?? '') !== 'iptal';
   $d = (string)($x['durum'] ?? 'bekliyor');
@@ -151,7 +153,7 @@ function aca_satir($x) {
     'degisiklik' => array_map(function ($t) { return array('id' => (string)($t['id'] ?? ''), 'tarih' => (string)($t['tarih'] ?? ''), 'istek' => (array)($t['istek'] ?? array()), 'durum' => ($t['durum'] ?? '') === 'islendi' ? 'islendi' : 'bekliyor', 'islendi' => (string)($t['islendi'] ?? '')); },
       array_values(array_filter((array)($p['degisiklik_talebi'] ?? array()), 'is_array'))),
     'degisiklik_ok' => in_array($d, array('bekliyor', 'atandi', 'gonderildi'), true) && empty($p['iptal_talep']) && !aca_degBekliyor($p),
-    'voucher_ok' => $d !== 'iptal', 'gdil' => aca_dil((string)($x['dil'] ?? 'en')));
+    'voucher_ok' => $d !== 'iptal', 'gdil' => aca_gdil($x));
 }
 function aca_degBekliyor($p) { foreach ((array)($p['degisiklik_talebi'] ?? array()) as $t) if (is_array($t) && ($t['durum'] ?? '') !== 'islendi') return true; return false; }
 function aca_bul($hid, $id) { // acentanin kendi kaydi (aca_kid ile) ya da null
@@ -179,11 +181,11 @@ if ($islem === 'pdf' && !$POST) {
   exit;
 }
 
-// ---- voucher PDF (misafir icin rezervasyon onayi; acenta fiyati yok). dil: tr|en|de|ru (yoksa misafirin dili)
+// ---- voucher PDF (misafir icin rezervasyon onayi; acenta fiyati yok). dil: APA_DIL + APA_DIL_EK (yoksa misafirin dili)
 if ($islem === 'voucher' && !$POST) {
   $x = aca_bul($hid, aca_get('id', 20)); if (!$x) aca_hata('kayit', 404);
   if (($x['durum'] ?? '') === 'iptal') aca_hata('durum', 409);
-  $d = aca_get('dil', 2); $d = in_array($d, APA_DIL, true) ? $d : aca_dil((string)($x['dil'] ?? 'en'));
+  $d = aca_get('dil', 2); $d = aca_dilOk($d) ? $d : aca_gdil($x);
   $v = apd_voucherVeri($x, $d); if ($v === '') { header('Content-Type: text/plain; charset=utf-8'); http_response_code(503); echo 'PDF'; exit; }
   while (ob_get_level()) @ob_end_clean();
   header('Content-Type: application/pdf'); header('Content-Disposition: inline; filename="voucher-' . preg_replace('/[^A-Za-z0-9-]/', '', (string)$x['ref']) . '-' . (int)($x['ayak'] ?? 1) . '-' . $d . '.pdf"');
@@ -313,7 +315,7 @@ if ($islem === 'rez' && $POST) {
     'asev' => $G['asev'], 'bsev' => $G['bsev'], 'all' => $G['all'], 'bll' => $G['bll'], 'adr' => $R['adr'], 'gd' => $gd ? 1 : 0, 'name' => $R['name'], 'pax' => $pax, 'veh' => $veh,
     'tel' => $R['tel'], 'email' => $R['email'], 'flight' => $R['flight'], 'date' => $R['date'], 'time' => $R['time'], 'ftime' => $R['ftime'],
     'rdate' => $gd ? $R['rdate'] : '', 'rtime' => $gd ? $R['rtime'] : '', 'rpick' => $R['rpick'],
-    'baby' => $bebek, 'beer' => 0, 'redbull' => 0, 'flower' => 0, 'champ' => 0, 'baby2' => $bebek2, 'others' => array(), 'dil' => $gdil, 'pb' => $PB);
+    'baby' => $bebek, 'beer' => 0, 'redbull' => 0, 'flower' => 0, 'champ' => 0, 'baby2' => $bebek2, 'others' => array(), 'dil' => in_array($gdil, APA_DIL, true) ? $gdil : 'en', 'pb' => $PB); // panel mesajlari yalniz tr/en/de/ru; ek dil partner.gdil'de
   $F = array('km' => $G['km'], 'dk' => $G['dk'], 'yol' => $G['yol'], 'e1' => $e1, 'e2' => $e2, 'l1' => $l1, 'l2' => $l2, 'toplam' => $bekle ? null : $l1 + ($gd ? $l2 : 0), 'pb' => $PB);
   $n = av_transferKaydet($B, $F);
   $ayakN = $gd ? 2 : 1; $idx = av_alt('idx'); $kayitlar = array();
@@ -331,6 +333,7 @@ if ($islem === 'rez' && $POST) {
       $x['partner'] = array('acenta' => $hid, 'acenta_ad' => $H['ad'], 'odeme' => $odeme, 'site_fiyat' => $site, 'indirim_oran' => $oran, 'acenta_fiyat' => $af, 'pb' => $pbk,
         'acenta_ref' => $aref, 'olusturma' => date('Y-m-d H:i:s'));
       if ($PB) $x['partner']['kur'] = $PB['kur'];
+      if (!in_array($gdil, APA_DIL, true)) $x['partner']['gdil'] = $gdil;
       if ($bekle) $x['partner']['fiyat_bekliyor'] = 1;
       if (av_kaydet($x)) $kayitlar[] = $x;
     }

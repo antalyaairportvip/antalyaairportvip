@@ -76,9 +76,10 @@ function apd_kullanilabilir($hid, $tazele = false) {
   if ($tazele) apd_tumu(true);
   $b = apd_bakiye($hid); $o = array(); foreach (array('TRY', 'EUR', 'USD', 'GBP') as $pb) $o[$pb] = max(0, round((float)($b[$pb] ?? 0), 2)); return $o;
 }
+function apd_iki($dil) { return $dil === 'fr' ? ' : ' : ': '; } // Fransizcada iki noktadan once bosluk
 function apd_para($n, $pb, $dil = 'tr') {
   $n = round((float)$n, 2); $z = $n < 0 ? '-' : '';
-  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : ($dil === 'ru' ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
+  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : (in_array($dil, array('ru', 'pl', 'uk', 'cs', 'fr'), true) ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
   return $z . $s . ' ' . (AV_PB[$pb] ?? $pb);
 }
 // Hareket aciklamasi (otomatik hareketlerde dile gore)
@@ -98,11 +99,35 @@ const APD_DIL = array(
   'ru' => array('baslik' => 'Выписка по счёту', 'acenta' => 'Агентство-партнёр', 'surucu' => 'Водитель-партнёр', 'donem' => 'Период', 'hazir' => 'Сформировано', 'tumu' => 'за всё время',
     'tarih' => 'Дата', 'acik' => 'Описание', 'ref' => 'Бронь', 'borc' => 'Дебет', 'alacak' => 'Кредит', 'bakiye' => 'Сальдо', 'devir' => 'Начальное сальдо', 'son' => 'Конечное сальдо',
     'pb' => 'Валюта', 'yok' => 'За этот период операций нет.', 'cari' => 'Трансфер – по счёту (цена со скидкой)', 'indirim' => 'Доля скидки – оплата в машине (цена сайта', 'manuel' => 'Ручная запись',
-    'not' => 'Сальдо = кредит − дебет. Плюс: Antalya Airport VIP должен партнёру; минус: партнёр должен Antalya Airport VIP. Отменённые трансферы не учитываются.', 'sayfa' => 'Стр.', 'guncel' => 'Текущее сальдо'));
+    'not' => 'Сальдо = кредит − дебет. Плюс: Antalya Airport VIP должен партнёру; минус: партнёр должен Antalya Airport VIP. Отменённые трансферы не учитываются.', 'sayfa' => 'Стр.', 'guncel' => 'Текущее сальдо'),
+  'pl' => array('baslik' => 'Wyciąg z konta', 'acenta' => 'Partner – biuro podróży', 'surucu' => 'Partner – kierowca', 'donem' => 'Okres', 'hazir' => 'Sporządzono', 'tumu' => 'cały okres',
+    'tarih' => 'Data', 'acik' => 'Opis', 'ref' => 'Nr rez.', 'borc' => 'Obciążenie', 'alacak' => 'Uznanie', 'bakiye' => 'Saldo', 'devir' => 'Saldo początkowe', 'son' => 'Saldo końcowe',
+    'pb' => 'Waluta', 'yok' => 'Brak operacji w tym okresie.', 'cari' => 'Transfer – z konta (cena po rabacie)', 'indirim' => 'Rabat – płatność w pojeździe (cena na stronie', 'manuel' => 'Wpis ręczny',
+    'not' => 'Saldo = uznania − obciążenia. Dodatnie: Antalya Airport VIP ma do zapłaty partnerowi; ujemne: partner ma do zapłaty Antalya Airport VIP. Anulowane transfery nie są uwzględniane.', 'sayfa' => 'Strona', 'guncel' => 'Aktualne saldo'),
+  'nl' => array('baslik' => 'Rekeningoverzicht', 'acenta' => 'Partner – reisbureau', 'surucu' => 'Partner – chauffeur', 'donem' => 'Periode', 'hazir' => 'Opgesteld', 'tumu' => 'hele periode',
+    'tarih' => 'Datum', 'acik' => 'Omschrijving', 'ref' => 'Boeking', 'borc' => 'Af', 'alacak' => 'Bij', 'bakiye' => 'Saldo', 'devir' => 'Beginsaldo', 'son' => 'Eindsaldo',
+    'pb' => 'Valuta', 'yok' => 'Geen mutaties in deze periode.', 'cari' => 'Transfer – op rekening (prijs met korting)', 'indirim' => 'Korting – betaald in de auto (websiteprijs', 'manuel' => 'Handmatige boeking',
+    'not' => 'Saldo = bij − af. Positief: Antalya Airport VIP is de partner geld verschuldigd; negatief: de partner is Antalya Airport VIP geld verschuldigd. Geannuleerde transfers tellen niet mee.', 'sayfa' => 'Pagina', 'guncel' => 'Huidig saldo'),
+  'uk' => array('baslik' => 'Виписка з рахунку', 'acenta' => 'Агентство-партнер', 'surucu' => 'Водій-партнер', 'donem' => 'Період', 'hazir' => 'Складено', 'tumu' => 'за весь час',
+    'tarih' => 'Дата', 'acik' => 'Опис', 'ref' => 'Бронь', 'borc' => 'Списання', 'alacak' => 'Зарахування', 'bakiye' => 'Баланс', 'devir' => 'Початковий баланс', 'son' => 'Кінцевий баланс',
+    'pb' => 'Валюта', 'yok' => 'За цей період операцій немає.', 'cari' => 'Трансфер – з рахунку (ціна зі знижкою)', 'indirim' => 'Знижка – оплата в авто (ціна на сайті', 'manuel' => 'Ручний запис',
+    'not' => 'Баланс = зарахування − списання. Додатний: Antalya Airport VIP винен партнеру; від’ємний: партнер винен Antalya Airport VIP. Скасовані трансфери не враховуються.', 'sayfa' => 'Стор.', 'guncel' => 'Поточний баланс'),
+  'ro' => array('baslik' => 'Extras de cont', 'acenta' => 'Partener – agenție de turism', 'surucu' => 'Partener – șofer', 'donem' => 'Perioada', 'hazir' => 'Întocmit', 'tumu' => 'toată perioada',
+    'tarih' => 'Data', 'acik' => 'Descriere', 'ref' => 'Rezervare', 'borc' => 'Debit', 'alacak' => 'Credit', 'bakiye' => 'Sold', 'devir' => 'Sold inițial', 'son' => 'Sold final',
+    'pb' => 'Moneda', 'yok' => 'Nicio operațiune în această perioadă.', 'cari' => 'Transfer – din cont (preț cu reducere)', 'indirim' => 'Reducere – plată în mașină (prețul de pe site', 'manuel' => 'Înregistrare manuală',
+    'not' => 'Sold = credit − debit. Pozitiv: Antalya Airport VIP datorează partenerului; negativ: partenerul datorează către Antalya Airport VIP. Transferurile anulate nu sunt incluse.', 'sayfa' => 'Pagina', 'guncel' => 'Sold curent'),
+  'cs' => array('baslik' => 'Výpis z účtu', 'acenta' => 'Partner – cestovní agentura', 'surucu' => 'Partner – řidič', 'donem' => 'Období', 'hazir' => 'Vyhotoveno', 'tumu' => 'celé období',
+    'tarih' => 'Datum', 'acik' => 'Popis', 'ref' => 'Rezervace', 'borc' => 'Odečteno', 'alacak' => 'Připsáno', 'bakiye' => 'Zůstatek', 'devir' => 'Počáteční zůstatek', 'son' => 'Konečný zůstatek',
+    'pb' => 'Měna', 'yok' => 'V tomto období nejsou žádné pohyby.', 'cari' => 'Transfer – z účtu (cena po slevě)', 'indirim' => 'Sleva – platba v autě (cena na webu', 'manuel' => 'Ruční zápis',
+    'not' => 'Zůstatek = připsáno − odečteno. Kladný: Antalya Airport VIP dluží partnerovi; záporný: partner dluží Antalya Airport VIP. Zrušené transfery se nezapočítávají.', 'sayfa' => 'Strana', 'guncel' => 'Aktuální zůstatek'),
+  'fr' => array('baslik' => 'Relevé de compte', 'acenta' => 'Partenaire – agence de voyages', 'surucu' => 'Partenaire – chauffeur', 'donem' => 'Période', 'hazir' => 'Établi le', 'tumu' => 'toute la période',
+    'tarih' => 'Date', 'acik' => 'Description', 'ref' => 'Réservation', 'borc' => 'Débit', 'alacak' => 'Crédit', 'bakiye' => 'Solde', 'devir' => 'Solde initial', 'son' => 'Solde final',
+    'pb' => 'Devise', 'yok' => 'Aucune opération sur cette période.', 'cari' => 'Transfert – sur compte (prix remisé)', 'indirim' => 'Remise – paiement dans le véhicule (prix du site', 'manuel' => 'Écriture manuelle',
+    'not' => 'Solde = crédit − débit. Positif : Antalya Airport VIP doit cette somme au partenaire ; négatif : le partenaire la doit à Antalya Airport VIP. Les transferts annulés ne sont pas comptés.', 'sayfa' => 'Page', 'guncel' => 'Solde actuel'));
 function apd_aciklama($x, $dil = 'tr') {
   $L = APD_DIL[$dil] ?? APD_DIL['tr']; $k = (string)($x['konu'] ?? '');
-  if ($k === 'cari') return $L['cari'] . ($x['aciklama'] !== '' ? ': ' . $x['aciklama'] : '');
-  if ($k === 'indirim') return $L['indirim'] . ' ' . apd_para((float)($x['site'] ?? 0), $x['pb'], $dil) . ')' . ($x['aciklama'] !== '' ? ': ' . $x['aciklama'] : '');
+  if ($k === 'cari') return $L['cari'] . ($x['aciklama'] !== '' ? apd_iki($dil) . $x['aciklama'] : '');
+  if ($k === 'indirim') return $L['indirim'] . ' ' . apd_para((float)($x['site'] ?? 0), $x['pb'], $dil) . ')' . ($x['aciklama'] !== '' ? apd_iki($dil) . $x['aciklama'] : '');
   return $x['aciklama'] !== '' ? $x['aciklama'] : ($x['kaynak'] === 'manuel' ? $L['manuel'] : '');
 }
 
@@ -161,7 +186,7 @@ class ApdPdf {
   function cizgi($x1, $x2, $y, $rgb, $lw) { $this->P[$this->c] .= sprintf("q %s RG %.2F w %.2F %.2F m %.2F %.2F l S Q\n", $this->renk($rgb), $lw, $x1, $this->H - $y, $x2, $this->H - $y); }
   function sar($k, $s, $pt, $max) { // kelime kelime satirlara bol
     $L = array(); $cur = '';
-    foreach (preg_split('/\s+/u', trim((string)$s)) ?: array() as $w) {
+    foreach (preg_split('/[ \t\r\n]+/', trim((string)$s)) ?: array() as $w) { // bolunmez bosluk (U+00A0) satiri bolmez
       if ($w === '') continue; $t = $cur === '' ? $w : $cur . ' ' . $w;
       if ($this->gen($k, $t, $pt) <= $max) { $cur = $t; continue; }
       if ($cur !== '') $L[] = $cur;
@@ -226,12 +251,12 @@ function apd_pdfVeri($hid, $bas, $bit, $dil = 'tr') {
   $C = array(array($Lx, 58, 'l'), array($Lx + 58, 0, 'l'), array(0, 64, 'l'), array(0, 70, 'r'), array(0, 70, 'r'), array(0, 80, 'r')); // tarih, aciklama, ref, borc, alacak, bakiye
   $C[5][0] = $Rx; $C[4][0] = $Rx - 84; $C[3][0] = $C[4][0] - 72; $C[2][0] = $C[3][0] - 70 - 64; $C[1][1] = $C[2][0] - $C[1][0] - 8;
   $y = 0;
-  $ust = function () use ($p, &$y, $Lx, $Rx, $L, $h, $donem, $MOR, $KOYU, $GRI, $CIZ) {
+  $ust = function () use ($p, &$y, $Lx, $Rx, $L, $h, $dil, $donem, $MOR, $KOYU, $GRI, $CIZ) {
     $p->sayfa(); $p->kutu(0, 0, $p->W, 6, $MOR);
     $p->yaz($Lx, 40, 'b', 17, 'Antalya Airport VIP', $MOR); $p->yaz($Rx, 40, 'b', 13, $L['baslik'], $KOYU, 'r');
     $p->yaz($Lx, 58, 'r', 9, 'antalyaairportvip.com · info@antalyaairportvip.com · ' . AV_TEL_FIRMA, $GRI);
     $p->yaz($Lx, 82, 'b', 11.5, $h['ad'], $KOYU); $p->yaz($Rx, 82, 'r', 9.5, $L[$h['tip']] . ' · ' . $h['kullanici'], $GRI, 'r');
-    $p->yaz($Lx, 98, 'r', 9.5, $L['donem'] . ': ' . $donem, $KOYU); $p->yaz($Rx, 98, 'r', 9, $L['hazir'] . ': ' . date('d.m.Y H:i') . ' · ' . $L['sayfa'] . ' ' . (count($p->P)), $GRI, 'r');
+    $p->yaz($Lx, 98, 'r', 9.5, $L['donem'] . apd_iki($dil) . $donem, $KOYU); $p->yaz($Rx, 98, 'r', 9, $L['hazir'] . apd_iki($dil) . date('d.m.Y H:i') . ' · ' . $L['sayfa'] . ' ' . (count($p->P)), $GRI, 'r');
     $p->cizgi($Lx, $Rx, 108, $CIZ, .8); $y = 126;
   };
   $ust();
@@ -247,7 +272,7 @@ function apd_pdfVeri($hid, $bas, $bit, $dil = 'tr') {
     $dev = 0.0; $don = array();
     foreach ($TUM as $x) { if ($x['pb'] !== $pb) continue; $v = $x['tur'] === 'alacak' ? $x['tutar'] : -$x['tutar']; if ($bas !== '' && $x['tarih'] < $bas) $dev += $v; elseif ($bit === '' || $x['tarih'] <= $bit) $don[] = $x; }
     $yer(70);
-    $p->yaz($Lx, $y + 4, 'b', 11, $L['pb'] . ': ' . (AV_PB[$pb] ?? $pb) . ' (' . $pb . ')', $MOR); $y += 20;
+    $p->yaz($Lx, $y + 4, 'b', 11, $L['pb'] . apd_iki($dil) . (AV_PB[$pb] ?? $pb) . ' (' . $pb . ')', $MOR); $y += 20;
     $baslikSatir();
     $bk = round($dev, 2);
     $p->yaz($C[1][0], $y, 'r', 8.5, $L['devir'], $GRI); $p->yaz($C[5][0], $y, 'b', 8.5, apd_para($bk, $pb, $dil), $bk < 0 ? $KIR : $KOYU, 'r'); $y += 14;
@@ -270,25 +295,49 @@ function apd_pdfVeri($hid, $bas, $bit, $dil = 'tr') {
   foreach ($p->sar('r', $L['not'], 8.5, $Rx - $Lx) as $s) { $p->yaz($Lx, $y, 'r', 8.5, $s, $GRI); $y += 11; }
   return $p->cikti('Antalya Airport VIP – ' . $L['baslik'] . ' – ' . $h['ad']);
 }
-// ------------------------------------------------------------ Acenta voucher (rezervasyon onayi, misafire verilir). 4 dil. Acenta fiyati GOSTERILMEZ.
+// ------------------------------------------------------------ Acenta voucher (rezervasyon onayi, misafire verilir). 10 dil. Acenta fiyati GOSTERILMEZ.
 // arac: misafirin surucuye odeyecegi tutar (site fiyati); cari: 'odendi'. Logo: sitedeki voucher'in TURSAB logosu (assets/pdf/logo.jpg, varsa).
 const APD_VDIL = array(
-  'tr' => array('baslik' => 'Transfer onayı (voucher)', 'ref' => 'Rezervasyon no', 'tarih' => 'Tarih', 'saatAl' => 'Alınış saati', 'saatInis' => 'Uçak iniş saati', 'kalkis' => 'Uçuş kalkış saati',
+  'tr' => array('hava' => 'Antalya Havalimanı (AYT)', 'baslik' => 'Transfer onayı (voucher)', 'ref' => 'Rezervasyon no', 'tarih' => 'Tarih', 'saatAl' => 'Alınış saati', 'saatInis' => 'Uçak iniş saati', 'kalkis' => 'Uçuş kalkış saati',
     'nereden' => 'Nereden', 'nereye' => 'Nereye', 'ucus' => 'Uçuş', 'kisi' => 'Kişi sayısı', 'arac' => 'Araç', 'misafir' => 'Misafir', 'odeme' => 'Ödeme', 'yapan' => 'Rezervasyonu yapan',
     'aref' => 'Acenta referansı', 'odendi' => 'Ödendi (ön ödemeli)', 'aracOde' => 'Araçta ödeme – misafir sürücüye öder', 'bildirilecek' => 'Araçta ödeme – tutar Antalya Airport VIP tarafından bildirilecek',
     'iletisim' => 'İletişim (7/24)', 'yon' => 'Transfer', 'midi' => 'Midibüs', 'iptal' => 'İPTAL EDİLDİ'),
-  'en' => array('baslik' => 'Transfer voucher', 'ref' => 'Booking no', 'tarih' => 'Date', 'saatAl' => 'Pick-up time', 'saatInis' => 'Flight landing time', 'kalkis' => 'Flight departure time',
+  'en' => array('hava' => 'Antalya Airport (AYT)', 'baslik' => 'Transfer voucher', 'ref' => 'Booking no', 'tarih' => 'Date', 'saatAl' => 'Pick-up time', 'saatInis' => 'Flight landing time', 'kalkis' => 'Flight departure time',
     'nereden' => 'From', 'nereye' => 'To', 'ucus' => 'Flight', 'kisi' => 'Passengers', 'arac' => 'Vehicle', 'misafir' => 'Guest', 'odeme' => 'Payment', 'yapan' => 'Booked by',
     'aref' => 'Agency reference', 'odendi' => 'Paid (prepaid)', 'aracOde' => 'Pay in vehicle – the guest pays the driver', 'bildirilecek' => 'Pay in vehicle – the amount will be confirmed by Antalya Airport VIP',
     'iletisim' => 'Contact (24/7)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'CANCELLED'),
-  'de' => array('baslik' => 'Transfer-Voucher', 'ref' => 'Buchungsnummer', 'tarih' => 'Datum', 'saatAl' => 'Abholzeit', 'saatInis' => 'Landezeit', 'kalkis' => 'Abflugzeit',
+  'de' => array('hava' => 'Flughafen Antalya (AYT)', 'baslik' => 'Transfer-Voucher', 'ref' => 'Buchungsnummer', 'tarih' => 'Datum', 'saatAl' => 'Abholzeit', 'saatInis' => 'Landezeit', 'kalkis' => 'Abflugzeit',
     'nereden' => 'Von', 'nereye' => 'Nach', 'ucus' => 'Flug', 'kisi' => 'Personen', 'arac' => 'Fahrzeug', 'misafir' => 'Gast', 'odeme' => 'Zahlung', 'yapan' => 'Gebucht von',
     'aref' => 'Referenz der Agentur', 'odendi' => 'Bezahlt (Vorauszahlung)', 'aracOde' => 'Zahlung im Fahrzeug – der Gast zahlt beim Fahrer', 'bildirilecek' => 'Zahlung im Fahrzeug – der Betrag wird von Antalya Airport VIP mitgeteilt',
     'iletisim' => 'Kontakt (24/7)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'STORNIERT'),
-  'ru' => array('baslik' => 'Ваучер на трансфер', 'ref' => 'Номер брони', 'tarih' => 'Дата', 'saatAl' => 'Время подачи', 'saatInis' => 'Время посадки самолёта', 'kalkis' => 'Время вылета',
+  'ru' => array('hava' => 'Аэропорт Анталии (AYT)', 'baslik' => 'Ваучер на трансфер', 'ref' => 'Номер брони', 'tarih' => 'Дата', 'saatAl' => 'Время подачи', 'saatInis' => 'Время посадки самолёта', 'kalkis' => 'Время вылета',
     'nereden' => 'Откуда', 'nereye' => 'Куда', 'ucus' => 'Рейс', 'kisi' => 'Пассажиров', 'arac' => 'Машина', 'misafir' => 'Гость', 'odeme' => 'Оплата', 'yapan' => 'Забронировано',
     'aref' => 'Номер агентства', 'odendi' => 'Оплачено (предоплата)', 'aracOde' => 'Оплата в машине – гость платит водителю', 'bildirilecek' => 'Оплата в машине – сумму сообщит Antalya Airport VIP',
-    'iletisim' => 'Контакты (24/7)', 'yon' => 'Трансфер', 'midi' => 'Микроавтобус', 'iptal' => 'ОТМЕНЕНО'));
+    'iletisim' => 'Контакты (24/7)', 'yon' => 'Трансфер', 'midi' => 'Микроавтобус', 'iptal' => 'ОТМЕНЕНО'),
+  'pl' => array('hava' => 'Lotnisko Antalya (AYT)', 'baslik' => 'Voucher na transfer', 'ref' => 'Nr rezerwacji', 'tarih' => 'Data', 'saatAl' => 'Godzina odbioru', 'saatInis' => 'Godzina przylotu', 'kalkis' => 'Godzina odlotu',
+    'nereden' => 'Skąd', 'nereye' => 'Dokąd', 'ucus' => 'Lot', 'kisi' => 'Liczba pasażerów', 'arac' => 'Pojazd', 'misafir' => 'Gość', 'odeme' => 'Płatność', 'yapan' => 'Rezerwacja przez',
+    'aref' => 'Nr ref. biura', 'odendi' => 'Opłacone (przedpłata)', 'aracOde' => 'Płatność w pojeździe – gość płaci kierowcy', 'bildirilecek' => 'Płatność w pojeździe – kwotę poda Antalya Airport VIP',
+    'iletisim' => 'Kontakt (24/7)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'ANULOWANO'),
+  'nl' => array('hava' => 'Luchthaven Antalya (AYT)', 'baslik' => 'Transfervoucher', 'ref' => 'Boekingsnummer', 'tarih' => 'Datum', 'saatAl' => 'Ophaaltijd', 'saatInis' => 'Landingstijd', 'kalkis' => 'Vertrektijd vlucht',
+    'nereden' => 'Van', 'nereye' => 'Naar', 'ucus' => 'Vlucht', 'kisi' => 'Aantal passagiers', 'arac' => 'Voertuig', 'misafir' => 'Gast', 'odeme' => 'Betaling', 'yapan' => 'Geboekt door',
+    'aref' => 'Referentie van het reisbureau', 'odendi' => 'Betaald (vooruitbetaling)', 'aracOde' => 'Betalen in de auto – de gast betaalt de chauffeur', 'bildirilecek' => 'Betalen in de auto – Antalya Airport VIP geeft het bedrag door',
+    'iletisim' => 'Contact (24/7)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'GEANNULEERD'),
+  'uk' => array('hava' => 'Аеропорт Анталії (AYT)', 'baslik' => 'Ваучер на трансфер', 'ref' => 'Номер бронювання', 'tarih' => 'Дата', 'saatAl' => 'Час подачі', 'saatInis' => 'Час посадки', 'kalkis' => 'Час вильоту',
+    'nereden' => 'Звідки', 'nereye' => 'Куди', 'ucus' => 'Рейс', 'kisi' => 'Кількість пасажирів', 'arac' => 'Авто', 'misafir' => 'Гість', 'odeme' => 'Оплата', 'yapan' => 'Заброньовано',
+    'aref' => 'Номер агентства', 'odendi' => 'Оплачено (передоплата)', 'aracOde' => 'Оплата в авто – гість платить водієві', 'bildirilecek' => 'Оплата в авто – суму повідомить Antalya Airport VIP',
+    'iletisim' => 'Контакти (24/7)', 'yon' => 'Трансфер', 'midi' => 'Мінібус', 'iptal' => 'СКАСОВАНО'),
+  'ro' => array('hava' => 'Aeroportul Antalya (AYT)', 'baslik' => 'Voucher de transfer', 'ref' => 'Numărul rezervării', 'tarih' => 'Data', 'saatAl' => 'Ora preluării', 'saatInis' => 'Ora aterizării', 'kalkis' => 'Ora decolării',
+    'nereden' => 'De unde', 'nereye' => 'Unde', 'ucus' => 'Zbor', 'kisi' => 'Număr de pasageri', 'arac' => 'Vehicul', 'misafir' => 'Client', 'odeme' => 'Plată', 'yapan' => 'Rezervat de',
+    'aref' => 'Referința agenției', 'odendi' => 'Plătit (în avans)', 'aracOde' => 'Plată în mașină – clientul plătește șoferului', 'bildirilecek' => 'Plată în mașină – suma va fi comunicată de Antalya Airport VIP',
+    'iletisim' => 'Contact (24/7)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'ANULAT'),
+  'cs' => array('hava' => 'Letiště Antalya (AYT)', 'baslik' => 'Voucher na transfer', 'ref' => 'Číslo rezervace', 'tarih' => 'Datum', 'saatAl' => 'Čas vyzvednutí', 'saatInis' => 'Čas příletu', 'kalkis' => 'Čas odletu',
+    'nereden' => 'Odkud', 'nereye' => 'Kam', 'ucus' => 'Let', 'kisi' => 'Počet cestujících', 'arac' => 'Vozidlo', 'misafir' => 'Host', 'odeme' => 'Platba', 'yapan' => 'Rezervoval',
+    'aref' => 'Reference agentury', 'odendi' => 'Zaplaceno (předem)', 'aracOde' => 'Platba v autě – host platí řidiči', 'bildirilecek' => 'Platba v autě – částku sdělí Antalya Airport VIP',
+    'iletisim' => 'Kontakt (24/7)', 'yon' => 'Transfer', 'midi' => 'Midibus', 'iptal' => 'ZRUŠENO'),
+  'fr' => array('hava' => 'Aéroport d’Antalya (AYT)', 'baslik' => 'Bon de transfert (voucher)', 'ref' => 'N° de réservation', 'tarih' => 'Date', 'saatAl' => 'Heure de prise en charge', 'saatInis' => 'Heure d’arrivée du vol', 'kalkis' => 'Heure de départ du vol',
+    'nereden' => 'De', 'nereye' => 'Vers', 'ucus' => 'Vol', 'kisi' => 'Nombre de passagers', 'arac' => 'Véhicule', 'misafir' => 'Client', 'odeme' => 'Paiement', 'yapan' => 'Réservé par',
+    'aref' => 'Référence de l’agence', 'odendi' => 'Payé (d’avance)', 'aracOde' => 'À régler au chauffeur, dans le véhicule', 'bildirilecek' => 'Paiement dans le véhicule – le montant sera communiqué par Antalya Airport VIP',
+    'iletisim' => 'Contact (24h/24)', 'yon' => 'Transfert', 'midi' => 'Midibus', 'iptal' => 'ANNULÉ'));
 // $x: transfer kaydi (partner isareti olan). Doner: PDF baytlari ya da '' (yazi tipi yoksa)
 function apd_voucherVeri($x, $dil = 'en') {
   $F = apd_yaziTipi(); $p = is_array($x['partner'] ?? null) ? $x['partner'] : null; if (!$F || !$p) return '';
@@ -309,11 +358,12 @@ function apd_voucherVeri($x, $dil = 'en') {
   $arac = ($x['arac_turu'] ?? '') === 'midi' ? $L['midi'] : (AV_ARAC[$x['arac_turu'] ?? ''] ?? '');
   $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY';
   if (($p['odeme'] ?? '') === 'cari') $od = $L['odendi'];
-  else $od = !empty($p['fiyat_bekliyor']) || !((float)($p['site_fiyat'] ?? 0) > 0) ? $L['bildirilecek'] : $L['aracOde'] . ': ' . apd_para((float)$p['site_fiyat'], $pb, $dil);
+  else $od = !empty($p['fiyat_bekliyor']) || !((float)($p['site_fiyat'] ?? 0) > 0) ? $L['bildirilecek'] : $L['aracOde'] . apd_iki($dil) . str_replace(' ', "\u{00A0}", apd_para((float)$p['site_fiyat'], $pb, $dil)); // tutar ile para birimi ayrilmaz
   $S = array(array($L['ref'], $ref), array($L['tarih'], av_tarih((string)($x['tarih'] ?? ''))));
   if ((string)($x['saat'] ?? '') !== '') $S[] = array($gelis ? $L['saatInis'] : $L['saatAl'], (string)$x['saat']);
   if ((string)($x['ucus_saat'] ?? '') !== '' && !$gelis) $S[] = array($L['kalkis'], (string)$x['ucus_saat']);
-  $S[] = array($L['nereden'], (string)($x['nereden'] ?? '')); $S[] = array($L['nereye'], (string)($x['nereye'] ?? ''));
+  $yer = function ($s) use ($L) { return $s === APD_VDIL['tr']['hava'] ? $L['hava'] : (string)$s; }; // kayitta havalimani hep Turkce adiyla durur
+  $S[] = array($L['nereden'], $yer($x['nereden'] ?? '')); $S[] = array($L['nereye'], $yer($x['nereye'] ?? ''));
   if (trim((string)($x['ucus_no'] ?? '')) !== '') $S[] = array($L['ucus'], (string)$x['ucus_no']);
   $S[] = array($L['kisi'], (string)(int)($x['kisi'] ?? 0)); $S[] = array($L['arac'], $arac); $S[] = array($L['misafir'], (string)($x['misafir'] ?? ''));
   $S[] = array($L['odeme'], $od);
@@ -321,10 +371,10 @@ function apd_voucherVeri($x, $dil = 'en') {
   if ((string)($p['acenta_ref'] ?? '') !== '') $S[] = array($L['aref'], (string)$p['acenta_ref']);
   $c2 = $Lx + 172; $gw = $Rx - $c2;
   foreach ($S as $i => $r) {
-    $sat = $pdf->sar($i === 0 ? 'b' : 'r', $r[1], 10.5, $gw); $h = 14 * count($sat) + 10;
+    $kal = $i === 0 || $r[0] === $L['odeme'] ? 'b' : 'r'; $sat = $pdf->sar($kal, $r[1], 10.5, $gw - 4); $h = 14 * count($sat) + 10;
     if ($i % 2 === 0) $pdf->kutu($Lx, $y, $Rx - $Lx, $h, $ACIK);
     $pdf->yaz($Lx + 8, $y + 15, 'b', 9.5, $r[0], $GRI);
-    foreach ($sat as $k => $t) $pdf->yaz($c2, $y + 15 + 14 * $k, $i === 0 || $r[0] === $L['odeme'] ? 'b' : 'r', 10.5, $t, $KOYU);
+    foreach ($sat as $k => $t) $pdf->yaz($c2, $y + 15 + 14 * $k, $kal, 10.5, $t, $KOYU);
     $y += $h;
   }
   $pdf->cizgi($Lx, $Rx, $y + 14, $CIZ, .8); $y += 34;

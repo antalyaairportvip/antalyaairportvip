@@ -100,12 +100,16 @@
       yTarih:"Новая дата",ySaat:"Новое время",yUcus:"Новый номер рейса",yKisi:"Новое число пассажиров",yNot:"Примечание",zaten:"По этой брони уже есть ожидающий запрос.",durumH:"По этой брони больше нельзя отправлять запросы."}
   };
   Object.keys(T2).forEach(function (d) { Object.keys(T2[d]).forEach(function (k) { T[d][k] = T2[d][k]; }); });
+  T.tr.hvAd = "Antalya Havalimanı (AYT)"; T.en.hvAd = "Antalya Airport (AYT)"; T.de.hvAd = "Flughafen Antalya (AYT)"; T.ru.hvAd = "Аэропорт Анталии (AYT)";
+  function yerAd(s) { return s === T.tr.hvAd ? t("hvAd") : s; } // kayitta havalimani hep Turkce adiyla durur
+  var EKD = window.AAV_ACENTA_DIL || {}; Object.keys(EKD).forEach(function (d) { T[d] = EKD[d]; }); // sitenin yeni dilleri (diller.js)
+  var BOSLUK = {ru: 1, pl: 1, uk: 1, cs: 1, fr: 1}; // binlik ayraci bosluk olan diller
   var KUR = null, KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null, CARI = {}, GECS = 12, SOZ = null;
   var P = {A: null, B: null}, FY = null, FYK = "";
   function $(i) { return document.getElementById(i); }
   function t(k) { return (T[D] && T[D][k]) || T.tr[k] || k; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = String(txt); return e; }
-  function para(n, pb) { var s = (Math.round(Number(n) * 100) / 100).toFixed(2), p = s.split("."), ng = p[0].charAt(0) === "-", i = (ng ? p[0].slice(1) : p[0]).replace(/\B(?=(\d{3})+(?!\d))/g, D === "en" ? "," : (D === "ru" ? " " : ".")); return (ng ? "-" : "") + i + (D === "en" ? "." : ",") + p[1] + " " + (SYM[pb || "TRY"] || pb); }
+  function para(n, pb) { var s = (Math.round(Number(n) * 100) / 100).toFixed(2), p = s.split("."), ng = p[0].charAt(0) === "-", i = (ng ? p[0].slice(1) : p[0]).replace(/\B(?=(\d{3})+(?!\d))/g, D === "en" ? "," : (BOSLUK[D] ? " " : ".")); return (ng ? "-" : "") + i + (D === "en" ? "." : ",") + p[1] + " " + (SYM[pb || "TRY"] || pb); }
   function tarih(s) { var p = String(s || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : String(s || ""); }
   function iki(n) { return (n < 10 ? "0" : "") + n; }
   function bugun() { var n = new Date(); return n.getFullYear() + "-" + iki(n.getMonth() + 1) + "-" + iki(n.getDate()); }
@@ -152,16 +156,25 @@
     }).catch(function () { b.disabled = false; mesaj(t("ag"), true); });
   }
   // ---------------------------------------------------------------- yer arama (harita.php)
-  var zam = {};
+  var zam = {}, YER = window.AAV_ACENTA_YER || {h: [], y: {}};
+  function nm(s) { s = String(s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase().replace(/ı/g, "i"); return (s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s).replace(/[’`]/g, "'").replace(/\s+/g, " ").trim(); }
+  function havaMi(q) { var x = nm(q); return x.length > 3 && YER.h.some(function (h) { return h.indexOf(x) === 0; }); } // "letiš", "aéroport d'antalya", "аэропорт"
+  function takma(q) { // yabanci yazimla yazilan yer adi -> haritadaki ad ("Белек" -> Belek); yoksa yazilan aynen aranir
+    var x = nm(q), k; if (YER.y[x]) return YER.y[x];
+    if (x.length > 2 && /[\u0400-\u04ff]/.test(x)) for (k in YER.y) if (k.indexOf(x) === 0) return YER.y[k];
+    var w = x.split(" "), n = 0; if (w.length < 2) return q;
+    w = w.map(function (a) { if (YER.y[a]) { n++; return YER.y[a]; } return a; }); return n ? w.join(" ") : q;
+  }
   function oneri(k) {
     var inp = $("n" + k), ul = $("n" + k + "o"), q = inp.value.trim();
     P[k] = null; secYaz(k); saatEtiket(); fiyatAl();
     clearTimeout(zam[k]); ul.textContent = "";
     if (q.length < 2) return;
     zam[k] = setTimeout(function () {
-      fetch(HM + "?islem=ara&q=" + encodeURIComponent(q), {credentials: "omit"}).then(function (r) { return r.json(); }).then(function (j) {
+      fetch(HM + "?islem=ara&q=" + encodeURIComponent(takma(q)), {credentials: "omit"}).then(function (r) { return r.json(); }).then(function (j) {
         ul.textContent = ""; if (inp.value.trim() !== q) return;
         var s = (j && j.s) || [];
+        if (hv() && havaMi(q)) s = [{id: hv(), ad: t("hvAd")}].concat(s.filter(function (y) { return String(y.id) !== hv(); }));
         if (!s.length) { ul.appendChild(el("li", "yok", t("sonucYok"))); return; }
         s.slice(0, 8).forEach(function (y) {
           var li = el("li"), b = el("button"), ek = [y.mahalle, y.ilce].filter(Boolean).join(", "); b.type = "button";
@@ -229,7 +242,7 @@
     var gd = h.l2 !== null, site = r2(h.l1 + (gd ? h.l2 : 0)), ac = r2(h.a1 + (gd ? h.a2 : 0));
     if (FY.km) sat(t("mesafe"), String(FY.km).replace(".", D === "en" ? "." : ",") + " km");
     sat(t("siteF") + (gd ? " (" + t("gidis") + " + " + t("donus") + ")" : ""), gd ? para(h.l1, h.pb) + " + " + para(h.l2, h.pb) : para(h.l1, h.pb));
-    if (ORAN > 0) sat(t("indirim"), "%" + String(ORAN).replace(".", ","));
+    if (ORAN > 0) sat(t("indirim"), D === "tr" ? "%" + String(ORAN).replace(".", ",") : String(ORAN).replace(".", D === "en" ? "." : ",") + (D === "en" ? "%" : " %"));
     sat(t("acentaF") + (gd ? " (" + t("toplam") + ")" : ""), para(ac, h.pb), "top");
     f.appendChild(tb);
     var od = (document.querySelector("input[name=odeme]:checked") || {}).value;
@@ -276,7 +289,7 @@
         u.appendChild(el("span", "ref", x.ref + (x.ayak_toplam > 1 ? " (" + x.ayak + "/" + x.ayak_toplam + ")" : "")));
         u.appendChild(el("span", "rz " + x.durum, t("d_" + x.durum))); li.appendChild(u);
         li.appendChild(el("p", "", tarih(x.tarih) + (x.saat ? " · " + x.saat : "") + (x.ucus_no ? " · " + x.ucus_no : "")));
-        li.appendChild(el("p", "k", x.nereden + " → " + x.nereye));
+        li.appendChild(el("p", "k", yerAd(x.nereden) + " → " + yerAd(x.nereye)));
         li.appendChild(el("p", "k", x.misafir + " · " + x.kisi + t("kisiK") + " · " + x.arac + (x.aref ? " · " + t("refNo") + x.aref : "")));
         li.appendChild(el("p", "k", (x.odeme === "cari" ? t("odemeCari") : t("odemeArac")) + " · " + (x.fiyat_bekliyor ? t("fBek") : t("siteF") + " " + para(x.site_fiyat, x.pb) + " · " + t("acentaF") + " " + para(x.acenta_fiyat, x.pb))));
         if (x.surucu) li.appendChild(el("p", "surucu", t("surucu") + x.surucu + (x.plaka ? " · " + t("plaka") + x.plaka : "")));
@@ -348,7 +361,7 @@
       }).catch(function () { mesaj(t("ag"), true); });
     });
     ["A", "B"].forEach(function (k) { $("n" + k).addEventListener("input", function () { oneri(k); }); });
-    [].forEach.call(document.querySelectorAll("[data-hv]"), function (b) { b.addEventListener("click", function () { if (hv()) sec(b.getAttribute("data-hv"), {id: hv(), ad: "Antalya Havalimanı (AYT)"}); }); });
+    [].forEach.call(document.querySelectorAll("[data-hv]"), function (b) { b.addEventListener("click", function () { if (hv()) sec(b.getAttribute("data-hv"), {id: hv(), ad: t("hvAd")}); }); });
     $("degis").addEventListener("click", function () { var a = P.A; P.A = P.B; P.B = a; $("nA").value = P.A ? P.A.ad : ""; $("nB").value = P.B ? P.B.ad : ""; secYaz("A"); secYaz("B"); saatEtiket(); fiyatAl(); });
     $("rGd").addEventListener("change", function () { $("kDonus").hidden = !this.checked; saatEtiket(); fiyatYaz(); });
     ["rPax", "rBaby", "rBaby2"].forEach(function (i) { $(i).addEventListener("change", function () { aracYaz(); fiyatYaz(); }); });

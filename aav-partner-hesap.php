@@ -268,7 +268,7 @@ function aph_sozlesmeIslem($tip, $H, $islem, $post) {
   if ($islem !== 'sozlesme' && $islem !== 'sozlesme_kabul') return null;
   if (!is_array($H) || ($H['tip'] ?? '') !== $tip) return array(401, array('ok' => false, 'hata' => 'oturum'));
   if ($islem === 'sozlesme' && !$post) {
-    $dil = isset($_GET['dil']) && is_string($_GET['dil']) && in_array($_GET['dil'], APH_SOZ_DIL[$tip], true) ? $_GET['dil'] : (string)($H['dil'] ?? 'tr');
+    $dil = isset($_GET['dil']) && is_string($_GET['dil']) && in_array($_GET['dil'], APH_SOZ_DIL[$tip], true) ? $_GET['dil'] : ($tip === 'acenta' && in_array($_GET['dil'] ?? '', APA_DIL_EK, true) ? 'en' : (string)($H['dil'] ?? 'tr')); // ek dillerde sozlesme Ingilizce gosterilir
     $S = aph_sozlesme($tip, $dil); $h = aph_hesap($H['hid']); $son = $h ? aph_sozlesmeSon($h) : null;
     return array(200, array('ok' => true, 'gerekli' => $h ? aph_sozlesmeGerekli($h) : false, 'surum' => $S ? $S['surum'] : 0, 'metin' => $S ? $S['metin'] : '', 'dil' => $S ? $S['dil'] : '',
       'kabul_surum' => $son ? (int)$son['surum'] : 0, 'kabul_tarih' => $son ? (string)$son['tarih'] : ''));
