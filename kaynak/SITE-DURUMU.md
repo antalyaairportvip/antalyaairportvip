@@ -123,3 +123,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Kural: sitedeki her değişiklik `/acenta-app/` içinde de yapılır; `/surucu-app/` için dil çalışması yapılmaz (sürücüler Türkçe bilir).
 - Acenta sözleşmesi TR/EN/DE/RU; öteki dillerde İngilizce metin gösterilir. Başvuru sayfaları da bu 4 dildedir.
 - Sıradaki diller: lt, sv; sonra hu, it, el.
+
+## 19. Litvanca site (2026-12-28)
+- `/lt/`: ana sayfa, 48 bölge (`/lt/pervezimas-antalijos-oro-uostas-*.html`), `/lt/populiarus-pervezimai.html`; form Litvanca, ilk para birimi euro. sitemap 708 → 758 adres.
+- Litvanca rezervasyon belgesi (`voucher-dil/aav-voucher-dil.php`), misafir uygulaması (12. dil) ve Acenta Partner uygulaması (11. dil: ekran, ekstre, voucher) aynı pakette eklendi. `rezervasyon.php`'ye yeni yama gerekmez (`belge-dil`, dil adını önceden içeriyor). Belgede "iptal ücretsiz" satırı yok.
+- "Oro uostas" (havalimanı) iki kelimedir; tek kelimelik eşleme yetmediği için sitede `EKDIL.havaRe` (`yeni-dil/js/ortak.js`), uygulamada `app-gorunum/lthava-*.txt` bunu tanır. Çekimli yer adları (Beleko, į Sidę, Alanijos) ve "Turkija" da bulunur.
+- Sıradaki dil: sv; sonra hu, it, el.

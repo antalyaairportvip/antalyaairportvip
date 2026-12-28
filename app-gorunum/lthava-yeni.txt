@@ -1,0 +1,1 @@
+function temiz(q){var h0=nm(q).replace(/\s+/g," ").trim(),hR=/(^| )((is|i) )?((antalij[a-z]*|antalya) )?oro u[a-z]*/;if(hR.test(h0)&&h0.replace(hR," ").split(/[\s,()]+/).every(function(x){return!x||x==="ayt"||ulkeMi(x)||ANTW.indexOf(nm(takma(x)||x))>=0}))return{t:HAVA,il:"",k:0}; /* Litvanca "Antalijos oro uostas" */

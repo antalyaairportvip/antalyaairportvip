@@ -1,0 +1,1 @@
+FT2.ro="Ora decol\u0103rii";FT2.lt="I\u0161vykimo laikas";

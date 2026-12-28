@@ -1,6 +1,6 @@
 # Yeni site dilleri (Lehçe, Felemenkçe, Ukraynaca, Romence 2026-12-28)
 
-- Yayındaki sayfalar: `pl/`, `nl/`, `uk/`, `ro/`, `cs/`, `fr/` (50'şer dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json` (sıra = listedeki sıra), dil seçicinin biçimi `yeni-dil/secici.json`.
+- Yayındaki sayfalar: `pl/`, `nl/`, `uk/`, `ro/`, `cs/`, `fr/`, `lt/` (50'şer dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json` (sıra = listedeki sıra), dil seçicinin biçimi `yeni-dil/secici.json`.
 - Dil seçici: TR EN DE RU düğmeleri + 5. düğme (dünya simgesi; yeni dildeki sayfada o dilin kodu) → açılır liste. Bütün yeni diller listeye girer, üst bandın yeri değişmez. Yalnız karşılığı olan 200 sayfada ve yeni dil sayfalarında vardır.
 - Dil dosyaları: `yeni-dil/js/<dil>.js` (form metinleri, `window.EKDIL` + `T.<dil>`; yer türleri `EKDIL.tur`), `yeni-dil/js/ortak.js` ortaktır. `assets/app.js` ve `data.js` değişmez.
 - Sunucuya giden istek: `lang:"en"` + `bdil:"<dil>"` (belge o dilde, panel İngilizce kayıt).
@@ -36,3 +36,6 @@ Sahibin kuralı (2026-12-28): sitedeki her değişiklik acenta uygulamasında da
 ## Uygulamada zaten olan dil (Çekçe, Fransızca)
 - `yeni_dil.py` `KONTROL` listesindeki dilin `icerik/<dil>.json` bağlantılarını `tablo.json`'dan yeniler. Çapa: `pg<dil>`, gerekirse `<dil>yer` ve `<dil>ulke` (`TAKMA0`/`ULKE` içinde önceki `-yeni.txt` metinlerini bölmeyen yere).
 - Çekçede yer adları çekilir: `bolge_cs.txt` ilk satırları `@kod|ad|do …|v …`; sayı `dakika()` (1 minuta, 2–4 minuty, 5+ minut).
+- İki kelimelik havalimanı adı olan dilde (lt: "oro uostas") `EKDIL.havaRe` yazılır; `ortak.js` tüm ifadeyi havalimanı sayar. Uygulamada karşılığı `app-gorunum/lthava-*.txt`.
+- `TR_IY=True` (lt): alt bölüm ve kart bağlantılarında "Pervežimas į Beleką" gibi yönlü hal kullanılır. Dakika sözcüğünün çoğulu `paket_lt.py` `dakika(n, hal)`.
+- `yeni-dil/js/ortak.js` ya da bir `<dil>.js` değişirse o dosyayı kullanan BÜTÜN dillerin sayfaları yeniden üretilip depoya kopyalanır; yoksa `uygula.php` "anahtari tutmuyor" deyip o dili koymaz.

@@ -2,6 +2,7 @@ import re,json,html,base64,sys,subprocess,os,hashlib
 KLS=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,KLS)
 from ortak import DIL,DILLER,PK,ADR,SURUM,CSS_DL,secici,hrefler,temizle
 M=PK[DIL]; D=M.D; BOLGE=M.BOLGE; KOD=getattr(M,'KOD',DIL.upper()); KM=getattr(M,'KM','km'); DK=getattr(M,'DK','min'); TRK=getattr(M,'TRANSFER_K','Transfer'); KIR=getattr(M,'YER_KIRIL',False)
+TYAD=lambda k,n:M.IY(k,M.B[k]) if getattr(M,'TR_IY',False) else TRK+' '+YAD(k,n)   # alt menü bağlantısı; TR_IY: yer adını çeken dil (Litvanca: Pervežimas į Beleką)
 YAD=lambda k,n:M.B[k]['ad'] if KIR else n           # menüdeki yer adı: Kiril yazan dilde bölge metninden
 s=temizle(open('canli/home-en.html',encoding='utf-8').read())
 V=json.load(open(KLS+'/kayit/yanit.json'))
@@ -59,7 +60,7 @@ s=s[:f0]+(f'<h2 class="fh">ANTALYA AIRPORT VIP</h2><a href="/{DIL}/#fiyatlar">{M
  f'<a href="/en/cancellation-policy.html" hreflang="en">{M.IPTAL}</a><a href="/en/privacy-policy.html" hreflang="en">{M.GIZLI}</a><a href="/app/">{M.UYG}</a>')+s[f1:]
 f0=s.index('<h2 class="fh">ANTALYA HOTELS VIP TRANSFER</h2>');f1=s.index('</div>',f0)
 D8=[('bogazkent','Boğazkent'),('evrenseki','Evrenseki'),('colakli','Çolaklı'),('okurcalar','Okurcalar'),('konakli','Konaklı'),('camyuva','Çamyuva'),('cirali','Çıralı'),('kas','Kaş')]
-s=s[:f0]+f'<h2 class="fh">{M.DAHA}</h2>'+''.join(bl(k,TRK+' '+YAD(k,n)) for k,n in D8)+f'<a href="{M.LISTE}" style="font-weight:600;color:var(--t6)">{M.TUM} →</a>'+s[f1:]
+s=s[:f0]+f'<h2 class="fh">{M.DAHA}</h2>'+''.join(bl(k,TYAD(k,n)) for k,n in D8)+f'<a href="{M.LISTE}" style="font-weight:600;color:var(--t6)">{M.TUM} →</a>'+s[f1:]
 tek('<div><h2 class="fh">CONTACT</h2>',f'<div id="{M.C_ILET}"><h2 class="fh">CONTACT</h2>')
 i=s.index('<div class="y-fb"><nav>');j=s.index('<a href="#" class="ckp"',i)
 s=s[:i]+f'<div class="y-fb"><nav><a href="/en/cancellation-policy.html" hreflang="en">{M.IPTAL}</a><a href="/en/privacy-policy.html" hreflang="en">{M.GIZLI}</a>'+s[j:]
@@ -96,7 +97,7 @@ def cev(t):
         return t
     return t.replace(raw,html.escape(r,quote=False))
 # yapıda doğrudan Lehçe yazdıklarımız
-CEVRILI=set(re.findall(r'>([^<>]+)<',nav))|{KOD,M.ANAMENU,f'{KOD} – {M.DIGER}',M.DAHA,M.FIYAT,M.NEDEN,M.SSS,M.REZ,M.IPTAL,M.GIZLI,M.UYG,M.TUM+' →'}|{TRK+' '+YAD(k,n) for k,n in D8}
+CEVRILI=set(re.findall(r'>([^<>]+)<',nav))|{KOD,M.ANAMENU,f'{KOD} – {M.DIGER}',M.DAHA,M.FIYAT,M.NEDEN,M.SSS,M.REZ,M.IPTAL,M.GIZLI,M.UYG,M.TUM+' →'}|{TYAD(k,n) for k,n in D8}
 out=[];
 for blk in re.split(r'(<script.*?</script>|<style.*?</style>|<!--.*?-->|<!DOCTYPE[^>]*>)',s,flags=re.S):
     if blk.startswith('<script type="application/ld+json"') or 'application/ld+json' in blk[:60]:

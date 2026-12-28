@@ -202,5 +202,31 @@
 "yn": "Pasagerul {n} – nume și prenume (opțional)",
 "pa": "Numele și prenumele",
 "pe": "nume@example.com"
+},
+"lt": {
+"tu": "Bendra kaina",
+"gpx": "Keleiviai",
+"gbr": "Visų vietovių kainos",
+"lnf": "Iš kur (paėmimo vieta)",
+"lnt": "Į kur (kelionės tikslas)",
+"rq": "* Žvaigždute pažymėti laukeliai yra privalomi.",
+"lv": "Automobilis (pagal keleivių skaičių)",
+"vmb": "Midi autobusas",
+"eh": "Šiuo adresu automatiškai išsiųsime rezervacijos vaučerį (PDF).",
+"ek2": "Priedai – vaikiška kėdutė (pirmoji nemokama), gėrimai, gėlės, šampanas",
+"pfn": "Kaina nurodyta už visą automobilį, o ne asmeniui. Už kiekvieną pervežimą mokate vairuotojui automobilyje.",
+"pfn2": "Pirmyn ir atgal reiškia du atskirus mokėjimus: už kiekvieną pervežimą pakeliui mokate jus vežančiam vairuotojui.",
+"vqn": "Midi autobuso kainą atsiųsime per „WhatsApp“.",
+"rm": "Apytikslis kelionės laikas",
+"um": "min",
+"pp": "asm.",
+"ow": "Į vieną pusę",
+"rt": "Pirmyn ir atgal",
+"rpb": "+ Pasirinkti paėmimo iš viešbučio laiką (neprivaloma)",
+"rpx": "– Pašalinti paėmimo iš viešbučio laiką",
+"rpl": "Paėmimo iš viešbučio laikas (neprivaloma)",
+"yn": "Keleivis {n} – vardas ir pavardė (neprivaloma)",
+"pa": "Vardas ir pavardė",
+"pe": "vardas@example.com"
 }
 }
