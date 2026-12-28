@@ -1,0 +1,8 @@
+#nasil{grid-template-columns:repeat(2,1fr);margin-top:14px}
+@media(max-width:900px){#nasil{grid-template-columns:1fr}}
+#nasil h3{font:inherit;color:inherit;margin:0;display:inline}
+#nasil ul,#nasil ol{margin:0;padding:0 18px 12px 38px;font-size:14.5px;line-height:1.6;color:var(--t1)}
+#nasil li{margin:0 0 6px}
+#nasil li::marker{color:var(--t6);font-weight:700}
+#nasil p a,#nasil li a{color:var(--t6);text-decoration:underline;text-underline-offset:3px}
+#nasil .nt{white-space:nowrap}

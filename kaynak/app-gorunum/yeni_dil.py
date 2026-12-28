@@ -30,8 +30,9 @@ def cev(s,l,K):
         i=t.index(k); return '>'+html.escape(t[:i]+c(k)+t[i+len(k):],quote=False)+'<'
     return re.sub(r'>([^<>]+)<',g,'>'+s+'<')[1:-1]
 BEB=re.compile(r'<span data-ex="baby">(\d+ TL)</span>')   # SSS'deki bebek koltugu fiyati: gorunum.js formdaki guncel fiyati yazar; ceviri isaretsiz metinle yapilir, sonra isaret geri konur
+ANAM=re.compile(r'<!--ana-metin-->[\s\S]*?<!--/ana-metin-->')   # ana sayfa metni (kaynak/ana-metin) simdilik yalniz tr en de ru: diger dillere gecmez
 def icerik(l,K):
-    o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),re.sub(r'\b200 TL',r'<span data-ex="baby">\g<0></span>',cev(BEB.sub(r'\1',v),l,K))) for k,v in json.loads(oku(f'{D}/icerik/en.json')).items() if k!='yr'}
+    o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),re.sub(r'\b200 TL',r'<span data-ex="baby">\g<0></span>',cev(BEB.sub(r'\1',ANAM.sub('',v)),l,K))) for k,v in json.loads(oku(f'{D}/icerik/en.json')).items() if k!='yr'}
     f=f'{D}/icerik/{l}.json'; o['yr']=json.loads(oku(f)).get('yr','') if os.path.exists(f) else ''   # misafir yorumlari: kaynak/yorumlar/olustur.js yazar, burada cevrilmez
     return json.dumps(o,ensure_ascii=False,separators=(',',':'))+'\n'
 def gmetin(l,G):

@@ -271,6 +271,9 @@ deployment:
     # Misafir yorumlari bolumu (sahibin istegi 2026-12-28): 14 ana sayfada alt bilginin hemen ustune; yalniz gercek 5 yildizli yorumlar. HER deploy'da idempotent, yedek ~/yedek-yorumlar-TARIH.
     # Metinler kaynak/yorumlar/yorumlar.json'dan uretilir. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. Uygulama karsiligi app-gorunum'da.
     - /bin/bash yorumlar-calistir.sh
+    # Ana sayfa metni (sahibin istegi 2026-12-29): tr/en/de/ru ana sayfada "Otelinize Ozel VIP Transfer" metninin altina 4 kutu (neler dahil, dort adim, taksiden farki, bolgelere yol).
+    # HER deploy'da idempotent, yedek ~/yedek-ana-metin-TARIH. Metin kaynak/ana-metin/metin.json. Baslik, adres, form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. fiyat-sayfa'dan ONCE. Uygulama karsiligi app-gorunum'da.
+    - /bin/bash ana-metin-calistir.sh
     # Dil seridi (sahibin istegi 2026-12-28): telefonu Turkce olmayan ziyaretciye Turkce ana sayfanin en ustunde kendi dilinde baglanti; otomatik yonlendirme YOK. Yalniz public_html/index.html,
     # HER deploy'da idempotent, yedek ~/yedek-dil-serit-TARIH. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ.
     - /bin/bash dil-serit-calistir.sh

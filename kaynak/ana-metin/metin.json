@@ -1,0 +1,62 @@
+{
+"tr":{"bag":{"lara":"/antalya-havalimani-lara-transfer.html","kundu":"/antalya-havalimani-kundu-transfer.html","belek":"/antalya-havalimani-belek-transfer.html","side":"/antalya-havalimani-side-transfer.html","alanya":"/antalya-havalimani-alanya-transfer.html","konyaalti":"/antalya-havalimani-konyaalti-transfer.html","kemer":"/antalya-havalimani-kemer-transfer.html","kas":"/antalya-havalimani-kas-transfer.html"},
+"kutu":[
+{"b":"Transfer fiyatına neler dahil?","p":["Gördüğünüz fiyat aracın tamamı içindir, kişi başı değildir. Tek yön ücrete şunlar dahildir:",
+ {"ul":["Havalimanında isminizle karşılama ve bagajlarınıza yardım","Uçağınız gecikirse bekleme; gece inişlerinde de fiyat değişmez","İlk bebek koltuğu","Araçta soğuk içecek, atıştırmalık, sınırsız Wi-Fi ve YouTube’a bağlanan televizyon"]},
+ "Ücretli olan yalnızca sizin seçtiğiniz eklerdir: ikinci ve sonraki bebek koltukları (her biri {baby}), bira, Red Bull, çiçek buketi ve şampanya. Formda işaretlediğiniz anda toplam ücrete eklenir."]},
+{"b":"Rezervasyondan otele dört adım","p":[
+ {"ol":["Formda otelinizi seçip uçuş numaranızı yazarsınız. Toplam ücreti hemen görür, PDF belgenizi e-postayla alırsınız.","Uçuşunuzu numarasından takip ederiz. Uçak gecikirse karşılama saatini yeni iniş saatine göre biz ayarlarız.","Valizinizi alıp kapıdan çıktığınızda sürücünüz hemen karşınızda, adınızın yazılı olduğu tabelayla bekler. Valizlerinize yardım eder ve araca kadar size eşlik eder.","Başka otele uğramadan adresinize gidersiniz. Ücreti yolculuk sonunda sürücüye TL, euro, dolar ya da sterlin olarak ödersiniz."]},
+ "Sürücünüzü göremezseniz {wa:WhatsApp’tan yazın} ya da {tel} numarasını arayın. Hattımız 24 saat açıktır."]},
+{"b":"VIP transferin taksi ve servisten farkı","p":["Takside ücreti taksimetre belirler; tutarı ancak yolun sonunda öğrenirsiniz. Paylaşımlı serviste araç başka yolcuları da alır ve sizden önce onların otellerine uğrayabilir.",
+ "Antalya VIP transferde araç yalnızca sizin grubunuza ayrılır. Ücreti daha rezervasyon yaparken bilirsiniz ve bu tutar yolda değişmez.",
+ "Kalabalık aileler de aynı araçta kalır: Mercedes Vito 1–6, Mercedes Sprinter 7–11, midibüs 12–20 kişiliktir. Bebek arabası ya da golf çantası getiriyorsanız önceden yazın, uygun aracı birlikte seçelim."]},
+{"b":"Havalimanından oteliniz ne kadar uzakta?","p":["Antalya Havalimanı şehir merkezinin doğusundadır. {lara:Lara} (≈17 dk), {kundu:Kundu} (≈21 dk), {belek:Belek} (≈34 dk), {side:Side} (≈57 dk) ve {alanya:Alanya} (≈100 dk) da bu taraftadır; bu bölgelere giderken şehir merkezine girmezsiniz.",
+ "{konyaalti:Konyaaltı} (≈22 dk), {kemer:Kemer} (≈51 dk) ve daha uzaktaki {kas:Kaş} ise batıdadır. Yol şehrin içinden ya da çevre yolundan geçer, bu yüzden yoğun saatlerde süre uzayabilir.",
+ "Dönüşte sizi, uçuşunuza göre birlikte belirlediğimiz saatte otelinizden alırız. Ücret iki yönde de aynıdır."]}
+]},
+"en":{"bag":{"lara":"/en/antalya-airport-lara-transfer.html","kundu":"/en/antalya-airport-kundu-transfer.html","belek":"/en/antalya-airport-belek-transfer.html","side":"/en/antalya-airport-side-transfer.html","alanya":"/en/antalya-airport-alanya-transfer.html","konyaalti":"/en/antalya-airport-konyaalti-transfer.html","kemer":"/en/antalya-airport-kemer-transfer.html","kas":"/en/antalya-airport-kas-transfer.html"},
+"kutu":[
+{"b":"What is included in the transfer price?","p":["The price you see is for the whole vehicle, not per person. Every one-way fare includes:",
+ {"ul":["Meeting you at the airport with a name sign and help with your luggage","Waiting time if your flight is late; the price stays the same for night arrivals","The first baby seat","Cold drinks, snacks, unlimited Wi-Fi and a TV with YouTube in the vehicle"]},
+ "You pay extra only for what you add yourself: a second or further baby seat ({baby} each), beer, Red Bull, a flower bouquet or champagne. Each one is added to the total on the form as soon as you select it."]},
+{"b":"From booking to your hotel in four steps","p":[
+ {"ol":["Choose your hotel in the form and enter your flight number. You see the total price straight away and receive your PDF voucher by e-mail.","We track your flight by its number. If it is late, we move the pick-up to the new landing time.","Collect your luggage and walk out of the door: your driver is standing right opposite, holding a sign with your name on it. The driver helps with your bags and walks you to the vehicle.","You go straight to your address without stopping at other hotels, and pay the driver at the end of the journey in lira, euros, dollars or pounds."]},
+ "Can’t see your driver? {wa:Message us on WhatsApp} or call {tel}. The line is open 24 hours a day."]},
+{"b":"VIP transfer, taxi or shuttle: what is the difference?","p":["In a taxi the meter sets the fare, so you only know it when you arrive. A shared shuttle carries other passengers too and may stop at their hotels before yours.",
+ "With a private VIP transfer in Antalya, the vehicle is reserved for your group alone. You know the price when you book, and it does not change on the road. If you were looking for a VIP taxi from Antalya Airport, this is that service.",
+ "Larger families travel together: the Mercedes Vito takes 1–6 passengers, the Mercedes Sprinter 7–11 and the midibus 12–20. Bringing a pushchair or golf bags? Tell us in advance and we will choose the right vehicle together."]},
+{"b":"How far is your hotel from Antalya Airport?","p":["The airport lies east of the city centre. {lara:Lara} (≈17 min), {kundu:Kundu} (≈21 min), {belek:Belek} (≈34 min), {side:Side} (≈57 min) and {alanya:Alanya} (≈100 min) are on the same side, so you do not drive through the centre to reach them.",
+ "{konyaalti:Konyaaltı} (≈22 min), {kemer:Kemer} (≈51 min) and the more distant {kas:Kaş} are to the west. The route crosses the city or follows the ring road, so it can take longer at busy times.",
+ "For the return, we pick you up from your hotel at a time we agree together, based on your flight. The price is the same in both directions."]}
+]},
+"de":{"bag":{"lara":"/de/flughafen-antalya-lara-transfer.html","kundu":"/de/flughafen-antalya-kundu-transfer.html","belek":"/de/flughafen-antalya-belek-transfer.html","side":"/de/flughafen-antalya-side-transfer.html","alanya":"/de/flughafen-antalya-alanya-transfer.html","konyaalti":"/de/flughafen-antalya-konyaalti-transfer.html","kemer":"/de/flughafen-antalya-kemer-transfer.html","kas":"/de/flughafen-antalya-kas-transfer.html"},
+"kutu":[
+{"b":"Was ist im Transferpreis enthalten?","p":["Der angezeigte Preis gilt für das ganze Fahrzeug, nicht pro Person. In jeder einfachen Fahrt sind enthalten:",
+ {"ul":["Empfang am Flughafen mit Namensschild und Hilfe mit Ihrem Gepäck","Wartezeit bei Flugverspätung; auch bei Ankunft in der Nacht bleibt der Preis gleich","Der erste Kindersitz","Kalte Getränke, Snacks, unbegrenztes WLAN und ein Fernseher mit YouTube im Fahrzeug"]},
+ "Extra zahlen Sie nur, was Sie selbst dazuwählen: den zweiten und jeden weiteren Kindersitz (je {baby}), Bier, Red Bull, einen Blumenstrauß oder Champagner. Im Formular wird jeder Posten sofort zum Gesamtpreis addiert."]},
+{"b":"In vier Schritten von der Buchung zum Hotel","p":[
+ {"ol":["Wählen Sie im Formular Ihr Hotel und geben Sie Ihre Flugnummer ein. Sie sehen sofort den Gesamtpreis und erhalten Ihren PDF-Voucher per E-Mail.","Wir verfolgen Ihren Flug anhand der Flugnummer. Bei Verspätung passen wir die Abholzeit an die neue Landezeit an.","Sobald Sie mit Ihrem Gepäck durch die Ausgangstür kommen, steht Ihr Fahrer direkt gegenüber und hält ein Schild mit Ihrem Namen. Er hilft mit den Koffern und begleitet Sie zum Fahrzeug.","Sie fahren ohne Halt an anderen Hotels direkt zu Ihrer Adresse und bezahlen den Fahrer am Ende der Fahrt in Lira, Euro, Dollar oder Pfund."]},
+ "Sie sehen Ihren Fahrer nicht? {wa:Schreiben Sie uns per WhatsApp} oder rufen Sie {tel} an. Wir sind rund um die Uhr erreichbar."]},
+{"b":"VIP-Transfer, Taxi oder Shuttle: Was ist der Unterschied?","p":["Im Taxi bestimmt das Taxameter den Preis; Sie kennen ihn erst am Ziel. Ein Sammelshuttle nimmt weitere Fahrgäste mit und hält unter Umständen zuerst an deren Hotels.",
+ "Beim privaten VIP-Transfer in Antalya ist das Fahrzeug nur für Ihre Gruppe reserviert. Den Preis kennen Sie schon bei der Buchung, und er ändert sich unterwegs nicht.",
+ "Auch große Familien fahren zusammen: Der Mercedes Vito bietet Platz für 1–6, der Mercedes Sprinter für 7–11 und der Midibus für 12–20 Personen. Reisen Sie mit Kinderwagen oder Golfgepäck? Schreiben Sie uns vorab, dann wählen wir gemeinsam das passende Fahrzeug."]},
+{"b":"Wie weit ist Ihr Hotel vom Flughafen Antalya entfernt?","p":["Der Flughafen liegt östlich des Stadtzentrums. Auf derselben Seite liegen {lara:Lara} (≈17 Min.), {kundu:Kundu} (≈21 Min.), {belek:Belek} (≈34 Min.), {side:Side} (≈57 Min.) und {alanya:Alanya} (≈100 Min.); dorthin fahren Sie nicht durch die Innenstadt.",
+ "{konyaalti:Konyaaltı} (≈22 Min.), {kemer:Kemer} (≈51 Min.) und das weiter entfernte {kas:Kaş} liegen im Westen. Die Strecke führt durch die Stadt oder über die Umgehungsstraße, deshalb kann die Fahrt zu Stoßzeiten länger dauern.",
+ "Für die Rückfahrt holen wir Sie zu der Uhrzeit am Hotel ab, die wir passend zu Ihrem Flug gemeinsam festlegen. Der Preis ist in beide Richtungen gleich."]}
+]},
+"ru":{"bag":{"lara":"/ru/transfer-aeroport-antalya-lara.html","kundu":"/ru/transfer-aeroport-antalya-kundu.html","belek":"/ru/transfer-aeroport-antalya-belek.html","side":"/ru/transfer-aeroport-antalya-side.html","alanya":"/ru/transfer-aeroport-antalya-alanya.html","konyaalti":"/ru/transfer-aeroport-antalya-konyaalti.html","kemer":"/ru/transfer-aeroport-antalya-kemer.html","kas":"/ru/transfer-aeroport-antalya-kas.html"},
+"kutu":[
+{"b":"Что входит в стоимость трансфера?","p":["Указанная цена действует за весь автомобиль, а не за человека. В каждую поездку в одну сторону входит:",
+ {"ul":["Встреча в аэропорту с именной табличкой и помощь с багажом","Ожидание при задержке рейса; при ночном прилёте цена не меняется","Первое детское кресло","Прохладительные напитки, снеки, безлимитный Wi-Fi и телевизор с YouTube в салоне"]},
+ "Доплачивать нужно только за то, что вы добавите сами: второе и каждое следующее детское кресло (по {baby}), пиво, Red Bull, букет цветов или шампанское. В форме сумма сразу прибавляется к итоговой цене."]},
+{"b":"От бронирования до отеля за четыре шага","p":[
+ {"ol":["Выберите в форме отель и укажите номер рейса. Вы сразу увидите итоговую цену и получите PDF-ваучер на e-mail.","Мы следим за вашим рейсом по его номеру. Если самолёт задерживается, переносим встречу на новое время посадки.","Получите багаж и выходите из дверей: водитель ждёт прямо напротив с табличкой, на которой написано ваше имя. Он поможет с чемоданами и проводит к автомобилю.","Вы едете прямо по своему адресу, без заезда в другие отели, и платите водителю в конце поездки в лирах, евро, долларах или фунтах."]},
+ "Не видите водителя? {wa:Напишите нам в WhatsApp} или позвоните по номеру {tel}. Мы на связи круглосуточно."]},
+{"b":"VIP-трансфер, такси или шаттл: в чём разница?","p":["В такси цену определяет счётчик, и вы узнаёте её только в конце пути. Групповой шаттл везёт и других пассажиров и может сначала заехать в их отели.",
+ "При индивидуальном VIP-трансфере в Анталье автомобиль предназначен только для вашей группы. Цену вы знаете уже при бронировании, и в дороге она не меняется.",
+ "Большие семьи едут вместе: Mercedes Vito рассчитан на 1–6 пассажиров, Mercedes Sprinter — на 7–11, мидибус — на 12–20. Берёте детскую коляску или сумки для гольфа? Напишите нам заранее, и мы вместе подберём подходящий автомобиль."]},
+{"b":"Далеко ли ваш отель от аэропорта Анталья?","p":["Аэропорт находится к востоку от центра города. В той же стороне расположены {lara:Лара} (≈17 мин), {kundu:Кунду} (≈21 мин), {belek:Белек} (≈34 мин), {side:Сиде} (≈57 мин) и {alanya:Аланья} (≈100 мин), поэтому ехать через центр не нужно.",
+ "{konyaalti:Коньяалты} (≈22 мин), {kemer:Кемер} (≈51 мин) и более далёкий {kas:Каш} находятся на западе. Дорога проходит через город или по объездной, поэтому в часы пик поездка может занять больше времени.",
+ "В обратный путь мы заберём вас из отеля во время, которое вместе выберем по вашему рейсу. Цена одинакова в обе стороны."]}
+]}
+}
