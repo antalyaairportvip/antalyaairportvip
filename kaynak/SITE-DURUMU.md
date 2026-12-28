@@ -107,3 +107,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - `/uk/`: ana sayfa, 48 bölge (`/uk/transfer-aeroport-antaliya-*.html`), `/uk/populyarni-transfery.html`; form Ukraynaca, ilk para birimi euro, belge Ukraynaca. Düğmede kod "UA", listede "Українська".
 - Ukraynaca yazılan yer adları (Сіде, Аланія, Чам’юва, Туреччина) sitede ve uygulamada aranınca bulunur: `EKDIL.yer`, `app-gorunum/ukyer-*.txt`.
 - Uygulamada Felemenkçe kalan iki "nettoprijs" düzeltildi. Sıradaki dil: ro.
+
+## 16. Romence site (2026-12-28)
+- `/ro/`: ana sayfa, 48 bölge (`/ro/transfer-aeroport-antalya-*.html`), `/ro/transferuri-populare.html`; form Romence, ilk para birimi euro.
+- Rezervasyon belgesi (PDF + e-posta) Romence: `voucher-dil/aav-voucher-dil.php` + bir kerelik `belge-dil-calistir.sh` (`rezervasyon.php` 2 metin, yedek `~/yedek-belge-dil-TARIH`). Belgede "iptal ücretsiz" satırı yok; iade kuralı online ödeme eklenince yalnız kartla ödeyene yazılacak.
+- Uygulamaya Romence eklendi (11. dil). Panel ve muhasebe değişmedi.

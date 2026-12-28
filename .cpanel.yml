@@ -258,9 +258,12 @@ deployment:
     # 4 ana sayfa (sahibin istegi 2026-12-26): form alt yazisi duzeltildi, 320 px tasma, telefonda SSS'nin yalniz ilki acik + alt bilgi basliklari
     # dokununca acilir. HER deploy'da idempotent, yedek ~/yedek-sayfa-kisa-TARIH. Bilgisayar gorunumu ayni. Tum diger ana sayfa betiklerinden SONRA.
     - /bin/bash sayfa-kisa-calistir.sh
-    # Rezervasyon belgesi (PDF + e-posta) pl/nl/uk/ar/fr/cs dillerinde (sahibin istegi 2026-12-26): aav-voucher-dil.php + Arapca yazi tipi + rezervasyon.php
+    # Rezervasyon belgesi (PDF + e-posta) pl/nl/uk/ar/fr/cs/ro dillerinde (sahibin istegi 2026-12-26, ro 2026-12-28): aav-voucher-dil.php + Arapca yazi tipi + rezervasyon.php
     # (12 metin, bir kez ~/.voucher-dil-eklendi, yedek ~/yedek-voucher-dil-TARIH). Fiyat, kayit, paneller, TR/EN/DE/RU belgeler DEGISMEZ. panel-saat'ten SONRA.
     - /bin/bash voucher-dil-calistir.sh
+    # Belge Romence de olur (sahibin istegi 2026-12-28): rezervasyon.php belge dilini aav-voucher-dil.php'deki dillerden secer (2 metin, bir kez ~/.belge-dil-eklendi,
+    # yedek ~/yedek-belge-dil-TARIH). voucher-dil'den SONRA. Fiyat, kayit, paneller, TR/EN/DE/RU belgeler DEGISMEZ.
+    - /bin/bash belge-dil-calistir.sh
     - /bin/bash html-onbellek-calistir.sh
     # "Web sitemiz" tek dosya TAM YEDEK 2026-12-18 (tek sefer, ~/yedek-TAM-site-2026-12-18.tar.gz)
     - /bin/bash site-tam-yedek-calistir.sh

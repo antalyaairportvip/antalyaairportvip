@@ -6,7 +6,7 @@ const AAN_RAKIP = 3; // son 30 gunde ayni hattan bu kadar AYRI reklam tiklamasi 
 
 function aan_sayfa($s) { // adres -> okunur ad
   $s = rawurldecode($s); $dil = '';
-  if (preg_match('#^/(en|de|ru|pl|nl|uk)(/|$)#', $s, $m)) { $dil = ' (' . strtoupper($m[1]) . ')'; $s = substr($s, 3); if ($s === '' || $s === false) $s = '/'; }
+  if (preg_match('#^/(en|de|ru|pl|nl|uk|ro)(/|$)#', $s, $m)) { $dil = ' (' . strtoupper($m[1]) . ')'; $s = substr($s, 3); if ($s === '' || $s === false) $s = '/'; }
   $s = preg_replace('#(/index)?\.html$#', '', $s); $p = trim($s, '/');
   if ($p === '' || $p === 'index') return 'Ana sayfa' . $dil;
   $sabit = array('app' => 'Mobil uygulama', 'blog' => 'Blog', 'turlar' => 'Turlar', 'tours' => 'Turlar', 'touren' => 'Turlar', 'tury' => 'Turlar', 'hakkimizda' => 'Hakkımızda', 'about-us' => 'Hakkımızda', 'ueber-uns' => 'Hakkımızda', 'o-nas' => 'Hakkımızda',

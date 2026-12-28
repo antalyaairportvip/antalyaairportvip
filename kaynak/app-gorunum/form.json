@@ -176,5 +176,31 @@
 "yn": "Cestující {n} – celé jméno (nepovinné)",
 "pa": "Jméno a příjmení",
 "pe": "name@example.com"
+},
+"ro": {
+"tu": "Preț total",
+"gpx": "Pasageri",
+"gbr": "Prețuri pentru toate zonele",
+"lnf": "De unde (locul preluării)",
+"lnt": "Unde (destinația)",
+"rq": "* Toate câmpurile marcate cu * sunt obligatorii.",
+"lv": "Vehicul (după numărul de pasageri)",
+"vmb": "Midibus",
+"eh": "La această adresă trimitem automat voucherul de rezervare (PDF).",
+"ek2": "Extra – scaun pentru copil (primul gratuit), băuturi, flori, șampanie",
+"pfn": "Prețul este pentru întregul vehicul, nu pe persoană. Fiecare transfer îl plătiți șoferului, în mașină.",
+"pfn2": "Dus-întors înseamnă două plăți separate: fiecare transfer îl plătiți, pe drum, șoferului care îl face.",
+"vqn": "Prețul pentru midibus vi-l trimitem pe WhatsApp.",
+"rm": "Durata estimată",
+"um": "min",
+"pp": "pers.",
+"ow": "Un singur sens",
+"rt": "Dus-întors",
+"rpb": "+ Alegeți ora preluării de la hotel (opțional)",
+"rpx": "– Ștergeți ora preluării de la hotel",
+"rpl": "Ora preluării de la hotel (opțional)",
+"yn": "Pasagerul {n} – nume și prenume (opțional)",
+"pa": "Numele și prenumele",
+"pe": "nume@example.com"
 }
 }
