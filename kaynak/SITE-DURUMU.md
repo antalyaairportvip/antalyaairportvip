@@ -166,3 +166,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 25. Acenta Partner uygulamasında para birimi (2026-12-28)
 - `/acenta-app/` "Ödeme para birimi" telefonun diline göre açılır: ru → USD, tr → TL, diğer → EUR (site ve `/app/` ile aynı kural). Acenta değiştirirse seçimi o telefonda kalır (`aav_acenta_pb`); rezervasyon gönderilince de korunur. Sunucu kuru yoksa TL.
 - Cari bakiye para birimine göre ayrıdır: TL bakiyesi olan acenta cari kullanmak için para birimini TL seçer. Sunucu tarafı (`acenta-api.php`) değişmedi. Sürüm `aav-acenta-v9`, `?v=9`.
+
+## 26. Alt bilgide Yandex Haritalar (2026-12-28)
+- Sahibin doğrulanmış Yandex profili: `/maps/org/antalya_airport_vip/161594202753/` (Türkçe sayfalarda `yandex.com.tr`, Rusça `yandex.ru`, diğer dillerde `yandex.com`). Simge `yd/img/yandex.svg`, TripAdvisor'ın yanında dördüncü sırada; tüm sayfalar ve `/app/`.
+- Sayfaları yine `tripadvisor-calistir.sh` → `tripadvisor/uygula.php` yamalar (iki simge birlikte, idempotent). Uygulama: `kaynak/app-gorunum/yandex.py`, ardından `yeni_dil.py`; `app/sw.js` v43.
+- Aynı telefon ve siteyle Yandex'te üç eski, sahibi doğrulanmamış kayıt daha var: 49723335122 (havalimanı, 4,3 puan, 2 yorum), 93209451977, 61227803644. Kayıtlar birleştirilir ya da numara değişirse bağlantı güncellenir.

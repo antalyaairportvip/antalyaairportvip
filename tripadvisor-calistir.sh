@@ -1,5 +1,5 @@
 #!/bin/bash
-# Alt bilgiye TripAdvisor simgesi (sahibin istegi 2026-12-28), Instagram ve Facebook ile ayni sirada. Ayrinti: tripadvisor/uygula.php basligi.
+# Alt bilgiye TripAdvisor ve Yandex Haritalar simgeleri (sahibin istegi 2026-12-28), Instagram ve Facebook ile ayni sirada. Ayrinti: tripadvisor/uygula.php basligi.
 # HER deploy'da, idempotent (degisiklik yoksa "sayfa degisen 0"). Yedek ~/yedek-tripadvisor-TARIH (yalniz degisen sayfalar). Gunluk ~/blog-menu-gunluk.txt ("tripadvisor:"). Her durumda cikis 0.
 # Geri alma: bu satiri .cpanel.yml'den kaldirin, yedekteki sayfalari public_html'e geri koyun, depodaki sayfalari onceki commit'e dondurun.
 export LC_ALL=C

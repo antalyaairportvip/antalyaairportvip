@@ -260,7 +260,7 @@ deployment:
     # 4 ana sayfa (sahibin istegi 2026-12-26): form alt yazisi duzeltildi, 320 px tasma, telefonda SSS'nin yalniz ilki acik + alt bilgi basliklari
     # dokununca acilir. HER deploy'da idempotent, yedek ~/yedek-sayfa-kisa-TARIH. Bilgisayar gorunumu ayni. Tum diger ana sayfa betiklerinden SONRA.
     - /bin/bash sayfa-kisa-calistir.sh
-    # Alt bilgiye TripAdvisor simgesi (sahibin istegi 2026-12-28): Instagram ve Facebook ile ayni sirada, logolarin altinda. Depodaki sayfalar guncel gelir; yalniz canlida duran
+    # Alt bilgiye TripAdvisor ve Yandex Haritalar simgeleri (sahibin istegi 2026-12-28): Instagram ve Facebook ile ayni sirada, logolarin altinda. Depodaki sayfalar guncel gelir; yalniz canlida duran
     # sayfalar burada yamalanir. HER deploy'da idempotent, yedek ~/yedek-tripadvisor-TARIH. Simge yd/img/tripadvisor.svg. Uygulama karsiligi app-gorunum'da. Tum sayfa betiklerinden SONRA.
     - /bin/bash tripadvisor-calistir.sh
     # Sayfalarda yazili fiyatlar = formun guncel fiyatlari, 14 dil (sahibin istegi 2026-12-28): HER deploy'da; ayrica panelde fiyat degisince isler-zamanli.php (cron) gunceller.
