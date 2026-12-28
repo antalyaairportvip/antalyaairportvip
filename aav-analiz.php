@@ -6,7 +6,7 @@ const AAN_RAKIP = 3; // son 30 gunde ayni hattan bu kadar AYRI reklam tiklamasi 
 
 function aan_sayfa($s) { // adres -> okunur ad
   $s = rawurldecode($s); $dil = '';
-  if (preg_match('#^/(en|de|ru|pl|nl|uk|ro|cs)(/|$)#', $s, $m)) { $dil = ' (' . strtoupper($m[1]) . ')'; $s = substr($s, 3); if ($s === '' || $s === false) $s = '/'; }
+  if (preg_match('#^/(en|de|ru|pl|nl|uk|ro|cs|fr)(/|$)#', $s, $m)) { $dil = ' (' . strtoupper($m[1]) . ')'; $s = substr($s, 3); if ($s === '' || $s === false) $s = '/'; }
   $s = preg_replace('#(/index)?\.html$#', '', $s); $p = trim($s, '/');
   if ($p === '' || $p === 'index') return 'Ana sayfa' . $dil;
   $sabit = array('app' => 'Mobil uygulama', 'blog' => 'Blog', 'turlar' => 'Turlar', 'tours' => 'Turlar', 'touren' => 'Turlar', 'tury' => 'Turlar', 'hakkimizda' => 'Hakkımızda', 'about-us' => 'Hakkımızda', 'ueber-uns' => 'Hakkımızda', 'o-nas' => 'Hakkımızda',
@@ -14,7 +14,7 @@ function aan_sayfa($s) { // adres -> okunur ad
   if (isset($sabit[$p])) return $sabit[$p] . $dil;
   $on = '';
   foreach (array('blog/oteller/' => 'Otel: ', 'blog/hotels/' => 'Otel: ', 'blog/oteli/' => 'Otel: ', 'blog/' => 'Blog: ', 'turlar/' => 'Tur: ', 'tours/' => 'Tur: ', 'touren/' => 'Tur: ', 'tury/' => 'Tur: ') as $k => $v) if (strpos($p, $k) === 0) { $on = $v; $p = substr($p, strlen($k)); break; }
-  $q = preg_replace('/^(antalya-havalimani|antalya-airport|flughafen-antalya|aeroport-antalya|aeroport-antalii|transfer-aeroport-antalya|transfer-lotnisko-antalya|transfer-luchthaven-antalya|transfer-letiste-antalya|transfer-aeroport-antaliya)-(?=.)/', '', basename($p));
+  $q = preg_replace('/^(antalya-havalimani|antalya-airport|flughafen-antalya|aeroport-antalya|aeroport-antalii|transfer-aeroport-antalya|transfer-lotnisko-antalya|transfer-luchthaven-antalya|transfer-letiste-antalya|transfert-aeroport-antalya|transfer-aeroport-antaliya)-(?=.)/', '', basename($p));
   $q = trim(str_replace(array('-', '_'), ' ', $q));
   return $on . (function_exists('mb_substr') ? mb_strtoupper(mb_substr($q, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($q, 1, 70, 'UTF-8') : ucfirst(substr($q, 0, 70))) . $dil;
 }

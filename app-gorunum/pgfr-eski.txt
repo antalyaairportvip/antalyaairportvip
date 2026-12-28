@@ -1,0 +1,1 @@
+PG.cs=["/cs/oblibene-transfery.html"].concat(PG.en.slice(1));

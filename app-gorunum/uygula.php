@@ -1,7 +1,7 @@
 <?php
 /* Uygulama (/app/) gorunumu = sitenin mobil gorunumu (sahibin istegi 2026-12-26). php uygula.php <public_html> <yedek klasoru>
    Yeni dosyalar: app/gorunum.css, gorunum.js, icerik/*.json. Degisen: app/index.html, app/sw.js (SHELL +1, FILES), robots.txt (+Disallow /app/icerik/).
-   app.js: on bes yer (pgcs-*.txt, csyer-*.txt, csulke-*.txt: Cekce bolge listesi, havalimani ve yer yazimlari, ulke adi; pgro-*.txt, royer-*.txt (havalimani yazimlari), roulke-*.txt, roucus-*.txt, rokod-*.txt: Romence bolge listesi, ulke adi, ucus saati yazisi, telefon kodu; pgdil-*.txt, pgnl-*.txt, pguk-*.txt: menude Lehce, Felemenkce ve Ukraynaca bolge listesi; ukyer-*.txt, ukulke-*.txt: Ukraynaca yazilan yer adlari; rpick-*.txt: donuste otelden alinis saati; bdil-*.txt: rezervasyon belgesinin dili, bkz. voucher-dil/).
+   app.js: on yedi yer (pgfr-*.txt, fryer-*.txt: Fransizca bolge listesi, havalimani yazimlari; pgcs-*.txt, csyer-*.txt, csulke-*.txt: Cekce bolge listesi, havalimani ve yer yazimlari, ulke adi; pgro-*.txt, royer-*.txt (havalimani yazimlari), roulke-*.txt, roucus-*.txt, rokod-*.txt: Romence bolge listesi, ulke adi, ucus saati yazisi, telefon kodu; pgdil-*.txt, pgnl-*.txt, pguk-*.txt: menude Lehce, Felemenkce ve Ukraynaca bolge listesi; ukyer-*.txt, ukulke-*.txt: Ukraynaca yazilan yer adlari; rpick-*.txt: donuste otelden alinis saati; bdil-*.txt: rezervasyon belgesinin dili, bkz. voucher-dil/).
    i18n.js: yalniz Lehce ve Felemenkce ikiser fiyat metni ("netto" -> son fiyat). i18n2.js, style.css, PHP ve paneller DEGISMEZ. index.html yalniz taninan surumse (eski canli md5 ya da bu aracin uretimi) degisir.
    Romence (2026-12-28) ve sonraki dillerin metinleri i18n.js'e yazilmaz, gorunum.js ile gelir (kaynak/app-gorunum/yeni_dil.py).
    Idempotent. Bir adim olmazsa index.html ve sw.js eski halinde kalir. */
@@ -30,7 +30,7 @@ foreach(array_merge($yeni,['index.html']) as $f) if(!is_file("$D/$f")||filesize(
 $ix=file_get_contents("$A/index.html"); $iy=file_get_contents("$D/index.html"); $sw=file_get_contents("$A/sw.js");
 $fark=0; foreach($yeni as $f) if(!is_file("$A/$f")||md5_file("$A/$f")!==md5_file("$D/$f")) $fark++;
 $js=$jn=file_get_contents("$A/app.js"); $jt=true;
-foreach(['rpick','bdil','pgdil','pgnl','pguk','ukyer','ukulke','pgro','royer','roulke','roucus','rokod','pgcs','csyer','csulke'] as $c){ $je=trim(file_get_contents(__DIR__."/$c-eski.txt")); $jy=trim(file_get_contents(__DIR__."/$c-yeni.txt"));
+foreach(['rpick','bdil','pgdil','pgnl','pguk','ukyer','ukulke','pgro','royer','roulke','roucus','rokod','pgcs','csyer','csulke','pgfr','fryer'] as $c){ $je=trim(file_get_contents(__DIR__."/$c-eski.txt")); $jy=trim(file_get_contents(__DIR__."/$c-yeni.txt"));
   if(substr_count($jn,$jy)===1) continue; if(substr_count($jn,$je)!==1) bit("HATA: app.js $c capasi tam 1 degil; dokunulmadi",1); $jt=false; $jn=str_replace($je,$jy,$jn); }
 $swek=[]; foreach($yeni as $f) if(strpos($sw,'"'.$f.'"')===false) $swek[]=$f; // sonradan eklenen dil dosyalari (or. icerik/ro.json)
 $tam=$jt&&!$swek;

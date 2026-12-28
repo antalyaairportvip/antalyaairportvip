@@ -42,7 +42,7 @@ def gmetin(l,G):
         elif k=='ginfo': x,y=CEV['24/7 booking • Free meet & greet •'][l].rstrip(' •').split(' • '); r[k]=f"{x} • <b>{y}</b> {CEV['• Pay in the vehicle'][l]}"
         else: r[k]=CEV[G['en'][k]][l]
     return r
-KONTROL={'nl':dict(kal=('Luchthaven – {} VIP-transfer','Hotels {}','Transfer {}','km','min'),merkez='Centrum'),'cs':dict(kal=('Letiště – {} VIP transfer','Hotely {}','Transfer {}','km','min'),merkez='Centrum')}
+KONTROL={'nl':dict(kal=('Luchthaven – {} VIP-transfer','Hotels {}','Transfer {}','km','min'),merkez='Centrum'),'cs':dict(kal=('Letiště – {} VIP transfer','Hotely {}','Transfer {}','km','min'),merkez='Centrum'),'fr':dict(kal=('Aéroport – {} transfert VIP','Hôtels {}','Transfert {}','km','min'),merkez='Centre-ville')}
 js=oku(f'{D}/gorunum.js'); m=re.search(r'\(function\(\)\{var G=(\{[\s\S]*?\});for\(var l in G\)',js); G=json.loads(m[1])
 # arac canlidaki nl ve cs dosyalarini birebir uretebiliyor mu? uretemiyorsa en.json ya da kural degismistir: dur
 # sitede sayfasi olan dilin bolge baglantilari tablo.json'dan yenilenir; karsilastirma baglantilar /en/ haline getirilerek yapilir

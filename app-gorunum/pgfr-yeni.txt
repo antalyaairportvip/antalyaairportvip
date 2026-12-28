@@ -1,0 +1,1 @@
+PG.cs=["/cs/oblibene-transfery.html"].concat(PG.en.slice(1));PG.fr=["/fr/transferts-populaires.html"].concat(PG.en.slice(1));
