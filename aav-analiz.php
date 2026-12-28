@@ -9,7 +9,7 @@ function aan_sayfa($s) { // adres -> okunur ad
   if (preg_match('#^/(en|de|ru|pl|nl|uk|ro|cs|fr|lt|sv|hu|it)(/|$)#', $s, $m)) { $dil = ' (' . strtoupper($m[1]) . ')'; $s = substr($s, 3); if ($s === '' || $s === false) $s = '/'; }
   $s = preg_replace('#(/index)?\.html$#', '', $s); $p = trim($s, '/');
   if ($p === '' || $p === 'index') return 'Ana sayfa' . $dil;
-  $sabit = array('app' => 'Mobil uygulama', 'blog' => 'Blog', 'turlar' => 'Turlar', 'tours' => 'Turlar', 'touren' => 'Turlar', 'tury' => 'Turlar', 'hakkimizda' => 'Hakkımızda', 'about-us' => 'Hakkımızda', 'ueber-uns' => 'Hakkımızda', 'o-nas' => 'Hakkımızda',
+  $sabit = array('app' => 'Mobil uygulama', 'blog' => 'Blog', 'turlar' => 'Turlar', 'tours' => 'Turlar', 'touren' => 'Turlar', 'tury' => 'Turlar', 'surucu-partner' => 'Sürücü Partner', 'acenta-partner' => 'Acenta Partner', 'hakkimizda' => 'Hakkımızda', 'about-us' => 'Hakkımızda', 'ueber-uns' => 'Hakkımızda', 'o-nas' => 'Hakkımızda',
     'blog/oteller' => 'Oteller listesi', 'blog/hotels' => 'Oteller listesi', 'blog/oteli' => 'Oteller listesi');
   if (isset($sabit[$p])) return $sabit[$p] . $dil;
   $on = '';
@@ -17,6 +17,9 @@ function aan_sayfa($s) { // adres -> okunur ad
   $q = preg_replace('/^(antalya-havalimani|antalya-airport|flughafen-antalya|aeroport-antalya|aeroport-antalii|transfer-aeroport-antalya|transfer-lotnisko-antalya|transfer-luchthaven-antalya|transfer-letiste-antalya|transfert-aeroport-antalya|transfer-aeroport-antaliya|pervezimas-antalijos-oro-uostas|transfer-antalya-flygplats|transzfer-antalya-repuloter|transfer-aeroporto-antalya)-(?=.)/', '', basename($p));
   $q = trim(str_replace(array('-', '_'), ' ', $q));
   return $on . (function_exists('mb_substr') ? mb_strtoupper(mb_substr($q, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($q, 1, 70, 'UTF-8') : ucfirst(substr($q, 0, 70))) . $dil;
+}
+function aan_oto($c, $rk, $o) { // Linux masaustu: gercek misafirde cok nadir, veri merkezi robotlari ve bizim denemelerimiz boyle gorunur. Reklamdan geldiyse ya da bir sey yaptiysa SAYILIR
+  return $c === 'Bilgisayar' && !$rk && !$o;
 }
 function aan_yer($x) { // "Antalya (Kepez)" / "Berlin"
   $s = (string)($x['se'] ?? ''); $i = (string)($x['il'] ?? '');
@@ -31,7 +34,7 @@ function aan_sirala($a, $n) { arsort($a); $o = array(); foreach (array_slice($a,
 function aan_canliListe() {
   $t = time(); $o = array();
   foreach (asy_canli(null)['z'] as $x) { if (!is_array($x) || (int)($x['t'] ?? 0) < $t - ASY_CANLI) continue;
-    $o[] = array('b' => (int)$x['b'], 'yer' => aan_yer($x), 'ul' => (string)$x['ul'], 'c' => (string)$x['c'], 's' => aan_sayfa($x['s']), 'u' => (string)$x['s'], 'ka' => $x['ka'] !== '' ? $x['ka'] : 'Doğrudan', 'n' => (int)$x['n'], 'sn' => max(0, $t - (int)$x['b']), 'o' => array_values((array)$x['o']), 'sa' => !empty($x['sa'])); }
+    $o[] = array('b' => (int)$x['b'], 'yer' => aan_yer($x), 'ul' => (string)$x['ul'], 'c' => (string)$x['c'], 's' => aan_sayfa($x['s']), 'u' => (string)$x['s'], 'ka' => $x['ka'] !== '' ? $x['ka'] : 'Doğrudan', 'n' => (int)$x['n'], 'sn' => max(0, $t - (int)$x['b']), 'o' => array_values((array)$x['o']), 'sa' => !empty($x['sa']), 'oto' => aan_oto((string)$x['c'], ($x['ka'] ?? '') === 'Google reklamı', (array)$x['o'])); }
   usort($o, function ($a, $b) { return $b['b'] <=> $a['b']; }); return array_slice($o, 0, 100);
 }
 function aan_donem($bas, $bit) { // $bas gun once .. $bit gun once (0 = bugun)
@@ -42,12 +45,13 @@ function aan_donem($bas, $bit) { // $bas gun once .. $bit gun once (0 = bugun)
     foreach (aan_oku($gun) as $x) {
       if (!empty($x['sa'])) continue; // panel kullanicisinin kendisi
       $id = $gun . $x['k'];
-      if (!isset($Z[$id])) { $Z[$id] = array('t' => $x['t'], 'son' => $x['t'], 'ul' => $x['ul'] ?? '', 'yer' => aan_yer($x), 'sh' => ($x['il'] ?? '') !== '' ? $x['il'] : ($x['se'] ?? ''), 'c' => $x['c'] ?? '', 'ka' => '', 'r' => 0, 'y' => array(), 'o' => array()); $cubuk[$tekGun ? asy_saat($x['t'], 'H') : $gun]++; }
+      if (!isset($Z[$id])) { $Z[$id] = array('t' => $x['t'], 'son' => $x['t'], 'ul' => $x['ul'] ?? '', 'yer' => aan_yer($x), 'sh' => ($x['il'] ?? '') !== '' ? $x['il'] : ($x['se'] ?? ''), 'c' => $x['c'] ?? '', 'ka' => '', 'r' => 0, 'n' => 0, 'sy' => array(), 'y' => array(), 'o' => array()); $cubuk[$tekGun ? asy_saat($x['t'], 'H') : $gun]++; }
       $z = &$Z[$id]; $z['son'] = $x['t']; if (($x['ka'] ?? '') !== '' && ($z['ka'] === '' || $x['ka'] === 'Google reklamı')) $z['ka'] = $x['ka']; if (!empty($x['rk'])) $z['r'] = 1;
-      if ($x['o'] === 'ac') { $gor++; $sayfa[$x['s']][$id] = 1; if (count($z['y']) < 30 && end($z['y']) !== $x['s']) $z['y'][] = $x['s']; } elseif (!in_array($x['o'], $z['o'], true)) $z['o'][] = $x['o'];
+      if ($x['o'] === 'ac') { $gor++; $z['n']++; $z['sy'][$x['s']] = 1; $sayfa[$x['s']][$id] = 1; if (count($z['y']) < 30 && end($z['y']) !== $x['s']) $z['y'][] = $x['s']; } elseif (!in_array($x['o'], $z['o'], true)) $z['o'][] = $x['o'];
       unset($z);
     }
   }
+  $oto = 0; foreach ($Z as $id => $z) if (aan_oto($z['c'], $z['r'], $z['o'])) { $oto++; $gor -= $z['n']; $cubuk[$tekGun ? asy_saat($z['t'], 'H') : substr($id, 0, 10)]--; foreach ($z['sy'] as $s => $v) { unset($sayfa[$s][$id]); if (!$sayfa[$s]) unset($sayfa[$s]); } unset($Z[$id]); }
   $seh = array(); $ulk = array(); $kay = array(); $cih = array(); $ey = array('wa' => 0, 'tg' => 0, 'tel' => 0, 'mail' => 0, 'rez' => 0); $rek = 0;
   foreach ($Z as $z) {
     $s = ($z['sh'] !== '' ? $z['sh'] : 'Bilinmiyor') . '|' . $z['ul']; $seh[$s] = ($seh[$s] ?? 0) + 1; $ulk[$z['ul']] = ($ulk[$z['ul']] ?? 0) + 1;
@@ -56,9 +60,9 @@ function aan_donem($bas, $bit) { // $bas gun once .. $bit gun once (0 = bugun)
   }
   $sy = array(); foreach ($sayfa as $s => $k) $sy[$s] = count($k); $syo = array(); foreach (aan_sirala($sy, 15) as $x) $syo[] = array(aan_sayfa($x[0]), $x[1], $x[0]);
   uasort($Z, function ($a, $b) { return $b['son'] <=> $a['son']; }); $son = array();
-  foreach (array_slice($Z, 0, 40) as $z) $son[] = array('t' => asy_saat($z['t'], $tekGun ? 'H:i' : 'd.m H:i'), 'yer' => $z['yer'], 'ul' => $z['ul'], 'c' => $z['c'], 'ka' => $z['ka'] !== '' ? $z['ka'] : 'Doğrudan', 'y' => array_map('aan_sayfa', array_slice($z['y'], 0, 8)), 'f' => max(0, count($z['y']) - 8), 'o' => $z['o']);
+  foreach (array_slice($Z, 0, 40) as $z) $son[] = array('t' => asy_saat($z['son'], $tekGun ? 'H:i' : 'd.m H:i'), 'yer' => $z['yer'], 'ul' => $z['ul'], 'c' => $z['c'], 'ka' => $z['ka'] !== '' ? $z['ka'] : 'Doğrudan', 'y' => array_map('aan_sayfa', array_slice($z['y'], 0, 8)), 'f' => max(0, count($z['y']) - 8), 'o' => $z['o']);
   $cb = array(); foreach ($cubuk as $k => $v) $cb[] = array($tekGun ? "$k:00" : substr($k, 8, 2) . '.' . substr($k, 5, 2), $v);
-  return array('z' => count($Z), 'g' => $gor, 'ey' => $ey, 'rek' => $rek, 'sayfa' => $syo, 'sehir' => aan_sirala($seh, 15), 'ulke' => aan_sirala($ulk, 10), 'kaynak' => aan_sirala($kay, 10), 'cihaz' => aan_sirala($cih, 8), 'cubuk' => $cb, 'son' => $son);
+  return array('oto' => $oto, 'z' => count($Z), 'g' => $gor, 'ey' => $ey, 'rek' => $rek, 'sayfa' => $syo, 'sehir' => aan_sirala($seh, 15), 'ulke' => aan_sirala($ulk, 10), 'kaynak' => aan_sirala($kay, 10), 'cihaz' => aan_sirala($cih, 8), 'cubuk' => $cb, 'son' => $son);
 }
 function aan_rakip() { // son 30 gun: ayni internet hattindan tekrar eden reklam tiklamalari
   $R = array(); $t0 = time();
@@ -101,6 +105,7 @@ function aan_ekran($nonce) { ?>
 <div class="an-hata" id="anHata" hidden role="status"></div>
 <section class="kart an-canli"><h2><span class="an-nk"></span>Şu an sitede: <b id="anN">…</b> kişi</h2><div id="anCanli"></div></section>
 <div class="an-kut" id="anKut"></div>
+<p class="ipucu" id="anOto" hidden></p>
 <section class="kart an-k"><h2 id="anCbB">Saatlere göre ziyaretçi</h2><div class="an-cb" id="anCb"></div><div class="an-ek" id="anEk"></div></section>
 <section class="kart an-k" id="anRk"><h2>Rakip kontrolü <small class="gri">– son 30 gün, Google reklamı</small></h2><div id="anRakip"></div></section>
 <div class="an-iki"><section class="kart an-k"><h2>En çok bakılan sayfalar</h2><div id="anSayfa"></div></section><section class="kart an-k"><h2>Şehirler</h2><div id="anSehir"></div></section></div>
@@ -119,14 +124,14 @@ function aan_ekran($nonce) { ?>
   function rozet(p,o){o.forEach(function(k){if(AD[k])p.appendChild(el('span','an-e',AD[k]+(k==='rez'?' yaptı':' tıkladı')))})}
   function bos(k,m){k.textContent='';k.appendChild(el('p','gri',m)).style.margin='4px 0'}
   function kaynak(k){return el('span',k==='Google reklamı'?'an-e rk':'',k)}
-  function canli(L){var k=$('anCanli'),n=L.filter(function(x){return!x.sa}).length;$('anN').textContent=n;if(!L.length){bos(k,'Şu anda sitede kimse yok.');return}k.textContent='';
+  function canli(L){var k=$('anCanli'),n=L.filter(function(x){return!x.sa&&!x.oto}).length;$('anN').textContent=n;if(!L.length){bos(k,'Şu anda sitede kimse yok.');return}k.textContent='';
     L.forEach(function(x){var r=el('div','an-r'),a=el('div'),b=el('div','tam'),c=el('div','tam'),d=el('div','sg');
-      a.appendChild(el('b','',yer(x)));if(x.sa){a.appendChild(document.createTextNode(' '));a.appendChild(el('span','an-e siz','siz'))}
+      a.appendChild(el('b','',yer(x)));if(x.sa){a.appendChild(document.createTextNode(' '));a.appendChild(el('span','an-e siz','siz'))}else if(x.oto){a.appendChild(document.createTextNode(' '));a.appendChild(el('span','an-e siz','otomatik'))}
       var l=el('a','',x.s);l.href=x.u;l.target='_blank';l.rel='noopener noreferrer';b.appendChild(l);if(x.n>1)b.appendChild(el('small','',' · '+x.n+'. sayfası'));if(x.o.length){b.appendChild(el('br'));rozet(b,x.o)}
       c.appendChild(kaynak(x.ka));c.appendChild(el('small','',' · '+x.c));d.textContent=sure(x.sn);[a,b,c,d].forEach(function(e){r.appendChild(e)});k.appendChild(r)})}
   function liste(id,L,ad,link){var k=$(id),m=L.length?L[0][1]:0;if(!L.length){bos(k,'Henüz kayıt yok.');return}k.textContent='';
     L.forEach(function(x){var r=el('div','an-l'),a=el(link?'a':'span','',ad(x));if(link){a.href=x[2];a.target='_blank';a.rel='noopener noreferrer'}r.appendChild(a);r.appendChild(el('b','',say(x[1])));var s=el('s');s.style.width=Math.max(1,x[1]/m*100)+'%';r.appendChild(s);k.appendChild(r)})}
-  function donem(d,g){var k=$('anKut');k.textContent='';[['Ziyaretçi',d.z],['Sayfa açılışı',d.g],['Reklamdan gelen',d.rek],['WhatsApp tıklayan',d.ey.wa],['Telefon tıklayan',d.ey.tel],['Rezervasyon yapan',d.ey.rez]].forEach(function(x){var e=el('div');e.appendChild(el('span','',x[0]));e.appendChild(el('b','',say(x[1])));k.appendChild(e)});
+  function donem(d,g){var k=$('anKut'),t=$('anOto');t.hidden=!d.oto;t.textContent=d.oto?d.oto+' otomatik ziyaret sayılmadı (robot ya da site denemesi).':'';k.textContent='';[['Ziyaretçi',d.z],['Sayfa açılışı',d.g],['Reklamdan gelen',d.rek],['WhatsApp tıklayan',d.ey.wa],['Telefon tıklayan',d.ey.tel],['Rezervasyon yapan',d.ey.rez]].forEach(function(x){var e=el('div');e.appendChild(el('span','',x[0]));e.appendChild(el('b','',say(x[1])));k.appendChild(e)});
     var gunluk=g==='7'||g==='30',c=$('anCb'),e=$('anEk'),m=1,n=d.cubuk.length;$('anCbB').textContent=gunluk?'Günlere göre ziyaretçi':'Saatlere göre ziyaretçi';c.textContent='';e.textContent='';d.cubuk.forEach(function(x){m=Math.max(m,x[1])});
     d.cubuk.forEach(function(x){var i=el('i'),u=el('u');u.style.height=x[1]?Math.max(3,x[1]/m*100)+'%':'0';i.tabIndex=0;i.setAttribute('role','img');i.setAttribute('data-b',x[0]+' · '+x[1]+' ziyaretçi');i.setAttribute('aria-label',x[0]+' '+x[1]+' ziyaretçi');i.appendChild(u);c.appendChild(i)});
     [0,Math.floor(n/4),Math.floor(n/2),Math.floor(n*3/4),n-1].forEach(function(i,j,A){if(A.indexOf(i)===j)e.appendChild(el('span','',d.cubuk[i][0]))});
