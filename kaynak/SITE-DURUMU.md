@@ -79,3 +79,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Tikli genel masraflar "Hesap görüldü" ile birlikte kapanır. "Hesap görüldü" düğmesi yalnız tik konunca görünür. Okunamayan tutar kaydı silmez. Tik/yazı varken sayfa kendini yenilemez.
 - Excel ve "Sürücü bazında" genel masrafları içerir; Excel'de AÇIK / GÖRÜLEN / TOPLAM satırları ekranla aynıdır.
 - `surucu.php`: misafir bırakıldıktan sonra ödeme durumu kilitli (sofor.php ile aynı). "Hesaplar" ekranı ve sürücü panelindeki toplam (`av_toplamlar`, aav-ortak.php) değiştirilmedi.
+
+## 11. Lehçe site (2026-12-28)
+- `/pl/` ana sayfa, 48 bölge sayfası (`/pl/transfer-lotnisko-antalya-*.html`), `/pl/popularne-transfery.html`. Blog, tur, otel ve Hakkımızda Lehçede yok; menüde görünmez. Gizlilik ve iptal sayfaları İngilizce açılır.
+- Her deploy'da `yeni-dil-calistir.sh` (idempotent): `assets/dil/*.js`, `pl/`, 200 TR/EN/DE/RU sayfasında yalnız hreflang + "PL" düğmesi, `sitemap.xml` (408 → 458 adres). Ayrıntı ve üretim: `kaynak/yeni-dil/README.md`.
+- Uygulama Lehçede bölge bağlantılarını `/pl/` sayfalarına açar (`app-gorunum/pgdil-*.txt`, `icerik/pl.json`).
+- `partner/uygula.php` yeni dil klasörlerini atlar (iş ortağı sayfalarının o dillerde karşılığı yok; o sayfalara bağlantı eklenmez).

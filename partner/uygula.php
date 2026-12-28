@@ -78,11 +78,12 @@ function alt_cift($s) {
   return $bul;
 }
 function sayfalar($kok, $depo) {
-  $L = [];
+  $L = []; $j = json_decode((string)@file_get_contents(dirname(__DIR__) . '/yeni-dil/tablo.json'), true); $YD = empty($j['diller']) ? null : array_keys($j['diller']);
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($kok, FilesystemIterator::SKIP_DOTS));
   foreach ($it as $fi) {
     $f = $fi->getPathname(); $rel = substr($f, strlen($kok) + 1);
     if (substr($rel, -5) !== '.html' || !$fi->isFile() || is_link($f)) continue;
+    if (is_array($YD) && preg_match('#^(' . implode('|', $YD) . ')/#', $rel)) continue; // yeni diller (yeni-dil/): is ortagi sayfalarinin o dilde karsiligi yok, baglanti eklenmez
     if (strpos($rel, 'app/') === 0 || preg_match('#(^|/)yedek#', $rel) || preg_match('#(^|/)(google[0-9a-z]*|antalya-airport-vip-tek-dosya-[^/]*)\.html$#', $rel)) continue;
     if ($depo && (preg_match('#^(\.git|tema|hak-baglanti|node_modules)/#', $rel) || (strpos($rel, 'kaynak/') === 0 && strpos($rel, 'kaynak/sablon/') !== 0))) continue;
     $L[] = $rel;

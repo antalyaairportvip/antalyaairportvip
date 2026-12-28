@@ -90,8 +90,11 @@ for l in D6:
     P[l]={k:(cev(v,l) if k!='h' else {a:cev(b,l) for a,b in v.items()}) for k,v in P['en'].items()}
 os.makedirs(f'{C}/icerik',exist_ok=True)
 D={}; SURUM=hashlib.md5()
+# sitede kendi sayfasi olan yeni diller (yeni-dil/tablo.json): /en/ adresi -> o dilin adresi
+YD={l:{r[2]:r[0] for r in x['sayfa']} for l,x in json.loads(oku(f'{B}/../../yeni-dil/tablo.json'))['diller'].items()}
 for l in D4+D6:
     p=P[l]; o={k:bag(kart(p[k]) if k=='g2' else p[k],l) for k in ('nav','g1','g2','g3','ptn','ft')}
+    if l in YD: o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),v) for k,v in o.items()}
     o['g3']=o['g3'].replace('<details class="fq" open','<details class="fq" open')
     t=json.dumps(o,ensure_ascii=False,separators=(',',':')); assert 'style=' not in t and 'onclick' not in t and '<script' not in t,l
     open(f'{C}/icerik/{l}.json','w',encoding='utf-8').write(t+'\n'); SURUM.update(t.encode())
