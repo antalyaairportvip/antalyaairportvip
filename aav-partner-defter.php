@@ -79,7 +79,7 @@ function apd_kullanilabilir($hid, $tazele = false) {
 function apd_iki($dil) { return $dil === 'fr' ? ' : ' : ': '; } // Fransizcada iki noktadan once bosluk
 function apd_para($n, $pb, $dil = 'tr') {
   $n = round((float)$n, 2); $z = $n < 0 ? '-' : '';
-  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : (in_array($dil, array('ru', 'pl', 'uk', 'cs', 'fr', 'lt'), true) ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
+  $s = $dil === 'en' ? number_format(abs($n), 2, '.', ',') : (in_array($dil, array('ru', 'pl', 'uk', 'cs', 'fr', 'lt', 'sv'), true) ? number_format(abs($n), 2, ',', ' ') : number_format(abs($n), 2, ',', '.'));
   return $z . $s . ' ' . (AV_PB[$pb] ?? $pb);
 }
 // Hareket aciklamasi (otomatik hareketlerde dile gore)
@@ -127,7 +127,11 @@ const APD_DIL = array(
   'lt' => array('baslik' => 'Sąskaitos išrašas', 'acenta' => 'Partneris – kelionių agentūra', 'surucu' => 'Partneris – vairuotojas', 'donem' => 'Laikotarpis', 'hazir' => 'Parengta', 'tumu' => 'visas laikotarpis',
     'tarih' => 'Data', 'acik' => 'Aprašymas', 'ref' => 'Rezervacija', 'borc' => 'Nurašyta', 'alacak' => 'Įskaityta', 'bakiye' => 'Likutis', 'devir' => 'Pradinis likutis', 'son' => 'Galutinis likutis',
     'pb' => 'Valiuta', 'yok' => 'Šiuo laikotarpiu operacijų nėra.', 'cari' => 'Pervežimas – iš sąskaitos (kaina su nuolaida)', 'indirim' => 'Nuolaida – mokėjimas automobilyje (kaina svetainėje', 'manuel' => 'Rankinis įrašas',
-    'not' => 'Likutis = įskaityta − nurašyta. Teigiamas: Antalya Airport VIP skolinga partneriui; neigiamas: partneris skolingas Antalya Airport VIP. Atšaukti pervežimai neskaičiuojami.', 'sayfa' => 'Puslapis', 'guncel' => 'Dabartinis likutis'));
+    'not' => 'Likutis = įskaityta − nurašyta. Teigiamas: Antalya Airport VIP skolinga partneriui; neigiamas: partneris skolingas Antalya Airport VIP. Atšaukti pervežimai neskaičiuojami.', 'sayfa' => 'Puslapis', 'guncel' => 'Dabartinis likutis'),
+  'sv' => array('baslik' => 'Kontoutdrag', 'acenta' => 'Partner – resebyrå', 'surucu' => 'Partner – chaufför', 'donem' => 'Period', 'hazir' => 'Skapat', 'tumu' => 'hela perioden',
+    'tarih' => 'Datum', 'acik' => 'Beskrivning', 'ref' => 'Bokning', 'borc' => 'Debet', 'alacak' => 'Kredit', 'bakiye' => 'Saldo', 'devir' => 'Ingående saldo', 'son' => 'Utgående saldo',
+    'pb' => 'Valuta', 'yok' => 'Inga transaktioner under perioden.', 'cari' => 'Transfer – från kontot (rabatterat pris)', 'indirim' => 'Rabatt – betalning i bilen (pris på webbplatsen', 'manuel' => 'Manuell post',
+    'not' => 'Saldo = kredit − debet. Positivt: Antalya Airport VIP är skyldigt partnern pengar. Negativt: partnern är skyldig Antalya Airport VIP pengar. Avbokade transfers räknas inte med.', 'sayfa' => 'Sida', 'guncel' => 'Aktuellt saldo'));
 function apd_aciklama($x, $dil = 'tr') {
   $L = APD_DIL[$dil] ?? APD_DIL['tr']; $k = (string)($x['konu'] ?? '');
   if ($k === 'cari') return $L['cari'] . ($x['aciklama'] !== '' ? apd_iki($dil) . $x['aciklama'] : '');
@@ -345,7 +349,11 @@ const APD_VDIL = array(
   'lt' => array('hava' => 'Antalijos oro uostas (AYT)', 'baslik' => 'Pervežimo vaučeris', 'ref' => 'Rezervacijos numeris', 'tarih' => 'Data', 'saatAl' => 'Paėmimo laikas', 'saatInis' => 'Atvykimo laikas', 'kalkis' => 'Išvykimo laikas',
     'nereden' => 'Iš kur', 'nereye' => 'Į kur', 'ucus' => 'Skrydis', 'kisi' => 'Keleivių skaičius', 'arac' => 'Automobilis', 'misafir' => 'Svečias', 'odeme' => 'Mokėjimas', 'yapan' => 'Rezervavo',
     'aref' => 'Agentūros užsakymo nr.', 'odendi' => 'Apmokėta (iš anksto)', 'aracOde' => 'Mokėjimas automobilyje – svečias moka vairuotojui', 'bildirilecek' => 'Mokėjimas automobilyje – sumą praneš Antalya Airport VIP',
-    'iletisim' => 'Kontaktai (24/7)', 'yon' => 'Pervežimas', 'midi' => 'Midi autobusas', 'iptal' => 'ATŠAUKTA'));
+    'iletisim' => 'Kontaktai (24/7)', 'yon' => 'Pervežimas', 'midi' => 'Midi autobusas', 'iptal' => 'ATŠAUKTA'),
+  'sv' => array('hava' => 'Antalya flygplats (AYT)', 'baslik' => 'Transfervoucher', 'ref' => 'Bokningsnummer', 'tarih' => 'Datum', 'saatAl' => 'Upphämtningstid', 'saatInis' => 'Landningstid', 'kalkis' => 'Flygets avgångstid',
+    'nereden' => 'Från', 'nereye' => 'Till', 'ucus' => 'Flyg', 'kisi' => 'Antal passagerare', 'arac' => 'Bil', 'misafir' => 'Gäst', 'odeme' => 'Betalning', 'yapan' => 'Bokat av',
+    'aref' => 'Resebyråns referens', 'odendi' => 'Betalt (i förskott)', 'aracOde' => 'Betalning i bilen – gästen betalar till chauffören', 'bildirilecek' => 'Betalning i bilen – Antalya Airport VIP meddelar beloppet',
+    'iletisim' => 'Kontakt (dygnet runt)', 'yon' => 'Transfer', 'midi' => 'Midibuss', 'iptal' => 'AVBOKAD'));
 // $x: transfer kaydi (partner isareti olan). Doner: PDF baytlari ya da '' (yazi tipi yoksa)
 function apd_voucherVeri($x, $dil = 'en') {
   $F = apd_yaziTipi(); $p = is_array($x['partner'] ?? null) ? $x['partner'] : null; if (!$F || !$p) return '';
