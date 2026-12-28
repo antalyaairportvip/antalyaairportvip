@@ -112,3 +112,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - `/ro/`: ana sayfa, 48 bölge (`/ro/transfer-aeroport-antalya-*.html`), `/ro/transferuri-populare.html`; form Romence, ilk para birimi euro.
 - Rezervasyon belgesi (PDF + e-posta) Romence: `voucher-dil/aav-voucher-dil.php` + bir kerelik `belge-dil-calistir.sh` (`rezervasyon.php` 2 metin, yedek `~/yedek-belge-dil-TARIH`). Belgede "iptal ücretsiz" satırı yok; iade kuralı online ödeme eklenince yalnız kartla ödeyene yazılacak.
 - Uygulamaya Romence eklendi (11. dil). Panel ve muhasebe değişmedi.
+
+## 17. Çekçe site (2026-12-28)
+- `/cs/`: ana sayfa, 48 bölge (`/cs/transfer-letiste-antalya-*.html`), `/cs/oblibene-transfery.html`; form Çekçe, ilk para birimi euro. Belge Çekçesi zaten vardı (`voucher-dil`).
+- Uygulamada Çekçe zaten vardı; bölge bağlantıları ve menüdeki bölge listesi `/cs/` oldu. "letiště", "Turecko" ve çekimli yer adları (Alanye, Kemeru, Laře) sitede ve uygulamada aranınca bulunur: `EKDIL.yer`, `app-gorunum/csyer-*.txt`, `csulke-*.txt`.
+- Sıradaki diller: fr, lt, sv; sonra hu, it, el.

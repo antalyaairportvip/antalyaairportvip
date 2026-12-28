@@ -45,9 +45,11 @@ def gmetin(l,G):
 KONTROL={'nl':dict(kal=('Luchthaven – {} VIP-transfer','Hotels {}','Transfer {}','km','min'),merkez='Centrum'),'cs':dict(kal=('Letiště – {} VIP transfer','Hotely {}','Transfer {}','km','min'),merkez='Centrum')}
 js=oku(f'{D}/gorunum.js'); m=re.search(r'\(function\(\)\{var G=(\{[\s\S]*?\});for\(var l in G\)',js); G=json.loads(m[1])
 # arac canlidaki nl ve cs dosyalarini birebir uretebiliyor mu? uretemiyorsa en.json ya da kural degismistir: dur
-YD.setdefault('cs',{})
+# sitede sayfasi olan dilin bolge baglantilari tablo.json'dan yenilenir; karsilastirma baglantilar /en/ haline getirilerek yapilir
+def duz(l,s): return re.sub(r'href=\\"(/[^"#\\]*)\\"',lambda m:'href=\\"%s\\"'%{y:e for e,y in YD[l].items()}.get(m[1],m[1]),s)
 for l,K in KONTROL.items():
-    assert icerik(l,K)==oku(f'{D}/icerik/{l}.json'),'denetim: '+l; g=gmetin(l,G); assert g==G[l],[(k,g[k],G[l][k]) for k in g if g[k]!=G[l][k]]
+    ic=icerik(l,K); f=f'{D}/icerik/{l}.json'; assert duz(l,ic)==duz(l,oku(f)),'denetim: '+l; open(f,'w',encoding='utf-8').write(ic)
+    g=gmetin(l,G); assert g==G[l],[(k,g[k],G[l][k]) for k in g if g[k]!=G[l][k]]
 ozel=set(eks); eks.clear()   # nl/cs'de de cevrilmeyenler: otel, yer ve hesap adlari
 for l,K in EK.items():
     open(f'{D}/icerik/{l}.json','w',encoding='utf-8').write(icerik(l,K)); G[l]=gmetin(l,G)

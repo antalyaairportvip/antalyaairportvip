@@ -1,0 +1,1 @@
+PG.ro=["/ro/transferuri-populare.html"].concat(PG.en.slice(1));

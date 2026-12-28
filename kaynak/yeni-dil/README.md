@@ -1,6 +1,6 @@
 # Yeni site dilleri (Lehçe, Felemenkçe, Ukraynaca, Romence 2026-12-28)
 
-- Yayındaki sayfalar: `pl/`, `nl/`, `uk/`, `ro/` (50'şer dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json` (sıra = listedeki sıra), dil seçicinin biçimi `yeni-dil/secici.json`.
+- Yayındaki sayfalar: `pl/`, `nl/`, `uk/`, `ro/`, `cs/` (50'şer dosya). Yayın betiği: `yeni-dil-calistir.sh` → `yeni-dil/uygula.php`, adres tablosu `yeni-dil/tablo.json` (sıra = listedeki sıra), dil seçicinin biçimi `yeni-dil/secici.json`.
 - Dil seçici: TR EN DE RU düğmeleri + 5. düğme (dünya simgesi; yeni dildeki sayfada o dilin kodu) → açılır liste. Bütün yeni diller listeye girer, üst bandın yeri değişmez. Yalnız karşılığı olan 200 sayfada ve yeni dil sayfalarında vardır.
 - Dil dosyaları: `yeni-dil/js/<dil>.js` (form metinleri, `window.EKDIL` + `T.<dil>`; yer türleri `EKDIL.tur`), `yeni-dil/js/ortak.js` ortaktır. `assets/app.js` ve `data.js` değişmez.
 - Sunucuya giden istek: `lang:"en"` + `bdil:"<dil>"` (belge o dilde, panel İngilizce kayıt).
@@ -25,3 +25,7 @@ Denetim: `denet3.py` (hreflang, canonical, sitemap), `say.js` (tüm sayfalar + f
 - Uygulama: `kaynak/app-gorunum/dil-ek.json` (dil kaydı + 148 arayüz metni), `ceviri.json` (125 metin), `form.json`. `python3 kaynak/app-gorunum/yeni_dil.py` dosyaları üretir; önce canlı nl ve cs içeriklerini birebir üretip üretemediğini denetler. Canlı `i18n.js` değişmez, metinler `gorunum.js` ile gelir. `app-gorunum/uygula.php` `$DIL` listesi ve `app.js` çapaları: `pg<dil>`, `royer` (havalimanı yazımları), `roulke`, `roucus`, `rokod` örnek alınır. Her yeni `-yeni.txt` öncekinin metnini bozmamalı. Çapalardan sonra `yeni_dil.py` yeniden çalıştırılır (`app.js?v=` anahtarı).
 - Belge: yalnız `voucher-dil/aav-voucher-dil.php`'ye dil bloğu eklenir. `belge-dil-calistir.sh` yamasından sonra `rezervasyon.php` dili bu dosyadan okur, bir daha yama gerekmez (dil adları hu, sv, lt, it, el için de hazır).
 - Romence yazım: ș/ț virgüllü (U+0219/U+021B), Türkçe adlarda ş kalır; 20 ve üstü sayılarda "de" (`dakika()`).
+
+## Uygulamada zaten olan dil (Çekçe; Fransızca da böyle)
+- `yeni_dil.py` `KONTROL` listesindeki dilin `icerik/<dil>.json` bağlantılarını `tablo.json`'dan yeniler. Fransızca için `KONTROL`'e fr kalıbı eklenir. Çapa: `pg<dil>`, gerekirse `<dil>yer` ve `<dil>ulke` (`TAKMA0`/`ULKE` içinde önceki `-yeni.txt` metinlerini bölmeyen yere).
+- Çekçede yer adları çekilir: `bolge_cs.txt` ilk satırları `@kod|ad|do …|v …`; sayı `dakika()` (1 minuta, 2–4 minuty, 5+ minut).
