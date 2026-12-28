@@ -140,4 +140,11 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Macarca rezervasyon belgesi, misafir uygulaması (14. dil) ve Acenta Partner uygulaması (13. dil: ekran, ekstre, voucher) aynı pakette. Belgede "iptal ücretsiz" satırı yok.
 - Misafire "Ön" denir. Yer adları ek alır (Alanyába, Sidében): `bolge_hu.txt` ilk satırları `@kod|ad|…-ba/-be|…-ban/-ben`, menülerde `TR_IY`. Tutarlara ek getirilmez. Dakika "perc".
 - Arama ekli yazımları (Alanyába, Beleki, antalyai repülőtérről, Törökország) tanır: `yeni-dil/js/hu.js` ve `app-gorunum/hu*.txt`.
-- Yunanca (el) sahibin kararıyla YAPILMAYACAK (2026-12-28). Kalan dil: it.
+- Yunanca (el) sahibin kararıyla YAPILMAYACAK (2026-12-28).
+
+## 22. İtalyanca site (2026-12-28)
+- `/it/`: ana sayfa, 48 bölge (`/it/transfer-aeroporto-antalya-*.html`), `/it/transfer-popolari.html`; form İtalyanca, ilk para birimi euro. sitemap 858 → 908 adres.
+- İtalyanca rezervasyon belgesi, misafir uygulaması (15. dil) ve Acenta Partner uygulaması (14. dil: ekran, ekstre, voucher) aynı pakette. Belgede "iptal ücretsiz" satırı yok.
+- Misafire "tu", acentaya "voi" denir. A ile başlayan yer adından önce "ad" yazılır (ad Alanya): `paket_it.py` `A_`.
+- Arama "dall’aeroporto di Antalya", "Turchia Belek", "centro di Antalya" yazımlarını tanır: `yeni-dil/js/it.js` ve `app-gorunum/it*.txt`. "… centro" için `EKDIL.merkezRe` (`ortak.js`); "Kemer centro" bölge tablosundan bulunur (Kaş'taki Kemer köyü değil).
+- Planlanan 10 yeni dil tamamlandı (pl, nl, uk, ro, cs, fr, lt, sv, hu, it).

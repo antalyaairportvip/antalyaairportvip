@@ -1,0 +1,1 @@
+FT2.hu="Felsz\u00e1ll\u00e1s id\u0151pontja";FT2.it="Ora di decollo del volo";

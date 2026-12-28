@@ -280,5 +280,31 @@
 "yn": "{n}. utas – teljes név (nem kötelező)",
 "pa": "Teljes név",
 "pe": "nev@example.com"
+},
+"it": {
+"tu": "Prezzo totale",
+"gpx": "Passeggeri",
+"gbr": "Prezzi per tutte le destinazioni",
+"lnf": "Da (luogo di partenza)",
+"lnt": "A (destinazione)",
+"rq": "* I campi contrassegnati da un asterisco sono obbligatori.",
+"lv": "Veicolo (in base al numero di passeggeri)",
+"vmb": "Midibus",
+"eh": "Inviamo automaticamente il voucher della prenotazione (PDF) a questo indirizzo.",
+"ek2": "Extra – seggiolino (il primo gratuito), bevande, fiori, champagne",
+"pfn": "Il prezzo vale per l’intero veicolo, non a persona. Paghi ogni transfer all’autista, in auto.",
+"pfn2": "L’andata e ritorno comporta due pagamenti distinti: paghi ogni transfer durante il viaggio, all’autista che lo effettua.",
+"vqn": "Ti inviamo il prezzo del midibus su WhatsApp.",
+"rm": "Durata stimata",
+"um": "min",
+"pp": "pers.",
+"ow": "Sola andata",
+"rt": "Andata e ritorno",
+"rpb": "+ Ora di partenza dall’hotel (facoltativo)",
+"rpx": "– Elimina l’ora di partenza",
+"rpl": "Ora di partenza dall’hotel (facoltativo)",
+"yn": "Passeggero {n} – nome e cognome (facoltativo)",
+"pa": "Nome e cognome",
+"pe": "nome@example.com"
 }
 }

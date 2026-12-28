@@ -1,7 +1,7 @@
 """Yeni dillerin ortak parçaları: dil listesi (düğme sırası), metin paketleri, dil seçici, hreflang.  DIL=<kod> python3 yap_bolge.py"""
 import os,re,hashlib,importlib,html
 KLS=os.path.dirname(os.path.abspath(__file__)); DIL=os.environ.get('DIL','nl')
-DILLER=['pl','nl','uk','ro','cs','fr','lt','sv','hu']                                   # sıra = seçicideki sıra; yeni dil sona eklenir
+DILLER=['pl','nl','uk','ro','cs','fr','lt','sv','hu','it']                                   # sıra = seçicideki sıra; yeni dil sona eklenir
 PK={l:importlib.import_module('paket_'+l) for l in DILLER}
 SURUM=lambda j:hashlib.md5(open(f'{KLS}/../../yeni-dil/js/{j}.js','rb').read()).hexdigest()[:8]
 KOD=lambda l:getattr(PK[l],'KOD',l.upper())       # düğmedeki kısaltma (Ukraynaca: UA)

@@ -1,0 +1,1 @@
+PG.hu=["/hu/nepszeru-transzferek.html"].concat(PG.en.slice(1));PG.it=["/it/transfer-popolari.html"].concat(PG.en.slice(1));
