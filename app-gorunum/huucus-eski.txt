@@ -1,0 +1,1 @@
+FT2.sv="Flygets avg\u00e5ngstid";

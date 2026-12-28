@@ -254,5 +254,31 @@
 "yn": "Passagerare {n} – för- och efternamn (valfritt)",
 "pa": "För- och efternamn",
 "pe": "namn@example.com"
+},
+"hu": {
+"tu": "Végösszeg",
+"gpx": "Utasok",
+"gbr": "Árak minden úti célhoz",
+"lnf": "Honnan (felvétel helye)",
+"lnt": "Hová (úti cél)",
+"rq": "* A csillaggal jelölt mezők kitöltése kötelező.",
+"lv": "Autó (az utasok száma szerint)",
+"vmb": "Midibusz",
+"eh": "Erre a címre küldjük automatikusan a foglalási voucherét (PDF).",
+"ek2": "Extrák – gyerekülés (az első ingyenes), italok, virág, pezsgő",
+"pfn": "Az ár a teljes autóra vonatkozik, nem személyenként értendő. Minden transzfert a sofőrnek fizet az autóban.",
+"pfn2": "Az oda-vissza út két külön fizetést jelent: minden transzfert útközben fizet ki annak a sofőrnek, aki viszi.",
+"vqn": "A midibusz árát WhatsAppon küldjük el.",
+"rm": "Becsült menetidő",
+"um": "perc",
+"pp": "fő",
+"ow": "Egy út",
+"rt": "Oda-vissza",
+"rpb": "+ Felvétel ideje a szállodánál (nem kötelező)",
+"rpx": "– Felvételi idő törlése",
+"rpl": "Felvétel ideje a szállodánál (nem kötelező)",
+"yn": "{n}. utas – teljes név (nem kötelező)",
+"pa": "Teljes név",
+"pe": "nev@example.com"
 }
 }

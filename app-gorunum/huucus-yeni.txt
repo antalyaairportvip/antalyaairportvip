@@ -1,0 +1,1 @@
+FT2.sv="Flygets avg\u00e5ngstid";FT2.hu="Felsz\u00e1ll\u00e1s id\u0151pontja";

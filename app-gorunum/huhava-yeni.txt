@@ -1,0 +1,1 @@
+/* Isvecce "flygplatsen i Antalya" */var h2=nm(q).replace(/\s+/g," ").trim(),hT=/(^| )((az?) )?(antalyai? )?(nemzetkozi )?rep(ulo)?ter[a-z]*( antalya(ban)?)?(?![a-z])/;if(hT.test(h2)&&h2.replace(hT," ").split(/[\s,()]+/).every(function(x){return!x||x==="ayt"||ulkeMi(x)||ANTW.indexOf(nm(takma(x)||x))>=0}))return{t:HAVA,il:"",k:0}; /* Macarca "antalyai repuloter" */

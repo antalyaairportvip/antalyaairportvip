@@ -134,4 +134,10 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - İsveççe rezervasyon belgesi, misafir uygulaması (13. dil) ve Acenta Partner uygulaması (12. dil: ekran, ekstre, voucher) aynı pakette. Belgede "iptal ücretsiz" satırı yok.
 - Misafire "du" denir. "Egen bil" (kendi arabanla diye anlaşılır) KULLANILMAZ; "privat bil (med chaufför)" yazılır.
 - "Flygplatsen i Antalya" gibi çok kelimeli yazımlar: sitede `EKDIL.havaRe` (`sv.js`), uygulamada `app-gorunum/svhava-*.txt`.
-- Sıradaki diller: hu, it, el.
+
+## 21. Macarca site (2026-12-28)
+- `/hu/`: ana sayfa, 48 bölge (`/hu/transzfer-antalya-repuloter-*.html`), `/hu/nepszeru-transzferek.html`; form Macarca, ilk para birimi euro. sitemap 808 → 858 adres.
+- Macarca rezervasyon belgesi, misafir uygulaması (14. dil) ve Acenta Partner uygulaması (13. dil: ekran, ekstre, voucher) aynı pakette. Belgede "iptal ücretsiz" satırı yok.
+- Misafire "Ön" denir. Yer adları ek alır (Alanyába, Sidében): `bolge_hu.txt` ilk satırları `@kod|ad|…-ba/-be|…-ban/-ben`, menülerde `TR_IY`. Tutarlara ek getirilmez. Dakika "perc".
+- Arama ekli yazımları (Alanyába, Beleki, antalyai repülőtérről, Törökország) tanır: `yeni-dil/js/hu.js` ve `app-gorunum/hu*.txt`.
+- Yunanca (el) sahibin kararıyla YAPILMAYACAK (2026-12-28). Kalan dil: it.
