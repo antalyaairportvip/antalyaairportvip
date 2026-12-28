@@ -1,0 +1,1 @@
+/* Litvanca "Antalijos oro uostas" */var h1=nm(q).replace(/\s+/g," ").trim(),hS=/(^| )((fran|till|pa|vid) )?(antalyas? )?flygplats(en)?( i antalya)?(?![a-z])/;if(hS.test(h1)&&h1.replace(hS," ").split(/[\s,()]+/).every(function(x){return!x||x==="ayt"||ulkeMi(x)||ANTW.indexOf(nm(takma(x)||x))>=0}))return{t:HAVA,il:"",k:0}; /* Isvecce "flygplatsen i Antalya" */

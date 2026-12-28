@@ -1,0 +1,1 @@
+PG.lt=["/lt/populiarus-pervezimai.html"].concat(PG.en.slice(1));PG.sv=["/sv/populara-transfers.html"].concat(PG.en.slice(1));

@@ -7,7 +7,8 @@
 "fr": "Réservation 24h/24 • Accueil gratuit •",
 "cs": "Rezervace 24/7 • Uvítání zdarma •",
 "ro": "Rezervări 24/7 • Întâmpinare gratuită •",
-"lt": "Rezervacija 24/7 • Nemokamas pasitikimas •"
+"lt": "Rezervacija 24/7 • Nemokamas pasitikimas •",
+"sv": "Boka dygnet runt • Gratis möte på flygplatsen •"
 },
 "• Pay in the vehicle": {
 "pl": "• Płatność w pojeździe",
@@ -17,7 +18,8 @@
 "fr": "• Paiement dans le véhicule",
 "cs": "• Platba ve vozidle",
 "ro": "• Plata în mașină",
-"lt": "• Mokate automobilyje"
+"lt": "• Mokate automobilyje",
+"sv": "• Betala i bilen"
 },
 "Your first stop is your hotel.": {
 "pl": "Pierwszy przystanek: Twój hotel.",
@@ -27,7 +29,8 @@
 "fr": "Votre premier arrêt : votre hôtel.",
 "cs": "Vaše první zastávka je váš hotel.",
 "ro": "Prima oprire este hotelul dumneavoastră.",
-"lt": "Pirmoji jūsų stotelė – viešbutis."
+"lt": "Pirmoji jūsų stotelė – viešbutis.",
+"sv": "Första stoppet är ditt hotell."
 },
 "Home": {
 "pl": "Strona główna",
@@ -37,7 +40,8 @@
 "fr": "Accueil",
 "cs": "Domů",
 "ro": "Acasă",
-"lt": "Pradžia"
+"lt": "Pradžia",
+"sv": "Hem"
 },
 "VIP Antalya Transfers": {
 "pl": "Transfery VIP Antalya",
@@ -47,7 +51,8 @@
 "fr": "Transferts VIP Antalya",
 "cs": "VIP transfery Antalya",
 "ro": "Transferuri VIP Antalya",
-"lt": "VIP pervežimai Antalijoje"
+"lt": "VIP pervežimai Antalijoje",
+"sv": "VIP-transfers i Antalya"
 },
 "Antalya and around": {
 "pl": "Antalya i okolice",
@@ -57,7 +62,8 @@
 "fr": "Antalya et environs",
 "cs": "Antalya a okolí",
 "ro": "Antalya și împrejurimi",
-"lt": "Antalija ir apylinkės"
+"lt": "Antalija ir apylinkės",
+"sv": "Antalya med omnejd"
 },
 "Belek and Manavgat": {
 "pl": "Belek i Manavgat",
@@ -67,7 +73,8 @@
 "fr": "Belek et Manavgat",
 "cs": "Belek a Manavgat",
 "ro": "Belek și Manavgat",
-"lt": "Belekas ir Manavgatas"
+"lt": "Belekas ir Manavgatas",
+"sv": "Belek och Manavgat"
 },
 "Kemer and around": {
 "pl": "Kemer i okolice",
@@ -77,7 +84,8 @@
 "fr": "Kemer et environs",
 "cs": "Kemer a okolí",
 "ro": "Kemer și împrejurimi",
-"lt": "Kemeras ir apylinkės"
+"lt": "Kemeras ir apylinkės",
+"sv": "Kemer med omnejd"
 },
 "Alanya and around": {
 "pl": "Alanya i okolice",
@@ -87,7 +95,8 @@
 "fr": "Alanya et environs",
 "cs": "Alanya a okolí",
 "ro": "Alanya și împrejurimi",
-"lt": "Alanija ir apylinkės"
+"lt": "Alanija ir apylinkės",
+"sv": "Alanya med omnejd"
 },
 "All Transfer Areas →": {
 "pl": "Wszystkie regiony →",
@@ -97,7 +106,8 @@
 "fr": "Toutes les zones →",
 "cs": "Všechny oblasti →",
 "ro": "Toate zonele de transfer →",
-"lt": "Visos kryptys →"
+"lt": "Visos kryptys →",
+"sv": "Alla transferområden →"
 },
 "Prices": {
 "pl": "Ceny",
@@ -107,7 +117,8 @@
 "fr": "Prix",
 "cs": "Ceny",
 "ro": "Prețuri",
-"lt": "Kainos"
+"lt": "Kainos",
+"sv": "Priser"
 },
 "Tours": {
 "pl": "Wycieczki",
@@ -117,7 +128,8 @@
 "fr": "Excursions",
 "cs": "Výlety",
 "ro": "Tururi",
-"lt": "Išvykos"
+"lt": "Išvykos",
+"sv": "Utflykter"
 },
 "About Us": {
 "pl": "O nas",
@@ -127,7 +139,8 @@
 "fr": "À propos",
 "cs": "O nás",
 "ro": "Despre noi",
-"lt": "Apie mus"
+"lt": "Apie mus",
+"sv": "Om oss"
 },
 "Meet & greet": {
 "pl": "Powitanie na lotnisku",
@@ -137,7 +150,8 @@
 "fr": "Accueil personnalisé",
 "cs": "Osobní uvítání",
 "ro": "Întâmpinare la aeroport",
-"lt": "Asmeninis pasitikimas"
+"lt": "Asmeninis pasitikimas",
+"sv": "Möte på flygplatsen"
 },
 "Direct transfer": {
 "pl": "Bezpośredni przejazd",
@@ -147,7 +161,8 @@
 "fr": "Trajet direct",
 "cs": "Přímá cesta",
 "ro": "Drum direct",
-"lt": "Tiesioginė kelionė"
+"lt": "Tiesioginė kelionė",
+"sv": "Direkt resa"
 },
 "Transparent prices": {
 "pl": "Przejrzyste ceny",
@@ -157,7 +172,8 @@
 "fr": "Prix transparents",
 "cs": "Průhledné ceny",
 "ro": "Prețuri clare",
-"lt": "Aiškios kainos"
+"lt": "Aiškios kainos",
+"sv": "Tydliga priser"
 },
 "Travelling with children": {
 "pl": "Podróż z dziećmi",
@@ -167,7 +183,8 @@
 "fr": "Voyager avec des enfants",
 "cs": "Cestování s dětmi",
 "ro": "Călătorie cu copii",
-"lt": "Kelionė su vaikais"
+"lt": "Kelionė su vaikais",
+"sv": "Resa med barn"
 },
 "Onboard refreshments": {
 "pl": "Poczęstunek w pojeździe",
@@ -177,7 +194,8 @@
 "fr": "Rafraîchissements à bord",
 "cs": "Občerstvení na palubě",
 "ro": "Băuturi și gustări pe drum",
-"lt": "Užkandžiai kelionėje"
+"lt": "Užkandžiai kelionėje",
+"sv": "Dryck och snacks under resan"
 },
 "24/7 support": {
 "pl": "Pomoc 24/7",
@@ -187,7 +205,8 @@
 "fr": "Assistance 24h/24",
 "cs": "Podpora 24/7",
 "ro": "Asistență 24/7",
-"lt": "Pagalba 24/7"
+"lt": "Pagalba 24/7",
+"sv": "Hjälp dygnet runt"
 },
 "Blog": {
 "pl": "Blog",
@@ -197,7 +216,8 @@
 "fr": "Blog",
 "cs": "Blog",
 "ro": "Blog",
-"lt": "Tinklaraštis"
+"lt": "Tinklaraštis",
+"sv": "Blogg"
 },
 "All Blog Articles": {
 "pl": "Wszystkie artykuły",
@@ -207,7 +227,8 @@
 "fr": "Tous les articles",
 "cs": "Všechny články",
 "ro": "Toate articolele din blog",
-"lt": "Visi straipsniai"
+"lt": "Visi straipsniai",
+"sv": "Alla artiklar"
 },
 "Antalya Hotels": {
 "pl": "Hotele w Antalyi",
@@ -217,7 +238,8 @@
 "fr": "Hôtels d’Antalya",
 "cs": "Hotely v Antalyi",
 "ro": "Hoteluri în Antalya",
-"lt": "Antalijos viešbučiai"
+"lt": "Antalijos viešbučiai",
+"sv": "Hotell i Antalya"
 },
 "FAQ": {
 "pl": "FAQ",
@@ -227,7 +249,8 @@
 "fr": "FAQ",
 "cs": "Časté dotazy",
 "ro": "Întrebări frecvente",
-"lt": "Dažni klausimai"
+"lt": "Dažni klausimai",
+"sv": "Vanliga frågor"
 },
 "Contact": {
 "pl": "Kontakt",
@@ -237,7 +260,8 @@
 "fr": "Contact",
 "cs": "Kontakt",
 "ro": "Contact",
-"lt": "Kontaktai"
+"lt": "Kontaktai",
+"sv": "Kontakt"
 },
 "Private transfers from Lara to Belek, from Kemer to Alanya": {
 "pl": "Prywatne transfery od Lary po Belek, od Kemeru po Alanyę",
@@ -247,7 +271,8 @@
 "fr": "Transferts privés de Lara à Belek, de Kemer à Alanya",
 "cs": "Soukromé transfery od Lary po Belek, od Kemeru po Alanyi",
 "ro": "Transferuri private de la Lara la Belek și de la Kemer la Alanya",
-"lt": "Privatūs pervežimai nuo Laros iki Beleko, nuo Kemero iki Alanijos"
+"lt": "Privatūs pervežimai nuo Laros iki Beleko, nuo Kemero iki Alanijos",
+"sv": "Privata transfers från Lara till Belek och från Kemer till Alanya"
 },
 "Comfortable, safe private transfers at a net price from the airport to your hotel.": {
 "pl": "Wygodny i bezpieczny prywatny transfer z lotniska do hotelu w stałej cenie.",
@@ -257,7 +282,8 @@
 "fr": "Transfert privé confortable et sûr de l’aéroport à votre hôtel, à prix net.",
 "cs": "Pohodlný a bezpečný soukromý transfer z letiště do hotelu za čistou cenu.",
 "ro": "Transfer privat, confortabil și sigur de la aeroport la hotel, la un preț fix pe vehicul.",
-"lt": "Patogus ir saugus privatus pervežimas iš oro uosto į viešbutį už galutinę kainą."
+"lt": "Patogus ir saugus privatus pervežimas iš oro uosto į viešbutį už galutinę kainą.",
+"sv": "Bekväm och trygg privat transfer från flygplatsen till ditt hotell till ett slutpris."
 },
 "See My Transfer Price": {
 "pl": "Zobacz cenę transferu",
@@ -267,7 +293,8 @@
 "fr": "Voir le prix de mon transfert",
 "cs": "Zobrazit cenu transferu",
 "ro": "Vedeți prețul transferului",
-"lt": "Sužinoti pervežimo kainą"
+"lt": "Sužinoti pervežimo kainą",
+"sv": "Se priset på din transfer"
 },
 "Ask on WhatsApp": {
 "pl": "Zapytaj na WhatsApp",
@@ -277,7 +304,8 @@
 "fr": "Demander sur WhatsApp",
 "cs": "Zeptat se na WhatsApp",
 "ro": "Întrebați pe WhatsApp",
-"lt": "Klausti per „WhatsApp“"
+"lt": "Klausti per „WhatsApp“",
+"sv": "Fråga på WhatsApp"
 },
 "24/7 PHONE AND WHATSAPP": {
 "pl": "TELEFON I WHATSAPP 24/7",
@@ -287,7 +315,8 @@
 "fr": "TÉLÉPHONE ET WHATSAPP 24H/24",
 "cs": "TELEFON A WHATSAPP 24/7",
 "ro": "TELEFON ȘI WHATSAPP 24/7",
-"lt": "TELEFONAS IR „WHATSAPP“ 24/7"
+"lt": "TELEFONAS IR „WHATSAPP“ 24/7",
+"sv": "TELEFON OCH WHATSAPP DYGNET RUNT"
 },
 "TÜRSAB Licensed": {
 "pl": "Licencja TÜRSAB",
@@ -297,7 +326,8 @@
 "fr": "Agréé TÜRSAB",
 "cs": "Licence TÜRSAB",
 "ro": "Licență TÜRSAB",
-"lt": "TÜRSAB licencija"
+"lt": "TÜRSAB licencija",
+"sv": "TÜRSAB-licens"
 },
 "Licence No 13848": {
 "pl": "Nr licencji 13848",
@@ -307,7 +337,8 @@
 "fr": "Licence n° 13848",
 "cs": "Číslo licence 13848",
 "ro": "Licența nr. 13848",
-"lt": "Licencijos Nr. 13848"
+"lt": "Licencijos Nr. 13848",
+"sv": "Licens nr 13848"
 },
 "Private Vehicle": {
 "pl": "Prywatny pojazd",
@@ -317,7 +348,8 @@
 "fr": "Véhicule privé",
 "cs": "Soukromé vozidlo",
 "ro": "Mașină privată",
-"lt": "Privatus automobilis"
+"lt": "Privatus automobilis",
+"sv": "Privat bil"
 },
 "Reserved only for you": {
 "pl": "Zarezerwowany tylko dla Ciebie",
@@ -327,7 +359,8 @@
 "fr": "Réservé rien qu’à vous",
 "cs": "Vyhrazené jen pro vás",
 "ro": "Rezervată doar pentru dumneavoastră",
-"lt": "Rezervuotas tik jums"
+"lt": "Rezervuotas tik jums",
+"sv": "Bokad bara för dig"
 },
 "Flight Tracking": {
 "pl": "Śledzenie lotu",
@@ -337,7 +370,8 @@
 "fr": "Suivi du vol",
 "cs": "Sledování letu",
 "ro": "Urmărirea zborului",
-"lt": "Skrydžio stebėjimas"
+"lt": "Skrydžio stebėjimas",
+"sv": "Vi följer ditt flyg"
 },
 "Free waiting if delayed": {
 "pl": "Bezpłatne oczekiwanie przy opóźnieniu",
@@ -347,7 +381,8 @@
 "fr": "Attente gratuite en cas de retard",
 "cs": "Čekání při zpoždění zdarma",
 "ro": "Dacă întârzie, așteptăm gratuit",
-"lt": "Vėluojant laukiame nemokamai"
+"lt": "Vėluojant laukiame nemokamai",
+"sv": "Gratis väntan vid försening"
 },
 "Pay in the Vehicle": {
 "pl": "Płatność w pojeździe",
@@ -357,7 +392,8 @@
 "fr": "Paiement à bord",
 "cs": "Platba ve vozidle",
 "ro": "Plata în mașină",
-"lt": "Mokate automobilyje"
+"lt": "Mokate automobilyje",
+"sv": "Betala i bilen"
 },
 "No prepayment": {
 "pl": "Bez przedpłaty",
@@ -367,7 +403,8 @@
 "fr": "Sans prépaiement",
 "cs": "Bez platby předem",
 "ro": "Fără plată în avans",
-"lt": "Be išankstinio mokėjimo"
+"lt": "Be išankstinio mokėjimo",
+"sv": "Ingen förskottsbetalning"
 },
 "SERVICES AND ROUTES": {
 "pl": "USŁUGI I TRASY",
@@ -377,7 +414,8 @@
 "fr": "SERVICES ET TRAJETS",
 "cs": "SLUŽBY A TRASY",
 "ro": "SERVICII ȘI RUTE",
-"lt": "PASLAUGOS IR MARŠRUTAI"
+"lt": "PASLAUGOS IR MARŠRUTAI",
+"sv": "TJÄNSTER OCH RESVÄGAR"
 },
 "OUR SERVICES": {
 "pl": "NASZE USŁUGI",
@@ -387,7 +425,8 @@
 "fr": "NOS SERVICES",
 "cs": "NAŠE SLUŽBY",
 "ro": "SERVICIILE NOASTRE",
-"lt": "MŪSŲ PASLAUGOS"
+"lt": "MŪSŲ PASLAUGOS",
+"sv": "VÅRA TJÄNSTER"
 },
 "Airport to Hotel Transfer": {
 "pl": "Transfer z lotniska do hotelu",
@@ -397,7 +436,8 @@
 "fr": "De l’aéroport à l’hôtel",
 "cs": "Z letiště do hotelu",
 "ro": "De la aeroport la hotel",
-"lt": "Iš oro uosto į viešbutį"
+"lt": "Iš oro uosto į viešbutį",
+"sv": "Från flygplatsen till hotellet"
 },
 "We meet you at the terminal exit and drive straight to your hotel.": {
 "pl": "Czekamy przy wyjściu z terminalu i jedziemy prosto do hotelu.",
@@ -407,7 +447,8 @@
 "fr": "Nous vous retrouvons à la sortie du terminal et allons directement à votre hôtel.",
 "cs": "Počkáme na vás u východu z terminálu a pojedeme přímo do hotelu.",
 "ro": "Vă așteptăm la ieșirea din terminal și mergem direct la hotel.",
-"lt": "Laukiame jūsų prie išėjimo iš terminalo ir važiuojame tiesiai į viešbutį."
+"lt": "Laukiame jūsų prie išėjimo iš terminalo ir važiuojame tiesiai į viešbutį.",
+"sv": "Vi väntar vid terminalens utgång och kör direkt till ditt hotell."
 },
 "Hotel to Airport Transfer": {
 "pl": "Transfer z hotelu na lotnisko",
@@ -417,7 +458,8 @@
 "fr": "De l’hôtel à l’aéroport",
 "cs": "Z hotelu na letiště",
 "ro": "De la hotel la aeroport",
-"lt": "Iš viešbučio į oro uostą"
+"lt": "Iš viešbučio į oro uostą",
+"sv": "Från hotellet till flygplatsen"
 },
 "We pick you up at your hotel at the time we agree on.": {
 "pl": "Odbieramy Cię z hotelu o ustalonej godzinie.",
@@ -427,7 +469,8 @@
 "fr": "Nous venons vous chercher à l’hôtel à l’heure convenue.",
 "cs": "Vyzvedneme vás v hotelu v domluvený čas.",
 "ro": "Vă luăm de la hotel la ora stabilită.",
-"lt": "Sutartu laiku paimsime jus prie viešbučio."
+"lt": "Sutartu laiku paimsime jus prie viešbučio.",
+"sv": "Vi hämtar dig vid hotellet på överenskommen tid."
 },
 "Antalya City Centre Transfer": {
 "pl": "Transfer do centrum Antalyi",
@@ -437,7 +480,8 @@
 "fr": "Transfert au centre d’Antalya",
 "cs": "Transfer do centra Antalye",
 "ro": "Transfer în centrul orașului Antalya",
-"lt": "Pervežimas į Antalijos centrą"
+"lt": "Pervežimas į Antalijos centrą",
+"sv": "Transfer till Antalya centrum"
 },
 "Get from the airport to Kaleiçi or to your address in the city.": {
 "pl": "Z lotniska do Kaleiçi lub pod adres w mieście.",
@@ -447,7 +491,8 @@
 "fr": "De l’aéroport à Kaleiçi ou à votre adresse en ville.",
 "cs": "Z letiště do Kaleiçi nebo na vaši adresu ve městě.",
 "ro": "De la aeroport în orașul vechi Kaleiçi sau la adresa dumneavoastră din oraș.",
-"lt": "Iš oro uosto į Kaleiçi arba jūsų adresu mieste."
+"lt": "Iš oro uosto į Kaleiçi arba jūsų adresu mieste.",
+"sv": "Från flygplatsen till Kaleiçi eller till din adress i staden."
 },
 "Private Tours with Driver": {
 "pl": "Prywatne wycieczki z kierowcą",
@@ -457,7 +502,8 @@
 "fr": "Excursions privées avec chauffeur",
 "cs": "Soukromé výlety s řidičem",
 "ro": "Tururi private cu șofer",
-"lt": "Privačios išvykos su vairuotoju"
+"lt": "Privačios išvykos su vairuotoju",
+"sv": "Privata utflykter med chaufför"
 },
 "Discover Aspendos, Side or Köprülü Canyon.": {
 "pl": "Odkryj Aspendos, Side lub kanion Köprülü.",
@@ -467,7 +513,8 @@
 "fr": "Découvrez Aspendos, Side ou le canyon de Köprülü.",
 "cs": "Objevte Aspendos, Side nebo kaňon Köprülü.",
 "ro": "Descoperiți Aspendos, Side sau Canionul Köprülü.",
-"lt": "Atraskite Aspendą, Sidę ar Köprülü kanjoną."
+"lt": "Atraskite Aspendą, Sidę ar Köprülü kanjoną.",
+"sv": "Upptäck Aspendos, Side eller Köprülü-kanjonen."
 },
 "ANTALYA AIRPORT TRANSFER AREAS": {
 "pl": "REGIONY TRANSFERÓW Z LOTNISKA ANTALYA",
@@ -477,7 +524,8 @@
 "fr": "ZONES DE TRANSFERT DE L’AÉROPORT D’ANTALYA",
 "cs": "OBLASTI TRANSFERŮ Z LETIŠTĚ ANTALYA",
 "ro": "ZONE DE TRANSFER DE LA AEROPORTUL ANTALYA",
-"lt": "PERVEŽIMO IŠ ANTALIJOS ORO UOSTO KRYPTYS"
+"lt": "PERVEŽIMO IŠ ANTALIJOS ORO UOSTO KRYPTYS",
+"sv": "TRANSFEROMRÅDEN FRÅN ANTALYA FLYGPLATS"
 },
 "Choose the area your hotel is in and check the travel time and vehicle prices.": {
 "pl": "Wybierz region swojego hotelu i sprawdź czas przejazdu oraz ceny pojazdów.",
@@ -487,7 +535,8 @@
 "fr": "Choisissez la zone de votre hôtel et consultez la durée du trajet et les prix par véhicule.",
 "cs": "Vyberte oblast svého hotelu a podívejte se na dobu jízdy a ceny vozidel.",
 "ro": "Alegeți zona în care se află hotelul și vedeți durata drumului și prețurile pe mașină.",
-"lt": "Pasirinkite vietovę, kurioje yra jūsų viešbutis, ir pamatysite kelionės laiką bei automobilio kainas."
+"lt": "Pasirinkite vietovę, kurioje yra jūsų viešbutis, ir pamatysite kelionės laiką bei automobilio kainas.",
+"sv": "Välj området där ditt hotell ligger och se restid och pris per bil."
 },
 "VIP Transfer": {
 "pl": "Transfer VIP",
@@ -497,7 +546,8 @@
 "fr": "Transfert VIP",
 "cs": "VIP transfer",
 "ro": "Transfer VIP",
-"lt": "VIP pervežimas"
+"lt": "VIP pervežimas",
+"sv": "VIP-transfer"
 },
 "Estimated travel times from Antalya Airport (AYT) may vary with traffic, season and your hotel’s location.": {
 "pl": "Szacowany czas przejazdu z lotniska Antalya (AYT) może się różnić w zależności od ruchu, sezonu i położenia hotelu.",
@@ -507,7 +557,8 @@
 "fr": "La durée estimée depuis l’aéroport d’Antalya (AYT) peut varier selon la circulation, la saison et l’emplacement de votre hôtel.",
 "cs": "Odhadovaná doba jízdy z letiště Antalya (AYT) se může lišit podle provozu, sezóny a polohy hotelu.",
 "ro": "Duratele de la aeroportul Antalya (AYT) sunt estimative și depind de trafic, de sezon și de locul în care se află hotelul.",
-"lt": "Kelionės laikas iš Antalijos oro uosto (AYT) yra apytikslis ir priklauso nuo eismo, sezono ir viešbučio vietos."
+"lt": "Kelionės laikas iš Antalijos oro uosto (AYT) yra apytikslis ir priklauso nuo eismo, sezono ir viešbučio vietos.",
+"sv": "Restiderna från Antalya flygplats (AYT) är uppskattade och beror på trafiken, säsongen och var hotellet ligger."
 },
 "All Transfer Areas": {
 "pl": "Wszystkie regiony",
@@ -517,7 +568,8 @@
 "fr": "Toutes les zones",
 "cs": "Všechny oblasti",
 "ro": "Toate zonele de transfer",
-"lt": "Visos kryptys"
+"lt": "Visos kryptys",
+"sv": "Alla transferområden"
 },
 "Find My Hotel’s Distance": {
 "pl": "Znajdź odległość do hotelu",
@@ -527,7 +579,8 @@
 "fr": "Distance de mon hôtel",
 "cs": "Vzdálenost mého hotelu",
 "ro": "Vedeți distanța până la hotel",
-"lt": "Atstumas iki mano viešbučio"
+"lt": "Atstumas iki mano viešbučio",
+"sv": "Avstånd till mitt hotell"
 },
 "Which area is your hotel in?": {
 "pl": "W jakim regionie jest Twój hotel?",
@@ -537,7 +590,8 @@
 "fr": "Dans quelle zone se trouve votre hôtel ?",
 "cs": "Ve které oblasti je váš hotel?",
 "ro": "În ce zonă se află hotelul?",
-"lt": "Kurioje vietovėje yra jūsų viešbutis?"
+"lt": "Kurioje vietovėje yra jūsų viešbutis?",
+"sv": "I vilket område ligger ditt hotell?"
 },
 "The place in a hotel’s name and its actual address can differ. Choose your hotel’s full name when booking to see your price and estimated travel time.": {
 "pl": "Miejscowość w nazwie hotelu może różnić się od jego adresu. Podczas rezerwacji wybierz pełną nazwę hotelu, aby zobaczyć cenę i szacowany czas przejazdu.",
@@ -547,7 +601,8 @@
 "fr": "Le lieu cité dans le nom d’un hôtel peut différer de son adresse. Choisissez le nom complet de votre hôtel lors de la réservation pour voir le prix et la durée estimée.",
 "cs": "Místo v názvu hotelu se může lišit od jeho skutečné adresy. Při rezervaci vyberte celý název hotelu a uvidíte cenu i odhadovanou dobu jízdy.",
 "ro": "Localitatea din numele unui hotel nu este întotdeauna cea în care se află hotelul. Alegeți la rezervare numele complet al hotelului și vedeți prețul și durata estimată.",
-"lt": "Viešbučio pavadinime minima vieta gali skirtis nuo tikrojo adreso. Rezervuodami pasirinkite visą viešbučio pavadinimą ir pamatysite kainą bei apytikslį kelionės laiką."
+"lt": "Viešbučio pavadinime minima vieta gali skirtis nuo tikrojo adreso. Rezervuodami pasirinkite visą viešbučio pavadinimą ir pamatysite kainą bei apytikslį kelionės laiką.",
+"sv": "Orten i hotellets namn är inte alltid den ort där hotellet ligger. Välj hotellets fullständiga namn när du bokar, så ser du priset och den uppskattade restiden."
 },
 "ONE WAY / PRICE PER VEHICLE": {
 "pl": "W JEDNĄ STRONĘ / CENA ZA POJAZD",
@@ -557,7 +612,8 @@
 "fr": "ALLER SIMPLE / PRIX PAR VÉHICULE",
 "cs": "JEDNA CESTA / CENA ZA VOZIDLO",
 "ro": "UN SINGUR SENS / PREȚ PE VEHICUL",
-"lt": "Į VIENĄ PUSĘ / KAINA UŽ AUTOMOBILĮ"
+"lt": "Į VIENĄ PUSĘ / KAINA UŽ AUTOMOBILĮ",
+"sv": "ENKEL RESA / PRIS PER BIL"
 },
 "ANTALYA AIRPORT VIP TRANSFER PRICES": {
 "pl": "CENY TRANSFERÓW VIP Z LOTNISKA ANTALYA",
@@ -567,7 +623,8 @@
 "fr": "PRIX DES TRANSFERTS VIP DE L’AÉROPORT D’ANTALYA",
 "cs": "CENY VIP TRANSFERŮ Z LETIŠTĚ ANTALYA",
 "ro": "PREȚURI PENTRU TRANSFERURI VIP DE LA AEROPORTUL ANTALYA",
-"lt": "VIP PERVEŽIMO IŠ ANTALIJOS ORO UOSTO KAINOS"
+"lt": "VIP PERVEŽIMO IŠ ANTALIJOS ORO UOSTO KAINOS",
+"sv": "VIP-TRANSFERPRISER FRÅN ANTALYA FLYGPLATS"
 },
 "The one-way prices apply to the whole vehicle and are finalised in the booking form according to your hotel’s location.": {
 "pl": "Ceny w jedną stronę dotyczą całego pojazdu, a ostateczna kwota zależy od położenia hotelu i jest podana w formularzu.",
@@ -577,7 +634,8 @@
 "fr": "Les prix aller simple valent pour le véhicule entier et sont confirmés dans le formulaire selon l’emplacement de votre hôtel.",
 "cs": "Ceny za jednu cestu platí za celé vozidlo a konečná cena se podle polohy hotelu zobrazí ve formuláři.",
 "ro": "Prețurile sunt pentru întregul vehicul și pentru un singur sens. Formularul calculează prețul final după locul în care se află hotelul.",
-"lt": "Kainos nurodytos už visą automobilį į vieną pusę, o galutinę kainą pagal viešbučio vietą parodo rezervacijos forma."
+"lt": "Kainos nurodytos už visą automobilį į vieną pusę, o galutinę kainą pagal viešbučio vietą parodo rezervacijos forma.",
+"sv": "Priserna gäller hela bilen och en enkel resa. Formuläret visar slutpriset för hotellets läge."
 },
 "1–3 people · Vito": {
 "pl": "1–3 osoby · Vito",
@@ -587,7 +645,8 @@
 "fr": "1–3 personnes · Vito",
 "cs": "1–3 osoby · Vito",
 "ro": "1–3 persoane · Vito",
-"lt": "1–3 žmonės · Vito"
+"lt": "1–3 žmonės · Vito",
+"sv": "1–3 personer · Vito"
 },
 "For a 12–20 seat minibus, send us your number of passengers and your hotel’s name on WhatsApp and we will give you a personal price.": {
 "pl": "Potrzebujesz minibusa na 12–20 osób? Wyślij na WhatsApp liczbę pasażerów i nazwę hotelu, a podamy indywidualną cenę.",
@@ -597,7 +656,8 @@
 "fr": "Pour un minibus de 12 à 20 places, envoyez-nous sur WhatsApp le nombre de passagers et le nom de l’hôtel : nous vous donnerons un prix personnalisé.",
 "cs": "Pro minibus s 12–20 místy nám na WhatsApp pošlete počet cestujících a název hotelu a připravíme vám cenu na míru.",
 "ro": "Aveți nevoie de un midibus pentru 12–20 de persoane? Trimiteți-ne pe WhatsApp numărul de pasageri și numele hotelului și vă facem o ofertă personalizată.",
-"lt": "Dėl midi autobuso 12–20 žmonių per „WhatsApp“ atsiųskite keleivių skaičių ir viešbučio pavadinimą, ir pateiksime jums individualią kainą."
+"lt": "Dėl midi autobuso 12–20 žmonių per „WhatsApp“ atsiųskite keleivių skaičių ir viešbučio pavadinimą, ir pateiksime jums individualią kainą.",
+"sv": "Behöver ni en midibuss för 12–20 personer? Skicka antalet passagerare och hotellets namn på WhatsApp, så får ni ett personligt pris."
 },
 "Antalya Hotels Guide": {
 "pl": "Przewodnik po hotelach Antalyi",
@@ -607,7 +667,8 @@
 "fr": "Guide des hôtels d’Antalya",
 "cs": "Průvodce hotely v Antalyi",
 "ro": "Ghidul hotelurilor din Antalya",
-"lt": "Antalijos viešbučių gidas"
+"lt": "Antalijos viešbučių gidas",
+"sv": "Hotellguide för Antalya"
 },
 "Get a Price for My Hotel": {
 "pl": "Sprawdź cenę do hotelu",
@@ -617,7 +678,8 @@
 "fr": "Prix pour mon hôtel",
 "cs": "Cena k mému hotelu",
 "ro": "Vedeți prețul până la hotel",
-"lt": "Kaina iki mano viešbučio"
+"lt": "Kaina iki mano viešbučio",
+"sv": "Pris till mitt hotell"
 },
 "Ask for a Minibus Price": {
 "pl": "Zapytaj o cenę minibusa",
@@ -627,7 +689,8 @@
 "fr": "Demander le prix du minibus",
 "cs": "Zeptat se na cenu minibusu",
 "ro": "Cereți prețul pentru midibus",
-"lt": "Klausti midi autobuso kainos"
+"lt": "Klausti midi autobuso kainos",
+"sv": "Fråga om pris för midibuss"
 },
 "WHY ANTALYA AIRPORT VIP?": {
 "pl": "DLACZEGO ANTALYA AIRPORT VIP?",
@@ -637,7 +700,8 @@
 "fr": "POURQUOI ANTALYA AIRPORT VIP ?",
 "cs": "PROČ ANTALYA AIRPORT VIP?",
 "ro": "DE CE ANTALYA AIRPORT VIP?",
-"lt": "KODĖL ANTALYA AIRPORT VIP?"
+"lt": "KODĖL ANTALYA AIRPORT VIP?",
+"sv": "VARFÖR ANTALYA AIRPORT VIP?"
 },
 "Even if your flight lands late, we meet you at the terminal exit. If you travel with a child, we fit the baby seat you chose before you arrive.": {
 "pl": "Nawet jeśli lot się opóźni, czekamy przy wyjściu z terminalu. Jeśli podróżujesz z dzieckiem, wybrany fotelik zamontujemy przed Twoim przyjazdem.",
@@ -647,7 +711,8 @@
 "fr": "Même si votre vol a du retard, nous vous attendons à la sortie du terminal. Si vous voyagez avec un enfant, nous installons le siège choisi avant votre arrivée.",
 "cs": "I když váš let přiletí pozdě, počkáme na vás u východu z terminálu. Cestujete-li s dítětem, vybranou sedačku nainstalujeme před vaším příjezdem.",
 "ro": "Chiar dacă avionul aterizează mai târziu, vă așteptăm la ieșirea din terminal. Dacă veniți cu un copil, montăm scaunul ales înainte de sosire.",
-"lt": "Net jei lėktuvas nusileidžia vėliau, laukiame jūsų prie išėjimo iš terminalo. Jei keliaujate su vaiku, pasirinktą kėdutę pritvirtinsime dar prieš jums atvykstant."
+"lt": "Net jei lėktuvas nusileidžia vėliau, laukiame jūsų prie išėjimo iš terminalo. Jei keliaujate su vaiku, pasirinktą kėdutę pritvirtinsime dar prieš jums atvykstant.",
+"sv": "Vi står vid terminalens utgång även om ditt flyg landar senare. Reser du med barn monterar vi bilbarnstolen du valt redan innan du kommer."
 },
 "We wait at the terminal exit with a sign bearing your name.": {
 "pl": "Czekamy przy wyjściu z terminalu z tabliczką z Twoim imieniem.",
@@ -657,7 +722,8 @@
 "fr": "Nous vous attendons à la sortie du terminal avec une pancarte à votre nom.",
 "cs": "Čekáme u východu z terminálu s cedulí s vaším jménem.",
 "ro": "Vă așteptăm la ieșirea din terminal, cu un panou pe care este scris numele dumneavoastră.",
-"lt": "Laukiame prie išėjimo iš terminalo su lentele, ant kurios jūsų vardas."
+"lt": "Laukiame prie išėjimo iš terminalo su lentele, ant kurios jūsų vardas.",
+"sv": "Vi väntar vid terminalens utgång med en skylt med ditt namn."
 },
 "Details →": {
 "pl": "Szczegóły →",
@@ -667,7 +733,8 @@
 "fr": "Détails →",
 "cs": "Podrobnosti →",
 "ro": "Detalii →",
-"lt": "Daugiau →"
+"lt": "Daugiau →",
+"sv": "Läs mer →"
 },
 "We drive straight to your hotel without stopping at other hotels.": {
 "pl": "Jedziemy prosto do hotelu, bez postojów przy innych hotelach.",
@@ -677,7 +744,8 @@
 "fr": "Nous allons directement à votre hôtel, sans arrêt dans d’autres hôtels.",
 "cs": "Jedeme přímo do vašeho hotelu bez zastávek u jiných hotelů.",
 "ro": "Mergem direct la hotel, fără opriri la alte hoteluri.",
-"lt": "Važiuojame tiesiai į jūsų viešbutį, nestodami prie kitų viešbučių."
+"lt": "Važiuojame tiesiai į jūsų viešbutį, nestodami prie kitų viešbučių.",
+"sv": "Vi kör direkt till ditt hotell och stannar inte vid andra hotell."
 },
 "You see the total vehicle price before you book.": {
 "pl": "Całkowitą cenę za pojazd widzisz przed rezerwacją.",
@@ -687,7 +755,8 @@
 "fr": "Vous voyez le prix total du véhicule avant de réserver.",
 "cs": "Celkovou cenu za vozidlo vidíte před rezervací.",
 "ro": "Vedeți prețul total al mașinii înainte să rezervați.",
-"lt": "Bendrą automobilio kainą matote dar prieš rezervuodami."
+"lt": "Bendrą automobilio kainą matote dar prieš rezervuodami.",
+"sv": "Du ser totalpriset för bilen innan du bokar."
 },
 "We prepare the first baby seat free of charge.": {
 "pl": "Pierwszy fotelik dziecięcy przygotujemy bezpłatnie.",
@@ -697,7 +766,8 @@
 "fr": "Le premier siège bébé est gratuit.",
 "cs": "První dětskou sedačku připravíme zdarma.",
 "ro": "Primul scaun pentru copil îl pregătim gratuit.",
-"lt": "Pirmąją vaikišką kėdutę paruošiame nemokamai."
+"lt": "Pirmąją vaikišką kėdutę paruošiame nemokamai.",
+"sv": "Den första bilbarnstolen ordnar vi gratis."
 },
 "Cold drinks and snacks are on us.": {
 "pl": "Zimne napoje i przekąski na nasz koszt.",
@@ -707,7 +777,8 @@
 "fr": "Boissons fraîches et en-cas offerts.",
 "cs": "Studené nápoje a občerstvení jsou od nás.",
 "ro": "Băuturile reci și gustările sunt din partea noastră.",
-"lt": "Vaišiname šaltais gėrimais ir užkandžiais."
+"lt": "Vaišiname šaltais gėrimais ir užkandžiais.",
+"sv": "Vi bjuder på kalla drycker och snacks."
 },
 "You can reach us on WhatsApp for night flights too.": {
 "pl": "Także przy lotach nocnych jesteśmy dostępni na WhatsApp.",
@@ -717,7 +788,8 @@
 "fr": "Joignables sur WhatsApp, même pour les vols de nuit.",
 "cs": "Na WhatsApp nás zastihnete i při nočních letech.",
 "ro": "Ne găsiți pe WhatsApp și pentru zborurile de noapte.",
-"lt": "Per „WhatsApp“ mus pasieksite ir naktinių skrydžių metu."
+"lt": "Per „WhatsApp“ mus pasieksite ir naktinių skrydžių metu.",
+"sv": "Du når oss på WhatsApp även när du flyger på natten."
 },
 "Private VIP Transfer from Antalya Airport to Your Hotel": {
 "pl": "Prywatny transfer VIP z lotniska Antalya do hotelu",
@@ -727,7 +799,8 @@
 "fr": "Transfert VIP privé de l’aéroport d’Antalya à votre hôtel",
 "cs": "Soukromý VIP transfer z letiště Antalya do vašeho hotelu",
 "ro": "Transfer VIP privat de la aeroportul Antalya la hotel",
-"lt": "Privatus VIP pervežimas iš Antalijos oro uosto į viešbutį"
+"lt": "Privatus VIP pervežimas iš Antalijos oro uosto į viešbutį",
+"sv": "Privat VIP-transfer från Antalya flygplats till ditt hotell"
 },
 "Your transfer from Antalya Airport (AYT) to your hotel, villa or home is made in a private vehicle with no sharing. We serve all of Antalya, including Lara, Belek, Kemer, Side, Alanya and Kaş, with a net price for your exact address; we meet you at the airport on arrival and pick you up from your hotel for the return.": {
 "pl": "Transfer z lotniska Antalya (AYT) do hotelu, willi lub domu odbywa się prywatnym pojazdem, bez innych pasażerów. Obsługujemy całą Antalyę, w tym Larę, Belek, Kemer, Side, Alanyę i Kaş, ze stałą ceną dla dokładnego adresu; po przylocie witamy Cię na lotnisku, a w drodze powrotnej odbieramy z hotelu.",
@@ -737,7 +810,8 @@
 "fr": "Votre transfert de l’aéroport d’Antalya (AYT) à votre hôtel, villa ou domicile se fait en véhicule privé, sans partage. Nous desservons tout Antalya, dont Lara, Belek, Kemer, Side, Alanya et Kaş, à un prix net pour votre adresse exacte ; nous vous accueillons à l’aéroport à l’arrivée et venons vous chercher à l’hôtel pour le retour.",
 "cs": "Transfer z letiště Antalya (AYT) do hotelu, vily nebo domů probíhá soukromým vozidlem bez dalších cestujících. Jezdíme po celé Antalyi včetně Lary, Beleku, Kemeru, Side, Alanye a Kaşe za čistou cenu pro vaši přesnou adresu; po příletu vás uvítáme na letišti a na zpáteční cestu vás vyzvedneme v hotelu.",
 "ro": "Transferul de la aeroportul Antalya (AYT) la hotel, vilă sau acasă se face cu o mașină privată, fără alți pasageri. Mergem în toată regiunea Antalya, inclusiv în Lara, Belek, Kemer, Side, Alanya și Kaş, la un preț fix pentru adresa exactă; la sosire vă întâmpinăm la aeroport, iar la întoarcere vă luăm de la hotel.",
-"lt": "Iš Antalijos oro uosto (AYT) į viešbutį, vilą ar namus vežame privačiu automobiliu, be kitų keleivių. Vežame po visą Antaliją, taip pat į Larą, Beleką, Kemerą, Sidę, Alaniją ir Kaşą, už galutinę kainą iki tikslaus jūsų adreso; atvykus pasitinkame oro uoste, o grįžtant paimame prie viešbučio."
+"lt": "Iš Antalijos oro uosto (AYT) į viešbutį, vilą ar namus vežame privačiu automobiliu, be kitų keleivių. Vežame po visą Antaliją, taip pat į Larą, Beleką, Kemerą, Sidę, Alaniją ir Kaşą, už galutinę kainą iki tikslaus jūsų adreso; atvykus pasitinkame oro uoste, o grįžtant paimame prie viešbučio.",
+"sv": "Från Antalya flygplats (AYT) kör vi dig till ditt hotell, din villa eller ditt hem i privat bil utan andra passagerare. Vi kör i hela Antalyaområdet, bland annat till Lara, Belek, Kemer, Side, Alanya och Kaş, till ett slutpris för din exakta adress. När du landat möter vi dig på flygplatsen, och på hemresan hämtar vi dig vid hotellet."
 },
 "On a round trip, each transfer is paid to the driver in the vehicle during that transfer; the first baby seat is free. Book in a few minutes through the form or on WhatsApp and receive your PDF voucher by e-mail.": {
 "pl": "Przy podróży w obie strony każdy transfer opłacasz u kierowcy w pojeździe podczas danego przejazdu; pierwszy fotelik jest bezpłatny. Zarezerwuj w kilka minut przez formularz lub WhatsApp i otrzymaj voucher PDF e-mailem.",
@@ -747,7 +821,8 @@
 "fr": "Pour un aller-retour, chaque transfert est payé au chauffeur dans le véhicule pendant le trajet ; le premier siège bébé est gratuit. Réservez en quelques minutes via le formulaire ou WhatsApp et recevez votre bon PDF par e-mail.",
 "cs": "U cesty tam a zpět se každý transfer platí řidiči ve vozidle během dané jízdy; první dětská sedačka je zdarma. Rezervujte za pár minut přes formulář nebo WhatsApp a PDF voucher dostanete e-mailem.",
 "ro": "La o călătorie dus-întors, fiecare transfer îl plătiți șoferului, în mașină, în timpul acelui transfer; primul scaun pentru copil este gratuit. Rezervați în câteva minute prin formular sau pe WhatsApp și primiți voucherul PDF pe e-mail.",
-"lt": "Vykstant pirmyn ir atgal, už kiekvieną pervežimą mokama vairuotojui automobilyje tos kelionės metu; pirmoji vaikiška kėdutė nemokama. Rezervuokite per kelias minutes naudodami formą arba „WhatsApp“ ir gaukite PDF vaučerį el. paštu."
+"lt": "Vykstant pirmyn ir atgal, už kiekvieną pervežimą mokama vairuotojui automobilyje tos kelionės metu; pirmoji vaikiška kėdutė nemokama. Rezervuokite per kelias minutes naudodami formą arba „WhatsApp“ ir gaukite PDF vaučerį el. paštu.",
+"sv": "Bokar du tur och retur betalar du varje transfer till chauffören i bilen under den resan. Den första bilbarnstolen är gratis. Boka på några minuter via formuläret eller WhatsApp och få din voucher som PDF via e-post."
 },
 "QUESTIONS FROM OUR PASSENGERS": {
 "pl": "PYTANIA NASZYCH PASAŻERÓW",
@@ -757,7 +832,8 @@
 "fr": "QUESTIONS DE NOS PASSAGERS",
 "cs": "DOTAZY NAŠICH CESTUJÍCÍCH",
 "ro": "ÎNTREBĂRI DE LA PASAGERII NOȘTRI",
-"lt": "MŪSŲ KELEIVIŲ KLAUSIMAI"
+"lt": "MŪSŲ KELEIVIŲ KLAUSIMAI",
+"sv": "FRÅGOR FRÅN VÅRA PASSAGERARE"
 },
 "FREQUENTLY ASKED QUESTIONS": {
 "pl": "NAJCZĘŚCIEJ ZADAWANE PYTANIA",
@@ -767,7 +843,8 @@
 "fr": "QUESTIONS FRÉQUENTES",
 "cs": "ČASTO KLADENÉ DOTAZY",
 "ro": "ÎNTREBĂRI FRECVENTE",
-"lt": "DAŽNI KLAUSIMAI"
+"lt": "DAŽNI KLAUSIMAI",
+"sv": "VANLIGA FRÅGOR"
 },
 "Is the price per person or per vehicle?": {
 "pl": "Czy cena jest za osobę czy za pojazd?",
@@ -777,7 +854,8 @@
 "fr": "Le prix est-il par personne ou par véhicule ?",
 "cs": "Je cena za osobu, nebo za vozidlo?",
 "ro": "Prețul este pe persoană sau pe vehicul?",
-"lt": "Ar kaina nurodyta asmeniui, ar automobiliui?"
+"lt": "Ar kaina nurodyta asmeniui, ar automobiliui?",
+"sv": "Är priset per person eller per bil?"
 },
 "Prices are per vehicle, not per person. The Mercedes Vito has one fare for 1–3 passengers and another for 4–6 passengers, and groups of 7–11 travel in a Mercedes Sprinter. The exact fare appears when you choose your address in the form.": {
 "pl": "Ceny są za pojazd, nie za osobę. Mercedes Vito ma jedną cenę dla 1–3 pasażerów i drugą dla 4–6, a grupy 7–11 osób jadą Mercedesem Sprinterem. Dokładna cena pojawia się po wybraniu adresu w formularzu.",
@@ -787,7 +865,8 @@
 "fr": "Les prix sont par véhicule et non par personne. Le Mercedes Vito a un tarif pour 1–3 passagers et un autre pour 4–6 ; les groupes de 7–11 voyagent en Mercedes Sprinter. Le prix exact s’affiche quand vous choisissez votre adresse dans le formulaire.",
 "cs": "Ceny jsou za vozidlo, ne za osobu. Mercedes Vito má jednu cenu pro 1–3 a druhou pro 4–6 cestujících, skupiny 7–11 osob jezdí vozem Mercedes Sprinter. Přesná cena se zobrazí po výběru adresy ve formuláři.",
 "ro": "Prețul este pe vehicul, nu pe persoană. Mercedes Vito are un preț pentru 1–3 pasageri și altul pentru 4–6 pasageri; grupurile de 7–11 persoane călătoresc într-un Mercedes Sprinter. Prețul exact apare când alegeți adresa în formular.",
-"lt": "Kaina nurodyta už automobilį, o ne asmeniui. „Mercedes Vito“ turi vieną kainą 1–3 keleiviams ir kitą 4–6 keleiviams, o 7–11 žmonių grupės važiuoja „Mercedes Sprinter“. Tiksli kaina pasirodo, kai formoje pasirenkate adresą."
+"lt": "Kaina nurodyta už automobilį, o ne asmeniui. „Mercedes Vito“ turi vieną kainą 1–3 keleiviams ir kitą 4–6 keleiviams, o 7–11 žmonių grupės važiuoja „Mercedes Sprinter“. Tiksli kaina pasirodo, kai formoje pasirenkate adresą.",
+"sv": "Priset gäller per bil, inte per person. Mercedes Vito har ett pris för 1–3 passagerare och ett annat för 4–6 passagerare. Grupper på 7–11 personer åker i en Mercedes Sprinter. Det exakta priset ser du när du väljer din adress i formuläret."
 },
 "When and how do I pay?": {
 "pl": "Kiedy i jak płacę?",
@@ -797,7 +876,8 @@
 "fr": "Quand et comment payer ?",
 "cs": "Kdy a jak platím?",
 "ro": "Când și cum plătesc?",
-"lt": "Kada ir kaip mokėti?"
+"lt": "Kada ir kaip mokėti?",
+"sv": "När och hur betalar jag?"
 },
 "You pay the driver in the car during the transfer; there is no prepayment. A round trip is two separate transfers, and each one is paid on the day.": {
 "pl": "Płacisz kierowcy w pojeździe podczas transferu; nie ma przedpłaty. Podróż w obie strony to dwa oddzielne transfery, a każdy opłacasz w dniu przejazdu.",
@@ -807,7 +887,8 @@
 "fr": "Vous payez le chauffeur dans le véhicule pendant le transfert, sans prépaiement. Un aller-retour comprend deux transferts distincts, chacun payé le jour même.",
 "cs": "Platíte řidiči ve vozidle během transferu, nic se neplatí předem. Cesta tam a zpět jsou dva samostatné transfery a každý se platí v den jízdy.",
 "ro": "Plătiți șoferului, în mașină, în timpul transferului; nu este nevoie de plată în avans. O călătorie dus-întors înseamnă două transferuri separate, iar pe fiecare îl plătiți în ziua lui.",
-"lt": "Mokate vairuotojui automobilyje pervežimo metu; iš anksto nieko mokėti nereikia. Kelionė pirmyn ir atgal – tai du atskiri pervežimai, ir už kiekvieną mokate kelionės dieną."
+"lt": "Mokate vairuotojui automobilyje pervežimo metu; iš anksto nieko mokėti nereikia. Kelionė pirmyn ir atgal – tai du atskiri pervežimai, ir už kiekvieną mokate kelionės dieną.",
+"sv": "Du betalar till chauffören i bilen under resan och behöver inte betala något i förskott. Tur och retur är två separata transfers, och du betalar var och en samma dag som du åker."
 },
 "What if my flight is delayed?": {
 "pl": "Co, jeśli mój lot się opóźni?",
@@ -817,7 +898,8 @@
 "fr": "Et si mon vol est retardé ?",
 "cs": "Co když bude mít let zpoždění?",
 "ro": "Ce se întâmplă dacă zborul întârzie?",
-"lt": "Kas, jei mano skrydis vėluoja?"
+"lt": "Kas, jei mano skrydis vėluoja?",
+"sv": "Vad händer om mitt flyg är försenat?"
 },
 "We track your landing time using your flight number. Waiting is free if your flight is delayed, and you do not need to do anything.": {
 "pl": "Godzinę lądowania sprawdzamy po numerze lotu. Oczekiwanie przy opóźnieniu jest bezpłatne i nie musisz nic robić.",
@@ -827,7 +909,8 @@
 "fr": "Nous suivons l’heure d’atterrissage grâce à votre numéro de vol. L’attente est gratuite en cas de retard et vous n’avez rien à faire.",
 "cs": "Čas přistání sledujeme podle čísla letu. Čekání při zpoždění je zdarma a nemusíte nic dělat.",
 "ro": "Urmărim ora aterizării după numărul zborului. Dacă zborul întârzie, așteptăm gratuit și nu trebuie să faceți nimic.",
-"lt": "Nusileidimo laiką stebime pagal skrydžio numerį. Jei skrydis vėluoja, laukiame nemokamai, o jums nieko daryti nereikia."
+"lt": "Nusileidimo laiką stebime pagal skrydžio numerį. Jei skrydis vėluoja, laukiame nemokamai, o jums nieko daryti nereikia.",
+"sv": "Vi följer landningstiden via ditt flightnummer. Är flyget försenat väntar vi gratis, och du behöver inte göra något själv."
 },
 "How will I be met at the airport?": {
 "pl": "Jak zostanę powitany na lotnisku?",
@@ -837,7 +920,8 @@
 "fr": "Comment serai-je accueilli à l’aéroport ?",
 "cs": "Jak mě na letišti přivítáte?",
 "ro": "Cum sunt întâmpinat la aeroport?",
-"lt": "Kaip mane pasitiks oro uoste?"
+"lt": "Kaip mane pasitiks oro uoste?",
+"sv": "Hur blir jag mött på flygplatsen?"
 },
 "Meet & greet at the airport is free. Your driver waits for you at the arrivals exit with a sign showing your name and accompanies you and your luggage to the car.": {
 "pl": "Powitanie na lotnisku jest bezpłatne. Kierowca czeka przy wyjściu z hali przylotów z tabliczką z Twoim imieniem i odprowadza Cię z bagażem do pojazdu.",
@@ -847,7 +931,8 @@
 "fr": "L’accueil à l’aéroport est gratuit. Votre chauffeur vous attend à la sortie des arrivées avec une pancarte à votre nom et vous accompagne avec vos bagages jusqu’au véhicule.",
 "cs": "Uvítání na letišti je zdarma. Řidič čeká u východu z příletové haly s cedulí s vaším jménem a doprovodí vás se zavazadly k vozidlu.",
 "ro": "Întâmpinarea la aeroport este gratuită. Șoferul așteaptă la ieșirea din terminalul de sosiri, cu un panou cu numele dumneavoastră, și vă conduce cu bagajele până la mașină.",
-"lt": "Pasitikimas oro uoste nemokamas. Vairuotojas laukia prie išėjimo iš atvykimo salės su lentele, ant kurios jūsų vardas, ir su bagažu palydi jus iki automobilio."
+"lt": "Pasitikimas oro uoste nemokamas. Vairuotojas laukia prie išėjimo iš atvykimo salės su lentele, ant kurios jūsų vardas, ir su bagažu palydi jus iki automobilio.",
+"sv": "Mötesservicen på flygplatsen är gratis. Chauffören väntar vid utgången från ankomsthallen med en skylt med ditt namn och följer med dig och bagaget till bilen."
 },
 "Do you have baby seats?": {
 "pl": "Czy macie foteliki dziecięce?",
@@ -857,7 +942,8 @@
 "fr": "Avez-vous des sièges bébé ?",
 "cs": "Máte dětské sedačky?",
 "ro": "Aveți scaune pentru copii?",
-"lt": "Ar turite vaikiškų kėdučių?"
+"lt": "Ar turite vaikiškų kėdučių?",
+"sv": "Har ni bilbarnstolar?"
 },
 "Yes. The first baby seat is free and each additional seat costs 200 TL. You can choose it under Extras in the booking form.": {
 "pl": "Tak. Pierwszy fotelik jest bezpłatny, każdy kolejny kosztuje 200 TL. Wybierzesz go w formularzu w sekcji Dodatki.",
@@ -867,7 +953,8 @@
 "fr": "Oui. Le premier siège est gratuit, chaque siège supplémentaire coûte 200 TL. Choisissez-le dans les extras du formulaire.",
 "cs": "Ano. První sedačka je zdarma, každá další stojí 200 TL. Vyberete ji ve formuláři v části Doplňky.",
 "ro": "Da. Primul scaun pentru copil este gratuit, iar fiecare scaun în plus costă 200 TL. Îl alegeți în formularul de rezervare, la „Extra”.",
-"lt": "Taip. Pirmoji vaikiška kėdutė nemokama, o kiekviena papildoma kainuoja 200 TL. Ją pasirinksite rezervacijos formos dalyje „Priedai“."
+"lt": "Taip. Pirmoji vaikiška kėdutė nemokama, o kiekviena papildoma kainuoja 200 TL. Ją pasirinksite rezervacijos formos dalyje „Priedai“.",
+"sv": "Ja. Den första bilbarnstolen är gratis och varje ytterligare stol kostar 200 TL. Du väljer den under ”Tillval” i bokningsformuläret."
 },
 "What happens if I cancel my booking?": {
 "pl": "Co się stanie, jeśli anuluję rezerwację?",
@@ -877,7 +964,8 @@
 "fr": "Que se passe-t-il si j’annule ?",
 "cs": "Co když rezervaci zruším?",
 "ro": "Ce se întâmplă dacă anulez rezervarea?",
-"lt": "Kas bus, jei atšauksiu rezervaciją?"
+"lt": "Kas bus, jei atšauksiu rezervaciją?",
+"sv": "Vad händer om jag avbokar?"
 },
 "If you cancel at least 24 hours before the transfer, the amount paid is refunded in full; with less than 24 hours left, 50% is refunded. There is no refund if you cancel less than 4 hours before the transfer or do not show up. Please let us know about any change or cancellation on WhatsApp as soon as possible. Details are on the Cancellation and Refund Policy page.": {
 "pl": "Przy anulowaniu co najmniej 24 godziny przed transferem zwracamy całą wpłaconą kwotę, a gdy zostało mniej niż 24 godziny – 50%. Przy anulowaniu mniej niż 4 godziny przed transferem lub w razie niestawienia się zwrotu nie ma. O zmianie lub anulowaniu poinformuj nas jak najszybciej na WhatsApp. Szczegóły znajdziesz na stronie zasad anulowania i zwrotów.",
@@ -887,7 +975,8 @@
 "fr": "Pour une annulation au moins 24 heures avant le transfert, le montant payé est remboursé en totalité ; à moins de 24 heures, 50 % est remboursé. À moins de 4 heures ou en cas d’absence, il n’y a pas de remboursement. Prévenez-nous de tout changement ou annulation sur WhatsApp dès que possible. Les détails figurent sur la page Politique d’annulation et de remboursement.",
 "cs": "Při zrušení nejméně 24 hodin před transferem vracíme celou zaplacenou částku, při zrušení méně než 24 hodin předem 50 %. Při zrušení méně než 4 hodiny předem nebo pokud nedorazíte, se peníze nevracejí. O změně nebo zrušení nám dejte co nejdříve vědět na WhatsApp. Podrobnosti jsou na stránce o zrušení a vrácení peněz.",
 "ro": "Dacă anulați cu cel puțin 24 de ore înainte de transfer, suma plătită se returnează integral; cu mai puțin de 24 de ore înainte se returnează 50%. Dacă anulați cu mai puțin de 4 ore înainte sau nu vă prezentați, suma nu se returnează. Vă rugăm să ne anunțați cât mai repede pe WhatsApp orice modificare sau anulare. Detaliile sunt pe pagina despre anulare și rambursare.",
-"lt": "Jei atšaukiate likus ne mažiau kaip 24 valandoms iki pervežimo, grąžiname visą sumokėtą sumą; likus mažiau kaip 24 valandoms, grąžiname 50 %. Jei atšaukiate likus mažiau kaip 4 valandoms arba neatvykstate, suma negrąžinama. Apie pakeitimą ar atšaukimą kuo greičiau praneškite per „WhatsApp“. Išsamiau – atšaukimo ir pinigų grąžinimo sąlygų puslapyje."
+"lt": "Jei atšaukiate likus ne mažiau kaip 24 valandoms iki pervežimo, grąžiname visą sumokėtą sumą; likus mažiau kaip 24 valandoms, grąžiname 50 %. Jei atšaukiate likus mažiau kaip 4 valandoms arba neatvykstate, suma negrąžinama. Apie pakeitimą ar atšaukimą kuo greičiau praneškite per „WhatsApp“. Išsamiau – atšaukimo ir pinigų grąžinimo sąlygų puslapyje.",
+"sv": "Avbokar du minst 24 timmar före transfern får du tillbaka hela det betalda beloppet, och vid mindre än 24 timmar 50 %. Avbokar du mindre än 4 timmar före eller inte dyker upp får du inga pengar tillbaka. Meddela oss ändringar och avbokningar så snart som möjligt på WhatsApp. Läs mer på sidan om avbokning och återbetalning."
 },
 "How many passengers can you carry?": {
 "pl": "Ilu pasażerów możecie przewieźć?",
@@ -897,7 +986,8 @@
 "fr": "Combien de passagers pouvez-vous transporter ?",
 "cs": "Kolik cestujících můžete přepravit?",
 "ro": "Câți pasageri puteți transporta?",
-"lt": "Kiek keleivių galite vežti?"
+"lt": "Kiek keleivių galite vežti?",
+"sv": "Hur många passagerare kan ni köra?"
 },
 "We use a Mercedes Vito for 1–6 passengers, a Mercedes Sprinter for 7–11 passengers and a midibus for groups of 12–20. The midibus price is sent separately on WhatsApp.": {
 "pl": "Dla 1–6 pasażerów Mercedes Vito, dla 7–11 Mercedes Sprinter, a dla grup 12–20 osób minibus. Cenę minibusa podajemy osobno na WhatsApp.",
@@ -907,7 +997,8 @@
 "fr": "Mercedes Vito pour 1–6 passagers, Mercedes Sprinter pour 7–11 et minibus pour les groupes de 12–20. Le prix du minibus est communiqué séparément sur WhatsApp.",
 "cs": "Pro 1–6 cestujících Mercedes Vito, pro 7–11 Mercedes Sprinter a pro skupiny 12–20 osob minibus. Cenu minibusu posíláme zvlášť přes WhatsApp.",
 "ro": "Pentru 1–6 pasageri folosim un Mercedes Vito, pentru 7–11 pasageri un Mercedes Sprinter, iar pentru grupuri de 12–20 de persoane un midibus. Prețul pentru midibus îl trimitem separat pe WhatsApp.",
-"lt": "1–6 keleivius vežame „Mercedes Vito“, 7–11 keleivių – „Mercedes Sprinter“, o 12–20 žmonių grupes – midi autobusu. Midi autobuso kainą atsiunčiame atskirai per „WhatsApp“."
+"lt": "1–6 keleivius vežame „Mercedes Vito“, 7–11 keleivių – „Mercedes Sprinter“, o 12–20 žmonių grupes – midi autobusu. Midi autobuso kainą atsiunčiame atskirai per „WhatsApp“.",
+"sv": "För 1–6 passagerare kör vi en Mercedes Vito, för 7–11 passagerare en Mercedes Sprinter och för grupper på 12–20 personer en midibuss. Priset för midibussen skickar vi separat på WhatsApp."
 },
 "Book Now": {
 "pl": "Zarezerwuj",
@@ -917,7 +1008,8 @@
 "fr": "Réserver",
 "cs": "Rezervovat",
 "ro": "Rezervați acum",
-"lt": "Rezervuoti"
+"lt": "Rezervuoti",
+"sv": "Boka nu"
 },
 "BECOME OUR PARTNER": {
 "pl": "ZOSTAŃ NASZYM PARTNEREM",
@@ -927,7 +1019,8 @@
 "fr": "DEVENEZ NOTRE PARTENAIRE",
 "cs": "STAŇTE SE NAŠÍM PARTNEREM",
 "ro": "DEVENIȚI PARTENERUL NOSTRU",
-"lt": "TAPKITE MŪSŲ PARTNERIU"
+"lt": "TAPKITE MŪSŲ PARTNERIU",
+"sv": "BLI VÅR PARTNER"
 },
 "In Antalya we build long-term partnerships with travel agencies and transfer vehicle owners.": {
 "pl": "W Antalyi budujemy długoterminową współpracę z biurami podróży i właścicielami pojazdów transferowych.",
@@ -937,7 +1030,8 @@
 "fr": "À Antalya, nous construisons des partenariats durables avec les agences de voyages et les propriétaires de véhicules de transfert.",
 "cs": "V Antalyi budujeme dlouhodobou spolupráci s cestovními kancelářemi a majiteli transferových vozidel.",
 "ro": "În Antalya construim parteneriate pe termen lung cu agenții de turism și cu proprietari de vehicule de transfer.",
-"lt": "Antalijoje kuriame ilgalaikę partnerystę su kelionių agentūromis ir pervežimo automobilių savininkais."
+"lt": "Antalijoje kuriame ilgalaikę partnerystę su kelionių agentūromis ir pervežimo automobilių savininkais.",
+"sv": "Vi bygger långsiktiga samarbeten med resebyråer och ägare av transferbilar i Antalya."
 },
 "Agency Partner": {
 "pl": "Partner – biura podróży",
@@ -947,7 +1041,8 @@
 "fr": "Partenaire agence",
 "cs": "Partner – cestovní kanceláře",
 "ro": "Partener – agenții de turism",
-"lt": "Partneriams – agentūros"
+"lt": "Partneriams – agentūros",
+"sv": "För partner – resebyråer"
 },
 "A reliable VIP transfer partner for your guests.": {
 "pl": "Niezawodny partner transferów VIP dla Twoich gości.",
@@ -957,7 +1052,8 @@
 "fr": "Un partenaire de transfert VIP fiable pour vos clients.",
 "cs": "Spolehlivý partner VIP transferů pro vaše hosty.",
 "ro": "Un partener de încredere pentru transferurile VIP ale oaspeților dumneavoastră.",
-"lt": "Patikimas VIP pervežimų partneris jūsų svečiams."
+"lt": "Patikimas VIP pervežimų partneris jūsų svečiams.",
+"sv": "En pålitlig partner för VIP-transfers till dina gäster."
 },
 "Private transfers 24/7 from Antalya Airport to all areas": {
 "pl": "Prywatne transfery 24/7 z lotniska Antalya do wszystkich regionów",
@@ -967,7 +1063,8 @@
 "fr": "Transferts privés 24h/24 de l’aéroport d’Antalya vers toutes les zones",
 "cs": "Soukromé transfery 24/7 z letiště Antalya do všech oblastí",
 "ro": "Transferuri private 24/7 de la aeroportul Antalya în toate zonele",
-"lt": "Privatūs pervežimai 24/7 iš Antalijos oro uosto į visas vietoves"
+"lt": "Privatūs pervežimai 24/7 iš Antalijos oro uosto į visas vietoves",
+"sv": "Privata transfers dygnet runt från Antalya flygplats till alla områden"
 },
 "Manage your bookings easily in your own app": {
 "pl": "Wygodnie zarządzaj rezerwacjami we własnej aplikacji",
@@ -977,7 +1074,8 @@
 "fr": "Gérez facilement vos réservations dans votre propre application",
 "cs": "Rezervace snadno spravujte ve vlastní aplikaci",
 "ro": "Gestionați ușor rezervările în propria aplicație",
-"lt": "Rezervacijas paprastai tvarkykite savo programėlėje"
+"lt": "Rezervacijas paprastai tvarkykite savo programėlėje",
+"sv": "Hantera bokningar enkelt i din egen app"
 },
 "Agency application": {
 "pl": "Zgłoszenie biura",
@@ -987,7 +1085,8 @@
 "fr": "Candidature agence",
 "cs": "Přihláška kanceláře",
 "ro": "Înscriere agenție",
-"lt": "Agentūros paraiška"
+"lt": "Agentūros paraiška",
+"sv": "Ansökan för resebyråer"
 },
 "Driver Partner": {
 "pl": "Partner – kierowcy",
@@ -997,7 +1096,8 @@
 "fr": "Partenaire chauffeur",
 "cs": "Partner – řidiči",
 "ro": "Partener – șoferi",
-"lt": "Partneriams – vairuotojai"
+"lt": "Partneriams – vairuotojai",
+"sv": "För partner – chaufförer"
 },
 "Regular transfer work with your own vehicle.": {
 "pl": "Regularne zlecenia transferowe własnym pojazdem.",
@@ -1007,7 +1107,8 @@
 "fr": "Des transferts réguliers avec votre propre véhicule.",
 "cs": "Pravidelná práce na transferech s vlastním vozidlem.",
 "ro": "Curse de transfer constante cu propriul vehicul.",
-"lt": "Nuolatiniai pervežimo užsakymai su jūsų automobiliu."
+"lt": "Nuolatiniai pervežimo užsakymai su jūsų automobiliu.",
+"sv": "Regelbundna transferuppdrag med din egen bil."
 },
 "Regular jobs on airport and regional transfers": {
 "pl": "Regularne kursy na lotnisko i po regionie",
@@ -1017,7 +1118,8 @@
 "fr": "Missions régulières pour l’aéroport et la région",
 "cs": "Pravidelné zakázky na letištní a regionální transfery",
 "ro": "Curse regulate de la aeroport și în regiune",
-"lt": "Reguliarūs oro uosto ir regiono pervežimų užsakymai"
+"lt": "Reguliarūs oro uosto ir regiono pervežimų užsakymai",
+"sv": "Återkommande uppdrag från flygplatsen och i regionen"
 },
 "Track your jobs in the app on your phone": {
 "pl": "Śledź swoje zlecenia w aplikacji na telefonie",
@@ -1027,7 +1129,8 @@
 "fr": "Suivez vos missions dans l’application sur votre téléphone",
 "cs": "Zakázky sledujte v aplikaci v telefonu",
 "ro": "Urmăriți cursele în aplicația de pe telefon",
-"lt": "Užsakymus sekite programėlėje telefone"
+"lt": "Užsakymus sekite programėlėje telefone",
+"sv": "Följ dina uppdrag i appen i mobilen"
 },
 "Driver application": {
 "pl": "Zgłoszenie kierowcy",
@@ -1037,7 +1140,8 @@
 "fr": "Candidature chauffeur",
 "cs": "Přihláška řidiče",
 "ro": "Înscriere șofer",
-"lt": "Vairuotojo paraiška"
+"lt": "Vairuotojo paraiška",
+"sv": "Ansökan för chaufförer"
 },
 "Private 24/7 transfers between Antalya Airport and your hotel, home or villa.": {
 "pl": "Prywatne transfery 24/7 między lotniskiem Antalya a hotelem, domem lub willą.",
@@ -1047,7 +1151,8 @@
 "fr": "Transferts privés 24h/24 entre l’aéroport d’Antalya et votre hôtel, domicile ou villa.",
 "cs": "Soukromé transfery 24/7 mezi letištěm Antalya a vaším hotelem, domovem či vilou.",
 "ro": "Transferuri private, 24/7, între aeroportul Antalya și hotel, apartament sau vilă.",
-"lt": "Privatūs pervežimai 24/7 tarp Antalijos oro uosto ir jūsų viešbučio, namų ar vilos."
+"lt": "Privatūs pervežimai 24/7 tarp Antalijos oro uosto ir jūsų viešbučio, namų ar vilos.",
+"sv": "Privata transfers dygnet runt mellan Antalya flygplats och ditt hotell, ditt hem eller din villa."
 },
 "Cancellation Policy": {
 "pl": "Zasady anulowania",
@@ -1057,7 +1162,8 @@
 "fr": "Politique d’annulation",
 "cs": "Podmínky zrušení",
 "ro": "Politica de anulare",
-"lt": "Atšaukimo sąlygos"
+"lt": "Atšaukimo sąlygos",
+"sv": "Avbokningsvillkor"
 },
 "Privacy & Cookies": {
 "pl": "Prywatność i cookies",
@@ -1067,7 +1173,8 @@
 "fr": "Confidentialité et cookies",
 "cs": "Soukromí a cookies",
 "ro": "Confidențialitate și cookie-uri",
-"lt": "Privatumas ir slapukai"
+"lt": "Privatumas ir slapukai",
+"sv": "Integritet och cookies"
 },
 "Sitemap": {
 "pl": "Mapa strony",
@@ -1077,7 +1184,8 @@
 "fr": "Plan du site",
 "cs": "Mapa stránek",
 "ro": "Harta site-ului",
-"lt": "Svetainės žemėlapis"
+"lt": "Svetainės žemėlapis",
+"sv": "Webbplatskarta"
 },
 "Install the App": {
 "pl": "Zainstaluj aplikację",
@@ -1087,7 +1195,8 @@
 "fr": "Installer l’application",
 "cs": "Nainstalovat aplikaci",
 "ro": "Instalați aplicația",
-"lt": "Įdiegti programėlę"
+"lt": "Įdiegti programėlę",
+"sv": "Installera appen"
 },
 "TRANSFER AREAS": {
 "pl": "REGIONY TRANSFERÓW",
@@ -1097,7 +1206,8 @@
 "fr": "ZONES DE TRANSFERT",
 "cs": "OBLASTI TRANSFERŮ",
 "ro": "ZONE DE TRANSFER",
-"lt": "PERVEŽIMO KRYPTYS"
+"lt": "PERVEŽIMO KRYPTYS",
+"sv": "TRANSFEROMRÅDEN"
 },
 "All Areas →": {
 "pl": "Wszystkie regiony →",
@@ -1107,7 +1217,8 @@
 "fr": "Toutes les zones →",
 "cs": "Všechny oblasti →",
 "ro": "Toate zonele →",
-"lt": "Visos kryptys →"
+"lt": "Visos kryptys →",
+"sv": "Alla områden →"
 },
 "ANTALYA HOTELS VIP TRANSFER": {
 "pl": "HOTELE W ANTALYI – TRANSFER VIP",
@@ -1117,7 +1228,8 @@
 "fr": "HÔTELS D’ANTALYA – TRANSFERT VIP",
 "cs": "HOTELY ANTALYA – VIP TRANSFER",
 "ro": "HOTELURI ANTALYA – TRANSFER VIP",
-"lt": "ANTALIJOS VIEŠBUČIAI – VIP PERVEŽIMAS"
+"lt": "ANTALIJOS VIEŠBUČIAI – VIP PERVEŽIMAS",
+"sv": "HOTELL I ANTALYA – VIP-TRANSFER"
 },
 "Antalya Hotels →": {
 "pl": "Hotele w Antalyi →",
@@ -1127,7 +1239,8 @@
 "fr": "Hôtels d’Antalya →",
 "cs": "Hotely v Antalyi →",
 "ro": "Hoteluri în Antalya →",
-"lt": "Antalijos viešbučiai →"
+"lt": "Antalijos viešbučiai →",
+"sv": "Hotell i Antalya →"
 },
 "CONTACT": {
 "pl": "KONTAKT",
@@ -1137,7 +1250,8 @@
 "fr": "CONTACT",
 "cs": "KONTAKT",
 "ro": "CONTACT",
-"lt": "KONTAKTAI"
+"lt": "KONTAKTAI",
+"sv": "KONTAKT"
 },
 "PHONE": {
 "pl": "TELEFON",
@@ -1147,7 +1261,8 @@
 "fr": "TÉLÉPHONE",
 "cs": "TELEFON",
 "ro": "TELEFON",
-"lt": "TELEFONAS"
+"lt": "TELEFONAS",
+"sv": "TELEFON"
 },
 "E-MAIL": {
 "pl": "E-MAIL",
@@ -1157,7 +1272,8 @@
 "fr": "E-MAIL",
 "cs": "E-MAIL",
 "ro": "E-MAIL",
-"lt": "EL. PAŠTAS"
+"lt": "EL. PAŠTAS",
+"sv": "E-POST"
 },
 "ADDRESS": {
 "pl": "ADRES",
@@ -1167,7 +1283,8 @@
 "fr": "ADRESSE",
 "cs": "ADRESA",
 "ro": "ADRESĂ",
-"lt": "ADRESAS"
+"lt": "ADRESAS",
+"sv": "ADRESS"
 },
 "Muratpaşa, Antalya, Türkiye": {
 "pl": "Muratpaşa, Antalya, Turcja",
@@ -1177,7 +1294,8 @@
 "fr": "Muratpaşa, Antalya, Turquie",
 "cs": "Muratpaşa, Antalya, Turecko",
 "ro": "Muratpaşa, Antalya, Turcia",
-"lt": "Muratpaşa, Antalija, Turkija"
+"lt": "Muratpaşa, Antalija, Turkija",
+"sv": "Muratpaşa, Antalya, Turkiet"
 },
 "OPENING HOURS": {
 "pl": "GODZINY PRACY",
@@ -1187,7 +1305,8 @@
 "fr": "HORAIRES",
 "cs": "PROVOZNÍ DOBA",
 "ro": "PROGRAM",
-"lt": "DARBO LAIKAS"
+"lt": "DARBO LAIKAS",
+"sv": "ÖPPETTIDER"
 },
 "Every day, 24 hours": {
 "pl": "Codziennie, całą dobę",
@@ -1197,7 +1316,8 @@
 "fr": "Tous les jours, 24h/24",
 "cs": "Každý den, 24 hodin",
 "ro": "În fiecare zi, 24 de ore din 24",
-"lt": "Kasdien, visą parą"
+"lt": "Kasdien, visą parą",
+"sv": "Varje dag, dygnet runt"
 },
 "AGENCY": {
 "pl": "BIURO",
@@ -1207,7 +1327,8 @@
 "fr": "AGENCE",
 "cs": "AGENTURA",
 "ro": "AGENȚIE",
-"lt": "AGENTŪRA"
+"lt": "AGENTŪRA",
+"sv": "RESEBYRÅ"
 },
 "TÜRSAB No 13848": {
 "pl": "TÜRSAB nr 13848",
@@ -1217,7 +1338,8 @@
 "fr": "TÜRSAB n° 13848",
 "cs": "TÜRSAB č. 13848",
 "ro": "TÜRSAB nr. 13848",
-"lt": "TÜRSAB Nr. 13848"
+"lt": "TÜRSAB Nr. 13848",
+"sv": "TÜRSAB nr 13848"
 },
 "Map and address data:": {
 "pl": "Mapa i dane adresowe:",
@@ -1227,7 +1349,8 @@
 "fr": "Carte et adresses :",
 "cs": "Mapa a adresy:",
 "ro": "Date de hartă și adrese:",
-"lt": "Žemėlapio ir adresų duomenys:"
+"lt": "Žemėlapio ir adresų duomenys:",
+"sv": "Kart- och adressuppgifter:"
 },
 "© OpenStreetMap contributors": {
 "pl": "© współtwórcy OpenStreetMap",
@@ -1237,7 +1360,8 @@
 "fr": "© les contributeurs d’OpenStreetMap",
 "cs": "© přispěvatelé OpenStreetMap",
 "ro": "© contribuitorii OpenStreetMap",
-"lt": "© OpenStreetMap bendradarbiai"
+"lt": "© OpenStreetMap bendradarbiai",
+"sv": "© OpenStreetMaps bidragsgivare"
 },
 "© 2026 Antalya Airport VIP · Davut Şahin. The design of this website and all rights belong to Davut Şahin; it may not be copied or used without permission.": {
 "pl": "© 2026 Antalya Airport VIP · Davut Şahin. Projekt tej strony i wszelkie prawa należą do Davuta Şahina; kopiowanie i używanie bez zgody jest zabronione.",
@@ -1247,6 +1371,7 @@
 "fr": "© 2026 Antalya Airport VIP · Davut Şahin. La conception de ce site et tous les droits appartiennent à Davut Şahin ; toute copie ou utilisation sans autorisation est interdite.",
 "cs": "© 2026 Antalya Airport VIP · Davut Şahin. Design tohoto webu a všechna práva patří Davutu Şahinovi; kopírování a používání bez svolení je zakázáno.",
 "ro": "© 2026 Antalya Airport VIP · Davut Şahin. Designul acestui site și toate drepturile aparțin lui Davut Şahin; copierea sau folosirea fără permisiune este interzisă.",
-"lt": "© 2026 Antalya Airport VIP · Davut Şahin. Šios svetainės dizainas ir visos teisės priklauso Davut Şahin; kopijuoti ar naudoti be leidimo draudžiama."
+"lt": "© 2026 Antalya Airport VIP · Davut Şahin. Šios svetainės dizainas ir visos teisės priklauso Davut Şahin; kopijuoti ar naudoti be leidimo draudžiama.",
+"sv": "© 2026 Antalya Airport VIP · Davut Şahin. Webbplatsens design och alla rättigheter tillhör Davut Şahin. Kopiering eller användning utan tillstånd är inte tillåten."
 }
 }

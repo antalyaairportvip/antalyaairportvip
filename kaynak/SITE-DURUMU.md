@@ -128,4 +128,10 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - `/lt/`: ana sayfa, 48 bölge (`/lt/pervezimas-antalijos-oro-uostas-*.html`), `/lt/populiarus-pervezimai.html`; form Litvanca, ilk para birimi euro. sitemap 708 → 758 adres.
 - Litvanca rezervasyon belgesi (`voucher-dil/aav-voucher-dil.php`), misafir uygulaması (12. dil) ve Acenta Partner uygulaması (11. dil: ekran, ekstre, voucher) aynı pakette eklendi. `rezervasyon.php`'ye yeni yama gerekmez (`belge-dil`, dil adını önceden içeriyor). Belgede "iptal ücretsiz" satırı yok.
 - "Oro uostas" (havalimanı) iki kelimedir; tek kelimelik eşleme yetmediği için sitede `EKDIL.havaRe` (`yeni-dil/js/ortak.js`), uygulamada `app-gorunum/lthava-*.txt` bunu tanır. Çekimli yer adları (Beleko, į Sidę, Alanijos) ve "Turkija" da bulunur.
-- Sıradaki dil: sv; sonra hu, it, el.
+
+## 20. İsveççe site (2026-12-28)
+- `/sv/`: ana sayfa, 48 bölge (`/sv/transfer-antalya-flygplats-*.html`), `/sv/populara-transfers.html`; form İsveççe, ilk para birimi euro. sitemap 758 → 808 adres.
+- İsveççe rezervasyon belgesi, misafir uygulaması (13. dil) ve Acenta Partner uygulaması (12. dil: ekran, ekstre, voucher) aynı pakette. Belgede "iptal ücretsiz" satırı yok.
+- Misafire "du" denir. "Egen bil" (kendi arabanla diye anlaşılır) KULLANILMAZ; "privat bil (med chaufför)" yazılır.
+- "Flygplatsen i Antalya" gibi çok kelimeli yazımlar: sitede `EKDIL.havaRe` (`sv.js`), uygulamada `app-gorunum/svhava-*.txt`.
+- Sıradaki diller: hu, it, el.

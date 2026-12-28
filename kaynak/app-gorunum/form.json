@@ -228,5 +228,31 @@
 "yn": "Keleivis {n} – vardas ir pavardė (neprivaloma)",
 "pa": "Vardas ir pavardė",
 "pe": "vardas@example.com"
+},
+"sv": {
+"tu": "Totalpris",
+"gpx": "Passagerare",
+"gbr": "Priser för alla områden",
+"lnf": "Från (upphämtningsplats)",
+"lnt": "Till (resmål)",
+"rq": "* Fält med stjärna är obligatoriska.",
+"lv": "Bil (efter antalet passagerare)",
+"vmb": "Midibuss",
+"eh": "Hit skickar vi din voucher (PDF) automatiskt.",
+"ek2": "Tillval – bilbarnstol (den första gratis), drycker, blommor, champagne",
+"pfn": "Priset gäller hela bilen, inte per person. Du betalar varje transfer till chauffören i bilen.",
+"pfn2": "Tur och retur innebär två separata betalningar: du betalar varje transfer under resan till den chaufför som kör dig.",
+"vqn": "Priset för en midibuss skickar vi på WhatsApp.",
+"rm": "Uppskattad restid",
+"um": "min",
+"pp": "pers.",
+"ow": "Enkel resa",
+"rt": "Tur och retur",
+"rpb": "+ Välj upphämtningstid vid hotellet (valfritt)",
+"rpx": "– Ta bort upphämtningstiden vid hotellet",
+"rpl": "Upphämtningstid vid hotellet (valfritt)",
+"yn": "Passagerare {n} – för- och efternamn (valfritt)",
+"pa": "För- och efternamn",
+"pe": "namn@example.com"
 }
 }
