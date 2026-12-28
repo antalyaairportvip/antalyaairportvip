@@ -9,7 +9,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - **Üst bant:** "TÜRSAB No: 13848", net fiyat, 1–6 kişilik araç, ödeme araçta sürücüye, Instagram/Facebook. **Logo altı küçük yazı: yalnız "TÜRSAB No: 13848"** ("Adinden Turizm" görünür yerlerde YOK; JSON-LD, Gizlilik ve Hakkımızda metinlerinde resmi firma adı olarak duruyor).
 - **Menü:** kaydırınca kapanır. Blog ve Turlar menüde.
 - **Alt bilgi (footer):**
-  - Antalya Airport VIP / TÜRSAB No: 13848 / Muratpaşa, Antalya, sosyal ikonlar.
+  - Antalya Airport VIP / TÜRSAB No: 13848 / Muratpaşa, Antalya, sosyal ikonlar (2026-12-28: TripAdvisor da, bkz. §23).
   - **TÜRSAB Dijital Doğrulama logosu** — genişlik 130 px; TR sayfalarda Türkçe (`/img/tursab-dds-tr*`), EN/DE/RU'da İngilizce (`/img/tursab-dds-en*`); bağlantı `https://www.tursab.org.tr/tr/ddsv`, `target="_blank" rel="noopener nofollow" referrerpolicy="origin"` (TÜRSAB talimatı: `noreferrer` YASAK). Eski `tursab-dogrulama*` resmi kullanılmaz.
   - Sayfalar, Transfer Bölgeleri, Popüler Aramalar/Güzergâhlar.
   - **İletişim:** WhatsApp +90 543 344 20 72, altında **info@antalyaairportvip.com** (mailto), altında **Antalya Havalimanı (AYT) Google Haritalar** gömmesi (`class="fmap"`, lazy).
@@ -148,3 +148,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Misafire "tu", acentaya "voi" denir. A ile başlayan yer adından önce "ad" yazılır (ad Alanya): `paket_it.py` `A_`.
 - Arama "dall’aeroporto di Antalya", "Turchia Belek", "centro di Antalya" yazımlarını tanır: `yeni-dil/js/it.js` ve `app-gorunum/it*.txt`. "… centro" için `EKDIL.merkezRe` (`ortak.js`); "Kemer centro" bölge tablosundan bulunur (Kaş'taki Kemer köyü değil).
 - Planlanan 10 yeni dil tamamlandı (pl, nl, uk, ro, cs, fr, lt, sv, hu, it).
+
+## 23. Alt bilgide TripAdvisor (2026-12-28)
+- Sahibin profili: `https://www.tripadvisor.com.tr/Attraction_Review-g297962-d34870934-Reviews-Antalyaairportvip-Antalya_Turkish_Mediterranean_Coast.html`. Türkçe sayfalarda bu adres, diğer dillerde aynı yolun `www.tripadvisor.com` hali.
+- Tüm sayfaların alt bilgisinde Instagram, Facebook ve TripAdvisor simgeleri TÜRSAB ve D2 logolarının altında tek sırada (`<div style="display:flex…">`). Simge `yd/img/tripadvisor.svg`. Üst bant ve İletişim sayfasının gövdesi değişmedi.
+- Depodaki sayfalar ve `kaynak/sablon/` güncel; yalnız canlıda duran sayfaları `tripadvisor-calistir.sh` yamalar (her deploy'da, idempotent). `tema/ana/` md5 ile denetlendiği için DEĞİŞTİRİLMEZ.
+- Uygulama: `app-gorunum/dosya/` (üretici `kaynak/app-gorunum/tripadvisor.py`, ardından `yeni_dil.py`), `app/sw.js` v41. Acenta ve sürücü uygulamalarında sosyal medya simgesi yoktur, değişmedi.
