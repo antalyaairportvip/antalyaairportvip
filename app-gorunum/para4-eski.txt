@@ -1,0 +1,2 @@
+if(Object.keys(BRD).length)draw();
+  fetch(

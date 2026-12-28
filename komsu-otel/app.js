@@ -41,11 +41,17 @@ function tl(n){n=Math.round(+n||0);return String(n).replace(/\B(?=(\d{3})+(?!\d)
 /* Para birimi: taban fiyat TL; EUR/USD/GBP tutarı sunucudaki kurla hesaplanıp 5'in üst katına yuvarlanır (35, 40, 45…).
    Her transfer ayrı yuvarlanır, toplam yuvarlanmış transferlerin toplamıdır; sunucu aynı hesabı yapar. */
 var CUR="TRY",KUR=null,KURT="",SYM={EUR:"\u20ac",USD:"$",GBP:"\u00a3"};
-try{var c0=localStorage.getItem("aav.cur");if(c0==="EUR"||c0==="USD"||c0==="GBP")CUR=c0}catch(e){}
+/* İlk para birimi telefonun dilinden (sahibin isteği 2026-12-28): Rusça USD, Türkçe TL, diğer diller EUR. Misafirin seçimi (aav.cur) her zaman önce gelir.
+   CUROTO: dilden seçildi; sunucu kuru alınamazsa TL'de kalınır. */
+var CUROTO=false,c0=null;try{c0=localStorage.getItem("aav.cur")}catch(e){}
+if(c0==="EUR"||c0==="USD"||c0==="GBP")CUR=c0;
+else if(c0!=="TRY"){c0=String((navigator.languages&&navigator.languages[0])||navigator.language||"tr").toLowerCase().split(/[-_]/)[0];CUR=c0==="ru"?"USD":c0==="tr"?"TRY":"EUR";CUROTO=CUR!=="TRY"}
 function fxOn(){return CUR!=="TRY"&&!!KUR&&KUR[CUR]>0}
 function fxr(n){return Math.ceil((+n||0)/KUR[CUR]/5-1e-9)*5}
 function pf(x,c){return SYM[c||CUR]+String(x).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
 function para(n,m){m=m||1;return fxOn()?pf(fxr(n)*m):tl(n*m)}
+/* ek hizmet birim fiyatı küçük olduğu için 5'e yuvarlanmaz: TL + yaklaşık karşılığı */
+function exTl(n){return tl(n)+(fxOn()?" \u2248 "+pf(Math.max(1,Math.round(n/KUR[CUR]))):"")}
 function kurYaz(){var v=function(c){return String(Math.round(KUR[c]*100)/100).replace(".",",")};return"1 "+CUR+" = "+v(CUR)+" TL"}
 function bugun(){var n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
 
@@ -59,7 +65,12 @@ function exQty(){var o={};EXT.forEach(function(x){var c=$(x[0]);o[x[2]]=c&&c.che
 /* gidiş-dönüşte dönüş transferindeki bebek koltuğu (gidişteki sayı kopyalanır, değiştirilebilir); ilk koltuk her transferde ücretsiz */
 function bebek2(){var g=$("gd"),s=$("rbk");return g&&g.checked&&s?(+s.value||0):0}
 function bebek2Ucret(){var f=exFiyat("baby");return Math.max(0,bebek2()-f[1])*f[0]}
-function exLab(){var t=T[L];document.querySelectorAll("[data-tp]").forEach(function(e){var k=e.dataset.tp;EXT.forEach(function(x){if(x[0]===k&&t[k])e.textContent=t[k].replace("{p}",tl(exFiyat(x[2])[0]))})})}
+function exLab(){var t=T[L];document.querySelectorAll("[data-tp]").forEach(function(e){var k=e.dataset.tp;EXT.forEach(function(x){if(x[0]===k&&t[k])e.textContent=t[k].replace("{p}",exTl(exFiyat(x[2])[0]))})});exYaz()}
+/* yazı içindeki ek hizmet fiyatları (<span data-ex="baby">, "baby:3" = 3 adedin tutarı); sunucu yazısı TL'dir, Türkçe ek (’dir) varsa yalnız TL kalır */
+var EXOK=0;
+function exYaz(){[].forEach.call(document.querySelectorAll("[data-ex]"),function(e){var p=e.dataset.ex.split(":"),f=exFiyat(p[0]),n=e.nextSibling;
+  if(!e.dataset.tl)e.dataset.tl=e.textContent.replace(/\D/g,"");
+  var v=EXOK?(p[1]?Math.max(0,p[1]-f[1])*f[0]:f[0]):+e.dataset.tl;e.textContent=n&&/^[\u2019']/.test(n.nodeValue||"")?tl(v):exTl(v)})}
 /* WhatsApp bağlantısı: Android'de yüklü uygulamayı (WhatsApp ya da WhatsApp Business) doğrudan açar; iPhone ve bilgisayarda bağlantı simgeleri önce uygulamayı dener, açılmazsa web'e düşer; rezervasyon/iletişim formu mesajı bilgisayarda WhatsApp Web ile gider (masaüstü uygulamasına geçişte emoji simgeleri ? olarak bozuluyor) */
 function waUrl(num,q){
   var ua=navigator.userAgent||"",mob=/Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));
@@ -502,7 +513,9 @@ var CARDS=0;
 /* bölge kartları / tablolar: canlı fiyat ve seçili para birimiyle */
 function kartYaz(){
   [].forEach.call(document.querySelectorAll("[data-fb]"),function(e){var r=null;R.forEach(function(x){if(x[0]===e.dataset.fb)r=x});if(!r)return;
-    var k=e.dataset.fk,m=/x2$/.test(k)?2:1,v={p13:r[2],p46:r[3],psp:r[4]}[k.replace("x2","")];if(v&&(CARDS||fxOn()||e.dataset.cv))e.textContent=para(v,m),e.dataset.cv=fxOn()?"1":""})}
+    var k=e.dataset.fk,m=/x2$/.test(k)?2:1,v={p13:r[2],p46:r[3],psp:r[4]}[k.replace("x2","")];
+    if(!e.dataset.tl)e.dataset.tl=e.textContent.replace(/\D/g,"");if(!CARDS&&+e.dataset.tl)v=e.dataset.tl/m; /* canlı liste gelene kadar sayfada yazan fiyat */
+    if(v&&(CARDS||fxOn()||e.dataset.cv))e.textContent=para(v,m),e.dataset.cv=fxOn()?"1":""});exLab()}
 /* kur: sunucudan (siteyle uygulama aynı kuru kullanır) */
 function kurAl(){if(!window.fetch)return;
   fetch(HM+"?islem=kur").then(function(x){return x.json()}).then(function(j){
@@ -512,6 +525,7 @@ function kurAl(){if(!window.fetch)return;
 /* sunucu kuru veremezse tarayıcı herkese açık kur servislerinden doğrular (TL'de kalınmaz); rezervasyonda bu kur sunucuya "pk" olarak bildirilir */
 var KSRC="";
 function kurYedek(){if(KUR&&KSRC===""){curSync();hesap();return}
+  if(CUROTO){CUR="TRY";CUROTO=false;curSync();hesap();return}
   var K=[["https://open.er-api.com/v6/latest/TRY",function(j){return j&&j.rates}],["https://api.frankfurter.dev/v1/latest?base=TRY&symbols=EUR,USD,GBP",function(j){return j&&j.rates}],
     ["https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/try.json",function(j){var r=j&&j.try;return r&&{EUR:r.eur,USD:r.usd,GBP:r.gbp}}],
     ["https://latest.currency-api.pages.dev/v1/currencies/try.json",function(j){var r=j&&j.try;return r&&{EUR:r.eur,USD:r.usd,GBP:r.gbp}}]];
@@ -521,17 +535,17 @@ function kurYedek(){if(KUR&&KSRC===""){curSync();hesap();return}
   dene(0)}
 function curSync(){var w=$("curo");if(!w)return;
   [].forEach.call(w.querySelectorAll("input"),function(i){i.checked=i.value===CUR})}
-function curSec(c){CUR=c;try{localStorage.setItem("aav.cur",c)}catch(e){}
+function curSec(c){CUR=c;CUROTO=false;try{localStorage.setItem("aav.cur",c)}catch(e){}
   if(c!=="TRY"&&!KUR)kurAl();else{hesap();kartYaz()}}
 function kurNot(){var n=$("kurn"),t=T[L];if(!n)return;
-  if(CUR==="TRY"){n.hidden=true;return}
+  if(CUR==="TRY"||(CUROTO&&!KUR)){n.hidden=true;return}
   n.hidden=false;n.textContent=KUR?t.kurn.replace("{k}",kurYaz()):t.kurx}
 /* Antalya dışı fiyat listesi: yönetim panelinden değişmiş olabilir; sunucudaki güncel liste gömülü listenin yerine geçer */
 function uzakAl(){if(!$("frm")||!window.fetch)return;
   fetch(HM+"?islem=uzak").then(function(x){return x.json()}).then(function(j){
     if(j&&j.ok&&j.u&&j.u.length>3){UZ=j.u;hesap()}}).catch(function(){})}
 function ayarAl(){if(!$("frm")||!window.fetch)return;
-  fetch(HM+"?islem=ayar").then(function(x){return x.json()}).then(function(j){if(j&&j.ekstra){window.EXP=j.ekstra;exLab();hesap()}}).catch(function(){})}
+  fetch(HM+"?islem=ayar").then(function(x){return x.json()}).then(function(j){if(j&&j.ekstra){window.EXP=j.ekstra;EXOK=1;exLab();hesap()}}).catch(function(){})}
 
 function xe(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 /* 2+ yolcu seçildiğinde diğer yolcuların ad soyad alanlarını gösterir (isteğe bağlı; yalnızca 1. yolcu zorunlu).

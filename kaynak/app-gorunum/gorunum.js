@@ -27,13 +27,15 @@ function dil(){var c=H.lang,v=0;$("ginfo").innerHTML=t("ginfo");
   $("gapp").setAttribute("aria-label",t("i1"));[].forEach.call($("kisi").options,function(o){o.textContent=o.value+" "+t("gkp")});adlar();icerik();yol();yon()}
 /* ---- fiyat kartlari: canli liste (app.js #board) ---- */
 function satir(ad){return[].filter.call($("board").querySelectorAll(".dc"),function(x){var b=x.querySelector("b");return b&&b.textContent===ad})[0]}
-function fiyatlar(){[].forEach.call(d.querySelectorAll("#g2 em[data-fb]"),function(e){var s=satir(e.getAttribute("data-fb")),i=s&&s.querySelector(".pr i");if(i)e.textContent=i.textContent})}
+function fiyatlar(){[].forEach.call(d.querySelectorAll("#g2 em[data-fb]"),function(e){var s=satir(e.getAttribute("data-fb")),i=s&&s.querySelector(".pr i");if(i)e.textContent=i.textContent});
+  [].forEach.call(d.querySelectorAll("[data-ex]"),function(e){var x=$("xl").querySelector('li[data-k="'+e.getAttribute("data-ex")+'"] .xp');if(x&&x.textContent)e.textContent=x.textContent.split(" · ")[0]})}   /* SSS'deki ek hizmet fiyati: rezervasyon formundaki guncel fiyat */
 /* sitedeki gibi varis noktasi Lara ile acilir (bir kez, misafir alana dokunmadiysa) */
 var ILK=true;
 function ilk(){if(!ILK)return;var s=satir("Lara");if(!s)return;ILK=false;if($("nt").value||d.activeElement===$("nt"))return;
   var r=$("rezervasyon");r.scrollIntoView=function(){};try{s.click()}finally{delete r.scrollIntoView}}
 ["input","focus"].forEach(function(e){["nf","nt"].forEach(function(i){$(i).addEventListener(e,function(){ILK=false})})});$("swp").addEventListener("click",function(){ILK=false});
 goz($("board"),function(){fiyatlar();ilk()},{childList:true});
+goz($("xl"),fiyatlar,{childList:true,subtree:true});
 /* ---- ust fiyat, yol bilgisi, harita ---- */
 function fiyat2(){$("fiyat2").textContent=$("fiyat").textContent;yol()}
 function yon(){$("yon2").textContent=t($("gd").checked?"grt":"gow");$("gpfn2").hidden=!$("gd").checked;$("gvqn").hidden=(+$("kisi").value||1)<12}

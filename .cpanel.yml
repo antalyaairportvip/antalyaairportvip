@@ -65,6 +65,8 @@ deployment:
     # odeme etiketi, tikli genel masraf da kapanir, okunamayan tutar silmez, Excel + surucu tablosu genel masrafli) ve surucu.php (is bitince odeme kilitli).
     # Kayitlara, forma, fiyatlara, partner hesaplarina DOKUNMAZ. panel-analiz'den SONRA.
     - /bin/bash panel-muh-calistir.sh
+    # Yonetim paneli "Tur" mesajina TripAdvisor yorum ricasi (sahibin istegi 2026-12-28): yalniz yonetim.php'deki mesaj metni, bir kez, yedek ~/yedek-panel-yorum-TARIH. panel-muh'tan SONRA.
+    - /bin/bash panel-yorum-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
@@ -261,6 +263,9 @@ deployment:
     # Alt bilgiye TripAdvisor simgesi (sahibin istegi 2026-12-28): Instagram ve Facebook ile ayni sirada, logolarin altinda. Depodaki sayfalar guncel gelir; yalniz canlida duran
     # sayfalar burada yamalanir. HER deploy'da idempotent, yedek ~/yedek-tripadvisor-TARIH. Simge yd/img/tripadvisor.svg. Uygulama karsiligi app-gorunum'da. Tum sayfa betiklerinden SONRA.
     - /bin/bash tripadvisor-calistir.sh
+    # Sayfalarda yazili fiyatlar = formun guncel fiyatlari, 14 dil (sahibin istegi 2026-12-28): HER deploy'da; ayrica panelde fiyat degisince isler-zamanli.php (cron) gunceller.
+    # Tum sayfa betiklerinden SONRA. Fiyat okunamazsa sayfalara dokunulmaz. Form, fiyat hesabi, paneller DEGISMEZ. Ilk yedek ~/yedek-fiyat-sayfa-TARIH.tar.gz
+    - /bin/bash fiyat-sayfa-calistir.sh
     # Rezervasyon belgesi (PDF + e-posta) pl/nl/uk/ar/fr/cs/ro dillerinde (sahibin istegi 2026-12-26, ro 2026-12-28): aav-voucher-dil.php + Arapca yazi tipi + rezervasyon.php
     # (12 metin, bir kez ~/.voucher-dil-eklendi, yedek ~/yedek-voucher-dil-TARIH). Fiyat, kayit, paneller, TR/EN/DE/RU belgeler DEGISMEZ. panel-saat'ten SONRA.
     - /bin/bash voucher-dil-calistir.sh

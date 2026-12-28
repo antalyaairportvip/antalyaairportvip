@@ -1,0 +1,1 @@
+if(c&&CURS.indexOf(c)>=0)CUR=c;else{c=String((navigator.languages&&navigator.languages[0])||navigator.language||"tr").toLowerCase().split(/[-_]/)[0];CUR=c==="ru"?"USD":c==="tr"?"TRY":"EUR"}curUI();

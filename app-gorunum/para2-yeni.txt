@@ -1,0 +1,2 @@
+function exTl(n){return tlf(n)+(fxOn()?" ≈ "+pf(Math.max(1,Math.round(n/RT[CUR]))):"")}
+function moneyT(l1,l2)

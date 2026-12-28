@@ -1,0 +1,1 @@
+function moneyT(l1,l2)
