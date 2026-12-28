@@ -67,6 +67,8 @@ deployment:
     - /bin/bash panel-muh-calistir.sh
     # Yonetim paneli "Tur" mesajina TripAdvisor yorum ricasi (sahibin istegi 2026-12-28): yalniz yonetim.php'deki mesaj metni, bir kez, yedek ~/yedek-panel-yorum-TARIH. panel-muh'tan SONRA.
     - /bin/bash panel-yorum-calistir.sh
+    # "Tur" mesajinda yorum icin iki secenek, TripAdvisor + Yandex (sahibin istegi 2026-12-28): panel-yorum'un metnini degistirir, bir kez, yedek ~/yedek-panel-yandex-TARIH. panel-yorum'dan SONRA.
+    - /bin/bash panel-yandex-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml
