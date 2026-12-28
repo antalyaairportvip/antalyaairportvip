@@ -162,3 +162,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - **Para birimi:** ilk para birimi telefonun dilinden: ru → USD, tr → TL, diğer → EUR (site `assets/app.js` ve `/app/`). Misafirin seçimi (`aav.cur`) önce gelir; sunucu kuru yoksa TL. Ek hizmetler "250 TL ≈ €5" yazılır. app.js anahtarı `92a9ab70c2`, `app/sw.js` v42.
 - **Tur mesajı:** `panel-yorum-calistir.sh` yönetim panelindeki "Tur" WhatsApp mesajının sonuna TripAdvisor yorum ricası ve bağlantısını ekler (tr/en/de/ru).
 - Ana sayfada yorum bölümü henüz YOK; sahibin seçeceği gerçek 5 yıldızlı yorumlar bekleniyor.
+
+## 25. Acenta Partner uygulamasında para birimi (2026-12-28)
+- `/acenta-app/` "Ödeme para birimi" telefonun diline göre açılır: ru → USD, tr → TL, diğer → EUR (site ve `/app/` ile aynı kural). Acenta değiştirirse seçimi o telefonda kalır (`aav_acenta_pb`); rezervasyon gönderilince de korunur. Sunucu kuru yoksa TL.
+- Cari bakiye para birimine göre ayrıdır: TL bakiyesi olan acenta cari kullanmak için para birimini TL seçer. Sunucu tarafı (`acenta-api.php`) değişmedi. Sürüm `aav-acenta-v9`, `?v=9`.

@@ -104,7 +104,7 @@
   function yerAd(s) { return s === T.tr.hvAd ? t("hvAd") : s; } // kayitta havalimani hep Turkce adiyla durur
   var EKD = window.AAV_ACENTA_DIL || {}; Object.keys(EKD).forEach(function (d) { T[d] = EKD[d]; }); // sitenin yeni dilleri (diller.js)
   var BOSLUK = {ru: 1, pl: 1, uk: 1, cs: 1, fr: 1, lt: 1, sv: 1, hu: 1}; // binlik ayraci bosluk olan diller
-  var KUR = null, KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null, CARI = {}, GECS = 12, SOZ = null;
+  var KUR = null, PBE = "", KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null, CARI = {}, GECS = 12, SOZ = null;
   var P = {A: null, B: null}, FY = null, FYK = "";
   function $(i) { return document.getElementById(i); }
   function t(k) { return (T[D] && T[D][k]) || T.tr[k] || k; }
@@ -214,6 +214,11 @@
     return {l1: l1, l2: l2, a1: ac(l1), a2: l2 === null ? null : ac(l2), pb: pb};
   }
   function pbSec() { var v = $("rPb").value; return v !== "TRY" && KUR && KUR[v] > 0 ? v : "TRY"; }
+  function pbIlk() { // once acentanin kendi secimi; yoksa telefonun dili: ru USD, tr TL, diger EUR (site ve /app/ ile ayni kural)
+    var s = PBE; if (!s) { try { s = localStorage.getItem("aav_acenta_pb"); } catch (x) {} } if (s && SYM[s]) return s;
+    var n = String((navigator.languages && navigator.languages[0]) || navigator.language || "tr").toLowerCase().split(/[-_]/)[0]; return n === "ru" ? "USD" : n === "tr" ? "TRY" : "EUR";
+  }
+  function pbKoy() { if (KUR) $("rPb").value = pbIlk(); }
   function kurYaz() {
     var e = $("kurNot"), v = $("rPb").value; [].forEach.call($("rPb").options, function (o) { o.disabled = o.value !== "TRY" && !KUR; });
     if (!KUR && v !== "TRY") $("rPb").value = "TRY";
@@ -277,7 +282,7 @@
     }).catch(function () { b.disabled = false; b.textContent = t("gonder"); mesaj(t("ag"), true); });
   }
   function eDate() { return t("e_date").replace("%d", String(Math.round(MINDK / 6) / 10).replace(".", D === "en" ? "." : ",")); }
-  function formTemizle() { $("fRez").reset(); P.A = P.B = null; FY = null; FYK = ""; secYaz("A"); secYaz("B"); $("kDonus").hidden = true; saatEtiket(); aracYaz(); kurYaz(); fiyatYaz(); }
+  function formTemizle() { $("fRez").reset(); P.A = P.B = null; FY = null; FYK = ""; secYaz("A"); secYaz("B"); $("kDonus").hidden = true; saatEtiket(); aracYaz(); pbKoy(); kurYaz(); fiyatYaz(); }
   // ---------------------------------------------------------------- listeler
   function listeYukle() {
     var ul = $("liste"); ul.textContent = "";
@@ -366,8 +371,8 @@
     $("rGd").addEventListener("change", function () { $("kDonus").hidden = !this.checked; saatEtiket(); fiyatYaz(); });
     ["rPax", "rBaby", "rBaby2"].forEach(function (i) { $(i).addEventListener("change", function () { aracYaz(); fiyatYaz(); }); });
     [].forEach.call(document.querySelectorAll("input[name=odeme]"), function (r) { r.addEventListener("change", fiyatYaz); });
-    $("rPb").addEventListener("change", function () { kurYaz(); fiyatYaz(); });
-    fetch(HM + "?islem=kur", {credentials: "omit"}).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && j.kur && j.kur.EUR > 0 && j.kur.USD > 0 && j.kur.GBP > 0) { KUR = {TRY: 1, EUR: +j.kur.EUR, USD: +j.kur.USD, GBP: +j.kur.GBP}; KURT = j.tarih || ""; } kurYaz(); fiyatYaz(); }).catch(function () { kurYaz(); });
+    $("rPb").addEventListener("change", function () { PBE = this.value; try { localStorage.setItem("aav_acenta_pb", PBE); } catch (x) {} kurYaz(); fiyatYaz(); });
+    fetch(HM + "?islem=kur", {credentials: "omit"}).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && j.kur && j.kur.EUR > 0 && j.kur.USD > 0 && j.kur.GBP > 0) { KUR = {TRY: 1, EUR: +j.kur.EUR, USD: +j.kur.USD, GBP: +j.kur.GBP}; KURT = j.tarih || ""; pbKoy(); } kurYaz(); fiyatYaz(); }).catch(function () { kurYaz(); });
     $("rDate").min = bugun(); $("rRdate").min = bugun();
     $("fRez").addEventListener("submit", rezGonder);
     $("sozKabul").addEventListener("click", sozKabul);
