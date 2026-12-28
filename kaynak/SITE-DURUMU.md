@@ -5,7 +5,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 **Kural:** Sahip "web sitemiz" ya da "uygulamamız" dediğinde kastedilen, bu dosyada anlatılan **antalyaairportvip.com + mobil uygulama `/app/`** halidir (deploy: GitHub `main` 5598cd6, 2026-12-18; onaylı değişiklikler: GA4 ölçümü, `main` 72d49a4, canlıya çıkış 2026-12-19 02:05, KURALLAR 14; **son onaylı değişiklik: çerez penceresi ince şerit, `main` 621d95b, canlıya çıkış 2026-12-20 00:15, KURALLAR 15**). Sahip açıkça yeni bir değişiklik isteyip onaylayana kadar hiçbir şey değiştirilmez, "iyileştirilmez", yeniden tasarlanmaz. Her yeni değişiklik sitede ve uygulamada birlikte yapılır (KURALLAR madde 10), önce kopyada denenir, onayla gönderilir, canlıya yalnız sahibin Deploy düğmesiyle çıkar. Yeni değişiklik canlıya çıkınca bu dosya ve `canli-durum-*.tsv` parmak izi yenilenir.
 
 ## 1. Sitede görünenler
-- **Diller:** TR (kök), `/en/`, `/de/`, `/ru/` — 4 dilde 73'er sayfa = **292 sayfa** (sitemap). Telefon dili DE/EN/RU (diğerleri EN) ise TR iç sayfalarda da otomatik dil; dil düğmesi seçimi kalıcı.
+- **Diller:** TR (kök), `/en/`, `/de/`, `/ru/` — 4 dilde 73'er sayfa = **292 sayfa** (sitemap). Telefon diline göre otomatik yönlendirme YOK (2026-12-21'de sahibin onayıyla kaldırıldı); ziyaretçi açtığı sayfada kalır, dili düğmeyle değiştirir. Yeni diller ve dil şeridi: bölüm 28.
 - **Üst bant:** "TÜRSAB No: 13848", net fiyat, 1–6 kişilik araç, ödeme araçta sürücüye, Instagram/Facebook. **Logo altı küçük yazı: yalnız "TÜRSAB No: 13848"** ("Adinden Turizm" görünür yerlerde YOK; JSON-LD, Gizlilik ve Hakkımızda metinlerinde resmi firma adı olarak duruyor).
 - **Menü:** kaydırınca kapanır. Blog ve Turlar menüde.
 - **Alt bilgi (footer):**
@@ -161,7 +161,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Sayfalarda gövde fiyatları `<span data-fb data-fk>`, ek hizmet fiyatları `<span data-ex>` ile işaretlidir; yeni sayfa türü eklenirse `afs_plan` da güncellenir.
 - **Para birimi:** ilk para birimi telefonun dilinden: ru → USD, tr → TL, diğer → EUR (site `assets/app.js` ve `/app/`). Misafirin seçimi (`aav.cur`) önce gelir; sunucu kuru yoksa TL. Ek hizmetler "250 TL ≈ €5" yazılır. app.js anahtarı `92a9ab70c2`, `app/sw.js` v42.
 - **Tur mesajı:** `panel-yorum-calistir.sh` yönetim panelindeki "Tur" WhatsApp mesajının sonuna TripAdvisor yorum ricası ve bağlantısını ekler (tr/en/de/ru).
-- Ana sayfada yorum bölümü henüz YOK; sahibin seçeceği gerçek 5 yıldızlı yorumlar bekleniyor.
+- Ana sayfadaki yorum bölümü: bölüm 27.
 
 ## 25. Acenta Partner uygulamasında para birimi (2026-12-28)
 - `/acenta-app/` "Ödeme para birimi" telefonun diline göre açılır: ru → USD, tr → TL, diğer → EUR (site ve `/app/` ile aynı kural). Acenta değiştirirse seçimi o telefonda kalır (`aav_acenta_pb`); rezervasyon gönderilince de korunur. Sunucu kuru yoksa TL.
@@ -172,3 +172,12 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Sayfaları yine `tripadvisor-calistir.sh` → `tripadvisor/uygula.php` yamalar (iki simge birlikte, idempotent). Uygulama: `kaynak/app-gorunum/yandex.py`, ardından `yeni_dil.py`; `app/sw.js` v43.
 - Aynı telefon ve siteyle Yandex'te üç eski, sahibi doğrulanmamış kayıt daha var: 49723335122 (havalimanı, 4,3 puan, 2 yorum), 93209451977, 61227803644. Kayıtlar birleştirilir ya da numara değişirse bağlantı güncellenir.
 - **Tur mesajı iki seçenekli:** `panel-yandex-calistir.sh` (panel-yorum'dan sonra) "Tur" WhatsApp mesajındaki yorum ricasını "TripAdvisor ya da Yandex, hangisini isterseniz" biçimine çevirir (tr/en/de/ru; Rusçada Yandex üstte). Yandex yorum adresi `/maps/org/161594202753/reviews/`. Panelde Google yorum bağlantısı doluysa o satır ayrıca yazılır.
+
+## 27. Misafir yorumları bölümü (2026-12-28)
+- 14 ana sayfada alt bilginin hemen üstünde, `/app/` içinde 15 dilde. Kaynak `kaynak/yorumlar/yorumlar.json`, üretici `kaynak/yorumlar/olustur.js` (yeni yorum ekleme komutları başlığında), deploy `yorumlar-calistir.sh`.
+- Yalnız gerçek, sahibin seçtiği 5 yıldızlı yorum; çeviride "çeviri" yazar; işletme sahibinin adıyla yazılmış yorum konmaz. Yıldız işaretlemesi (schema.org) konmaz.
+- Boş kutular "Lütfen siz de yorum bırakın" der: biri TripAdvisor, biri Yandex (Rusçada Yandex önce). Yeni yorum boş kutunun yerini alır.
+
+## 28. Dil şeridi (2026-12-28)
+- Yalnız Türkçe ana sayfa (`/`): telefonu Türkçe olmayan ziyaretçiye en üstte kendi dilinde "bu sayfayı ... gör" bağlantısı (13 dil, diğerleri İngilizce). Otomatik yönlendirme yapmaz.
+- ✕ ile kapatan ya da TR düğmesini seçmiş olan bir daha görmez. Metin `data-nosnippet`. `dil-serit/blok.html`, deploy `dil-serit-calistir.sh`. `/app/` zaten telefonun dilinde açılır.

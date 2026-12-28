@@ -268,6 +268,9 @@ deployment:
     # Misafir yorumlari bolumu (sahibin istegi 2026-12-28): 14 ana sayfada alt bilginin hemen ustune; yalniz gercek 5 yildizli yorumlar. HER deploy'da idempotent, yedek ~/yedek-yorumlar-TARIH.
     # Metinler kaynak/yorumlar/yorumlar.json'dan uretilir. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. Uygulama karsiligi app-gorunum'da.
     - /bin/bash yorumlar-calistir.sh
+    # Dil seridi (sahibin istegi 2026-12-28): telefonu Turkce olmayan ziyaretciye Turkce ana sayfanin en ustunde kendi dilinde baglanti; otomatik yonlendirme YOK. Yalniz public_html/index.html,
+    # HER deploy'da idempotent, yedek ~/yedek-dil-serit-TARIH. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ.
+    - /bin/bash dil-serit-calistir.sh
     # Sayfalarda yazili fiyatlar = formun guncel fiyatlari, 14 dil (sahibin istegi 2026-12-28): HER deploy'da; ayrica panelde fiyat degisince isler-zamanli.php (cron) gunceller.
     # Tum sayfa betiklerinden SONRA. Fiyat okunamazsa sayfalara dokunulmaz. Form, fiyat hesabi, paneller DEGISMEZ. Ilk yedek ~/yedek-fiyat-sayfa-TARIH.tar.gz
     - /bin/bash fiyat-sayfa-calistir.sh
