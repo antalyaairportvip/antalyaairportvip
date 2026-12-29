@@ -1,0 +1,1 @@
+need("tel",telOk(num),t("e_p"));var n2=v("tel2")?telNo("tel2","tkod2"):"";need("tel2",!v("tel2")||telOk(n2),(T2[L]||T2.en)[1].replace(/ \(.*/,""));

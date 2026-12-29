@@ -203,3 +203,12 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - WhatsApp yardım sayfası `wa.me/KullanıcıAdı` bağlantısını yazıyor; hazır mesajın (`?text=`) kullanıcı adıyla da geldiği resmî kaynakta doğrulanamadı. Bu yüzden düğmeye basınca mesaj panoya da kopyalanır.
 - **Yer araması:** `harita.php?islem=ara` + `/assets/komsu-otel.js`, ana sayfadaki formla aynı yazılış ("Otel (Mahalle, İlçe)"). Seçilmezse yazılan aynen kaydedilir; formdaki gibi kendiliğinden seçim YOK.
 - VIP uygulaması (`aav-isler.php`): `wa_ad` olan işte WhatsApp düğmesi kullanıcı adıyla açılır. Form, `rezervasyon.php`, `harita.php`, fiyat ve muhasebe değişmedi.
+
+## 32. İkinci irtibat numarası (2026-12-29)
+- Sahibin isteği: Alman numarası veren misafir "Türkiye'ye gelince Türk numaramdan ulaşın" diyor; hem rezervasyon formunda hem panelde elle girişte isteğe bağlı ikinci numara yazılabilsin.
+- **Form (site 14 dil, `/app/` 15 dil):** telefon kutusunun altında "+ İkinci numara ekle (isteğe bağlı)"; dokununca kutu açılır, ülke kodu +90 gelir. Açılmazsa ya da boşsa hiçbir şey değişmez. Yazılıp 8–15 hane değilse uyarır; birinciyle aynıysa boş gider. `/acenta-app/` formunda da var (14 dil).
+- **Kayıt:** alan adı `tel2` (`+` ve 8–15 hane; panelde elle yazılan biçimde), gidiş ve dönüşe birlikte yazılır, yoksa alan hiç açılmaz. Misafir belgesinde (PDF, e-posta) telefon satırının altında ikinci satır.
+- **Panel:** Yeni transfer / düzenleme ekranında kutu; "ara" ve WhatsApp bağlantıları. Onay ve Tur düğmeleri yine BİRİNCİ numaraya gider, mesajın telefon satırında iki numara yazar. VIP uygulamasında (`isler.php`) "2. numarayı ara" ve "2. numara WhatsApp".
+- Sürücü sayfaları ve partner havuzu ikinci numarayı GÖSTERMEZ (birincisi gibi).
+- Kural dosyaları `panel-tel2/`, deploy `panel-tel2-calistir.sh` (panel-wa'dan hemen sonra; dosya başına bir kez, yedek `~/yedek-panel-tel2-TARIH`, işaret `~/.panel-tel2-DOSYA-eklendi`). Form dosyaları `komsu-otel/` ve `app-gorunum/` ile gider; ikisi de canlı `rezervasyon.php` ve `yonetim.php` `tel2`'yi tanımıyorsa form dosyasına DOKUNMAZ.
+- Metinler `kaynak/ikinci-numara/metin.json`, üretici `kaynak/ikinci-numara/yap.py`. Yeni `assets/app.js` anahtarı `fb412980d1`, `/app/` `c174c303`, acenta uygulaması `v10`.

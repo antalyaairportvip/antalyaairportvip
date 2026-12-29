@@ -34,13 +34,14 @@ function ais_yaklasan() { // bugün ve sonrası, iptaller hariç, saat sırasıy
 }
 function ais_ozet($r) { // uygulamaya giden alanlar
   $tel = preg_replace('/[^\d+]/', '', (string)($r['tel'] ?? '')); $st = preg_replace('/[^\d+]/', '', (string)($r['surucu_tel'] ?? ''));
+  $tel2 = preg_replace('/[^\d+]/', '', (string)($r['tel2'] ?? '')); // misafirin ikinci irtibat numarasi (panel-tel2)
   $para = '';
   if (($r['odeme'] ?? '') === 'arac' && ($r['tahsil'] ?? '') !== '') { $g = av_tahsilGoster($r); if (($g['tutar'] ?? '') !== '') $para = av_paraYaz($g['tutar'], $g['pb']); }
   return array(
     'k' => (string)$r['token'], 'ref' => (string)($r['ref'] ?? ''), 'ayak' => (int)($r['ayak_toplam'] ?? 1) > 1 ? (int)$r['ayak'] . '/' . (int)$r['ayak_toplam'] : '',
     'tarih' => (string)$r['tarih'], 'saat' => ais_saat($r), 'ucusla' => (string)($r['saat'] ?? '') === '' && ais_saat($r) !== '',
     'nereden' => (string)($r['nereden'] ?? ''), 'nereye' => (string)($r['nereye'] ?? ''), 'misafir' => (string)($r['misafir'] ?? ''), 'kisi' => (int)($r['kisi'] ?? 0),
-    'tel' => $tel, 'wa' => $tel !== '' ? (string)av_telWa($tel) : (preg_match('/^[a-z0-9._]{3,35}$/D', (string)($r['wa_ad'] ?? '')) ? (string)$r['wa_ad'] : ''), 'arac' => (string)(AV_ARAC[$r['arac_turu'] ?? ''] ?? ''),
+    'tel' => $tel, 'wa' => $tel !== '' ? (string)av_telWa($tel) : (preg_match('/^[a-z0-9._]{3,35}$/D', (string)($r['wa_ad'] ?? '')) ? (string)$r['wa_ad'] : ''), 'tel2' => $tel2, 'wa2' => $tel2 !== '' ? (string)av_telWa($tel2) : '', 'arac' => (string)(AV_ARAC[$r['arac_turu'] ?? ''] ?? ''),
     'ucus' => (string)($r['ucus_no'] ?? ''), 'ucus_saat' => (string)($r['ucus_saat'] ?? ''), 'surucu' => (string)($r['surucu_ad'] ?? ''), 'surucu_tel' => $st,
     'plaka' => (string)($r['plaka'] ?? ''), 'tahsil' => $para, 'ilk' => ($r['odeme'] ?? '') === 'ilk', 'not' => (string)($r['not'] ?? ''), 'konum' => (string)($r['konum_notu'] ?? ''), 'acenta' => ais_acenta($r),
     'durum' => (string)($r['durum'] ?? ''), 'yeni' => array_key_exists('okundu', $r) && $r['okundu'] === false, 'surucusuz' => ais_surucusuz($r));

@@ -14,7 +14,7 @@ function paxOpts(){var s=$("kisi");if(!s)return;var v=VEH[veh()],cur=+s.value,t=
   for(i=v[0];i<=v[1];i++)h+='<option value="'+i+'">'+i+(t&&t.pp?" "+t.pp:"")+"</option>";
   s.innerHTML=h;s.value=(cur>=v[0]&&cur<=v[1])?cur:v[0]}
 function vehSec(){paxOpts();hesap()}
-var FIELDS=["nf","nt","ad","y2","y3","y4","y5","y6","tel","eposta","ucus","tarih","saat","rtar","rsaat"];
+var FIELDS=["nf","nt","ad","y2","y3","y4","y5","y6","tel","tel2","eposta","ucus","tarih","saat","rtar","rsaat"];
 
 /* Telefon ülke kodları (ülke adı seçili dilde görünür). Yeni ülke eklemek için satıra  XX:kod  ekleyin. */
 var CC={TR:90,DE:49,RU:7,GB:44,NL:31,PL:48,UA:380,KZ:7,BY:375,CZ:420,SK:421,AT:43,CH:41,FR:33,BE:32,SE:46,NO:47,DK:45,FI:358,IT:39,ES:34,RO:40,BG:359,HU:36,AZ:994,GE:995,US:1,CA:1,IL:972,SA:966,AE:971,IE:353,PT:351,GR:30,HR:385,RS:381,SI:386,BA:387,LT:370,LV:371,EE:372,MD:373,AM:374,UZ:998,KG:996,KW:965,QA:974,EG:20,IR:98,IQ:964,LB:961,JO:962,CN:86,IN:91,AU:61,NZ:64,BR:55,LU:352,IS:354,MT:356,CY:357};
@@ -26,10 +26,21 @@ function kodlar(){
   var a=Object.keys(CC).map(function(k){var n=k;try{if(dn)n=dn.of(k)||k}catch(e){}return[k,n]});
   a.sort(function(x,y){return x[0]==="TR"?-1:y[0]==="TR"?1:x[1].localeCompare(y[1],L)});
   s.innerHTML=a.map(function(x){return'<option value="'+x[0]+'">+'+CC[x[0]]+" "+x[1]+"</option>"}).join("");
-  s.value=cur}
+  s.value=cur;t2Kur()}
+/* tel2: istege bagli ikinci irtibat numarasi (misafir Turkiye'de baska numara kullaniyorsa); dugmeye dokununca acilir, bossa hicbir sey degismez. Metinler: kaynak/ikinci-numara */
+var T2={tr:["+ \u0130kinci numara ekle (iste\u011fe ba\u011fl\u0131)","\u0130kinci irtibat numaras\u0131 (iste\u011fe ba\u011fl\u0131)","\u00d6rne\u011fin T\u00fcrkiye\u2019de kullanaca\u011f\u0131n\u0131z numara.","\u0130kinci numaray\u0131 kontrol edin ya da bo\u015f b\u0131rak\u0131n."],en:["+ Add a second number (optional)","Second contact number (optional)","For example, the number you will use in T\u00fcrkiye.","Please check the second number or leave it empty."],de:["+ Zweite Nummer angeben (optional)","Zweite Kontaktnummer (optional)","Zum Beispiel die Nummer, die Sie in der T\u00fcrkei nutzen.","Bitte pr\u00fcfen Sie die zweite Nummer oder lassen Sie das Feld leer."],ru:["+ \u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432\u0442\u043e\u0440\u043e\u0439 \u043d\u043e\u043c\u0435\u0440 (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)","\u0412\u0442\u043e\u0440\u043e\u0439 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)","\u041d\u0430\u043f\u0440\u0438\u043c\u0435\u0440, \u043d\u043e\u043c\u0435\u0440, \u043a\u043e\u0442\u043e\u0440\u044b\u043c \u0432\u044b \u0431\u0443\u0434\u0435\u0442\u0435 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c\u0441\u044f \u0432 \u0422\u0443\u0440\u0446\u0438\u0438.","\u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0432\u0442\u043e\u0440\u043e\u0439 \u043d\u043e\u043c\u0435\u0440 \u0438\u043b\u0438 \u043e\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u043f\u043e\u043b\u0435 \u043f\u0443\u0441\u0442\u044b\u043c."],pl:["+ Dodaj drugi numer (opcjonalnie)","Drugi numer kontaktowy (opcjonalnie)","Na przyk\u0142ad numer, z kt\u00f3rego b\u0119d\u0105 Pa\u0144stwo korzysta\u0107 w Turcji.","Prosz\u0119 sprawdzi\u0107 drugi numer lub zostawi\u0107 pole puste."],nl:["+ Tweede nummer toevoegen (optioneel)","Tweede contactnummer (optioneel)","Bijvoorbeeld het nummer dat u in Turkije gebruikt.","Controleer het tweede nummer of laat het veld leeg."],uk:["+ \u0414\u043e\u0434\u0430\u0442\u0438 \u0434\u0440\u0443\u0433\u0438\u0439 \u043d\u043e\u043c\u0435\u0440 (\u043d\u0435\u043e\u0431\u043e\u0432\u2019\u044f\u0437\u043a\u043e\u0432\u043e)","\u0414\u0440\u0443\u0433\u0438\u0439 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u043d\u0438\u0439 \u043d\u043e\u043c\u0435\u0440 (\u043d\u0435\u043e\u0431\u043e\u0432\u2019\u044f\u0437\u043a\u043e\u0432\u043e)","\u041d\u0430\u043f\u0440\u0438\u043a\u043b\u0430\u0434, \u043d\u043e\u043c\u0435\u0440, \u044f\u043a\u0438\u043c \u0432\u0438 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0442\u0438\u043c\u0435\u0442\u0435\u0441\u044f \u0432 \u0422\u0443\u0440\u0435\u0447\u0447\u0438\u043d\u0456.","\u041f\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 \u0434\u0440\u0443\u0433\u0438\u0439 \u043d\u043e\u043c\u0435\u0440 \u0430\u0431\u043e \u0437\u0430\u043b\u0438\u0448\u0442\u0435 \u043f\u043e\u043b\u0435 \u043f\u043e\u0440\u043e\u0436\u043d\u0456\u043c."],ro:["+ Ad\u0103uga\u021bi un al doilea num\u0103r (op\u021bional)","Al doilea num\u0103r de contact (op\u021bional)","De exemplu, num\u0103rul pe care \u00eel ve\u021bi folosi \u00een Turcia.","Verifica\u021bi al doilea num\u0103r sau l\u0103sa\u021bi c\u00e2mpul gol."],cs:["+ P\u0159idat druh\u00e9 \u010d\u00edslo (nepovinn\u00e9)","Druh\u00e9 kontaktn\u00ed \u010d\u00edslo (nepovinn\u00e9)","Nap\u0159\u00edklad \u010d\u00edslo, kter\u00e9 budete pou\u017e\u00edvat v Turecku.","Zkontrolujte druh\u00e9 \u010d\u00edslo, nebo pole nechte pr\u00e1zdn\u00e9."],fr:["+ Ajouter un second num\u00e9ro (facultatif)","Second num\u00e9ro de contact (facultatif)","Par exemple, le num\u00e9ro que vous utiliserez en Turquie.","V\u00e9rifiez le second num\u00e9ro ou laissez le champ vide."],lt:["+ Prid\u0117ti antr\u0105 numer\u012f (neprivaloma)","Antras kontaktinis numeris (neprivaloma)","Pavyzd\u017eiui, numeris, kur\u012f naudosite Turkijoje.","Patikrinkite antr\u0105 numer\u012f arba palikite laukel\u012f tu\u0161\u010di\u0105."],sv:["+ L\u00e4gg till ett andra nummer (valfritt)","Andra kontaktnumret (valfritt)","Till exempel numret du anv\u00e4nder i Turkiet.","Kontrollera det andra numret eller l\u00e4mna f\u00e4ltet tomt."],hu:["+ M\u00e1sodik telefonsz\u00e1m megad\u00e1sa (nem k\u00f6telez\u0151)","M\u00e1sodik telefonsz\u00e1m (nem k\u00f6telez\u0151)","P\u00e9ld\u00e1ul az a sz\u00e1m, amelyet T\u00f6r\u00f6korsz\u00e1gban haszn\u00e1l majd.","Ellen\u0151rizze a m\u00e1sodik telefonsz\u00e1mot, vagy hagyja \u00fcresen a mez\u0151t."],it:["+ Aggiungi un secondo numero (facoltativo)","Secondo numero di contatto (facoltativo)","Ad esempio il numero che userai in Turchia.","Controlla il secondo numero o lascia vuoto il campo."]};
+function t2Kur(){var a=$("tel"),s=$("tkod");if(!a||!s)return;var x=T2[L]||T2.en,c=a.parentNode.parentNode,b=$("t2b");
+  if(!b){var w=document.createElement("div"),l=document.createElement("label"),r=document.createElement("div"),k=document.createElement("select"),i=document.createElement("input"),h=document.createElement("p");
+    b=document.createElement("button");b.type="button";b.id="t2b";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","t2w");
+    b.style.cssText="display:block;width:auto;margin:0;padding:9px 2px 7px;border:0;background:none;color:var(--gl);font:600 14px/1.35 Barlow,sans-serif;text-align:start;cursor:pointer";
+    w.id="t2w";w.hidden=true;w.style.marginTop="12px";l.htmlFor=i.id="tel2";r.className="tel2";k.id="tkod2";i.type="tel";i.maxLength=20;i.setAttribute("inputmode","tel");i.autocomplete=k.autocomplete="off";i.placeholder="5xx xxx xx xx";h.className="hint";h.id="t2h";i.setAttribute("aria-describedby","t2h");
+    r.appendChild(k);r.appendChild(i);w.appendChild(l);w.appendChild(r);w.appendChild(h);c.appendChild(b);c.appendChild(w);
+    b.addEventListener("click",function(){t2Ac(true);i.focus()})}
+  var k2=$("tkod2"),v=k2.value||"TR";k2.innerHTML=s.innerHTML;k2.value=v;k2.setAttribute("aria-label",(T[L]||T.en).lc||"");b.textContent=x[0];$("t2w").firstChild.textContent=x[1];$("t2h").textContent=x[2]}
+function t2Ac(on){var b=$("t2b");if(!b)return;b.style.display=on?"none":"block";b.setAttribute("aria-expanded",on?"true":"false");$("t2w").hidden=!on}
 /* Girilen numarayı uluslararası biçime çevirir (yalnızca rakamlar, başında + yok) */
-function telNo(){
-  var raw=$("tel").value.trim(),d=raw.replace(/\D/g,""),c=String(CC[$("tkod").value]||"");
+function telNo(i,k){
+  var raw=$(i||"tel").value.trim(),d=raw.replace(/\D/g,""),c=String(CC[$(k||"tkod").value]||"");
   if(!d)return"";
   if(raw.charAt(0)==="+")return d;
   if(d.slice(0,2)==="00")return d.slice(2);
@@ -633,6 +644,7 @@ function gonder(){
   chk("ad",v("ad").length>=2);
   var np=+$("kisi").value||1;
   chk("tel",telNo().length>=8&&telNo().length<=15);
+  var n2=v("tel2")?telNo("tel2","tkod2"):"";if(v("tel2")&&(n2.length<8||n2.length>15))flag("tel2",(T2[L]||T2.en)[3]);
   chk("eposta",v("eposta").length<=120&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("eposta")));
   if(aH||bH)chk("ucus",v("ucus").length>=3&&/\d/.test(v("ucus")));
   chk("tarih",!!v("tarih"));if(!(bH&&!aH))chk("saat",!!v("saat"));
@@ -657,7 +669,7 @@ function gonder(){
   km=String(fy.km).replace(".",","),yl=digerYolcular(np),xd=exData(),ekl=[],ekT=[];
   xd.items.forEach(function(x){var nt=x.cost?" (+"+tl(x.cost)+")":x.id==="ebk"?" (\u00fccretsiz)":"",ns=x.cost?" (+"+tl(x.cost)+")":x.id==="ebk"?" ("+t.fr+")":"";
     ekl.push(T.tr[x.lab]+" \u00d7 "+x.n+nt);ekT.push(t[x.lab]+" \u00d7 "+x.n+ns)});
-  var P={ref:no,lang:L,veh:vv,a:PA.id,b:PB.id,alab:PA.lab,blab:PB.lab,all:PA.ll||"",bll:PB.ll||"",uzk:uz?uz[0]+"|"+uz[1]:"",adr:v("adr"),gd:gd?1:0,name:a.value.trim(),pax:np,others:yl,tel:"+"+num,email:v("eposta"),
+  var P={ref:no,lang:L,veh:vv,a:PA.id,b:PB.id,alab:PA.lab,blab:PB.lab,all:PA.ll||"",bll:PB.ll||"",uzk:uz?uz[0]+"|"+uz[1]:"",adr:v("adr"),gd:gd?1:0,name:a.value.trim(),pax:np,others:yl,tel:"+"+num,tel2:n2&&n2!==num?"+"+n2:"",email:v("eposta"),
     flight:(aH||bH)?v("ucus"):"",date:v("tarih"),time:v("saat"),ftime:(bH&&!aH)?v("ftime"):"",rdate:gd?v("rtar"):"",rtime:gd?v("rsaat"):"",rpick:(gd&&aH)?v("rpick"):"",
     baby:exQty().baby,beer:exQty().beer,redbull:exQty().redbull,flower:exQty().flower,champ:exQty().champ,baby2:nb2,fiyat:fs?0:Q.top,pb:(!fs&&fxOn())?CUR:"",pk:(!fs&&fxOn()&&KSRC==="istemci")?Math.round(KUR[CUR]*10000)/10000:"",web:$("web").value};
   if(gonder.busy)return;

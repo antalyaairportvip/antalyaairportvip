@@ -120,9 +120,10 @@ function kart(r){
   if(r.acenta)al.appendChild(el("span","et","Acenta: "+r.acenta));
   al.appendChild(r.surucusuz?el("span","uy","⚠ Sürücü yok"):el("span","ok",r.surucu||"Sürücü yazılmamış"));o.appendChild(al);s.appendChild(a);s.appendChild(o);d.appendChild(s);
   var t=el("div","dt"),l=el("dl");function sa(k,v){if(!v)return;l.appendChild(el("dt","",k));l.appendChild(el("dd","",v))}
-  sa("Misafir",r.misafir+(r.kisi?" · "+r.kisi+" kişi":""));sa("Telefon",r.tel);sa("Araç",[r.arac,r.plaka].filter(Boolean).join(" · "));sa("Uçuş",[r.ucus,r.ucus_saat].filter(Boolean).join(" · "));
+  sa("Misafir",r.misafir+(r.kisi?" · "+r.kisi+" kişi":""));sa("Telefon",r.tel);sa("2. numara",r.tel2);sa("Araç",[r.arac,r.plaka].filter(Boolean).join(" · "));sa("Uçuş",[r.ucus,r.ucus_saat].filter(Boolean).join(" · "));
   sa("Sürücü",[r.surucu,r.surucu_tel].filter(Boolean).join(" · "));sa("Araçta alınacak",r.tahsil||(r.ilk?"Ödeme ilk transferde alındı":""));sa("Konum",r.konum);sa("Not",r.not);sa("Rezervasyon",r.ref+(r.ayak?" ("+r.ayak+")":""));t.appendChild(l);
   var b=el("div","bs");if(r.tel)b.appendChild(bt("Ara","","tel:"+r.tel));if(r.wa){var w=bt("WhatsApp","w","https://wa.me/"+r.wa);w.target="_blank";w.rel="noopener";b.appendChild(w)}
+  if(r.tel2){b.appendChild(bt("2. numarayı ara","","tel:"+r.tel2));if(r.wa2){var w2=bt("2. numara WhatsApp","w","https://wa.me/"+r.wa2);w2.target="_blank";w2.rel="noopener";b.appendChild(w2)}}
   if(r.surucu_tel)b.appendChild(bt("Sürücüyü ara","","tel:"+r.surucu_tel));var p=bt("Panel","a","/yonetim.php?a=duzenle&k="+encodeURIComponent(r.k));p.target="_blank";p.rel="noopener";b.appendChild(p);t.appendChild(b);d.appendChild(t);
   if(acik[r.k])d.open=true;d.addEventListener("toggle",function(){acik[r.k]=d.open});return d}
 function ciz(){

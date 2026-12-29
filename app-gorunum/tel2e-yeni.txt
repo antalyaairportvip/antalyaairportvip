@@ -1,0 +1,1 @@
+tel:"+"+num,tel2:n2&&n2!==num?"+"+n2:"",email:v("eposta"),

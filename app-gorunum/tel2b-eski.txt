@@ -1,0 +1,2 @@
+var p=id==="tel"?e.parentNode:e;
+  p.classList.toggle("bad",!!bad);if(id==="tel")e.classList

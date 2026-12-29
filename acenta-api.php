@@ -266,6 +266,7 @@ if ($islem === 'rez' && $POST) {
   $odeme = aca_in('odeme', 5);
   $R = array('date' => aca_in('date', 10), 'time' => aca_in('time', 5), 'ftime' => aca_in('ftime', 5), 'flight' => aca_in('flight', 20),
     'rdate' => aca_in('rdate', 10), 'rtime' => aca_in('rtime', 5), 'rpick' => aca_in('rpick', 5), 'name' => aca_in('name', 80), 'tel' => preg_replace('/[\s()\-]/', '', aca_in('tel', 24)),
+    'tel2' => preg_replace('/[\s()\-]/', '', aca_in('tel2', 24)), // istege bagli ikinci irtibat numarasi (2026-12-29)
     'email' => aca_in('email', 120), 'adr' => aca_in('adr', 160));
   $bebek = max(0, min(4, (int)aca_in('baby', 1))); $bebek2 = $gd ? max(0, min(4, (int)aca_in('baby2', 1))) : 0;
   $not = av_kes(is_string($_POST['not'] ?? null) ? $_POST['not'] : '', 300); $aref = aca_in('aref', 40); $gdil = aca_dil(aca_in('gdil', 2));
@@ -276,6 +277,7 @@ if ($islem === 'rez' && $POST) {
   if (!in_array($odeme, array('cari', 'arac'), true)) $E['odeme'] = 1;
   if (av_len($R['name']) < 2) $E['name'] = 1;
   if (!preg_match('/^\+\d{8,15}$/', $R['tel'])) $E['tel'] = 1;
+  if ($R['tel2'] !== '' && !preg_match('/^\+\d{8,15}$/D', $R['tel2'])) $E['tel2'] = 1; if ($R['tel2'] === $R['tel']) $R['tel2'] = '';
   if ($R['email'] !== '' && (!filter_var($R['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n,;<>]/', $R['email']))) $E['email'] = 1;
   if (!aca_tarihOk($R['date']) || $R['date'] < date('Y-m-d') || !aca_saatOk($R['time']) || strtotime($R['date'] . ' ' . $R['time'] . ':00') < time() + ACA_EN_AZ_DK * 60) $E['date'] = 1; // gecmis ya da cok yakin saat
   if ($R['ftime'] !== '' && !aca_saatOk($R['ftime'])) $E['ftime'] = 1;
@@ -327,6 +329,7 @@ if ($islem === 'rez' && $POST) {
     if ($x) {
       $site = $bekle ? 0 : ($i === 1 ? $s1 : $s2); $af = $bekle ? 0 : apd_acentaFiyat($site, $oran, $pbk);
       $x['kaynak'] = 'acenta'; $x['not'] = $not; $x['guncelleme'] = date('c');
+      if ($R['tel2'] !== '') $x['tel2'] = $R['tel2'];
       if ($i === 1 && $R['ftime'] !== '' && trim((string)($x['ucus_saat'] ?? '')) === '') $x['ucus_saat'] = $R['ftime']; // havalimanina giden 1. yon: ucus kalkis saati (aav-ortak saat yamasi oncesi de kaybolmasin)
       if ($odeme === 'cari') { $x['odeme'] = 'odendi'; $x['tahsil'] = ''; } else { $x['odeme'] = 'arac'; $x['tahsil'] = $bekle ? '' : av_para((string)$site); }
       $x['tahsil_pb'] = $pbk;

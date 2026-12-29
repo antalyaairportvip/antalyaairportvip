@@ -1,0 +1,2 @@
+s.value=CC[cur]?cur:"TR";s.setAttribute("aria-label",t("tk"))}
+function telNo(){var raw=$("tel").value.trim(),d=raw.replace(/\D/g,""),c=String(CC[$("tkod").value]||"");if(!d)return"";

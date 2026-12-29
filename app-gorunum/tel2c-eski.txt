@@ -1,0 +1,1 @@
+var FLD=["nf","nt","ad","tel","eposta",

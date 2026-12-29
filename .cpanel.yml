@@ -75,6 +75,10 @@ deployment:
     # Transfer ekleme ekrani (sahibin istekleri 2026-12-29): musteri telefonu yerine WhatsApp kullanici adi da yazilabilir (wa_ad); Nereden / Nereye ana sayfadaki form gibi arar,
     # listede yoksa yazilan aynen kalir. Yalniz yonetim.php, bir kez, yedek ~/yedek-panel-wa-TARIH. Form, rezervasyon.php, harita.php, muhasebe DEGISMEZ. panel-reklam'dan SONRA.
     - /bin/bash panel-wa-calistir.sh
+    # Istege bagli IKINCI IRTIBAT NUMARASI (sahibin istegi 2026-12-29): yonetim.php + rezervasyon.php kaydi, belgeyi, Onay mesajini tanir (kayitta tel2), birer kez,
+    # yedek ~/yedek-panel-tel2-TARIH. Numara yazilmayinca her sey eskisi gibi; surucu sayfalari, fiyat, muhasebe DEGISMEZ. panel-wa'dan SONRA; komsu-otel (form) ve
+    # app-gorunum'dan (/app/) ONCE: form ikinci numarayi ancak bu yama dogrulanmissa sorar.
+    - /bin/bash panel-tel2-calistir.sh
     - /bin/bash sitemap-yd-calistir.sh
     # Yeni duzen sayfalari icin ayri site haritasi (yeni dosya; Search Console'a ayrica gonderilir): /sitemap-yeni-duzen.xml (76 adres, 4 dil hreflang)
     - /bin/cp sitemap-yeni-duzen.xml ${DEPLOYPATH}sitemap-yeni-duzen.xml

@@ -42,6 +42,9 @@ foreach ($MD as $rel => $m) {
   $s = oku("$PUB/$rel"); if ($s === false) dur("$rel yok/okunamiyor/yazilamiyor; form dosyalarina dokunulmadi");
   $c = md5($s); $Y[$rel] = $y; $d[$rel] = $c === $m[2] ? 'zaten' : ($c === $m[1] ? 'eski' : "farkli ($c)");
 }
+// Formdaki istege bagli ikinci numara (tel2, sahibin istegi 2026-12-29): form ancak sunucu bu alani kaydediyorsa sorar (panel-tel2-calistir.sh); yoksa misafirin yazdigi kaybolurdu
+if ($d['assets/app.js'] !== 'zaten' && strpos($Y['assets/app.js'], 'tel2:') !== false)
+  foreach (array('rezervasyon.php', 'yonetim.php') as $f) if (strpos((string)@file_get_contents("$PUB/$f"), "['tel2']") === false) dur("$f ikinci numarayi (tel2) henuz tanimiyor; form dosyalarina dokunulmadi");
 if ($d['assets/app.js'] === 'zaten' && $d['app/app.js'] === 'zaten') { echo ($is ? implode(', ', $is) . '; ' : '') . "form dosyalari zaten yeni\n"; exit(0); }
 // app/app.js'e app-gorunum da dokunur (2026-12-26'dan beri md5'i farkli); otel listesi ozelligi icindeyse uygulama tarafi tamamdir (2026-12-28)
 if (strncmp($d['app/app.js'], 'farkli', 6) === 0 && strpos((string)oku("$PUB/app/app.js"), '"/assets/komsu-otel.js?h="') !== false) {

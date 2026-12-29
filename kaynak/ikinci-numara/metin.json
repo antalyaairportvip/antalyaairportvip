@@ -1,0 +1,17 @@
+{
+"tr":["+ İkinci numara ekle (isteğe bağlı)","İkinci irtibat numarası (isteğe bağlı)","Örneğin Türkiye’de kullanacağınız numara.","İkinci numarayı kontrol edin ya da boş bırakın."],
+"en":["+ Add a second number (optional)","Second contact number (optional)","For example, the number you will use in Türkiye.","Please check the second number or leave it empty."],
+"de":["+ Zweite Nummer angeben (optional)","Zweite Kontaktnummer (optional)","Zum Beispiel die Nummer, die Sie in der Türkei nutzen.","Bitte prüfen Sie die zweite Nummer oder lassen Sie das Feld leer."],
+"ru":["+ Добавить второй номер (необязательно)","Второй контактный номер (необязательно)","Например, номер, которым вы будете пользоваться в Турции.","Проверьте второй номер или оставьте поле пустым."],
+"pl":["+ Dodaj drugi numer (opcjonalnie)","Drugi numer kontaktowy (opcjonalnie)","Na przykład numer, z którego będą Państwo korzystać w Turcji.","Proszę sprawdzić drugi numer lub zostawić pole puste."],
+"nl":["+ Tweede nummer toevoegen (optioneel)","Tweede contactnummer (optioneel)","Bijvoorbeeld het nummer dat u in Turkije gebruikt.","Controleer het tweede nummer of laat het veld leeg."],
+"uk":["+ Додати другий номер (необов’язково)","Другий контактний номер (необов’язково)","Наприклад, номер, яким ви користуватиметеся в Туреччині.","Перевірте другий номер або залиште поле порожнім."],
+"ro":["+ Adăugați un al doilea număr (opțional)","Al doilea număr de contact (opțional)","De exemplu, numărul pe care îl veți folosi în Turcia.","Verificați al doilea număr sau lăsați câmpul gol."],
+"cs":["+ Přidat druhé číslo (nepovinné)","Druhé kontaktní číslo (nepovinné)","Například číslo, které budete používat v Turecku.","Zkontrolujte druhé číslo, nebo pole nechte prázdné."],
+"fr":["+ Ajouter un second numéro (facultatif)","Second numéro de contact (facultatif)","Par exemple, le numéro que vous utiliserez en Turquie.","Vérifiez le second numéro ou laissez le champ vide."],
+"lt":["+ Pridėti antrą numerį (neprivaloma)","Antras kontaktinis numeris (neprivaloma)","Pavyzdžiui, numeris, kurį naudosite Turkijoje.","Patikrinkite antrą numerį arba palikite laukelį tuščią."],
+"sv":["+ Lägg till ett andra nummer (valfritt)","Andra kontaktnumret (valfritt)","Till exempel numret du använder i Turkiet.","Kontrollera det andra numret eller lämna fältet tomt."],
+"hu":["+ Második telefonszám megadása (nem kötelező)","Második telefonszám (nem kötelező)","Például az a szám, amelyet Törökországban használ majd.","Ellenőrizze a második telefonszámot, vagy hagyja üresen a mezőt."],
+"it":["+ Aggiungi un secondo numero (facoltativo)","Secondo numero di contatto (facoltativo)","Ad esempio il numero che userai in Turchia.","Controlla il secondo numero o lascia vuoto il campo."],
+"ar":["+ إضافة رقم ثانٍ (اختياري)","رقم ثانٍ للتواصل (اختياري)","مثلاً الرقم الذي ستستخدمه في تركيا.","تحقّق من الرقم الثاني أو اترك الحقل فارغًا."]
+}
