@@ -1,0 +1,129 @@
+{
+ "bolge": "alanya",
+ "sayfa": {"tr": "antalya-havalimani-alanya-transfer.html", "en": "en/antalya-airport-alanya-transfer.html", "de": "de/flughafen-antalya-alanya-transfer.html", "ru": "ru/transfer-aeroport-antalya-alanya.html"},
+ "tablo": ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "cikcilli", "oba", "tosmur", "kestel", "mahmutlar"],
+ "tr": {
+  "giris": [
+   "Antalya Havalimanı’ndan Alanya’daki otelinize yalnızca size ayrılan bir araçla gidersiniz; başka yolcu alınmaz, başka otele uğranmaz. Valizinizi alıp kapıdan çıktığınızda sürücünüz, adınızın yazılı olduğu tabelayla hemen karşınızdadır (<a href=\"@K@\">isimle karşılama</a>).",
+   "Araç D400 karayolundan doğuya, Serik ve Manavgat yönüne gider. Yol üstünde Alanya’nın ilk tatil beldesi Okurcalar’dır; ardından Avsallar, Türkler ve Konaklı gelir, sonra şehir merkezine girilir. Cikcilli, Oba, Tosmur, Kestel ve Mahmutlar merkezden sonradır."
+  ],
+  "baslik": "Alanya Transferi İçin Kısa Bilgiler",
+  "kutu": [
+   ["Oteliniz Alanya’nın neresinde? Beldelere göre süre ve fiyat", [
+     "Adresinde Alanya yazan birçok otel şehir merkezinde değil, sahil boyundaki beldelerdedir. Okurcalar havalimanına merkezden yaklaşık 30 km daha yakın, Mahmutlar ise yaklaşık 13 km daha uzaktır.",
+     "@TABLO@",
+     "Fiyatlar Antalya Havalimanı’ndan tek yön ve araç başınadır; otelinizin kesin fiyatını formda görürsünüz.",
+     "Merkezde Kleopatra Plajı tarafındaki oteller, kalenin doğusundaki otellere göre havalimanına yaklaşık 3 km daha yakındır. Oteliniz Kargıcak’taysa formdaki listeden Alanya’daki Kargıcak’ı seçin; aynı adlı bir yer Finike’de de vardır."]],
+   ["Antalya Havalimanı mı, Gazipaşa Havalimanı mı?", [
+     "Alanya’ya iki havalimanından gelinir. Gazipaşa-Alanya Havalimanı (GZP) daha yakındır: merkeze yaklaşık 44 km, 44 dakika. Antalya Havalimanı (AYT) yaklaşık 128 km, 100 dakika uzaktadır ama çok daha fazla uçuş alır.",
+     "Gazipaşa’dan Mahmutlar ve Kestel’e yol yaklaşık yarım saattir. Okurcalar’a ise iki havalimanından da hemen hemen aynı sürede varılır: Gazipaşa’dan yaklaşık 70, Antalya’dan 77 dakika.",
+     "Biletiniz Gazipaşa’yaysa formda Nereden alanına Gazipaşa yazıp listeden havalimanını seçin; fiyat hemen görünür. Bu sayfadaki fiyatlar Antalya Havalimanı içindir."]],
+   ["Yolda mola, çocuk koltuğu ve araçta ikram", [
+     "Araç yalnızca size ayrıldığı için molaya siz karar verirsiniz; durmak istediğinizde sürücünüze söylemeniz yeterlidir. Soğuk içecek, atıştırmalık, Wi-Fi ve YouTube izlenebilen televizyon araçta ücretsizdir.",
+     "Çocuğunuz için koltuğu formdaki Ek seçenekler bölümünden seçin; ilk bebek koltuğu ücretsizdir."]],
+   ["Dönüşte Alanya’dan kaçta yola çıkmalı?", [
+     "Hava yolları dış hat uçuşlarında genellikle kalkıştan 3 saat önce havalimanında olmayı önerir. Alanya merkezden yol yaklaşık 100 dakika sürer; bu yüzden otelden uçuştan yaklaşık 5 saat önce çıkmak rahat bir plandır. Örneğin uçağınız 15.00’te kalkıyorsa otelden 10.00 civarında çıkılır.",
+     "Mahmutlar ve Kestel’den 10 dakika daha ekleyin; temmuz ve ağustosta otel değişim günlerinde biraz daha pay bırakın. Formda Gidiş - Dönüş seçeneğini işaretlediğinizde otelden alınış saatini isterseniz kendiniz seçersiniz."]]
+  ],
+  "th": ["Bölge", "Yol", "Süre", "1–3 kişi"], "dk": "dk",
+  "hub": "Alanya otellerinin tam listesi: havalimanına mesafe, süre ve fiyat",
+  "degis": [
+   ["gövde", "<p class=\"sub\" data-t=\"bs\">Kolay rezervasyon için formu doldurun, hazır mesaj WhatsApp’ta açılır.<", "<p class=\"sub\">Bilgileri doldurun, rezervasyon belgeniz (PDF) e-postanıza gelsin.<"],
+   ["sss", "Rezervasyonu oluşturduğunuzda hazır mesaj WhatsApp’ta açılır ve rezervasyon belgeniz e-postanıza gönderilir.", "Rezervasyonu oluşturduğunuzda rezervasyon numaranız ekranda görünür, belgeniz (PDF) e-postanıza gönderilir."]
+  ]
+ },
+ "en": {
+  "giris": [
+   "Your VIP transfer from Antalya Airport to Alanya is in a vehicle reserved for you alone: no other passengers and no stops at other hotels. When you walk out of the exit door with your luggage, your driver is right opposite, holding a sign with your name (<a href=\"@K@\">meet and greet</a>).",
+   "The route follows the D400 highway east, past Serik and Manavgat. Okurcalar is the first of Alanya’s resort areas you reach, followed by Avsallar, Türkler and Konaklı, and then the town centre. Cikcilli, Oba, Tosmur, Kestel and Mahmutlar come after the centre."
+  ],
+  "baslik": "Good to Know for Your Alanya Transfer",
+  "kutu": [
+   ["Where in Alanya is your hotel? Times and prices by area", [
+     "Many hotels with “Alanya” in the address are not in the town centre but in the resort areas along the coast. Okurcalar is about 30 km closer to the airport than the centre, while Mahmutlar is about 13 km further away.",
+     "@TABLO@",
+     "Prices are one way from Antalya Airport and per vehicle; the form shows the exact price for your hotel.",
+     "In the centre, hotels on the Cleopatra Beach side are about 3 km closer to the airport than those east of the castle. If your hotel is in Kargıcak, choose the Kargıcak in Alanya from the list in the form; there is another place with the same name in Finike."]],
+   ["Antalya Airport or Gazipaşa Airport?", [
+     "You can reach Alanya from two airports. Gazipaşa-Alanya Airport (GZP) is closer: about 44 km and 44 minutes from the centre. Antalya Airport (AYT) is about 128 km and 100 minutes away, but it has far more flights.",
+     "From Gazipaşa it takes about half an hour to Mahmutlar and Kestel. Okurcalar takes almost the same time from either airport: about 70 minutes from Gazipaşa and 77 from Antalya.",
+     "If you are flying to Gazipaşa, type Gazipaşa in the From field and pick the airport from the list; the price appears straight away. The prices on this page are for Antalya Airport."]],
+   ["Breaks, child seats and drinks on board", [
+     "The vehicle is yours alone, so you decide when to take a break; just tell your driver when you would like to stop. Cold drinks, snacks, Wi-Fi and a TV with YouTube are free on board.",
+     "For your child, choose a seat under Extras in the form; the first baby seat is free."]],
+   ["What time should you leave Alanya for your flight home?", [
+     "Airlines generally advise being at the airport 3 hours before an international flight. The drive from central Alanya takes about 100 minutes, so leaving your hotel about 5 hours before departure is a comfortable plan. For a flight at 15:00, for example, that means leaving at around 10:00.",
+     "Add 10 minutes from Mahmutlar or Kestel, and a little more on hotel changeover days in July and August. When you tick Round trip in the form, you can also choose your own hotel pickup time."]]
+  ],
+  "th": ["Area", "Distance", "Time", "1–3 people"], "dk": "min",
+  "hub": "Full list of Alanya hotels with airport distance, time and price",
+  "degis": [
+   ["gövde", "<p class=\"sub\" data-t=\"bs\">For easy booking, fill in the form; a ready-made message opens in WhatsApp.<", "<p class=\"sub\">Fill in the form and receive your booking voucher (PDF) by e-mail.<"],
+   ["sss", "When you submit the booking, a ready-made message opens in WhatsApp and your booking voucher is sent to your e-mail.", "When you submit the booking, your booking number appears on the screen and your voucher (PDF) is sent to your e-mail."],
+   ["sss", "How do I book a Alanya transfer?", "How do I book an Alanya transfer?"]
+  ]
+ },
+ "de": {
+  "giris": [
+   "Ihr Privattransfer vom Flughafen Antalya nach Alanya fährt nur für Sie: keine anderen Fahrgäste, keine Zwischenstopps an anderen Hotels. Wenn Sie mit Ihrem Gepäck aus der Ausgangstür kommen, steht Ihr Fahrer direkt gegenüber und hält ein Schild mit Ihrem Namen (<a href=\"@K@\">Empfang mit Namensschild</a>).",
+   "Die Strecke führt auf der D400 nach Osten, an Serik und Manavgat vorbei. Als erster Ferienort von Alanya kommt Okurcalar, danach folgen Avsallar, Türkler und Konaklı und dann das Stadtzentrum. Cikcilli, Oba, Tosmur, Kestel und Mahmutlar liegen hinter dem Zentrum."
+  ],
+  "baslik": "Gut zu wissen für Ihren Transfer nach Alanya",
+  "kutu": [
+   ["Wo in Alanya liegt Ihr Hotel? Fahrzeit und Preis nach Ort", [
+     "Viele Hotels mit „Alanya“ in der Adresse liegen nicht im Stadtzentrum, sondern in den Ferienorten entlang der Küste. Okurcalar ist rund 30 km näher am Flughafen als das Zentrum, Mahmutlar rund 13 km weiter entfernt.",
+     "@TABLO@",
+     "Die Preise gelten pro Fahrzeug für die einfache Fahrt ab Flughafen Antalya; den genauen Preis für Ihr Hotel zeigt das Formular.",
+     "Im Zentrum liegen die Hotels auf der Seite des Kleopatra-Strands etwa 3 km näher am Flughafen als die Hotels östlich der Burg. Liegt Ihr Hotel in Kargıcak, wählen Sie in der Liste des Formulars das Kargıcak in Alanya; einen gleichnamigen Ort gibt es auch bei Finike."]],
+   ["Flughafen Antalya oder Flughafen Gazipaşa?", [
+     "Nach Alanya kommen Sie über zwei Flughäfen. Der Flughafen Gazipaşa-Alanya (GZP) liegt näher: etwa 44 km und 44 Minuten bis ins Zentrum. Vom Flughafen Antalya (AYT) sind es etwa 128 km und 100 Minuten, dafür landen dort deutlich mehr Flüge.",
+     "Von Gazipaşa nach Mahmutlar und Kestel dauert die Fahrt etwa eine halbe Stunde. Nach Okurcalar ist sie von beiden Flughäfen fast gleich lang: etwa 70 Minuten ab Gazipaşa, 77 ab Antalya.",
+     "Fliegen Sie nach Gazipaşa, geben Sie im Feld Von „Gazipaşa“ ein und wählen Sie den Flughafen aus der Liste; der Preis erscheint sofort. Die Preise auf dieser Seite gelten ab Flughafen Antalya."]],
+   ["Pausen, Kindersitz und Getränke an Bord", [
+     "Das Fahrzeug fährt nur für Sie, deshalb bestimmen Sie, wann Pause ist: Sagen Sie Ihrem Fahrer einfach Bescheid, wenn Sie anhalten möchten. Kalte Getränke, Snacks, WLAN und ein Fernseher mit YouTube sind an Bord kostenlos.",
+     "Den Sitz für Ihr Kind wählen Sie im Formular unter Extras; der erste Babysitz ist kostenlos."]],
+   ["Wann sollten Sie für den Rückflug in Alanya losfahren?", [
+     "Fluggesellschaften empfehlen bei internationalen Flügen in der Regel, 3 Stunden vor Abflug am Flughafen zu sein. Die Fahrt vom Zentrum Alanyas dauert etwa 100 Minuten; mit einer Abfahrt rund 5 Stunden vor dem Abflug planen Sie entspannt. Bei Abflug um 15:00 Uhr fahren Sie also gegen 10:00 Uhr am Hotel los.",
+     "Rechnen Sie ab Mahmutlar oder Kestel 10 Minuten dazu, an Bettenwechseltagen im Juli und August etwas mehr. Wenn Sie im Formular Hin- und Rückfahrt ankreuzen, können Sie die Abholzeit am Hotel auch selbst wählen."]]
+  ],
+  "th": ["Ort", "Strecke", "Fahrzeit", "1–3 Pers."], "dk": "Min.",
+  "hub": "Alle Hotels in Alanya mit Entfernung, Fahrzeit und Preis",
+  "degis": [
+   ["gövde", "<p class=\"sub\" data-t=\"bs\">Für eine einfache Buchung füllen Sie das Formular aus; die fertige Nachricht öffnet sich in WhatsApp.<", "<p class=\"sub\">Formular ausfüllen und den Buchungsbeleg (PDF) per E-Mail erhalten.<"],
+   ["sss", "Nach dem Absenden öffnet sich eine fertige Nachricht in WhatsApp, und Ihr Buchungsbeleg wird per E-Mail zugeschickt.", "Nach dem Absenden sehen Sie Ihre Buchungsnummer auf dem Bildschirm, und Ihr Buchungsbeleg (PDF) kommt per E-Mail."]
+  ]
+ },
+ "ru": {
+  "giris": [
+   "Трансфер из аэропорта Анталии в Аланью выполняется на автомобиле только для вас: без попутчиков и без заездов в другие отели. Когда вы получите багаж и выйдете из дверей, водитель будет стоять прямо напротив с табличкой с вашим именем (<a href=\"@K@\">встреча с табличкой</a>).",
+   "Маршрут идёт на восток по трассе D400, мимо Серика и Манавгата. Первый курортный посёлок Аланьи на этом пути — Окурджалар, затем Авсаллар, Тюрклер и Конаклы, а после них центр города. Джикджилли, Оба, Тосмур, Кестель и Махмутлар находятся дальше, за центром."
+  ],
+  "baslik": "Полезно знать о трансфере в Аланью",
+  "kutu": [
+   ["Где в Аланье находится ваш отель? Время и цена по районам", [
+     "Многие отели с адресом «Аланья» расположены не в центре города, а в курортных посёлках вдоль побережья. Окурджалар примерно на 30 км ближе к аэропорту, чем центр, а Махмутлар — примерно на 13 км дальше.",
+     "@TABLO@",
+     "Цены указаны за автомобиль в одну сторону из аэропорта Анталии; точную цену для вашего отеля покажет форма.",
+     "В центре отели со стороны пляжа Клеопатры примерно на 3 км ближе к аэропорту, чем отели к востоку от крепости. Если ваш отель в Каргыджаке (Kargıcak), выберите в списке формы Kargıcak в Аланье: место с таким же названием есть и в районе Финике."]],
+   ["Аэропорт Анталии или аэропорт Газипаша?", [
+     "В Аланью можно прилететь через два аэропорта. Аэропорт Газипаша-Аланья (GZP) ближе: около 44 км и 44 минут до центра. От аэропорта Анталии (AYT) — около 128 км и 100 минут, зато туда прилетает гораздо больше рейсов.",
+     "Из аэропорта Газипаша до Махмутлара и Кестеля ехать примерно полчаса. До Окурджалара дорога из обоих аэропортов занимает почти одинаковое время: около 70 минут из Газипаши и 77 из Анталии.",
+     "Если вы летите в Газипашу, введите в поле «Откуда» Gazipaşa и выберите аэропорт из списка — цена появится сразу. Цены на этой странице указаны для аэропорта Анталии."]],
+   ["Остановки, детское кресло и напитки в машине", [
+     "Автомобиль предназначен только для вас, поэтому когда сделать остановку, решаете вы: просто скажите водителю. Холодные напитки, снеки, Wi-Fi и телевизор с YouTube в машине бесплатны.",
+     "Кресло для ребёнка выберите в форме в разделе «Дополнительно»; первое детское кресло бесплатно."]],
+   ["Во сколько выезжать из Аланьи на обратный рейс?", [
+     "Авиакомпании обычно советуют быть в аэропорту за 3 часа до международного рейса. Дорога из центра Аланьи занимает около 100 минут, поэтому удобно выехать из отеля примерно за 5 часов до вылета. Например, если вылет в 15:00, выезжать стоит около 10:00.",
+     "Из Махмутлара и Кестеля прибавьте 10 минут, а в дни массовых заездов в июле и августе — ещё немного. Если отметить в форме «Туда и обратно», время подачи в отеле можно выбрать самостоятельно."]]
+  ],
+  "th": ["Район", "Путь", "Время", "1–3 чел."], "dk": "мин",
+  "hub": "Все отели Аланьи: расстояние до аэропорта, время и цена",
+  "degis": [
+   ["gövde", "<p class=\"sub\" data-t=\"bs\">Для удобного бронирования заполните форму — готовое сообщение откроется в WhatsApp.<", "<p class=\"sub\">Заполните форму — ваучер бронирования (PDF) придёт на ваш e-mail.<"],
+   ["sss", "После отправки бронирования в WhatsApp откроется готовое сообщение, а ваучер придёт на вашу электронную почту.", "После отправки на экране появится номер брони, а ваучер (PDF) придёт на вашу электронную почту."],
+   ["sss", "Сколько стоит трансфер из аэропорта Анталии: Аланья?", "Сколько стоит трансфер из аэропорта Анталии в Аланью?"],
+   ["sss", "Сколько длится трансфер из аэропорта Анталии: Аланья?", "Сколько длится трансфер из аэропорта Анталии в Аланью?"],
+   ["sss", "Как забронировать трансфер (Аланья)?", "Как забронировать трансфер в Аланью?"]
+  ]
+ }
+}

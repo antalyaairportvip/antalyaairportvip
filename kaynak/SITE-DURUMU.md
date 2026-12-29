@@ -212,3 +212,16 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Sürücü sayfaları ve partner havuzu ikinci numarayı GÖSTERMEZ (birincisi gibi).
 - Kural dosyaları `panel-tel2/`, deploy `panel-tel2-calistir.sh` (panel-wa'dan hemen sonra; dosya başına bir kez, yedek `~/yedek-panel-tel2-TARIH`, işaret `~/.panel-tel2-DOSYA-eklendi`). Form dosyaları `komsu-otel/` ve `app-gorunum/` ile gider; ikisi de canlı `rezervasyon.php` ve `yonetim.php` `tel2`'yi tanımıyorsa form dosyasına DOKUNMAZ.
 - Metinler `kaynak/ikinci-numara/metin.json`, üretici `kaynak/ikinci-numara/yap.py`. Yeni `assets/app.js` anahtarı `fb412980d1`, `/app/` `c174c303`, acenta uygulaması `v10`.
+
+## 33. Alanya bölge sayfası metni (2026-12-29)
+- Sahibin isteği: "Evet, Alanya sayfasını hazırla" (önemli sayfaları güçlendirme, 2. adım). TR/EN/DE/RU: resmin altındaki kalıp iki paragraf yerine Alanya'ya özel giriş; aynı otel adlarının ikinci kez yazıldığı bölüm yerine dört KAPALI kutu (beldelere göre süre ve fiyat tablosu, Antalya mı Gazipaşa mı, mola ve çocuk koltuğu, dönüşte kaçta çıkmalı); 16 otel adı kendi sayfasına, liste tam otel listesine bağlandı.
+- 7 SSS kutusu da kapalı gelir (sahibin isteği: "kapalı olarak çıksın"); `open` eklenmez. "Hazır mesaj WhatsApp'ta açılır" cümlesi yanlıştı (form rezervasyon numarasını gösterir, PDF'yi e-posta ile yollar), bu 4 sayfada düzeldi; diğer 47 bölge sayfasında duruyor.
+- Metin `kaynak/bolge-metin/alanya.json` → `python3 kaynak/bolge-metin/olustur.py alanya CANLI_KOPYA` → `bolge-metin/dosya/alanya.json`; deploy `bolge-metin-calistir.sh` (idempotent, yedekli, `fiyat-sayfa`dan önce). Yeni bölge için aynı biçimde yeni json yeter.
+- Tablodaki fiyatlar `data-fb` işaretlidir, `fiyat-sayfa` günceller; metne düz yazı fiyat konmaz. "... arasında fiyat farkı var mı?" sorusuna dokunulmaz. Kargıcak ve Gazipaşa çıkışlı fiyatlar o sistemde yok, bu yüzden yazılmadı.
+- Başlık, adres, form alanları, `app.js`/`data.js`, PHP, paneller değişmedi. `/app/` bölge bağlantıları aynı sayfayı açtığı için uygulamayı da kapsar.
+
+## 34. Formdaki yer araması: yakın olan önce (2026-12-29)
+- Sahibin isteği: aynı adı taşıyan yerlerde havalimanına yakın olan önce çıksın; "Manavgat" yazınca görünen havalimanı kaydı kalksın (Manavgat'ta yolcu havalimanı yok; kayıt OpenStreetMap'ten geliyordu).
+- Değişiklik yalnız `antalya-harita` deposunda: `betik/sirala.py` + `betik/duzeltme.json` (aylık işin parçası) ve `veri` dalı. Bu depoda form, app.js, PHP, fiyat değişmedi.
+- İstisnalar (`duzeltme.json` → `once`): Kumköy, Ilıca, Selimiye (Manavgat) ve Karaöz (Kumluca) tatil bölgesi oldukları için önce; ilçe merkezleri (Elmalı) hep önce.
+- Eski veri: `antalya-harita` deposunda `veri-yedek-2026-12-29` dalı; yönetim paneli > Fiyat ve harita > Harita verisi > Geri al da eski veriye döner.

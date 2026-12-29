@@ -281,6 +281,9 @@ deployment:
     # Ana sayfa metni (sahibin istegi 2026-12-29): tr/en/de/ru ana sayfada "Otelinize Ozel VIP Transfer" metninin altina 4 kutu (neler dahil, dort adim, taksiden farki, bolgelere yol).
     # HER deploy'da idempotent, yedek ~/yedek-ana-metin-TARIH. Metin kaynak/ana-metin/metin.json. Baslik, adres, form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. fiyat-sayfa'dan ONCE. Uygulama karsiligi app-gorunum'da.
     - /bin/bash ana-metin-calistir.sh
+    # Bolge sayfasi metni (sahibin istegi 2026-12-29; ilk sayfa Alanya, tr/en/de/ru): giris metni, 4 kapali kutu (beldelere gore sure ve fiyat, Antalya mi Gazipasa mi, mola, donus saati), otel adlarina baglanti.
+    # HER deploy'da idempotent, yedek ~/yedek-bolge-metin-TARIH, sitemap.xml'de yalniz bu sayfalarin tarihi. Baslik, adres, form alanlari, fiyat hesabi, app.js/data.js, PHP, paneller DEGISMEZ. fiyat-sayfa'dan ONCE.
+    - /bin/bash bolge-metin-calistir.sh
     # Dil seridi (sahibin istegi 2026-12-28): telefonu Turkce olmayan ziyaretciye Turkce ana sayfanin en ustunde kendi dilinde baglanti; otomatik yonlendirme YOK. Yalniz public_html/index.html,
     # HER deploy'da idempotent, yedek ~/yedek-dil-serit-TARIH. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ.
     - /bin/bash dil-serit-calistir.sh
