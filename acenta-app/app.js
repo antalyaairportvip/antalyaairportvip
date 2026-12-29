@@ -7,7 +7,7 @@
     tr: {baslik:"Acenta Partner",dil:"Dil",giris:"Giriş",girisAc:"Antalya Airport VIP’in size gönderdiği kullanıcı adı ve şifreyle giriş yapın.",kul:"Kullanıcı adı",sifre:"Şifre",girisYap:"Giriş yap",
       yeni:"Yeni rezervasyon",nereden:"Nereden",nereye:"Nereye",havalimani:"Havalimanı",degis:"⇅ Yönü değiştir",tarih:"Tarih",saatAl:"Alınış saati",saatInis:"Uçak iniş saati",saatKalkis:"Uçuş kalkış saati",ucusKalkis:"Uçuş kalkış saati (isteğe bağlı)",ucusNo:"Uçuş numarası",
       kisi:"Kişi sayısı",bebek:"Bebek koltuğu",gd:"Gidiş-dönüş (dönüş transferi de ekle)",dTarih:"Dönüş tarihi",dAlis:"Dönüşte alınış saati (isteğe bağlı)",bebek2:"Dönüşte bebek koltuğu",misafir:"Misafir",ad:"Ad soyad",tel:"Telefon (ülke koduyla)",tel2:"İkinci irtibat numarası (isteğe bağlı)",eposta:"E-posta (isteğe bağlı)",mDil:"Misafirin dili",
-      adres:"Otel / adres notu (isteğe bağlı)",aref:"Sizin referans numaranız (isteğe bağlı)",not:"Not (isteğe bağlı)",odeme:"Ödeme",cari:"Cari hesap",cariAc:"İndirimli fiyat hesabınıza borç yazılır; araçta ödeme alınmaz.",arac:"Araçta ödeme",aracAc:"Misafir site fiyatını araçta sürücüye öder; transfer tamamlanıp ödeme alındığında indirim payınız hesabınıza alacak yazılır (misafir gelmezse pay yazılmaz).",
+      adres:"Otel / adres notu (isteğe bağlı)",aref:"Sizin referans numaranız (isteğe bağlı)",not:"Not (isteğe bağlı)",odeme:"Ödeme",cari:"Cari hesap",cariAc:"İndirimli fiyat hesabınıza borç yazılır; araçta ödeme alınmaz.",arac:"Araçta ödeme",aracAc:"Misafir ödemeyi araçta sürücüye yapar.",
       gonder:"Rezervasyonu gönder",tamam:"Rezervasyon alındı",tamamAc:"Rezervasyon Antalya Airport VIP’e iletildi. Durumunu ve atanan sürücüyü “Rezervasyonlarım” bölümünden izleyebilirsiniz.",yeniBir:"Yeni rezervasyon",
       liste:"Rezervasyonlarım",yenile:"Yenile",hesap:"Hesabım",bakAc:"Eksi bakiye: bize borcunuz; artı bakiye: alacağınız. İptal edilen transferler hesaba yansımaz.",bas:"Başlangıç",bit:"Bitiş",goster:"Göster",pdf:"Ekstre (PDF)",
       yeniK:"Yeni",listeK:"Rezervasyonlar",hesapK:"Hesabım",cikis:"Çıkış",ara:"En az 2 harf yazıp listeden seçin",secildi:"Seçildi: ",sonucYok:"Sonuç yok",
@@ -24,7 +24,7 @@
     en: {baslik:"Agency Partner",dil:"Language",giris:"Sign in",girisAc:"Sign in with the username and password Antalya Airport VIP sent you.",kul:"Username",sifre:"Password",girisYap:"Sign in",
       yeni:"New booking",nereden:"From",nereye:"To",havalimani:"Airport",degis:"⇅ Swap direction",tarih:"Date",saatAl:"Pick-up time",saatInis:"Flight landing time",saatKalkis:"Flight departure time",ucusKalkis:"Flight departure time (optional)",ucusNo:"Flight number",
       kisi:"Passengers",bebek:"Baby seat",gd:"Return trip (add the return transfer)",dTarih:"Return date",dAlis:"Return pick-up time (optional)",bebek2:"Baby seat on return",misafir:"Guest",ad:"Full name",tel:"Phone (with country code)",tel2:"Second contact number (optional)",eposta:"E-mail (optional)",mDil:"Guest language",
-      adres:"Hotel / address note (optional)",aref:"Your reference number (optional)",not:"Note (optional)",odeme:"Payment",cari:"On account",cariAc:"The discounted price is debited to your account; no payment in the vehicle.",arac:"Pay in vehicle",aracAc:"The guest pays the website price to the driver; once the transfer is completed and paid, your discount share is credited to your account (no share for no-shows).",
+      adres:"Hotel / address note (optional)",aref:"Your reference number (optional)",not:"Note (optional)",odeme:"Payment",cari:"On account",cariAc:"The discounted price is debited to your account; no payment in the vehicle.",arac:"Pay in vehicle",aracAc:"The guest pays the driver in the vehicle.",
       gonder:"Send booking",tamam:"Booking received",tamamAc:"The booking was sent to Antalya Airport VIP. Follow its status and the assigned driver under “My bookings”.",yeniBir:"New booking",
       liste:"My bookings",yenile:"Refresh",hesap:"My account",bakAc:"Negative balance: you owe us; positive balance: we owe you. Cancelled transfers are not included.",bas:"From",bit:"To",goster:"Show",pdf:"Statement (PDF)",
       yeniK:"New",listeK:"Bookings",hesapK:"Account",cikis:"Sign out",ara:"Type at least 2 letters and pick from the list",secildi:"Selected: ",sonucYok:"No results",
@@ -41,7 +41,7 @@
     de: {baslik:"Agentur-Partner",dil:"Sprache",giris:"Anmelden",girisAc:"Melden Sie sich mit dem Benutzernamen und Passwort an, die Antalya Airport VIP Ihnen gesendet hat.",kul:"Benutzername",sifre:"Passwort",girisYap:"Anmelden",
       yeni:"Neue Buchung",nereden:"Von",nereye:"Nach",havalimani:"Flughafen",degis:"⇅ Richtung tauschen",tarih:"Datum",saatAl:"Abholzeit",saatInis:"Landezeit",saatKalkis:"Abflugzeit",ucusKalkis:"Abflugzeit (optional)",ucusNo:"Flugnummer",
       kisi:"Personen",bebek:"Babysitz",gd:"Hin- und Rückfahrt (Rücktransfer hinzufügen)",dTarih:"Rückfahrdatum",dAlis:"Abholzeit Rückfahrt (optional)",bebek2:"Babysitz Rückfahrt",misafir:"Gast",ad:"Vor- und Nachname",tel:"Telefon (mit Ländervorwahl)",tel2:"Zweite Kontaktnummer (optional)",eposta:"E-Mail (optional)",mDil:"Sprache des Gastes",
-      adres:"Hotel / Adresshinweis (optional)",aref:"Ihre Referenznummer (optional)",not:"Notiz (optional)",odeme:"Zahlung",cari:"Auf Rechnung",cariAc:"Der rabattierte Preis wird Ihrem Konto belastet; keine Zahlung im Fahrzeug.",arac:"Zahlung im Fahrzeug",aracAc:"Der Gast zahlt den Webpreis beim Fahrer; nach abgeschlossener und bezahlter Fahrt wird Ihr Rabattanteil Ihrem Konto gutgeschrieben (bei Nichterscheinen kein Anteil).",
+      adres:"Hotel / Adresshinweis (optional)",aref:"Ihre Referenznummer (optional)",not:"Notiz (optional)",odeme:"Zahlung",cari:"Auf Rechnung",cariAc:"Der rabattierte Preis wird Ihrem Konto belastet; keine Zahlung im Fahrzeug.",arac:"Zahlung im Fahrzeug",aracAc:"Der Gast zahlt im Fahrzeug beim Fahrer.",
       gonder:"Buchung senden",tamam:"Buchung eingegangen",tamamAc:"Die Buchung wurde an Antalya Airport VIP gesendet. Status und zugewiesenen Fahrer sehen Sie unter „Meine Buchungen“.",yeniBir:"Neue Buchung",
       liste:"Meine Buchungen",yenile:"Aktualisieren",hesap:"Mein Konto",bakAc:"Negativer Saldo: Sie schulden uns; positiver Saldo: wir schulden Ihnen. Stornierte Transfers sind nicht enthalten.",bas:"Von",bit:"Bis",goster:"Anzeigen",pdf:"Kontoauszug (PDF)",
       yeniK:"Neu",listeK:"Buchungen",hesapK:"Konto",cikis:"Abmelden",ara:"Mindestens 2 Buchstaben eingeben und aus der Liste wählen",secildi:"Gewählt: ",sonucYok:"Keine Treffer",
@@ -58,7 +58,7 @@
     ru: {baslik:"Агентство-партнёр",dil:"Язык",giris:"Вход",girisAc:"Войдите с логином и паролем, которые прислал Antalya Airport VIP.",kul:"Логин",sifre:"Пароль",girisYap:"Войти",
       yeni:"Новая бронь",nereden:"Откуда",nereye:"Куда",havalimani:"Аэропорт",degis:"⇅ Поменять направление",tarih:"Дата",saatAl:"Время подачи",saatInis:"Время посадки самолёта",saatKalkis:"Время вылета",ucusKalkis:"Время вылета (необязательно)",ucusNo:"Номер рейса",
       kisi:"Пассажиров",bebek:"Детское кресло",gd:"Туда и обратно (добавить обратный трансфер)",dTarih:"Дата обратного трансфера",dAlis:"Время подачи обратно (необязательно)",bebek2:"Детское кресло обратно",misafir:"Гость",ad:"Имя и фамилия",tel:"Телефон (с кодом страны)",tel2:"Второй контактный номер (необязательно)",eposta:"E-mail (необязательно)",mDil:"Язык гостя",
-      adres:"Отель / адрес (необязательно)",aref:"Ваш номер брони (необязательно)",not:"Примечание (необязательно)",odeme:"Оплата",cari:"По счёту",cariAc:"Цена со скидкой записывается в долг на ваш счёт; оплаты в машине нет.",arac:"Оплата в машине",aracAc:"Гость платит водителю цену сайта; после выполненного и оплаченного трансфера ваша доля скидки зачисляется на ваш счёт (при неявке гостя не начисляется).",
+      adres:"Отель / адрес (необязательно)",aref:"Ваш номер брони (необязательно)",not:"Примечание (необязательно)",odeme:"Оплата",cari:"По счёту",cariAc:"Цена со скидкой записывается в долг на ваш счёт; оплаты в машине нет.",arac:"Оплата в машине",aracAc:"Гость платит водителю в машине.",
       gonder:"Отправить бронь",tamam:"Бронь получена",tamamAc:"Бронь отправлена в Antalya Airport VIP. Статус и назначенного водителя смотрите в разделе «Мои брони».",yeniBir:"Новая бронь",
       liste:"Мои брони",yenile:"Обновить",hesap:"Мой счёт",bakAc:"Минус: вы должны нам; плюс: мы должны вам. Отменённые трансферы не учитываются.",bas:"С",bit:"По",goster:"Показать",pdf:"Выписка (PDF)",
       yeniK:"Новая",listeK:"Брони",hesapK:"Счёт",cikis:"Выйти",ara:"Введите минимум 2 буквы и выберите из списка",secildi:"Выбрано: ",sonucYok:"Ничего не найдено",
@@ -73,28 +73,36 @@
       listeBos:"Броней пока нет.",hareketBos:"За этот период операций нет.",borc:"Дебет",alacak:"Кредит",bakiye:"Сальдо",bakSifir:"Сальдо: 0",refNo:"Ref: ",odemeCari:"По счёту",odemeArac:"Оплата в машине",
       cikisOk:"Вы вышли.",mesafe:"Расстояние"}
   };
-  var T2 = { // sozlesme, cari siniri, voucher, degisiklik talebi, gec iptal / no-show
+  var T2 = { // sozlesme, cari bakiye, indirim secimi, giris bilgisi degistirme, voucher, degisiklik talebi, gec iptal / no-show
     tr: {soz:"Sözleşme",sozAc:"Devam etmek için Antalya Airport VIP partner koşullarını okuyup kabul edin.",kabul:"Kabul ediyorum",sozOk:"Teşekkürler, kabulünüz kaydedildi.",sozSurum:"Sürüm ",
-      cariK:"Kullanılabilir cari: ",cariYetmez:"Cari bakiyeniz bu rezervasyon için yetmiyor (kullanılabilir: %s). Cari, araçta ödemeli işlerden biriken alacağınız ya da yaptığınız ödeme kadar kullanılabilir; hesabınız borca düşmez. Lütfen “Araçta ödeme” seçin.",
-      cariMidi:"Midibüs ve cari: fiyat belirlendiğinde hesabınızdaki alacak yeterli olmalıdır.",gecIptal:"Geç iptal – ücret iade edilmez",noshow:"Misafir gelmedi (no-show)",
+      cariK:"Cari bakiyeniz: ",
+      indSor:"İndirimi nasıl kullanmak istersiniz?",indM:"İndirimi misafire ver",indMAc:"Misafir araçta indirimli fiyatı öder; hesabınıza ayrıca pay yazılmaz.",indA:"Komisyon olarak hesabıma yaz",indAAc:"Misafir araçta indirimsiz site fiyatını öder; transfer tamamlanıp ödeme alındığında indirim tutarı hesabınıza alacak yazılır (misafir gelmezse yazılmaz).",lM:"indirim misafire",lA:"komisyon hesabınıza",
+      gbT:"Kullanıcı adı ve şifre değiştir",gbAc:"Yalnız değiştirmek istediğinizi doldurun. Şu anki şifrenizi unuttuysanız Antalya Airport VIP’ten yeni şifre isteyin.",gbSu:"Şu anki kullanıcı adınız: ",gbKul:"Yeni kullanıcı adı (isteğe bağlı)",gbSif:"Yeni şifre (isteğe bağlı, en az 8 karakter)",gbEski:"Şu anki şifreniz",gbGoster:"Şifreleri göster",gbKaydet:"Kaydet",gbOk:"Giriş bilgileriniz değişti. Bundan sonra yeni bilgilerle giriş yapın.",gb_eski:"Şu anki şifreniz hatalı.",gb_kul:"Kullanıcı adı en az 3 karakter olmalı; yalnız küçük harf (a–z), rakam, nokta ve tire kullanın.",gb_kulvar:"Bu kullanıcı adı kullanılıyor. Başka bir ad yazın.",gb_sifre:"Yeni şifre en az 8 karakter olmalı.",gb_bos:"Yeni kullanıcı adı ya da yeni şifre yazın.",
+      gecIptal:"Geç iptal – ücret iade edilmez",noshow:"Misafir gelmedi (no-show)",
       gecUyari:"Alınışa %d saatten az kaldı: geç iptalde cari ücret iade edilmez.",voucher:"Voucher (PDF)",degTalep:"Değişiklik talebi",degAc:"Yalnız değişmesini istediğiniz alanları doldurun. Antalya Airport VIP değişikliği yapınca talep “işlendi” olur.",
       degGonder:"Talebi gönder",degOk:"Değişiklik talebiniz iletildi.",degBos:"En az bir alanı doldurun.",degBek:"Değişiklik talebi: bekliyor",degIs:"Değişiklik talebi: işlendi",
       yTarih:"Yeni tarih",ySaat:"Yeni saat",yUcus:"Yeni uçuş numarası",yKisi:"Yeni kişi sayısı",yNot:"Not",zaten:"Bu kayıt için bekleyen bir talep var.",durumH:"Bu kayıt için artık talep gönderilemez."},
     en: {soz:"Agreement",sozAc:"To continue, please read and accept the Antalya Airport VIP partner terms.",kabul:"I accept",sozOk:"Thank you, your acceptance was recorded.",sozSurum:"Version ",
-      cariK:"Available on-account credit: ",cariYetmez:"Your on-account credit is not enough for this booking (available: %s). On account can be used up to the credit from completed pay-in-vehicle jobs or your payments; your account cannot go into debt. Please choose “Pay in vehicle”.",
-      cariMidi:"Midibus on account: your credit must cover the price once it is set.",gecIptal:"Late cancellation – not refunded",noshow:"Guest did not show up (no-show)",
+      cariK:"Account balance: ",
+      indSor:"How would you like to use the discount?",indM:"Give the discount to the guest",indMAc:"The guest pays the discounted price in the vehicle; nothing is credited to your account.",indA:"Credit it to my account as commission",indAAc:"The guest pays the full website price in the vehicle; once the transfer is completed and paid, the discount amount is credited to your account (not for no-shows).",lM:"discount to guest",lA:"commission to you",
+      gbT:"Change username and password",gbAc:"Fill in only what you want to change. If you have forgotten your current password, ask Antalya Airport VIP for a new one.",gbSu:"Your current username: ",gbKul:"New username (optional)",gbSif:"New password (optional, at least 8 characters)",gbEski:"Your current password",gbGoster:"Show passwords",gbKaydet:"Save",gbOk:"Your login details have been changed. Please use the new details from now on.",gb_eski:"Your current password is not correct.",gb_kul:"The username needs at least 3 characters; use only lowercase letters (a–z), digits, dots and hyphens.",gb_kulvar:"This username is already taken. Please choose another one.",gb_sifre:"The new password needs at least 8 characters.",gb_bos:"Enter a new username or a new password.",
+      gecIptal:"Late cancellation – not refunded",noshow:"Guest did not show up (no-show)",
       gecUyari:"Less than %d hours before pick-up: for a late cancellation the on-account price is not refunded.",voucher:"Voucher (PDF)",degTalep:"Change request",degAc:"Fill in only the fields you want to change. When Antalya Airport VIP has made the change, the request is marked “done”.",
       degGonder:"Send request",degOk:"Your change request was sent.",degBos:"Fill in at least one field.",degBek:"Change request: pending",degIs:"Change request: done",
       yTarih:"New date",ySaat:"New time",yUcus:"New flight number",yKisi:"New number of passengers",yNot:"Note",zaten:"There is already a pending request for this booking.",durumH:"No more requests can be sent for this booking."},
     de: {soz:"Vereinbarung",sozAc:"Bitte lesen und akzeptieren Sie die Partnerbedingungen von Antalya Airport VIP, um fortzufahren.",kabul:"Ich akzeptiere",sozOk:"Danke, Ihre Zustimmung wurde gespeichert.",sozSurum:"Version ",
-      cariK:"Verfügbares Guthaben (auf Rechnung): ",cariYetmez:"Ihr Guthaben reicht für diese Buchung nicht (verfügbar: %s). Auf Rechnung ist bis zur Höhe Ihres Guthabens aus bezahlten Fahrzeug-Zahlungen oder Ihrer Zahlungen möglich; Ihr Konto kann nicht ins Minus gehen. Bitte „Zahlung im Fahrzeug“ wählen.",
-      cariMidi:"Midibus auf Rechnung: Ihr Guthaben muss den Preis decken, sobald er festgelegt ist.",gecIptal:"Späte Stornierung – keine Erstattung",noshow:"Gast nicht erschienen (No-Show)",
+      cariK:"Ihr Kontostand: ",
+      indSor:"Wie möchten Sie den Rabatt verwenden?",indM:"Rabatt an den Gast weitergeben",indMAc:"Der Gast zahlt im Fahrzeug den rabattierten Preis; Ihrem Konto wird nichts gutgeschrieben.",indA:"Als Provision meinem Konto gutschreiben",indAAc:"Der Gast zahlt im Fahrzeug den vollen Webpreis; nach abgeschlossener und bezahlter Fahrt wird der Rabattbetrag Ihrem Konto gutgeschrieben (nicht bei Nichterscheinen).",lM:"Rabatt an den Gast",lA:"Provision für Sie",
+      gbT:"Benutzernamen und Passwort ändern",gbAc:"Füllen Sie nur aus, was Sie ändern möchten. Wenn Sie Ihr aktuelles Passwort vergessen haben, fordern Sie bei Antalya Airport VIP ein neues an.",gbSu:"Ihr aktueller Benutzername: ",gbKul:"Neuer Benutzername (optional)",gbSif:"Neues Passwort (optional, mindestens 8 Zeichen)",gbEski:"Ihr aktuelles Passwort",gbGoster:"Passwörter anzeigen",gbKaydet:"Speichern",gbOk:"Ihre Zugangsdaten wurden geändert. Bitte melden Sie sich ab jetzt mit den neuen Daten an.",gb_eski:"Ihr aktuelles Passwort ist nicht richtig.",gb_kul:"Der Benutzername braucht mindestens 3 Zeichen; nur Kleinbuchstaben (a–z), Ziffern, Punkt und Bindestrich.",gb_kulvar:"Dieser Benutzername ist bereits vergeben. Bitte wählen Sie einen anderen.",gb_sifre:"Das neue Passwort braucht mindestens 8 Zeichen.",gb_bos:"Geben Sie einen neuen Benutzernamen oder ein neues Passwort ein.",
+      gecIptal:"Späte Stornierung – keine Erstattung",noshow:"Gast nicht erschienen (No-Show)",
       gecUyari:"Weniger als %d Stunden vor der Abholung: bei später Stornierung wird der Preis auf Rechnung nicht erstattet.",voucher:"Voucher (PDF)",degTalep:"Änderungswunsch",degAc:"Füllen Sie nur die Felder aus, die geändert werden sollen. Nach der Änderung durch Antalya Airport VIP wird der Wunsch als „erledigt“ markiert.",
       degGonder:"Wunsch senden",degOk:"Ihr Änderungswunsch wurde gesendet.",degBos:"Mindestens ein Feld ausfüllen.",degBek:"Änderungswunsch: offen",degIs:"Änderungswunsch: erledigt",
       yTarih:"Neues Datum",ySaat:"Neue Uhrzeit",yUcus:"Neue Flugnummer",yKisi:"Neue Personenzahl",yNot:"Notiz",zaten:"Für diese Buchung gibt es bereits einen offenen Wunsch.",durumH:"Für diese Buchung können keine Wünsche mehr gesendet werden."},
     ru: {soz:"Соглашение",sozAc:"Чтобы продолжить, прочитайте и примите условия партнёрства Antalya Airport VIP.",kabul:"Принимаю",sozOk:"Спасибо, ваше согласие сохранено.",sozSurum:"Версия ",
-      cariK:"Доступно по счёту: ",cariYetmez:"Остатка по счёту недостаточно для этой брони (доступно: %s). По счёту можно бронировать в пределах остатка от оплаченных в машине трансферов или ваших платежей; счёт не может уйти в минус. Выберите «Оплата в машине».",
-      cariMidi:"Микроавтобус по счёту: после назначения цены остатка должно хватать.",gecIptal:"Поздняя отмена – без возврата",noshow:"Гость не явился (no-show)",
+      cariK:"Баланс вашего счёта: ",
+      indSor:"Как вы хотите использовать скидку?",indM:"Отдать скидку гостю",indMAc:"Гость платит в машине цену со скидкой; на ваш счёт ничего не зачисляется.",indA:"Зачислить на мой счёт как комиссию",indAAc:"Гость платит в машине полную цену сайта; после выполненного и оплаченного трансфера сумма скидки зачисляется на ваш счёт (при неявке гостя не зачисляется).",lM:"скидка гостю",lA:"комиссия вам",
+      gbT:"Изменить логин и пароль",gbAc:"Заполните только то, что хотите изменить. Если вы забыли текущий пароль, запросите новый у Antalya Airport VIP.",gbSu:"Ваш текущий логин: ",gbKul:"Новый логин (необязательно)",gbSif:"Новый пароль (необязательно, не менее 8 символов)",gbEski:"Ваш текущий пароль",gbGoster:"Показать пароли",gbKaydet:"Сохранить",gbOk:"Данные для входа изменены. Теперь входите с новыми данными.",gb_eski:"Текущий пароль указан неверно.",gb_kul:"Логин должен содержать не менее 3 символов: только строчные латинские буквы (a–z), цифры, точка и дефис.",gb_kulvar:"Этот логин уже занят. Выберите другой.",gb_sifre:"Новый пароль должен содержать не менее 8 символов.",gb_bos:"Введите новый логин или новый пароль.",
+      gecIptal:"Поздняя отмена – без возврата",noshow:"Гость не явился (no-show)",
       gecUyari:"До подачи меньше %d ч: при поздней отмене стоимость по счёту не возвращается.",voucher:"Ваучер (PDF)",degTalep:"Запрос на изменение",degAc:"Заполните только поля, которые нужно изменить. Когда Antalya Airport VIP внесёт изменение, запрос будет отмечен как «выполнен».",
       degGonder:"Отправить запрос",degOk:"Запрос на изменение отправлен.",degBos:"Заполните хотя бы одно поле.",degBek:"Запрос на изменение: ожидает",degIs:"Запрос на изменение: выполнен",
       yTarih:"Новая дата",ySaat:"Новое время",yUcus:"Новый номер рейса",yKisi:"Новое число пассажиров",yNot:"Примечание",zaten:"По этой брони уже есть ожидающий запрос.",durumH:"По этой брони больше нельзя отправлять запросы."}
@@ -104,7 +112,7 @@
   function yerAd(s) { return s === T.tr.hvAd ? t("hvAd") : s; } // kayitta havalimani hep Turkce adiyla durur
   var EKD = window.AAV_ACENTA_DIL || {}; Object.keys(EKD).forEach(function (d) { T[d] = EKD[d]; }); // sitenin yeni dilleri (diller.js)
   var BOSLUK = {ru: 1, pl: 1, uk: 1, cs: 1, fr: 1, lt: 1, sv: 1, hu: 1}; // binlik ayraci bosluk olan diller
-  var KUR = null, PBE = "", KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null, CARI = {}, GECS = 12, SOZ = null;
+  var KUR = null, PBE = "", KURT = "", SYM = {TRY: "TL", EUR: "€", USD: "$", GBP: "£"}, MINDK = 120, DOTO = false, D = "tr", CSRF = "", ORAN = 0, AYAR = null, CARI = {}, GECS = 12, SOZ = null, KULAD = "";
   var P = {A: null, B: null}, FY = null, FYK = "";
   function $(i) { return document.getElementById(i); }
   function t(k) { return (T[D] && T[D][k]) || T.tr[k] || k; }
@@ -118,7 +126,7 @@
     document.documentElement.lang = D;
     [].forEach.call(document.querySelectorAll("[data-t]"), function (e) { e.textContent = t(e.getAttribute("data-t")); });
     $("nA").placeholder = t("ara"); $("nB").placeholder = t("ara"); $("dil").value = D;
-    saatEtiket(); aracYaz(); kurYaz(); fiyatYaz();
+    saatEtiket(); aracYaz(); kurYaz(); fiyatYaz(); kulYaz();
   }
   function api(islem, veri, q) {
     var o = {credentials: "same-origin", cache: "no-store", headers: {"Accept": "application/json"}};
@@ -137,7 +145,7 @@
   }
   function girisGoster(m) { $("hesapAd").textContent = ""; ekran("ekGiris"); if (m) mesaj(m, true); }
   function cariAl(L) { CARI = {}; (L || []).forEach(function (c) { CARI[c.pb] = +c.tutar || 0; }); }
-  function girdi(j) { ORAN = +j.oran || 0; if (+j.en_az_dk >= 0) MINDK = +j.en_az_dk; if (+j.gec_iptal_saat > 0) GECS = +j.gec_iptal_saat; cariAl(j.cari); $("hesapAd").textContent = j.hesap ? j.hesap.ad : ""; mesaj("");
+  function girdi(j) { ORAN = +j.oran || 0; if (+j.en_az_dk >= 0) MINDK = +j.en_az_dk; if (+j.gec_iptal_saat > 0) GECS = +j.gec_iptal_saat; cariAl(j.cari); $("hesapAd").textContent = j.hesap ? j.hesap.ad : ""; kulYaz(j.hesap ? j.hesap.kullanici : ""); mesaj("");
     if (j.sozlesme) { sozGoster(); return; } ekran("ekYeni"); fiyatYaz(); }
   // ---------------------------------------------------------------- sozlesme (yayindaki surum kabul edilmeden diger islemler kapali)
   function sozGoster() {
@@ -231,15 +239,13 @@
     fetch(HM + "?islem=fiyat&a=" + encodeURIComponent(P.A.id) + "&b=" + encodeURIComponent(P.B.id), {credentials: "omit"}).then(function (r) { return r.json(); })
       .then(function (j) { if (FYK !== k) return; FY = j && j.ok ? j : {ok: false}; fiyatYaz(); }).catch(function () { if (FYK === k) { FY = {ok: false}; fiyatYaz(); } });
   }
-  function cariYaz(h) { // kullanilabilir cari (secili para birimi); yetmiyorsa cari secilemez
-    var pb = veh() === "midi" ? "TRY" : pbSec(), k = +(CARI[pb] || 0), rc = document.querySelector("input[name=odeme][value=cari]"), ra = document.querySelector("input[name=odeme][value=arac]"), e = $("cariNot");
-    var gerek = h ? r2(h.a1 + (h.l2 !== null ? h.a2 : 0)) : null, yetmez = gerek !== null ? k + 1e-9 < gerek : k <= 0 && veh() !== "midi";
-    rc.disabled = yetmez; if (yetmez && rc.checked) ra.checked = true;
-    e.className = "ac" + (yetmez ? " uyari" : "");
-    e.textContent = yetmez ? t("cariYetmez").replace("%s", para(k, pb)) : t("cariK") + para(k, pb) + (veh() === "midi" ? " · " + t("cariMidi") : "");
+  function odSec() { return (document.querySelector("input[name=odeme]:checked") || {}).value; }
+  function indSec() { return ORAN > 0 && odSec() === "arac" ? (document.querySelector("input[name=ind]:checked") || {}).value || "acenta" : "acenta"; } // aracta odemede indirim: misafir | acenta
+  function cariYaz() { // cari bakiye (secili para birimi; eksi olabilir, sinir yok) + aracta odemede indirim secimi
+    var pb = veh() === "midi" ? "TRY" : pbSec(), c = odSec() === "cari"; $("cariNot").textContent = c ? t("cariK") + para(+(CARI[pb] || 0), pb) : ""; $("kInd").hidden = c || !(ORAN > 0);
   }
   function fiyatYaz() {
-    var f = $("fiyat"); f.textContent = ""; cariYaz(P.A && P.B && FY ? hesapla() : null); if (!P.A || !P.B) return;
+    var f = $("fiyat"); f.textContent = ""; cariYaz(); if (!P.A || !P.B) return;
     if (FY === null) { f.textContent = t("fiyatBek"); return; }
     if (veh() === "midi") { f.textContent = t("fiyatSor"); return; }
     var h = hesapla(); if (!h) { f.textContent = t("fiyatYok"); return; }
@@ -250,8 +256,7 @@
     if (ORAN > 0) sat(t("indirim"), D === "tr" ? "%" + String(ORAN).replace(".", ",") : String(ORAN).replace(".", D === "en" ? "." : ",") + (D === "en" ? "%" : " %"));
     sat(t("acentaF") + (gd ? " (" + t("toplam") + ")" : ""), para(ac, h.pb), "top");
     f.appendChild(tb);
-    var od = (document.querySelector("input[name=odeme]:checked") || {}).value;
-    f.appendChild(el("p", "", od === "arac" ? t("aracNot1") + para(site, h.pb) + t("aracNot2") + para(r2(site - ac), h.pb) : t("cariNot") + para(ac, h.pb)));
+    f.appendChild(el("p", "", odSec() !== "arac" ? t("cariNot") + para(ac, h.pb) : indSec() === "misafir" ? t("aracNot1") + para(ac, h.pb) : t("aracNot1") + para(site, h.pb) + (ORAN > 0 ? t("aracNot2") + para(r2(site - ac), h.pb) : "")));
   }
   // ---------------------------------------------------------------- rezervasyon gönder
   function rezGonder(e) {
@@ -260,11 +265,10 @@
     if (!P.A || !P.B) return mesaj(t("e_nokta"), true);
     if (P.A.id === P.B.id) return mesaj(t("e_ayni"), true);
     var mid = veh() === "midi"; if (!h && !mid) return mesaj(t("fiyatYok"), true);
-    var od = (document.querySelector("input[name=odeme]:checked") || {}).value;
     var v = {a: P.A.id, b: P.B.id, veh: veh(), pax: pax(), gd: gd ? "1" : "0", date: $("rDate").value, time: $("rTime").value, ftime: $("kFtime").hidden ? "" : $("rFtime").value,
       flight: $("kFlight").hidden ? "" : $("rFlight").value.trim(), rdate: gd ? $("rRdate").value : "", rtime: gd ? $("rRtime").value : "", rpick: gd && !$("kRpick").hidden ? $("rRpick").value : "",
       baby: $("rBaby").value, baby2: gd ? $("rBaby2").value : "0", name: $("rName").value.trim(), tel: $("rTel").value.trim(), tel2: $("rTel2").value.trim(), email: $("rEmail").value.trim(), gdil: $("rGdil").value,
-      adr: $("rAdr").value.trim(), aref: $("rAref").value.trim(), not: $("rNot").value.trim(), odeme: od, pb: mid ? "TRY" : h.pb, l1: mid ? "" : h.l1, l2: gd && !mid ? h.l2 : ""};
+      adr: $("rAdr").value.trim(), aref: $("rAref").value.trim(), not: $("rNot").value.trim(), odeme: odSec(), ind: indSec(), pb: mid ? "TRY" : h.pb, l1: mid ? "" : h.l1, l2: gd && !mid ? h.l2 : ""};
     if (v.name.length < 2) return mesaj(t("e_name"), true);
     if (!/^\+\d{8,15}$/.test(v.tel.replace(/[\s()\-]/g, ""))) return mesaj(t("e_tel"), true);
     if (v.tel2 && !/^\+\d{8,15}$/.test(v.tel2.replace(/[\s()\-]/g, ""))) return mesaj(eTel2(), true);
@@ -276,7 +280,6 @@
       b.disabled = false; b.textContent = t("gonder");
       if (j.cari) cariAl(j.cari);
       if (j.ok) { $("tamamRef").textContent = j.ref; formTemizle(); ekran("ekTamam"); return; }
-      if (j.hata === "cari_yetersiz") { fiyatYaz(); return mesaj(t("cariYetmez").replace("%s", para(+j.kullanilabilir || 0, j.pb)), true); }
       if (j.hata === "fiyat_degisti") { if (j.kur && j.pb && j.pb !== "TRY" && KUR) KUR[j.pb] = +j.kur; FYK = ""; fiyatAl(); return mesaj(t("fiyatDegisti"), true); }
       if (j.hata === "alan" && j.alanlar) { var ak = Object.keys(j.alanlar)[0]; return mesaj(ak === "date" ? eDate() : ak === "tel2" ? eTel2() : t("e_" + ak), true); }
       if (j.hata !== "oturum" && j.hata !== "sozlesme") mesaj(t({limit: "limit", fiyat_yok: "fiyat_yok", kur_yok: "kur_yok"}[j.hata] || "ag"), true);
@@ -298,7 +301,8 @@
         li.appendChild(el("p", "", tarih(x.tarih) + (x.saat ? " · " + x.saat : "") + (x.ucus_no ? " · " + x.ucus_no : "")));
         li.appendChild(el("p", "k", yerAd(x.nereden) + " → " + yerAd(x.nereye)));
         li.appendChild(el("p", "k", x.misafir + " · " + x.kisi + t("kisiK") + " · " + x.arac + (x.aref ? " · " + t("refNo") + x.aref : "")));
-        li.appendChild(el("p", "k", (x.odeme === "cari" ? t("odemeCari") : t("odemeArac")) + " · " + (x.fiyat_bekliyor ? t("fBek") : t("siteF") + " " + para(x.site_fiyat, x.pb) + " · " + t("acentaF") + " " + para(x.acenta_fiyat, x.pb))));
+        li.appendChild(el("p", "k", (x.odeme === "cari" ? t("odemeCari") : t("odemeArac") + (x.indirim_kime ? " (" + t(x.indirim_kime === "misafir" ? "lM" : "lA") + ")" : "")) + " · " + (x.fiyat_bekliyor ? t("fBek") : t("siteF") + " " + para(x.site_fiyat, x.pb) + " · " + t("acentaF") + " " + para(x.acenta_fiyat, x.pb))));
+        if (x.odeme === "arac" && !x.fiyat_bekliyor && x.misafir_fiyat > 0) li.appendChild(el("p", "k", t("aracNot1") + para(x.misafir_fiyat, x.pb)));
         if (x.surucu) li.appendChild(el("p", "surucu", t("surucu") + x.surucu + (x.plaka ? " · " + t("plaka") + x.plaka : "")));
         if (x.iptal_talep && x.durum !== "iptal") { var pp = el("p"); pp.appendChild(el("span", "rz talep", t("talep"))); li.appendChild(pp); }
         if (x.gec_iptal || x.noshow) { var pg = el("p"); if (x.gec_iptal) pg.appendChild(el("span", "rz talep", t("gecIptal"))); if (x.noshow) pg.appendChild(el("span", "rz talep", t("noshow"))); li.appendChild(pg); }
@@ -344,7 +348,7 @@
     api("hesap", null, donemQ()).then(function (j) {
       if (!j.ok) return; if (j.cari) cariAl(j.cari);
       if (!j.bakiye.length) bk.appendChild(el("div", "", t("bakSifir")));
-      j.bakiye.forEach(function (b) { var d = el("div"); d.appendChild(document.createTextNode(t("bakiye") + " (" + b.pb + ")")); d.appendChild(el("b", b.tutar < 0 ? "eksi" : "arti", b.metin)); if ((CARI[b.pb] || 0) > 0) d.appendChild(el("small", "", t("cariK") + para(CARI[b.pb], b.pb))); bk.appendChild(d); });
+      j.bakiye.forEach(function (b) { var d = el("div"); d.appendChild(document.createTextNode(t("bakiye") + " (" + b.pb + ")")); d.appendChild(el("b", b.tutar < 0 ? "eksi" : "arti", b.metin)); bk.appendChild(d); });
       if (!j.hareketler.length) { ul.appendChild(el("li", "bos", t("hareketBos"))); return; }
       j.hareketler.forEach(function (x) {
         var li = el("li"), u = el("div", "u");
@@ -352,6 +356,24 @@
         li.appendChild(u); li.appendChild(el("p", "k", x.aciklama)); ul.appendChild(li);
       });
     }).catch(function () { mesaj(t("ag"), true); });
+  }
+  // ---------------------------------------------------------------- giriş bilgisi (kullanıcı adı / şifre) değiştir
+  function kulYaz(k) { if (k !== undefined) KULAD = k || ""; $("gbSu").textContent = KULAD ? t("gbSu") + KULAD : ""; }
+  function gbTip() { var g = $("gbG").checked ? "text" : "password"; $("gbS").type = g; $("gbE").type = g; }
+  function gbTemizle() { $("fGb").reset(); gbTip(); $("gbD").open = false; }
+  function gbGonder(e) {
+    e.preventDefault(); mesaj("");
+    var k = $("gbK").value.trim(), s = $("gbS").value.trim(), x = $("gbE").value, b = $("gbB");
+    if (!k && !s) return mesaj(t("gb_bos"), true);
+    if (s && s.length < 8) return mesaj(t("gb_sifre"), true);
+    if (!x) return mesaj(t("gb_eski"), true);
+    b.disabled = true;
+    api("giris_degis", {kul: k, yeni: s, eski: x}).then(function (j) {
+      b.disabled = false;
+      if (j.ok) { kulYaz(j.kullanici); gbTemizle(); mesaj(t("gbOk")); return; }
+      if (j.hata === "oturum" || j.hata === "sozlesme") return;
+      mesaj(j.hata === "kilit" ? t("kilit").replace("%d", j.dk || 15) : t({eski: "gb_eski", kul: "gb_kul", kulvar: "gb_kulvar", sifre: "gb_sifre", bos: "gb_bos"}[j.hata] || "ag"), true);
+    }).catch(function () { b.disabled = false; mesaj(t("ag"), true); });
   }
   // ---------------------------------------------------------------- başlat
   function baslat() {
@@ -372,7 +394,7 @@
     $("degis").addEventListener("click", function () { var a = P.A; P.A = P.B; P.B = a; $("nA").value = P.A ? P.A.ad : ""; $("nB").value = P.B ? P.B.ad : ""; secYaz("A"); secYaz("B"); saatEtiket(); fiyatAl(); });
     $("rGd").addEventListener("change", function () { $("kDonus").hidden = !this.checked; saatEtiket(); fiyatYaz(); });
     ["rPax", "rBaby", "rBaby2"].forEach(function (i) { $(i).addEventListener("change", function () { aracYaz(); fiyatYaz(); }); });
-    [].forEach.call(document.querySelectorAll("input[name=odeme]"), function (r) { r.addEventListener("change", fiyatYaz); });
+    [].forEach.call(document.querySelectorAll("input[name=odeme],input[name=ind]"), function (r) { r.addEventListener("change", fiyatYaz); });
     $("rPb").addEventListener("change", function () { PBE = this.value; try { localStorage.setItem("aav_acenta_pb", PBE); } catch (x) {} kurYaz(); fiyatYaz(); });
     fetch(HM + "?islem=kur", {credentials: "omit"}).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && j.kur && j.kur.EUR > 0 && j.kur.USD > 0 && j.kur.GBP > 0) { KUR = {TRY: 1, EUR: +j.kur.EUR, USD: +j.kur.USD, GBP: +j.kur.GBP}; KURT = j.tarih || ""; pbKoy(); } kurYaz(); fiyatYaz(); }).catch(function () { kurYaz(); });
     $("rDate").min = bugun(); $("rRdate").min = bugun();
@@ -380,6 +402,7 @@
     $("sozKabul").addEventListener("click", sozKabul);
     $("yeniBir").addEventListener("click", function () { ekran("ekYeni"); });
     $("yenile").addEventListener("click", listeYukle);
+    $("fGb").addEventListener("submit", gbGonder); $("gbG").addEventListener("change", gbTip);
     $("fDonem").addEventListener("submit", function (e) { e.preventDefault(); hesapYukle(); });
     [].forEach.call(document.querySelectorAll("nav.alt [data-ek]"), function (b) { b.addEventListener("click", function () { mesaj(""); ekran(b.getAttribute("data-ek")); }); });
     $("cikis").addEventListener("click", function () { api("cikis", {}).then(function () { api("durum").then(function () { girisGoster(); mesaj(t("cikisOk")); }); }); });

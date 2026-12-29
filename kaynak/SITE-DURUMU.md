@@ -57,7 +57,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - **Paneller/uygulamalar:** `partner-yonetim.php` (yonetim.php ile aynı giriş; başvurular, Acenta/Sürücü Muhasebe, Havuz, Sözleşme, Bildirim ayarları), `/acenta-app/`, `/surucu-app/`. API: `acenta-api.php`, `surucu-api.php`. Kütüphaneler `aav-partner*.php`.
 - **yonetim.php yaması** `panel-partner-calistir.sh` (tek seferlik): partner kayıtları ana muhasebeye girmez; listede "Acenta: X" rozetleri. Normal kayıtlarda çıktı bayt bayt aynı.
 - **Veri:** `aav-veri/partner/` (kayıtlar, yedeğe girer); belgeler/ayarlar `aav-partner-gizli/` (0700, aylık e-posta yedeğine GİRMEZ; sahip ZIP indirir).
-- **Kurallar:** tek indirim oranı (panelden); ödeme cari ya da araçta; cari hiç eksiye düşmez; 12 saatten geç iptal ve no-show iade edilmez; araçta ödemede pay yalnız tamam + ödeme alındı; sürücü misafir telefonunu görmez; havuzda ilk alan alır; süresi dolan belge havuzu kilitler; sürücüye haftalık ödeme; sözleşme sahip yayınlayınca zorunlu (taslakta "TASLAK" varken yayınlanamaz); fatura zorunlu değil.
+- **Kurallar:** tek indirim oranı (panelden); ödeme cari ya da araçta; cari bakiyesiz de kullanılır ve eksiye düşebilir (sahip 2026-12-29, §35); 12 saatten geç iptal ve no-show iade edilmez; araçta ödemede pay yalnız tamam + ödeme alındı; sürücü misafir telefonunu görmez; havuzda ilk alan alır; süresi dolan belge havuzu kilitler; sürücüye haftalık ödeme; sözleşme sahip yayınlayınca zorunlu (taslakta "TASLAK" varken yayınlanamaz); fatura zorunlu değil.
 - **Bildirim:** WhatsApp (CallMeBot, sahibin numarası) + e-posta; sürücülere Web Push. 3 saat kala alınmamış iş uyarısı **kapalı** (`APZ_ACIK_UYARI=false`): o uyarıyı VIP uygulaması (`aav-isler.php`, "Sürücü atanmadı") verir — sahip tek bildirim istedi. Zamanlayıcı: `partner-zamanli.php` (cron 10 dk; ayrıca sözde cron).
 - **Sunucu:** CloudLinux "PHP Sürüm Seçici" → Options: upload_max_filesize 16M, post_max_size 64M, max_file_uploads 20 (2026-12-24 ayarlandı).
 
@@ -166,7 +166,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 
 ## 25. Acenta Partner uygulamasında para birimi (2026-12-28)
 - `/acenta-app/` "Ödeme para birimi" telefonun diline göre açılır: ru → USD, tr → TL, diğer → EUR (site ve `/app/` ile aynı kural). Acenta değiştirirse seçimi o telefonda kalır (`aav_acenta_pb`); rezervasyon gönderilince de korunur. Sunucu kuru yoksa TL.
-- Cari bakiye para birimine göre ayrıdır: TL bakiyesi olan acenta cari kullanmak için para birimini TL seçer. Sunucu tarafı (`acenta-api.php`) değişmedi. Sürüm `aav-acenta-v9`, `?v=9`.
+- Cari bakiye para birimine göre ayrıdır. Sunucu tarafı (`acenta-api.php`) değişmedi. Sürüm `aav-acenta-v9`, `?v=9`.
 
 ## 26. Alt bilgide Yandex Haritalar (2026-12-28)
 - Sahibin doğrulanmış Yandex profili: `/maps/org/antalya_airport_vip/161594202753/` (Türkçe sayfalarda `yandex.com.tr`, Rusça `yandex.ru`, diğer dillerde `yandex.com`). Simge `yd/img/yandex.svg`, TripAdvisor'ın yanında dördüncü sırada; tüm sayfalar ve `/app/`.
@@ -225,3 +225,22 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Değişiklik yalnız `antalya-harita` deposunda: `betik/sirala.py` + `betik/duzeltme.json` (aylık işin parçası) ve `veri` dalı. Bu depoda form, app.js, PHP, fiyat değişmedi.
 - İstisnalar (`duzeltme.json` → `once`): Kumköy, Ilıca, Selimiye (Manavgat) ve Karaöz (Kumluca) tatil bölgesi oldukları için önce; ilçe merkezleri (Elmalı) hep önce.
 - Eski veri: `antalya-harita` deposunda `veri-yedek-2026-12-29` dalı; yönetim paneli > Fiyat ve harita > Harita verisi > Geri al da eski veriye döner.
+
+## 35. Partner: siz ekleyin, bakiyesiz cari, indirim seçimi, giriş değiştirme (2026-12-29)
+- **Partner Yönetim › Partner hesapları:** "+ Yeni acenta ekle" ve "+ Yeni sürücü ekle" (`partner-yonetim-ekle.php`). Zorunlu alan YOK; boş kalan ad "Acenta 1" / "Sürücü 1", kullanıcı adı ve şifre kendiliğinden üretilir. Kayıt "onaylandı" + hesap açık olarak oluşur, gönderilecek mesaj ekranda kalır ("Gönderdim, şifreyi gizle"ye basılana kadar). Acentada "Bilgileri düzenle" var; **sürücü bölümüne sahip isteğiyle yalnız ekle düğmesi** kondu.
+- **Belgeler:** acenta ve sürücü başvuru formunda hiçbir dosya zorunlu değil, TÜRSAB belge no da zorunlu değil. Belgeleri sahip onaydan sonra ister ("Belge ekle").
+- **Cari:** bakiye olmadan rezervasyon yapılır, borç eksi yazılır; sınır yok.
+- **Araçta ödemede indirim (`partner.indirim_kime`):** `misafir` = misafir indirimli fiyatı öder, acentaya pay yazılmaz; `acenta` = misafir site fiyatını öder, indirim payı iş tamamlanıp ödeme alınınca hesaba alacak yazılır. Alan yoksa (eski kayıt) = `acenta`.
+- **Acenta kendi kullanıcı adını ve şifresini** uygulamada Hesabım bölümünden değiştirir (şu anki şifre sorulur, diğer telefonlardaki oturum kapanır, üst üste yanlışta kilit). Uygulama v11.
+- Sözleşme yayında eski ödeme maddesini içeriyorsa Partner Yönetim › Sözleşme uyarır; tek dokunuş taslağı düzeltir, yayınlamak sahibin kararıdır (acentalar yeniden onaylar).
+
+## 36. Ana sayfada sık sorulan sorular (2026-12-29)
+- 14 dilde ana sayfa + `/app/`: 9 soru, kutular KAPALI gelir. Metin `sss/metin.json` (üretici `kaynak/sss/sss.py`), deploy `sss-calistir.sh` (her deploy, idempotent). JSON-LD soruları ekrandakiyle aynı.
+
+## 37. Sürücü linkinde No-show (2026-12-29)
+- `sofor.php` ve `surucu.php`: önce **Misafir alındı (yeşil)** + **No-show (kırmızı)**. "Misafir alındı"ya basılınca No-show kalkar, yerine "Misafir bırakıldı" gelir; "Ödeme alındı"/"Ödeme yok" seçilmeden basılamaz. Bütün işlerde aynı.
+- No-show: `durum=tamam`, `odeme_durum=noshow`, `noshow_zaman`; acenta işinde `partner.noshow`. Tutar "Araçta tahsil edilen" toplamlarına girmez. Yanlış basılırsa yönetimden düzeltilir; yeniden "Misafir alındı" eski işareti siler. Deploy `panel-noshow-calistir.sh` (bir kez).
+
+## 38. VIP uygulamasında sürücü atama ve Tamamlandı (2026-12-29)
+- `/isler.php` artık kayda iki işlem yazar: **Sürücü ata / değiştir** (rehberden ya da elle; yönetimdeki hızlı atamayla aynı alanlar) ve **✓ Tamamlandı** (`ais_tamamla`: misafir alındı + araçta ödemeliyse ödeme alındı + bırakıldı; sürücü "Ödeme yok" dediyse korunur; `islem_kaynak=vip`). İleri tarihli iş kapatılamaz. Havuzdan sürücü partnerin aldığı işte sürücü buradan değişmez.
+- Son 7 günün kapatılmamış işleri "Kapanmamış" düğmesinde görünür (yalnız varsa). Bildirimler ve zamanlayıcı değişmedi, onlar kayda yazmaz.

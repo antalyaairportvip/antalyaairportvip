@@ -5,13 +5,12 @@
 // Rezervasyon: normal transfer kaydi (av_transferKaydet; yonetim.php listesinde gorunur, kaynak 'acenta', ref av_yeniRef) + $r['partner'] isareti
 //   (partner isi: mevcut muhasebeye GIRMEZ). Fiyat: sitenin TL fiyati (aav-harita.php islevleri; yoksa harita.php API'si) sunucuda yeniden hesaplanir,
 //   uygulamanin gosterdigi fiyatla ayni degilse kayit yapilmaz. Odeme: 'cari' (acenta indirimli fiyati borclanir; aracta tahsilat yok) ya da
-//   'arac' (misafir site fiyatini aracta oder; acentaya indirim payi alacak yazilir). Misafire otomatik e-posta GITMEZ (onayi sahip yonetimden gonderir).
+//   'arac' (misafir aracta oder; ind=acenta: site fiyatini oder, indirim payi acentaya alacak yazilir; ind=misafir: indirimli fiyati oder, pay yazilmaz). Misafire otomatik e-posta GITMEZ (onayi sahip yonetimden gonderir).
 // Bildirim: yeni rezervasyon ve iptal talebi sahibe WhatsApp (yalniz REZ no + panel baglantisi; misafir bilgisi yok) ve e-posta (info@).
-// Cari siniri: acenta hesabi borca dusemez. Cari rezervasyon yalniz o para birimindeki kullanilabilir bakiye (apd_kullanilabilir) yeterliyse, acenta basina
-//   kilit (apd_cariKilit) altinda kaydedilir; midibus (fiyat sorunuz) cari isi fiyat girilince Partner Yonetim'de denetlenir.
+// Cari siniri YOK (sahip 2026-12-29): acenta bakiyesi olmasa da cari rezervasyon yapar; borc hesap defterine yazilir (bakiye eksiye duser).
 // Sozlesme: yayinlanmis surum kabul edilmeden durum/giris/cikis/sozlesme disindaki islemler 403 'sozlesme' doner (aav-partner-hesap.php aph_sozlesme*).
 // Gec iptal: alinistan ACA_GEC_IPTAL (APD_GEC_IPTAL_SAAT) saatten az once gelen iptal talebi partner.gec_iptal isaretlenir; cari ucret iade edilmez.
-// islem: durum (GET) | giris | cikis | rez | iptal | degisiklik | sozlesme_kabul (POST) | liste | hesap | pdf | voucher | sozlesme (GET)
+// islem: durum (GET) | giris | cikis | giris_degis | rez | iptal | degisiklik | sozlesme_kabul (POST) | liste | hesap | pdf | voucher | sozlesme (GET)
 require __DIR__ . '/aav-ortak.php';
 require_once __DIR__ . '/aav-partner-defter.php';
 require_once __DIR__ . '/aav-partner-mail.php';
@@ -38,7 +37,7 @@ function aca_dilOk($d) { return in_array($d, APA_DIL, true) || in_array($d, APA_
 function aca_dil($d) { return aca_dilOk($d) ? $d : 'tr'; }
 // Kaydin acentaya gosterilen kimligi (transfer belirteci DEGIL; ondan turetilen, geri cevrilemeyen kisa ozet)
 function aca_kid($tok) { return substr(hash_hmac('sha256', (string)$tok, apa_gizli() . 'acenta-kayit'), 0, 20); }
-function aca_cari($hid, $dil, $tazele = false) { $o = array(); foreach (apd_kullanilabilir($hid, $tazele) as $pb => $v) $o[] = array('pb' => $pb, 'tutar' => $v, 'metin' => apd_para($v, $pb, $dil)); return $o; }
+function aca_cari($hid, $dil) { $o = array(); foreach (apd_cariBakiye($hid) as $pb => $v) $o[] = array('pb' => $pb, 'tutar' => $v, 'metin' => apd_para($v, $pb, $dil)); return $o; }
 function aca_alis($x) { $t = strtotime((string)($x['tarih'] ?? '') . ' ' . (aca_saatOk((string)($x['saat'] ?? '')) ? $x['saat'] : '00:00') . ':00'); return $t ? $t : 0; }
 function aca_benim($x, $hid) { return is_array($x['partner'] ?? null) && ($x['partner']['acenta'] ?? '') === $hid && $hid !== ''; }
 // Yanit gonderildikten sonra (baglanti kapatilip) bildirim gonder: uygulama WhatsApp/e-posta suresini beklemesin
@@ -137,6 +136,15 @@ if (!$H) aca_hata('oturum', 401);
 $SZ = aph_sozlesmeIslem(ACA_TIP, $H, $islem, $POST); if ($SZ !== null) aca_cik($SZ[1], $SZ[0]);
 if (aph_sozlesmeGerekli($hid)) aca_hata('sozlesme', 403);
 
+// ---- acenta kendi kullanici adini / sifresini degistirir (su anki sifre sorulur)
+if ($islem === 'giris_degis' && $POST) {
+  $s = function ($k) { return is_string($_POST[$k] ?? null) ? substr($_POST[$k], 0, 200) : ''; };
+  $g = aph_girisDegistir($hid, $s('eski'), aca_in('kul', 60), trim($s('yeni')));
+  if ($g[0] === 'ok') aca_cik(array('ok' => true, 'kullanici' => $g[1], 'csrf' => aph_csrf(ACA_TIP)));
+  if ($g[0] === 'kilit' || ($k = aph_kilitKalan(ACA_TIP, $g[1])) > 0) aca_hata('kilit', 429, array('dk' => (int)ceil(max(60, aph_kilitKalan(ACA_TIP, $g[1])) / 60)));
+  aca_hata($g[0], $g[0] === 'yazma' ? 500 : 422);
+}
+
 // ---- liste (yalniz bu acentanin kayitlari)
 function aca_gdil($x) { return aca_dil((string)($x['partner']['gdil'] ?? $x['dil'] ?? 'en')); } // misafirin dili (ek diller yalniz partner.gdil'de)
 function aca_satir($x) {
@@ -146,7 +154,7 @@ function aca_satir($x) {
     'tarih' => (string)($x['tarih'] ?? ''), 'saat' => (string)($x['saat'] ?? ''), 'ucus_saat' => (string)($x['ucus_saat'] ?? ''), 'ucus_no' => (string)($x['ucus_no'] ?? ''),
     'nereden' => (string)($x['nereden'] ?? ''), 'nereye' => (string)($x['nereye'] ?? ''), 'misafir' => (string)($x['misafir'] ?? ''), 'kisi' => (int)($x['kisi'] ?? 0),
     'arac' => AV_ARAC[$x['arac_turu'] ?? ''] ?? '', 'durum' => isset(AV_DURUM[$d]) ? $d : 'bekliyor', 'odeme' => (string)($p['odeme'] ?? ''),
-    'site_fiyat' => (float)($p['site_fiyat'] ?? 0), 'acenta_fiyat' => (float)($p['acenta_fiyat'] ?? 0), 'pb' => (string)($p['pb'] ?? 'TRY'), 'fiyat_bekliyor' => !empty($p['fiyat_bekliyor']), 'aref' => (string)($p['acenta_ref'] ?? ''),
+    'site_fiyat' => (float)($p['site_fiyat'] ?? 0), 'acenta_fiyat' => (float)($p['acenta_fiyat'] ?? 0), 'misafir_fiyat' => apd_misafirFiyat($p), 'indirim_kime' => ($p['odeme'] ?? '') === 'arac' && (float)($p['indirim_oran'] ?? 0) > 0 ? (string)($p['indirim_kime'] ?? '') : '', 'pb' => (string)($p['pb'] ?? 'TRY'), 'fiyat_bekliyor' => !empty($p['fiyat_bekliyor']), 'aref' => (string)($p['acenta_ref'] ?? ''),
     'surucu' => $s ? (string)$x['surucu_ad'] : '', 'plaka' => $s ? (string)($x['plaka'] ?? '') : '',
     'iptal_talep' => (string)($p['iptal_talep'] ?? ''), 'iptal_ok' => in_array($d, array('bekliyor', 'atandi', 'gonderildi'), true) && empty($p['iptal_talep']),
     'gec_iptal' => !empty($p['gec_iptal']), 'noshow' => !empty($p['noshow']), 'gec_yakin' => aca_alis($x) > 0 && aca_alis($x) - time() < APD_GEC_IPTAL_SAAT * 3600,
@@ -263,7 +271,7 @@ if ($islem === 'rez' && $POST) {
   if ($LY !== '') { $LK = apa_kilit($LY); $L = av_oku($LY); $L = array_values(array_filter((array)($L['s'] ?? array()), function ($t) use ($now) { return is_int($t) && $t > $now - 3600; }));
     if (count($L) >= 40) { apa_kilitBirak($LK); aca_hata('limit', 429); } $L[] = $now; av_yaz($LY, array('s' => $L)); apa_kilitBirak($LK); }
   $a = aca_in('a', 100); $b = aca_in('b', 100); $veh = aca_in('veh', 10); $pax = (int)aca_in('pax', 3); $gd = aca_in('gd', 1) === '1';
-  $odeme = aca_in('odeme', 5);
+  $odeme = aca_in('odeme', 5); $kime = $odeme === 'arac' && aca_in('ind', 8) === 'misafir' ? 'misafir' : 'acenta'; // aracta odemede indirim: misafire mi, acentaya komisyon mu
   $R = array('date' => aca_in('date', 10), 'time' => aca_in('time', 5), 'ftime' => aca_in('ftime', 5), 'flight' => aca_in('flight', 20),
     'rdate' => aca_in('rdate', 10), 'rtime' => aca_in('rtime', 5), 'rpick' => aca_in('rpick', 5), 'name' => aca_in('name', 80), 'tel' => preg_replace('/[\s()\-]/', '', aca_in('tel', 24)),
     'tel2' => preg_replace('/[\s()\-]/', '', aca_in('tel2', 24)), // istege bagli ikinci irtibat numarasi (2026-12-29)
@@ -305,13 +313,7 @@ if ($islem === 'rez' && $POST) {
     $c1 = is_string($_POST['l1'] ?? null) ? round((float)$_POST['l1'], 2) : -1; $c2 = $gd ? (is_string($_POST['l2'] ?? null) ? round((float)$_POST['l2'], 2) : -1) : null;
     if ($c1 !== round($s1, 2) || $c2 !== ($s2 === null ? null : round($s2, 2))) aca_hata('fiyat_degisti', 409, array('l1' => $s1, 'l2' => $s2, 'pb' => $pbk, 'kur' => $PB ? $PB['kur'] : 1));
   }
-  $oran = apd_acentaOran();
-  $CK = null;
-  if ($odeme === 'cari' && !$bekle) { // cari siniri: acenta basina kilit altinda, guncel bakiyeyle (iki es zamanli istek ayni krediyi kullanamaz)
-    $gerek = apd_acentaFiyat($s1, $oran, $pbk) + ($gd ? apd_acentaFiyat($s2, $oran, $pbk) : 0);
-    $CK = apd_cariKilit($hid); $ku = apd_kullanilabilir($hid, true);
-    if (round($ku[$pbk] - $gerek, 2) < 0) { apa_kilitBirak($CK); aca_hata('cari_yetersiz', 409, array('pb' => $pbk, 'kullanilabilir' => $ku[$pbk], 'gerekli' => round($gerek, 2), 'cari' => aca_cari($hid, $gdil))); }
-  }
+  $oran = apd_acentaOran(); if (!($oran > 0)) $kime = 'acenta';
   $ref = av_yeniRef();
   $B = array('ref' => $ref, 'a' => $G['a'], 'b' => $G['b'], 'alab' => $G['alab'], 'blab' => $G['blab'], 'disi' => 0, 'uz' => null, 'uzk' => '', 'aH' => $G['aH'], 'bH' => $G['bH'],
     'asev' => $G['asev'], 'bsev' => $G['bsev'], 'all' => $G['all'], 'bll' => $G['bll'], 'adr' => $R['adr'], 'gd' => $gd ? 1 : 0, 'name' => $R['name'], 'pax' => $pax, 'veh' => $veh,
@@ -331,10 +333,15 @@ if ($islem === 'rez' && $POST) {
       $x['kaynak'] = 'acenta'; $x['not'] = $not; $x['guncelleme'] = date('c');
       if ($R['tel2'] !== '') $x['tel2'] = $R['tel2'];
       if ($i === 1 && $R['ftime'] !== '' && trim((string)($x['ucus_saat'] ?? '')) === '') $x['ucus_saat'] = $R['ftime']; // havalimanina giden 1. yon: ucus kalkis saati (aav-ortak saat yamasi oncesi de kaybolmasin)
-      if ($odeme === 'cari') { $x['odeme'] = 'odendi'; $x['tahsil'] = ''; } else { $x['odeme'] = 'arac'; $x['tahsil'] = $bekle ? '' : av_para((string)$site); }
+      if ($odeme === 'cari') { $x['odeme'] = 'odendi'; $x['tahsil'] = ''; } else { $x['odeme'] = 'arac'; $x['tahsil'] = $bekle ? '' : av_para((string)($kime === 'misafir' ? $af : $site)); }
+      if ($kime === 'misafir' && !$bekle && $pbk === 'TRY') { // misafir onay mesajindaki kalem ve toplam, odeyecegi indirimli tutarla ayni olsun
+        $yt = round((float)($x['yol_tutar'] ?? 0) - ($site - $af), 2); if ($yt > 0) $x['yol_tutar'] = $yt;
+        if (isset($x['rez_toplam'])) $x['rez_toplam'] = round(apd_acentaFiyat($s1, $oran, $pbk) + ($gd ? apd_acentaFiyat($s2, $oran, $pbk) : 0), 2);
+      }
       $x['tahsil_pb'] = $pbk;
       $x['partner'] = array('acenta' => $hid, 'acenta_ad' => $H['ad'], 'odeme' => $odeme, 'site_fiyat' => $site, 'indirim_oran' => $oran, 'acenta_fiyat' => $af, 'pb' => $pbk,
         'acenta_ref' => $aref, 'olusturma' => date('Y-m-d H:i:s'));
+      if ($odeme === 'arac') $x['partner']['indirim_kime'] = $kime;
       if ($PB) $x['partner']['kur'] = $PB['kur'];
       if (!in_array($gdil, APA_DIL, true)) $x['partner']['gdil'] = $gdil;
       if ($bekle) $x['partner']['fiyat_bekliyor'] = 1;
@@ -342,18 +349,18 @@ if ($islem === 'rez' && $POST) {
     }
     if ($fh) { @flock($fh, LOCK_UN); @fclose($fh); }
   }
-  apd_tumu(true); apa_kilitBirak($CK);
+  apd_tumu(true);
   if (count($kayitlar) !== $ayakN) { apa_log('acenta rezervasyon HATA ' . $hid . ' ' . $ref . ' (' . $n . '/' . count($kayitlar) . ')'); aca_hata('kayit', 500, array('ref' => count($kayitlar) ? $ref : '')); }
-  apa_log('acenta rezervasyon ' . $hid . ' ' . $ref . ' ' . $odeme . ' ' . $ayakN . ' yon');
+  apa_log('acenta rezervasyon ' . $hid . ' ' . $ref . ' ' . $odeme . ($kime === 'misafir' ? ' indirim-misafire' : '') . ' ' . $ayakN . ' yon');
   $out = array('ok' => true, 'ref' => $ref, 'kayitlar' => array_map('aca_satir', $kayitlar), 'cari' => aca_cari($hid, $gdil));
-  aca_cikSonra($out, function () use ($H, $kayitlar, $ref, $odeme, $oran) {
-    $s = array('Acenta' => $H['ad'] . ' (' . $H['kullanici'] . ')', 'Rezervasyon' => $ref, 'Ödeme' => $odeme === 'cari' ? 'Cari (acenta hesabına; araçta tahsilat yok)' : 'Araçta ödeme (misafir site fiyatını sürücüye öder)',
+  aca_cikSonra($out, function () use ($H, $kayitlar, $ref, $odeme, $oran, $kime) {
+    $s = array('Acenta' => $H['ad'] . ' (' . $H['kullanici'] . ')', 'Rezervasyon' => $ref, 'Ödeme' => $odeme === 'cari' ? 'Cari (acenta hesabına; araçta tahsilat yok)' : ($kime === 'misafir' ? 'Araçta ödeme – indirim misafire (misafir indirimli fiyatı sürücüye öder; acentaya pay yazılmaz)' : 'Araçta ödeme – komisyon acentaya (misafir site fiyatını sürücüye öder; indirim payı acenta hesabına yazılır)'),
       'İndirim oranı' => '%' . rtrim(rtrim(number_format($oran, 2, ',', ''), '0'), ','));
     foreach ($kayitlar as $x) {
       $k = (int)$x['ayak_toplam'] > 1 ? ' ' . (int)$x['ayak'] . '/' . (int)$x['ayak_toplam'] : '';
       $s['Transfer' . $k] = av_tarih($x['tarih']) . ' ' . $x['saat'] . ' · ' . $x['nereden'] . ' → ' . $x['nereye'] . ' · ' . (int)$x['kisi'] . ' kişi · ' . (AV_ARAC[$x['arac_turu']] ?? '')
         . (!empty($x['partner']['fiyat_bekliyor']) ? "\nFiyat sorunuz (midibüs): fiyatı Partner Yönetim > Acenta Muhasebe > " . $H['ad'] . ' sayfasından girin; girilene kadar hesaba yazılmaz.'
-          : "\nSite fiyatı " . apd_para($x['partner']['site_fiyat'], $x['partner']['pb']) . ' · acenta fiyatı ' . apd_para($x['partner']['acenta_fiyat'], $x['partner']['pb']));
+          : "\nSite fiyatı " . apd_para($x['partner']['site_fiyat'], $x['partner']['pb']) . ' · acenta fiyatı ' . apd_para($x['partner']['acenta_fiyat'], $x['partner']['pb']) . ($odeme === 'arac' ? ' · misafirden alınacak ' . apd_para(apd_misafirFiyat($x['partner']), $x['partner']['pb']) : ''));
     }
     $s['Misafir'] = $kayitlar[0]['misafir'];
     if ($kayitlar[0]['partner']['acenta_ref'] !== '') $s['Acenta referansı'] = $kayitlar[0]['partner']['acenta_ref'];

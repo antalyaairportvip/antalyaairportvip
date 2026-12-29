@@ -1,6 +1,7 @@
 <?php
 // Antalya Airport VIP – "İşler" uygulaması (isler.php) ve zamanlayıcısı (isler-zamanli.php) için ortak işlevler. Tek başına çalıştırılmaz.
-// Rezervasyon kayıtlarını YALNIZ OKUR (av_tumu); form, yönetim ve muhasebe dosyalarına/kayıtlarına hiç yazmaz.
+// Rezervasyon kayıtlarını okur (av_tumu). Kayda yalnız iki işlem yazar (sahibin isteği 2026-12-29): ais_surucuAta (sürücü/plaka) ve ais_tamamla (iş tamamlandı).
+// İkisi de yalnız isler.php'den, sahibin girişiyle çalışır; zamanlayıcı kayda hiç yazmaz.
 // Veri: aav-veri/isler/cihaz/<kod>.json (giriş yapılan telefon: oturum özeti, bildirim aboneliği, bekleyen bildirimler) ve
 //       aav-veri/isler/zaman.durum (görülen rezervasyonlar + gönderilen hatırlatmalar). Çerezin kendisi saklanmaz, yalnız SHA-256 özeti.
 // Bildirim: içeriksiz Web Push (VAPID anahtarı ve gönderim yetkisi aav-partner-push.php ile ortak); metni telefon oturumla isler.php'den alır.
@@ -21,7 +22,7 @@ const AIS_BEKLET = 15;          // sn: yeni kaydın dönüş ayağı da yazıls�
 function ais_simdi() { $e = getenv('AAV_ZAMAN'); return (apu_test() && is_string($e) && ctype_digit($e)) ? (int)$e : time(); }
 function ais_dir($alt = '') { return av_alt($alt === '' ? 'isler' : 'isler/' . $alt); }
 
-// ------------------------------------------------------------ iş kayıtları (salt okunur)
+// ------------------------------------------------------------ iş kayıtları
 function ais_saat($r) { foreach (array('saat', 'ucus_saat') as $k) if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)($r[$k] ?? ''))) return (string)$r[$k]; return ''; }
 function ais_zaman($r) { $s = ais_saat($r); $t = strtotime((string)($r['tarih'] ?? '') . ' ' . ($s === '' ? '23:59' : $s) . ':00'); return $t ?: 0; }
 function ais_acenta($r) { $p = (isset($r['partner']) && is_array($r['partner'])) ? $r['partner'] : array(); $a = $p['acenta_ad'] ?? ''; return is_string($a) ? $a : ''; }
@@ -31,6 +32,55 @@ function ais_yaklasan() { // bugün ve sonrası, iptaller hariç, saat sırasıy
   foreach (av_tumu() as $r) if (is_array($r) && (string)($r['tarih'] ?? '') >= $b && ($r['durum'] ?? '') !== 'iptal') $o[] = $r;
   usort($o, function ($x, $y) { return (ais_zaman($x) <=> ais_zaman($y)) ?: strcmp((string)($x['ref'] ?? ''), (string)($y['ref'] ?? '')); });
   return $o;
+}
+const AIS_ACIK_GUN = 7; // geçmiş günlerde tamamlanmamış işler bu kadar gün geriye gösterilir
+function ais_kapanmamis() { // önceki günlerden "tamamlandı" yapılmamış işler (sürücü unuttuysa), en yenisi üstte
+  $s = ais_simdi(); $b = date('Y-m-d', $s); $e = date('Y-m-d', strtotime($b . ' -' . AIS_ACIK_GUN . ' day')); $o = array();
+  foreach (av_tumu() as $r) if (is_array($r) && (string)($r['tarih'] ?? '') < $b && (string)($r['tarih'] ?? '') >= $e && !in_array($r['durum'] ?? '', array('tamam', 'iptal'), true)) $o[] = $r;
+  usort($o, function ($x, $y) { return ais_zaman($y) <=> ais_zaman($x); });
+  return $o;
+}
+function ais_havuzda($r) { return isset($r['partner']) && is_array($r['partner']) && ($r['partner']['havuz'] ?? '') === 'alindi'; } // sürücü partnerin havuzdan aldığı iş
+function ais_bitebilir($r) { return !in_array($r['durum'] ?? '', array('tamam', 'iptal'), true) && (string)($r['tarih'] ?? '9') <= date('Y-m-d', ais_simdi()); } // ileri tarihli iş yanlışlıkla kapanmasın
+
+// ------------------------------------------------------------ sahibin işlemleri (kilit altında oku-değiştir-yaz). Döner: '' = tamam, yoksa hata metni
+function ais_kayitDegistir($k, $fn) {
+  $y = av_tokenOk($k) ? av_trYol($k) : ''; if ($y === '' || !is_file($y)) return 'Kayıt bulunamadı. Listeyi yenileyin.';
+  $K = @fopen($y . '.lock', 'c'); if ($K) @flock($K, LOCK_EX);
+  $r = av_transfer($k); $h = $r ? '' : 'Kayıt bulunamadı. Listeyi yenileyin.';
+  if ($r) { $h = $fn($r); if ($h === '') { $r['guncelleme'] = date('c'); if (!av_kaydet($r)) $h = 'Kaydedilemedi, tekrar deneyin.'; } }
+  if ($K) { @flock($K, LOCK_UN); @fclose($K); }
+  return $h;
+}
+// Yönetimdeki hızlı atamayla (yonetim.php "hizli") aynı alanlar ve aynı durum kuralı. $sid = rehberdeki sürücü; boşsa $ad elle yazılan ad; ikisi de boşsa sürücü kaldırılır.
+function ais_surucuAta($k, $sid, $ad, $plaka) {
+  $sur = av_suruculer(); $s = $sid !== '' && isset($sur[$sid]) ? $sur[$sid] : null; $pl = av_upper($plaka);
+  if ($sid !== '' && !$s) return 'Bu sürücü artık kayıtlı değil. Listeyi yenileyin.';
+  return ais_kayitDegistir($k, function (&$r) use ($sur, $sid, $s, $ad, $pl) {
+    if (in_array($r['durum'] ?? '', array('tamam', 'iptal'), true)) return 'Bu iş tamamlanmış ya da iptal edilmiş; sürücü değiştirilemez.';
+    if (ais_havuzda($r)) return 'Bu işi havuzdan bir sürücü partner aldı. Değiştirmek için Partner Yönetim › Havuz bölümünden geri alın.';
+    $r['surucu_id'] = $s ? $sid : ''; $r['surucu_ad'] = $s ? (string)$s['ad'] : $ad; $r['surucu_tel'] = $s ? (string)($s['tel'] ?? '') : '';
+    $eski = (string)($r['plaka'] ?? '');
+    if ($pl !== $eski) {
+      $tip = $eski === '' ? (string)($r['arac_tipi'] ?? '') : ''; // plaka değişti: önceki aracın tipi kalmasın
+      if ($pl !== '') foreach ($sur as $x) if (av_plakaN($x['plaka'] ?? '') === av_plakaN($pl) && ($x['arac'] ?? '') !== '') { $tip = (string)$x['arac']; break; }
+      $r['plaka'] = $pl; $r['arac_tipi'] = $tip;
+    }
+    if (in_array($r['durum'] ?? '', array('bekliyor', 'atandi'), true)) $r['durum'] = $r['surucu_ad'] !== '' ? 'atandi' : 'bekliyor';
+    return '';
+  });
+}
+// Sürücü düğmelere basmayı unuttuysa: "Misafir alındı", "Ödeme alındı" ve "Misafir bırakıldı" tek seferde. Sürücü ödeme için bir şey seçtiyse (ör. "Ödeme yok") o korunur.
+function ais_tamamla($k) {
+  return ais_kayitDegistir($k, function (&$r) {
+    if (($r['durum'] ?? '') === 'tamam') return 'Bu iş zaten tamamlanmış.';
+    if (!ais_bitebilir($r)) return ($r['durum'] ?? '') === 'iptal' ? 'Bu iş iptal edilmiş.' : 'Bu işin günü henüz gelmedi.';
+    $z = date('c'); if (empty($r['alindi_zaman'])) $r['alindi_zaman'] = $z;
+    if (in_array($r['odeme'] ?? 'arac', array('arac', ''), true) && empty($r['surucu_odeme'])) { $r['surucu_odeme'] = 'alindi'; $r['surucu_odeme_zaman'] = $z; }
+    if (($r['odeme_durum'] ?? '') === 'noshow') { $r['odeme_durum'] = 'bekliyor'; unset($r['noshow_zaman'], $r['partner']['noshow']); } // yönetim yeniden açtıysa eski no-show silinir
+    $r['durum'] = 'tamam'; $r['tamam_zaman'] = $z; $r['islem_kaynak'] = 'vip';
+    return '';
+  });
 }
 function ais_ozet($r) { // uygulamaya giden alanlar
   $tel = preg_replace('/[^\d+]/', '', (string)($r['tel'] ?? '')); $st = preg_replace('/[^\d+]/', '', (string)($r['surucu_tel'] ?? ''));
@@ -44,7 +94,8 @@ function ais_ozet($r) { // uygulamaya giden alanlar
     'tel' => $tel, 'wa' => $tel !== '' ? (string)av_telWa($tel) : (preg_match('/^[a-z0-9._]{3,35}$/D', (string)($r['wa_ad'] ?? '')) ? (string)$r['wa_ad'] : ''), 'tel2' => $tel2, 'wa2' => $tel2 !== '' ? (string)av_telWa($tel2) : '', 'arac' => (string)(AV_ARAC[$r['arac_turu'] ?? ''] ?? ''),
     'ucus' => (string)($r['ucus_no'] ?? ''), 'ucus_saat' => (string)($r['ucus_saat'] ?? ''), 'surucu' => (string)($r['surucu_ad'] ?? ''), 'surucu_tel' => $st,
     'plaka' => (string)($r['plaka'] ?? ''), 'tahsil' => $para, 'ilk' => ($r['odeme'] ?? '') === 'ilk', 'not' => (string)($r['not'] ?? ''), 'konum' => (string)($r['konum_notu'] ?? ''), 'acenta' => ais_acenta($r),
-    'durum' => (string)($r['durum'] ?? ''), 'yeni' => array_key_exists('okundu', $r) && $r['okundu'] === false, 'surucusuz' => ais_surucusuz($r));
+    'durum' => (string)($r['durum'] ?? ''), 'yeni' => array_key_exists('okundu', $r) && $r['okundu'] === false, 'surucusuz' => ais_surucusuz($r),
+    'sid' => (string)($r['surucu_id'] ?? ''), 'havuz' => ais_havuzda($r), 'sodeme' => (string)($r['surucu_odeme'] ?? ''), 'bitir' => ais_bitebilir($r), 'noshow' => ($r['durum'] ?? '') === 'tamam' && ($r['odeme_durum'] ?? '') === 'noshow');
 }
 
 // ------------------------------------------------------------ giriş yapılan telefonlar

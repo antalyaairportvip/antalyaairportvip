@@ -22,7 +22,7 @@ foreach($M as $rel=>$L){ $f="$PUB/$rel";
   foreach($L as $c){ if(substr_count($s,$c[1])===1&&substr_count($s,$c[0])===0)continue; if(substr_count($s,$c[0])!==1){$h='metin capasi tam 1 degil';break;} $s=str_replace($c[0],$c[1],$s); }
   if(!$h){ $i=strpos($s,$IS);
     if($i!==false){ $j=strpos($s,$son,$i); if($j===false||substr_count($s,$IS)!==1)$h='blok bozuk'; else $s=substr($s,0,$i).$blok.substr($s,$j+9); }
-    elseif(substr_count($s,'</body>')!==1||substr_count($s,'<div class="y-fg">')!==1||substr_count($s,'<h2 class="fh">')!==4||substr_count($s,'<details class="fq" open')<2)$h='sayfa yapisi taninmadi';
+    elseif(substr_count($s,'</body>')!==1||substr_count($s,'<div class="y-fg">')!==1||substr_count($s,'<h2 class="fh">')!==4||substr_count($s,'<details class="fq"')<2)$h='sayfa yapisi taninmadi';
     else $s=str_replace('</body>',$blok."\n</body>",$s); }
   if($h){$r[]="$rel HATA $h, dokunulmadi";$hata=1;continue;}
   if($s===$e){$r[]="$rel zaten";continue;}

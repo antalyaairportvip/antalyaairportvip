@@ -1,5 +1,6 @@
 <?php
 // Partner Yönetim – 2. aşama bölümleri (partner-yonetim.php tek satırla yükler; tek başına çalışmaz):
+//   (partner-yonetim-ekle.php: panelden acenta / sürücü ekleme ve acenta bilgisi düzenleme)
 //   'hesaplar'        onaylanan Acenta + Sürücü partnerlere uygulama hesabı: oluştur, şifre yenile, pasif/aktif, WhatsApp ile davet (şifre yalnız bir kez gösterilir)
 //   'acenta_muhasebe' acenta hesap defteri: bakiye (para birimine göre), hareketler, elle ödeme girişi (alındı/ödendi, iptal = işaret), ekstre PDF; indirim oranı ayarı
 //   'acenta_talep'    acentalarin degisiklik talepleri ('İşlendi') + iptal talepleri (geç iptal işareti)
@@ -9,6 +10,7 @@
 if (!isset($BOLUM) || !function_exists('apy_git')) return;
 require_once __DIR__ . '/aav-partner-defter.php';
 if (is_file(__DIR__ . '/aav-partner-havuz.php')) require_once __DIR__ . '/aav-partner-havuz.php'; // 3. aşama: sürücü hareketleri sağlayıcısı (varsa)
+if (is_file(__DIR__ . '/partner-yonetim-ekle.php')) require_once __DIR__ . '/partner-yonetim-ekle.php'; // panelden acenta / sürücü ekleme, acenta bilgisi düzenleme
 $ayarAd = $BOLUM['ayarlar'] ?? null; unset($BOLUM['ayarlar']);
 $BOLUM['hesaplar'] = 'Partner hesapları';
 $BOLUM['acenta_muhasebe'] = 'Acenta Muhasebe';
@@ -20,6 +22,7 @@ unset($ayarAd);
 function pya_hid($k) { $v = $_POST[$k] ?? ($_GET[$k] ?? ''); return is_string($v) && aph_hidOk($v) ? $v : ''; }
 function pya_tarihG($k) { $v = $_GET[$k] ?? ''; return is_string($v) && apd_tarihOk($v) ? $v : ''; }
 function pya_bolum($v) { global $BOLUM; return is_string($v) && isset($BOLUM[$v]) && substr($v, -9) === 'muhasebe' ? $v : 'acenta_muhasebe'; }
+function pya_odemeAd($p) { return ($p['odeme'] ?? '') === 'cari' ? 'cari' : 'araçta ödeme' . (isset($p['indirim_kime']) ? (($p['indirim_kime'] === 'misafir') ? ' (indirim misafire)' : ' (komisyon acentaya)') : ''); }
 function pya_tl($v) { return number_format((float)$v, 2, ',', '.'); }
 
 // ------------------------------------------------------------ ekstre PDF (yalnız girişli)
@@ -68,6 +71,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $giris && apy_csrf() && is_
     }
     apy_git('s=sozlesme#soz-' . $tip);
   }
+  if ($is === 'ph_soz_eski') { // sozlesmedeki eski odeme maddeleri (cari siniri, aracta odeme) -> yeni kural (taslaga yazilir; yayinlamak sahibin karari)
+    $ok = aph_sozlesmeEskiDuzelt(); if ($ok) apa_log('sozlesme taslagi: odeme maddeleri duzeltildi');
+    apy_flash($ok ? 'Taslaktaki ödeme maddeleri yeni kurallara göre düzeltildi ve kaydedildi. Metni kontrol edip “Yayınla” derseniz acentalar yeni metni onaylar.' : 'Düzeltilemedi.', $ok ? 'ok' : 'hata'); apy_git('s=sozlesme#soz-acenta');
+  }
   if ($is === 'ph_deg_islendi' || $is === 'ph_noshow') { // acenta isi: degisiklik talebi islendi / misafir gelmedi (no-show) isareti
     $tk = is_string($_POST['k'] ?? null) && av_tokenOk($_POST['k']) ? $_POST['k'] : ''; $ok = false; $geri2 = $is === 'ph_deg_islendi' ? 's=acenta_talep' : 's=acenta_muhasebe&h=' . $h . '#is';
     if ($tk !== '') {
@@ -110,21 +117,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $giris && apy_csrf() && is_
       $y = av_trYol($tk); $fh = @fopen($y . '.lock', 'c'); if ($fh) @flock($fh, LOCK_EX);
       $x = av_transfer($tk); $p = $x['partner'] ?? null;
       if ($x && is_array($p) && ($p['acenta'] ?? '') === $h && !empty($p['fiyat_bekliyor'])) {
-        $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'; $v = round($v, 2); $CK = null; $yetmez = false;
-        if (($_POST['odeme'] ?? '') === 'arac' && ($p['odeme'] ?? '') === 'cari') { // sahip: cari yetersiz -> araçta ödemeye çevir
-          apa_iz($p, 'Ödeme türü', 'cari', 'araçta ödeme (fiyat girişinde, sahip)'); $p['odeme'] = 'arac'; $x['odeme'] = 'arac'; }
-        if (($p['odeme'] ?? '') === 'cari') { // acenta hesabi borca dusemez: bu isin acenta fiyati kullanilabilir bakiyeyi asamaz
-          $CK = apd_cariKilit($h); $ku = apd_kullanilabilir($h, true); $gerek = apd_acentaFiyat($v, (float)($p['indirim_oran'] ?? 0), $pb);
-          if (round($ku[$pb] - $gerek, 2) < 0) { $yetmez = true; $_SESSION['ph_cari_uyari'] = array('k' => $tk, 'm' => 'Cari bakiye yetersiz: ' . ($x['ref'] ?? '') . ' için acenta fiyatı ' . apd_para($gerek, $pb) . ', kullanılabilir cari ' . apd_para($ku[$pb], $pb) . '. Fiyat kaydedilmedi. Acentadan ödeme alıp “Ödeme alındı” girin ya da bu işi “Araçta ödeme”ye çevirerek kaydedin.'); }
-        }
-      }
-      if (!empty($yetmez)) { apa_kilitBirak($CK); if ($fh) { @flock($fh, LOCK_UN); @fclose($fh); } apy_flash($_SESSION['ph_cari_uyari']['m'], 'hata'); apy_git($geri); }
-      if ($x && is_array($p) && ($p['acenta'] ?? '') === $h && !empty($p['fiyat_bekliyor'])) {
+        $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'; $v = round($v, 2);
+        if (($_POST['odeme'] ?? '') === 'arac' && ($p['odeme'] ?? '') === 'cari') { // sahip isterse cari işi araçta ödemeye çevirir
+          apa_iz($p, 'Ödeme türü', 'cari', 'araçta ödeme (fiyat girişinde, sahip)'); $p['odeme'] = 'arac'; $p['indirim_kime'] = 'acenta'; $x['odeme'] = 'arac'; }
         $p['site_fiyat'] = $v; $p['acenta_fiyat'] = apd_acentaFiyat($v, (float)($p['indirim_oran'] ?? 0), $pb); unset($p['fiyat_bekliyor']); $p['fiyat_girildi'] = date('Y-m-d H:i:s');
-        $x['partner'] = $p; if (($p['odeme'] ?? '') === 'arac') { $x['tahsil'] = av_para((string)$v); $x['tahsil_pb'] = $pb; }
+        $x['partner'] = $p; if (($p['odeme'] ?? '') === 'arac') { $x['tahsil'] = av_para((string)apd_misafirFiyat($p)); $x['tahsil_pb'] = $pb; }
         $x['guncelleme'] = date('c'); $ok = av_kaydet($x);
-        if ($ok) { apa_log('acenta fiyat girildi ' . $h . ' ' . ($x['ref'] ?? '') . ' ' . $v . ' ' . $pb . ' ' . ($p['odeme'] ?? '')); unset($_SESSION['ph_cari_uyari']); }
-        apd_tumu(true); apa_kilitBirak($CK);
+        if ($ok) apa_log('acenta fiyat girildi ' . $h . ' ' . ($x['ref'] ?? '') . ' ' . $v . ' ' . $pb . ' ' . ($p['odeme'] ?? ''));
+        apd_tumu(true);
       }
       if ($fh) { @flock($fh, LOCK_UN); @fclose($fh); }
     }
@@ -140,6 +140,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $giris && apy_csrf() && is_
 function pya_waLink($tel, $metin) { $t = av_telWa((string)$tel); return 'https://wa.me/' . (preg_match('/^[1-9]\d{7,14}$/', $t) ? $t : '') . '?text=' . rawurlencode($metin); }
 function apy_bolum_hesaplar() {
   global $nonce; $c = apy_c(); $o = '';
+  if (in_array($_GET['ekle'] ?? '', array('acenta', 'surucu'), true) && function_exists('pe_ekleForm')) return pe_ekleForm($_GET['ekle']);
+  if (function_exists('pe_dugme')) $o .= pe_dugme();
   $D = $_SESSION['ph_davet'] ?? null;
   if (is_array($D) && ($D['t'] ?? 0) > time() - 1800 && ($dh = aph_hesap($D['hid'] ?? ''))) {
     $m = aph_davetMetni($dh['hid'], $D['sifre'], $dh['dil'] ?? 'tr');
@@ -167,7 +169,7 @@ function apy_bolum_hesaplar() {
       $ok = aph_gecerli($h); $bk = apd_bakiye($h['hid']); $bm = array(); foreach ($bk as $pb => $v) $bm[] = apd_para($v, $pb);
       $o .= '<li class="kt" id="h-' . av_h($h['hid']) . '"><div class="ust"><span><b>' . av_h($h['ad']) . '</b> <span class="rz ' . ($ok ? 'r-o' : 'r-p') . '">' . ($ok ? 'Aktif' : (empty($h['aktif']) ? 'Pasif' : 'Başvuru onaylı değil')) . '</span>'
         . '<span class="alt">Kullanıcı adı: <b>' . av_h($h['kullanici']) . '</b> · Son giriş: ' . av_h($h['son_giris'] !== '' ? apy_tarih($h['son_giris']) : '—') . ' · Bakiye: ' . av_h($bm ? implode(' · ', $bm) : '—') . '</span></span></div>'
-        . '<div class="ak"><a class="bt ik" href="partner-yonetim.php?b=' . av_h($h['basvuru_id']) . '">Başvuru</a>'
+        . '<div class="ak"><a class="bt ik" href="partner-yonetim.php?b=' . av_h($h['basvuru_id']) . '">' . ($tip === 'acenta' ? 'Bilgiler' : 'Başvuru') . '</a>'
         . ($tip === 'acenta' ? '<a class="bt ik" href="partner-yonetim.php?s=acenta_muhasebe&amp;h=' . av_h($h['hid']) . '">Hesap defteri</a>' : '<a class="bt ik" href="partner-yonetim.php?ekstre=' . av_h($h['hid']) . '">Ekstre (PDF)</a>')
         . '<form method="post" action="partner-yonetim.php" data-onay="Yeni şifre oluşturulsun mu? Eski şifre ve açık oturum hemen geçersiz olur.">' . $c . '<input type="hidden" name="islem" value="ph_sifre"><input type="hidden" name="h" value="' . av_h($h['hid']) . '"><button class="bt ik" type="submit">Şifre yenile / davet</button></form>'
         . '<form method="post" action="partner-yonetim.php"' . (!empty($h['aktif']) ? ' data-onay="Hesap pasif yapılsın mı? Partner uygulamaya giremez."' : '') . '>' . $c . '<input type="hidden" name="islem" value="ph_aktif"><input type="hidden" name="h" value="' . av_h($h['hid']) . '"><input type="hidden" name="v" value="' . (!empty($h['aktif']) ? '0' : '1') . '"><button class="bt ' . (!empty($h['aktif']) ? 'sil' : '') . '" type="submit">' . (!empty($h['aktif']) ? 'Pasif yap' : 'Aktif yap') . '</button></form></div>'
@@ -187,10 +189,11 @@ function pya_muhasebe($tip, $bolum) {
       $or = apd_acentaOran();
       $o .= '<section class="kart"><h2>Acenta indirim oranı (tüm acentalar)</h2><p class="kc">Site fiyatından yapılacak indirim. Şu an: <b>%' . av_h(str_replace('.', ',', (string)$or)) . '</b>' . ($or == 0 ? ' (henüz girilmedi; acentalar site fiyatını görür)' : '') . '. Değişiklik yalnız bundan sonraki rezervasyonlara uygulanır; her rezervasyon kendi oranıyla saklanır.</p>'
         . '<form method="post" action="partner-yonetim.php">' . $c . '<input type="hidden" name="islem" value="ph_oran"><label for="oran">İndirim oranı (%)</label><input id="oran" name="oran" type="text" inputmode="decimal" maxlength="6" value="' . av_h(str_replace('.', ',', (string)$or)) . '" style="max-width:160px"><br><button class="bt" type="submit">Kaydet</button></form>'
-        . '<p class="kc"><b>Cari</b>: acenta indirimli fiyatı borçlanır, araçta tahsilat yapılmaz. <b>Araçta ödeme</b>: misafir site fiyatını sürücüye öder, acentanın indirim payı alacak yazılır. İptal edilen transfer hesaba yansımaz.</p></section>';
+        . '<p class="kc"><b>Cari</b>: acenta indirimli fiyatı borçlanır, araçta tahsilat yapılmaz; hesabında alacağı olmasa da cari rezervasyon yapabilir (bakiye eksiye düşer). <b>Araçta ödeme</b>: acenta rezervasyonda seçer. “İndirim misafire”: misafir indirimli fiyatı sürücüye öder, acentaya pay yazılmaz. “Komisyon acentaya”: misafir site fiyatını öder, indirim payı acentanın hesabına alacak yazılır. İptal edilen transfer hesaba yansımaz.</p></section>';
     }
     $L = aph_liste($tip);
     $o .= '<section class="kart"><h2>' . ($tip === 'acenta' ? 'Acentalar' : 'Sürücüler') . '</h2>';
+    if ($tip === 'acenta' && function_exists('pe_dugme')) $o .= pe_dugme(array('acenta'));
     if (!$L) return $o . '<p class="kc">Henüz hesap yok (Partner hesapları bölümünden açılır).</p></section>';
     $o .= '<ul class="ls">';
     foreach ($L as $x) {
@@ -214,16 +217,15 @@ function pya_muhasebe($tip, $bolum) {
   if ($tip === 'acenta') {
     $FB = array(); foreach (apd_tumu() as $x) { $p = $x['partner'] ?? null; if (is_array($p) && ($p['acenta'] ?? '') === $hid && !empty($p['fiyat_bekliyor']) && ($x['durum'] ?? '') !== 'iptal') $FB[] = $x; }
     if ($FB) {
-      $ku = apd_kullanilabilir($hid); $UY = $_SESSION['ph_cari_uyari'] ?? null;
-      $o .= '<section class="kart" style="border:2px solid #b45309"><h2>Fiyatı bekleyen rezervasyonlar (' . count($FB) . ')</h2><p class="kc">Midibüs (fiyat sorunuz): site fiyatını girin; acenta fiyatı indirim oranıyla hesaplanır ve hesaba o zaman yazılır. Araçta ödemede tahsil tutarı da bu fiyat olur. '
-        . 'Cari işte acenta fiyatı kullanılabilir cari bakiyeyi aşarsa fiyat kaydedilmez (acenta hesabı borca düşemez): önce ödeme alın ya da işi “Araçta ödeme”ye çevirin.</p>';
+      $ku = apd_cariBakiye($hid);
+      $o .= '<section class="kart" style="border:2px solid #b45309"><h2>Fiyatı bekleyen rezervasyonlar (' . count($FB) . ')</h2><p class="kc">Midibüs (fiyat sorunuz): site fiyatını girin; acenta fiyatı indirim oranıyla hesaplanır ve hesaba o zaman yazılır. Araçta ödemede misafirden alınacak tutar: acenta “indirim misafire” seçtiyse indirimli fiyat, “komisyon acentaya” seçtiyse site fiyatı. '
+        . 'Cari işte acenta fiyatı hesabına borç yazılır; bakiyesi olması gerekmez.</p>';
       foreach ($FB as $i => $x) { $p = $x['partner']; $ay = (int)($x['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)$x['ayak'] . '/' . (int)$x['ayak_toplam'] . ')' : '';
         $o .= '<form method="post" action="partner-yonetim.php" style="margin:10px 0;padding-top:10px;border-top:1px solid #eee">' . $c . '<input type="hidden" name="islem" value="ph_fiyat"><input type="hidden" name="h" value="' . av_h($hid) . '"><input type="hidden" name="geri" value="' . av_h($bolum) . '"><input type="hidden" name="k" value="' . av_h($x['token']) . '">'
-          . '<p><b>' . av_h(($x['ref'] ?? '') . $ay) . '</b> · ' . av_h(av_tarih($x['tarih'] ?? '') . ' ' . ($x['saat'] ?? '')) . ' · ' . av_h(($x['nereden'] ?? '') . ' → ' . ($x['nereye'] ?? '')) . ' · ' . (int)($x['kisi'] ?? 0) . ' kişi · ' . (($p['odeme'] ?? '') === 'cari' ? 'cari' : 'araçta ödeme') . '</p>'
-          . (($p['odeme'] ?? '') === 'cari' ? '<p class="kc">Kullanılabilir cari (' . av_h($p['pb'] ?? 'TRY') . '): <b>' . av_h(apd_para($ku[apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'], $p['pb'] ?? 'TRY')) . '</b></p>' : '')
-          . (is_array($UY) && ($UY['k'] ?? '') === $x['token'] ? '<p class="kc eksi" role="alert"><b>⚠ ' . av_h($UY['m']) . '</b></p>' : '')
+          . '<p><b>' . av_h(($x['ref'] ?? '') . $ay) . '</b> · ' . av_h(av_tarih($x['tarih'] ?? '') . ' ' . ($x['saat'] ?? '')) . ' · ' . av_h(($x['nereden'] ?? '') . ' → ' . ($x['nereye'] ?? '')) . ' · ' . (int)($x['kisi'] ?? 0) . ' kişi · ' . pya_odemeAd($p) . '</p>'
+          . (($p['odeme'] ?? '') === 'cari' ? '<p class="kc">Cari bakiyesi (' . av_h($p['pb'] ?? 'TRY') . '): <b>' . av_h(apd_para($ku[apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY'], $p['pb'] ?? 'TRY')) . '</b></p>' : '')
           . '<label for="fy' . $i . '">Site fiyatı (' . av_h(AV_PB[$p['pb'] ?? 'TRY'] ?? 'TL') . ')</label><input id="fy' . $i . '" name="fiyat" inputmode="decimal" required placeholder="ör. 4500">'
-          . (($p['odeme'] ?? '') === 'cari' ? '<label for="fo' . $i . '">Ödeme</label><select id="fo' . $i . '" name="odeme"><option value="cari">Cari (bakiye yetmezse kaydedilmez)</option><option value="arac">Araçta ödemeye çevir (misafir sürücüye öder)</option></select>' : '')
+          . (($p['odeme'] ?? '') === 'cari' ? '<label for="fo' . $i . '">Ödeme</label><select id="fo' . $i . '" name="odeme"><option value="cari">Cari (acenta hesabına borç yazılır)</option><option value="arac">Araçta ödemeye çevir (misafir sürücüye öder)</option></select>' : '')
           . '<div class="ak"><button class="bt" type="submit">Fiyatı kaydet</button></div></form>'; }
       $o .= '</section>';
     }
@@ -286,7 +288,7 @@ function pya_acentaIsler($hid, $bolum) {
   foreach (array_slice($L, 0, 200) as $x) {
     $p = $x['partner']; $ay = (int)($x['ayak_toplam'] ?? 1) > 1 ? ' (' . (int)$x['ayak'] . '/' . (int)$x['ayak_toplam'] . ')' : ''; $ns = !empty($p['noshow']);
     $o .= '<li class="kt"><div class="ust"><span><b>' . av_h(($x['ref'] ?? '') . $ay) . '</b> <span class="rz">' . av_h(AV_DURUM[$x['durum'] ?? 'bekliyor'] ?? ($x['durum'] ?? '')) . '</span>' . pya_rozet($p, $x)
-      . '<span class="alt">' . av_h(av_tarih($x['tarih'] ?? '') . ' ' . ($x['saat'] ?? '') . ' · ' . ($x['nereden'] ?? '') . ' → ' . ($x['nereye'] ?? '') . ' · ' . (($p['odeme'] ?? '') === 'cari' ? 'cari' : 'araçta ödeme')) . '</span></span>';
+      . '<span class="alt">' . av_h(av_tarih($x['tarih'] ?? '') . ' ' . ($x['saat'] ?? '') . ' · ' . ($x['nereden'] ?? '') . ' → ' . ($x['nereye'] ?? '') . ' · ' . pya_odemeAd($p) . (empty($p['fiyat_bekliyor']) ? ' · ' . (($p['odeme'] ?? '') === 'cari' ? 'acenta fiyatı ' . apd_para((float)($p['acenta_fiyat'] ?? 0), $p['pb'] ?? 'TRY') : 'misafirden ' . apd_para(apd_misafirFiyat($p), $p['pb'] ?? 'TRY')) : '')) . '</span></span>';
     if ((string)($x['tarih'] ?? '') <= $bugun || $ns)
       $o .= '<form method="post" action="partner-yonetim.php" data-onay="' . ($ns ? 'No-show işareti kaldırılsın mı?' : 'Misafir gelmedi (no-show) olarak işaretlensin mi?') . '">' . $c . '<input type="hidden" name="islem" value="ph_noshow"><input type="hidden" name="h" value="' . av_h($hid) . '"><input type="hidden" name="k" value="' . av_h($x['token']) . '"><input type="hidden" name="v" value="' . ($ns ? '0' : '1') . '"><button class="bt ' . ($ns ? 'ik' : 'sil') . '" type="submit">' . ($ns ? 'No-show işaretini kaldır' : 'Misafir gelmedi (no-show)') . '</button></form>';
     $o .= '</div></li>';
@@ -327,6 +329,8 @@ function apy_bolum_sozlesme() {
     $D = aph_sozDosya($tip); $TS = aph_sozlesmeTaslak($tip); $s = (int)$D['surum'];
     $o .= '<section class="kart" id="soz-' . $tip . '"><h2>' . av_h($bas) . '</h2><p class="kc">' . ($s > 0 ? 'Yayında: <b>sürüm ' . $s . '</b> (' . av_h(apy_tarih($D['yayin_tarih'])) . ')' : '<b>Henüz yayınlanmadı</b> – partnerlerden onay istenmiyor.')
       . ' · Taslak: ' . (is_array($D['taslak']) ? 'kaydedildi ' . av_h(apy_tarih($D['taslak_tarih'])) : 'ilk taslak (kaydedilmedi)') . '</p>';
+    if ($tip === 'acenta' && ($ce = aph_sozlesmeEski()) !== '') $o .= '<div class="fs uy"><p style="margin:0 0 8px">' . ($ce === 'yayin' ? 'Yayındaki metinde' : ($ce === 'taslakhazir' ? 'Taslak düzeltildi, ama yayındaki metinde hâlâ' : 'Taslakta')) . ' eski ödeme kuralları yazıyor. Yeni kurallar: (1) acenta bakiyesi olmasa da cari rezervasyon yapabilir; (2) araçta ödemede indirimi misafire vermeyi ya da komisyon olarak hesabına yazdırmayı seçebilir.'
+      . ($ce === 'taslakhazir' ? ' Aşağıdaki “Yayınla” ile yeni metni yayınlayabilirsiniz.</p>' : '</p><form method="post" action="partner-yonetim.php">' . $c . '<input type="hidden" name="islem" value="ph_soz_eski"><button class="bt" type="submit" style="margin:0">Maddeleri taslakta düzelt (4 dil)</button></form>') . '</div>';
     $o .= '<form method="post" action="partner-yonetim.php">' . $c . '<input type="hidden" name="islem" value="ph_soz_taslak"><input type="hidden" name="tip" value="' . $tip . '">';
     foreach (APH_SOZ_DIL[$tip] as $d) $o .= '<label for="m-' . $tip . '-' . $d . '">' . av_h($DA[$d]) . '</label><textarea id="m-' . $tip . '-' . $d . '" name="m_' . $d . '" rows="14" maxlength="' . APH_SOZ_UZUN . '">' . av_h($TS[$d]) . '</textarea>';
     $o .= '<div class="ak"><button class="bt ik" type="submit">Taslak kaydet</button></div></form>';

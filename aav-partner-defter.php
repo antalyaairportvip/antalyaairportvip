@@ -69,13 +69,9 @@ function apd_hareketler($hid, $bas = '', $bit = '') {
 }
 function apd_topla($liste) { $t = array(); foreach ($liste as $x) $t[$x['pb']] = round(($t[$x['pb']] ?? 0) + ($x['tur'] === 'alacak' ? $x['tutar'] : -$x['tutar']), 2); return $t; }
 function apd_bakiye($hid) { $t = apd_topla(apd_hareketler($hid)); $o = array(); foreach (array('TRY', 'EUR', 'USD', 'GBP') as $pb) if (isset($t[$pb])) $o[$pb] = $t[$pb]; return $o; }
-// Acenta cari kredisi: kullanilabilir = o para birimindeki bakiye (alacak - borc; bekleyen cari isler dahil), eksiyse 0. Acenta hesabi borca dusemez (sahip 2026-12).
-// Cari rezervasyon / fiyat girisi apd_cariKilit altinda yapilir (ayni anda iki istek ayni krediyi kullanamaz); kilit icinde apd_tumu(true) ile tazelenir.
-function apd_cariKilit($hid) { $y = apd_yol($hid); return $y !== '' ? apa_kilit($y . '-cari') : null; }
-function apd_kullanilabilir($hid, $tazele = false) {
-  if ($tazele) apd_tumu(true);
-  $b = apd_bakiye($hid); $o = array(); foreach (array('TRY', 'EUR', 'USD', 'GBP') as $pb) $o[$pb] = max(0, round((float)($b[$pb] ?? 0), 2)); return $o;
-}
+// Cari bakiye, dort para biriminde (alacak - borc; bekleyen cari isler dahil; eksi = acenta bize borclu). SINIR YOK: acenta bakiyesi olmasa da cari
+// rezervasyon yapar ve hesabi borca duser (sahip 2026-12-29; onceki "borca dusemez" kurali kaldirildi).
+function apd_cariBakiye($hid) { $b = apd_bakiye($hid); $o = array(); foreach (array('TRY', 'EUR', 'USD', 'GBP') as $pb) $o[$pb] = round((float)($b[$pb] ?? 0), 2); return $o; }
 function apd_iki($dil) { return $dil === 'fr' ? ' : ' : ': '; } // Fransizcada iki noktadan once bosluk
 function apd_para($n, $pb, $dil = 'tr') {
   $n = round((float)$n, 2); $z = $n < 0 ? '-' : '';
@@ -149,9 +145,12 @@ function apd_aciklama($x, $dil = 'tr') {
 
 // ------------------------------------------------------------ Acenta saglayicisi (Partner 2. asama)
 // Transfer kaydinda $r['partner'] = {acenta (hid), acenta_ad, odeme ('cari'|'arac'), site_fiyat, indirim_oran, acenta_fiyat, pb, ...} (acenta-api.php yazar).
-//   cari: acenta indirimli fiyati BORCLANIR. arac: misafir site fiyatini araçta soforumuze oder; acentanin payi (site - acenta fiyati) ALACAK yazilir.
+//   cari: acenta indirimli fiyati BORCLANIR. arac: misafir araçta soforumuze oder; indirimi acenta seçer (sahip 2026-12-29, partner.indirim_kime):
+//     'acenta' (ya da alan yok): misafir site fiyatini oder, acentanin payi (site - acenta fiyati) ALACAK yazilir. 'misafir': misafir indirimli fiyati oder, pay yazilmaz.
 //   Iptal edilen transfer hareket uretmez; istisna: cari isin iptal talebi alinistan APD_GEC_IPTAL_SAAT saatten az once geldiyse (partner.gec_iptal)
 //   ya da sahip 'Misafir gelmedi' isaretlediyse (partner.noshow) borc kalir. Hareket tarihi = transfer tarihi.
+// Aracta odemede misafirin odeyecegi tutar
+function apd_misafirFiyat($p) { return round((float)((($p['odeme'] ?? '') === 'arac' && ($p['indirim_kime'] ?? '') === 'misafir') ? ($p['acenta_fiyat'] ?? 0) : ($p['site_fiyat'] ?? 0)), 2); }
 const APD_GEC_IPTAL_SAAT = 12; // ucretsiz iptal: alinis saatinden bu kadar saat oncesine kadar (sahip 2026-12)
 function apd_acentaHareket($hid) {
   $o = array();
@@ -166,7 +165,7 @@ function apd_acentaHareket($hid) {
     $id = 'o' . substr((string)$x['token'], 0, 12);
     // arac: sahip 2026-12-24 - misafir gelmez / odemezse acentaya pay yazilmaz; pay yalniz is tamamlanip (durum tamam) aracta odeme alindiysa (surucu_odeme alindi)
     if (($p['odeme'] ?? '') === 'cari' && $af > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'borc', 'tutar' => $af, 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'cari');
-    elseif (($p['odeme'] ?? '') === 'arac' && ($x['durum'] ?? '') === 'tamam' && ($x['surucu_odeme'] ?? '') === 'alindi' && round($site - $af, 2) > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'alacak', 'tutar' => round($site - $af, 2), 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'indirim', 'site' => $site);
+    elseif (($p['odeme'] ?? '') === 'arac' && ($p['indirim_kime'] ?? '') !== 'misafir' && ($x['durum'] ?? '') === 'tamam' && ($x['surucu_odeme'] ?? '') === 'alindi' && round($site - $af, 2) > 0) $o[] = array('id' => $id, 'tarih' => (string)$x['tarih'], 'tur' => 'alacak', 'tutar' => round($site - $af, 2), 'pb' => $pb, 'aciklama' => $rota . $ay, 'ref' => (string)($x['ref'] ?? ''), 'konu' => 'indirim', 'site' => $site);
   }
   return $o;
 }
@@ -312,7 +311,7 @@ function apd_pdfVeri($hid, $bas, $bit, $dil = 'tr') {
   return $p->cikti('Antalya Airport VIP – ' . $L['baslik'] . ' – ' . $h['ad']);
 }
 // ------------------------------------------------------------ Acenta voucher (rezervasyon onayi, misafire verilir). 10 dil. Acenta fiyati GOSTERILMEZ.
-// arac: misafirin surucuye odeyecegi tutar (site fiyati); cari: 'odendi'. Logo: sitedeki voucher'in TURSAB logosu (assets/pdf/logo.jpg, varsa).
+// arac: misafirin surucuye odeyecegi tutar (apd_misafirFiyat); cari: 'odendi'. Logo: sitedeki voucher'in TURSAB logosu (assets/pdf/logo.jpg, varsa).
 const APD_VDIL = array(
   'tr' => array('hava' => 'Antalya Havalimanı (AYT)', 'baslik' => 'Transfer onayı (voucher)', 'ref' => 'Rezervasyon no', 'tarih' => 'Tarih', 'saatAl' => 'Alınış saati', 'saatInis' => 'Uçak iniş saati', 'kalkis' => 'Uçuş kalkış saati',
     'nereden' => 'Nereden', 'nereye' => 'Nereye', 'ucus' => 'Uçuş', 'kisi' => 'Kişi sayısı', 'arac' => 'Araç', 'misafir' => 'Misafir', 'odeme' => 'Ödeme', 'yapan' => 'Rezervasyonu yapan',
@@ -390,7 +389,7 @@ function apd_voucherVeri($x, $dil = 'en') {
   $arac = ($x['arac_turu'] ?? '') === 'midi' ? $L['midi'] : (AV_ARAC[$x['arac_turu'] ?? ''] ?? '');
   $pb = apd_pbOk($p['pb'] ?? '') ? $p['pb'] : 'TRY';
   if (($p['odeme'] ?? '') === 'cari') $od = $L['odendi'];
-  else $od = !empty($p['fiyat_bekliyor']) || !((float)($p['site_fiyat'] ?? 0) > 0) ? $L['bildirilecek'] : $L['aracOde'] . apd_iki($dil) . str_replace(' ', "\u{00A0}", apd_para((float)$p['site_fiyat'], $pb, $dil)); // tutar ile para birimi ayrilmaz
+  else $od = !empty($p['fiyat_bekliyor']) || !((float)($p['site_fiyat'] ?? 0) > 0) ? $L['bildirilecek'] : $L['aracOde'] . apd_iki($dil) . str_replace(' ', "\u{00A0}", apd_para(apd_misafirFiyat($p), $pb, $dil)); // tutar ile para birimi ayrilmaz
   $S = array(array($L['ref'], $ref), array($L['tarih'], av_tarih((string)($x['tarih'] ?? ''))));
   if ((string)($x['saat'] ?? '') !== '') $S[] = array($gelis ? $L['saatInis'] : $L['saatAl'], (string)$x['saat']);
   if ((string)($x['ucus_saat'] ?? '') !== '' && !$gelis) $S[] = array($L['kalkis'], (string)$x['ucus_saat']);

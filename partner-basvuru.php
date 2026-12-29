@@ -222,6 +222,7 @@ $OY = array(
 );
 // sabit metin (basvuranin adi ya da yazdigi hicbir sey yok); ayni adrese gunde en fazla 1, site geneli gunde en fazla APB_GUN_TOPLAM yanit
 $o = $OY[$dil];
+if (!$R['dosyalar']) $o[2] = str_replace(array('Bilgilerinizi ve belgelerinizi', 'your details and documents', 'Ihre Angaben und Unterlagen', 'данные и документы'), array('Bilgilerinizi', 'your details', 'Ihre Angaben', 'данные'), $o[2]); // acenta belgeyi sonra da verebilir
 $p1 = $o[1]; $p2 = sprintf($o[2], $o[4][$tip], $R['id']);
 $e2 = array(false, '', 'e-posta yok'); $yan = false;
 if (($A['eposta'] ?? '') !== '') {

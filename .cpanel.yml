@@ -37,7 +37,7 @@ deployment:
     # Acenta Partner /acenta-app/ (14 dil) ve Surucu Partner /surucu-app/ (TR+EN): PWA; sw kapsami yalniz kendi klasoru, oturumlu veri/API onbellege alinmaz; .htaccess noindex.
     # Hepsi YENI dosya; sifre/kisisel veri ICERMEZ (veri aav-veri/partner/). Mevcut muhasebeden AYRI. yonetim/sofor/surucu/aav-ortak burada DEGISMEZ.
     - /bin/cp aav-partner.php aav-partner-mail.php aav-partner-hesap.php aav-partner-defter.php aav-partner-push.php aav-partner-havuz.php aav-partner-zaman.php ${DEPLOYPATH}
-    - /bin/cp acenta-api.php surucu-api.php partner-yonetim-acenta.php partner-yonetim-surucu.php partner-zamanli.php ${DEPLOYPATH}
+    - /bin/cp acenta-api.php surucu-api.php partner-yonetim-ekle.php partner-yonetim-acenta.php partner-yonetim-surucu.php partner-zamanli.php ${DEPLOYPATH}
     - /bin/cp partner-yonetim.webmanifest partner-yonetim-sw.js partner-yonetim.php partner-basvuru.php ${DEPLOYPATH}
     - /bin/mkdir -p ${DEPLOYPATH}acenta-app ${DEPLOYPATH}surucu-app
     - /bin/cp -R acenta-app/. ${DEPLOYPATH}acenta-app/
@@ -49,7 +49,7 @@ deployment:
     # yonetim.php: muhasebe ekrani/Excel'i partner islerini, Hesaplar ekrani havuz (surucu partner) islerini atlar (normal kayitlarda cikti ayni)
     # + listede "Acenta: <ad>" rozeti. Bir kez, yedekli (~/yedek-panel-partner-TARIH); tekrar icin ~/.panel-partner-yonetim-eklendi silinir. panel-pb/panel-saat'ten bagimsiz.
     - /bin/bash panel-partner-calistir.sh
-    # "VIP" is takip uygulamasi (sahibin istegi 2026-12-24): /isler.php, telefona eklenir; bugunun + yaklasan isler (SALT OKUNUR) + bildirim. Hepsi YENI dosya.
+    # "VIP" is takip uygulamasi (sahibin istegi 2026-12-24): /isler.php, telefona eklenir; bugunun + yaklasan isler + bildirim; 2026-12-29'dan beri surucu atama ve "Tamamlandi" (kayda yalniz bu ikisi yazar). Hepsi YENI dosya.
     # Veri aav-veri/isler/ (public_html disinda). Form, rezervasyon.php, yonetim, muhasebe, aav-ortak DEGISMEZ. Simge img/logo/ kopyasiyla gelir.
     # Bildirim icin cPanel Cron (dakikada bir) isler-zamanli.php; satir uygulamada Ayarlar'da yazar. aav-partner-push.php'den SONRA kopyalanir.
     - /bin/cp aav-isler.php ${DEPLOYPATH}
@@ -243,6 +243,10 @@ deployment:
     # On yuz (assets/app.js, app/app.js, sw.js +1) YALNIZ PHP yamalari dogrulanmissa, bir kez (~/.panel-saat-on-eklendi). HER deploy'da app.js?v= anahtari.
     # Fiyat/muhasebe hesabi DEGISMEZ, muhasebe.php'ye dokunulmaz. form-js ve sosyal-ikon'dan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash panel-saat-calistir.sh
+    # Surucu linki (sofor.php) ve surucu paneli (surucu.php), sahibin istegi 2026-12-29, BUTUN islerde: once "Misafir alindi" + "No-show"; "Misafir alindi"ya basilinca eski duzen
+    # (No-show yerine "Misafir birakildi", altta "Odeme alindi / Odeme yok"). No-show: is kapanir, panelde zaten var olan "No show" odeme durumu yazilir. Dosya basina bir kez,
+    # yedek ~/yedek-panel-noshow-TARIH; metin tam tutmazsa dokunulmaz. yonetim.php'de yalniz iki tahsilat toplami No show isleri saymaz. Muhasebe, form DEGISMEZ. panel-pb, panel-muh ve panel-saat'ten SONRA.
+    - /bin/bash panel-noshow-calistir.sh
     # HTML pages: browsers ask for a fresh copy each time (Cache-Control: no-cache, 304 if unchanged); owner request 2026-12-24.
     # Adds a BEGIN/END block to the end of .htaccess once, with a backup (~/yedek-htaccess-onbellek-TARIH). No redirect, no URL change.
     # Acenta Partner + Surucu Partner baglantilari (2026-12-24), HER deploy'da, idempotent: tum sayfalarin alt bilgisinde "Uygulamayi Yukle"nin ardina
@@ -281,6 +285,9 @@ deployment:
     # Ana sayfa metni (sahibin istegi 2026-12-29): tr/en/de/ru ana sayfada "Otelinize Ozel VIP Transfer" metninin altina 4 kutu (neler dahil, dort adim, taksiden farki, bolgelere yol).
     # HER deploy'da idempotent, yedek ~/yedek-ana-metin-TARIH. Metin kaynak/ana-metin/metin.json. Baslik, adres, form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. fiyat-sayfa'dan ONCE. Uygulama karsiligi app-gorunum'da.
     - /bin/bash ana-metin-calistir.sh
+    # Ana sayfadaki sikca sorulan sorular (sahibin istegi 2026-12-29): 14 ana sayfada kutular kapali gelir, 7 soru 9'a tamamlanir (gorunen metin + FAQPage). HER deploy'da idempotent,
+    # yedek ~/yedek-sss-TARIH. Metin sss/metin.json. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. ana-metin'den SONRA, fiyat-sayfa'dan ONCE. Uygulama karsiligi app-gorunum'da.
+    - /bin/bash sss-calistir.sh
     # Bolge sayfasi metni (sahibin istegi 2026-12-29; ilk sayfa Alanya, tr/en/de/ru): giris metni, 4 kapali kutu (beldelere gore sure ve fiyat, Antalya mi Gazipasa mi, mola, donus saati), otel adlarina baglanti.
     # HER deploy'da idempotent, yedek ~/yedek-bolge-metin-TARIH, sitemap.xml'de yalniz bu sayfalarin tarihi. Baslik, adres, form alanlari, fiyat hesabi, app.js/data.js, PHP, paneller DEGISMEZ. fiyat-sayfa'dan ONCE.
     - /bin/bash bolge-metin-calistir.sh

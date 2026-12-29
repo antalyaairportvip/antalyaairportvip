@@ -252,12 +252,13 @@ function apy_satir($k, $v, $ham = false) { return $v === '' ? '' : '<dt>' . av_h
 function apy_bolum_basvurular() {
   global $B;
   if ($B !== '') return apy_detay($B);
+  $ekle = function_exists('pe_dugme') ? pe_dugme() : ''; // panelden ekleme (partner-yonetim-ekle.php)
   $tur = isset($_GET['tur']) && is_string($_GET['tur']) && isset(APA_TIP[$_GET['tur']]) ? $_GET['tur'] : '';
   $dur = isset($_GET['durum']) && is_string($_GET['durum']) && isset(APA_DURUM[$_GET['durum']]) ? $_GET['durum'] : '';
   $hep = apa_liste(); $st = array(); $sd = array();
   foreach ($hep as $r) { $st[$r['tip']] = ($st[$r['tip']] ?? 0) + 1; if ($tur === '' || $r['tip'] === $tur) $sd[$r['durum']] = ($sd[$r['durum']] ?? 0) + 1; }
   $q = function ($t, $d) { $x = array_filter(array('tur' => $t, 'durum' => $d)); return 'partner-yonetim.php' . ($x ? '?' . http_build_query($x) : ''); };
-  $o = '<nav class="fl" aria-label="Tür"><a href="' . av_h($q('', $dur)) . '"' . ($tur === '' ? ' aria-current="true"' : '') . '>Tümü <b>' . count($hep) . '</b></a>';
+  $o = $ekle . '<nav class="fl" aria-label="Tür"><a href="' . av_h($q('', $dur)) . '"' . ($tur === '' ? ' aria-current="true"' : '') . '>Tümü <b>' . count($hep) . '</b></a>';
   foreach (APA_TIP as $k => $ad) $o .= '<a href="' . av_h($q($k, $dur)) . '"' . ($tur === $k ? ' aria-current="true"' : '') . '>' . av_h($ad === 'Acenta Partner' ? 'Acenta' : 'Sürücü') . ' <b>' . ($st[$k] ?? 0) . '</b></a>';
   $o .= '</nav><nav class="fl" aria-label="Durum"><a href="' . av_h($q($tur, '')) . '"' . ($dur === '' ? ' aria-current="true"' : '') . '>Tüm durumlar</a>';
   foreach (APA_DURUM as $k => $ad) $o .= '<a href="' . av_h($q($tur, $k)) . '"' . ($dur === $k ? ' aria-current="true"' : '') . '>' . av_h($ad) . ' <b>' . ($sd[$k] ?? 0) . '</b></a>';
@@ -267,7 +268,7 @@ function apy_bolum_basvurular() {
     if (($tur !== '' && $r['tip'] !== $tur) || ($dur !== '' && $r['durum'] !== $dur)) continue;
     $n++; $a = $r['alanlar'];
     $li .= '<li><a class="kt" href="partner-yonetim.php?b=' . av_h($r['id']) . '"><span class="ust"><b>' . av_h(apa_basvuranAd($r) ?: '(adsız)') . '</b><span>' . apy_rozet($r['durum']) . apy_uyariRozet($r) . '</span></span>'
-      . '<span class="alt">' . av_h(APA_TIP[$r['tip']]) . ' · ' . av_h($a['sehir'] ?? '') . ' · ' . av_h(apy_tarih($r['tarih'])) . ' · #' . av_h($r['id']) . '</span></a></li>';
+      . '<span class="alt">' . av_h(APA_TIP[$r['tip']]) . ' · ' . (($a['sehir'] ?? '') !== '' ? av_h($a['sehir']) . ' · ' : '') . av_h(apy_tarih($r['tarih'])) . ' · #' . av_h($r['id']) . '</span></a></li>';
   }
   $o .= $n ? '<ul class="ls">' . $li . '</ul>' : '<p class="bos">Bu süzgeçte başvuru yok.</p>';
   return $o . '<section class="kart" style="margin-top:14px"><h2>Belgelerin yedeği</h2><p class="kc">Partner belgeleri güvenlik için aylık e-posta yedeğine <b>girmez</b> (yalnız başvuru bilgileri girer). Belgelerin kendi kopyanızı ara ara buradan indirip saklayın.</p>'
@@ -277,14 +278,16 @@ function apy_bolum_basvurular() {
 function apy_detay($id) {
   $r = apa_kayit($id);
   if (!$r) return '<p class="bos">Başvuru bulunamadı (silinmiş olabilir).</p><p><a class="bt ik" href="partner-yonetim.php">← Başvurular</a></p>';
-  $a = $r['alanlar']; $c = apy_c(); $tip = $r['tip'];
+  $a = $r['alanlar']; $c = apy_c(); $tip = $r['tip']; $duzen = $tip === 'acenta' && function_exists('pe_duzenleForm'); $elle = ($r['ekleyen'] ?? '') === 'panel';
+  if ($duzen && isset($_GET['duzenle'])) return pe_duzenleForm($r);
   $o = '<p><a class="bt ik" href="partner-yonetim.php?tur=' . av_h($tip) . '">← Başvurular</a></p>';
-  $o .= '<section class="kart"><h2>' . av_h(apa_basvuranAd($r) ?: '(adsız)') . ' ' . apy_rozet($r['durum']) . '</h2><p class="kc">' . av_h(APA_TIP[$tip]) . ' · #' . av_h($r['id']) . ' · ' . av_h(apy_tarih($r['tarih'])) . ' · dil ' . av_h(strtoupper($r['dil'])) . '</p>';
+  $o .= '<section class="kart"><h2>' . av_h(apa_basvuranAd($r) ?: '(adsız)') . ' ' . apy_rozet($r['durum']) . ($elle && function_exists('pe_rozet') ? pe_rozet($r) : '') . '</h2><p class="kc">' . av_h(APA_TIP[$tip]) . ' · #' . av_h($r['id']) . ' · ' . av_h(apy_tarih($r['tarih'])) . ' · dil ' . av_h(strtoupper($r['dil'])) . '</p>';
   $tel = $a['tel'] ?? ''; $wa = av_telWa($tel); $ep = $a['eposta'] ?? '';
   $kim = $tip === 'acenta' ? ($a['yetkili'] ?? '') : ($a['ad'] ?? '');
   foreach (apa_uyarilar($r) as $x) $o .= '<p class="fs ' . ($x[2] === 'gecti' ? 'hata' : 'uy') . '">⚠ ' . av_h($x[0]) . ': ' . av_h(av_tarih($x[1])) . ($x[2] === 'gecti' ? ' – süresi geçti' : ' – ' . ($x[3] === 0 ? 'bugün bitiyor' : $x[3] . ' gün kaldı')) . '</p>';
   $o .= '<div class="ak">';
-  if ($wa !== '') $o .= '<a class="bt wa" href="https://wa.me/' . av_h($wa) . '?text=' . rawurlencode('Merhaba ' . $kim . ', Antalya Airport VIP partner başvurunuz hakkında yazıyoruz.') . '" target="_blank" rel="noopener">WhatsApp</a>';
+  if ($wa !== '') $o .= '<a class="bt wa" href="https://wa.me/' . av_h($wa) . '?text=' . rawurlencode('Merhaba' . ($kim !== '' ? ' ' . $kim : '') . ', Antalya Airport VIP partner ' . ($elle ? 'hesabınız' : 'başvurunuz') . ' hakkında yazıyoruz.') . '" target="_blank" rel="noopener">WhatsApp</a>';
+  if ($duzen) $o .= '<a class="bt ik" href="partner-yonetim.php?b=' . av_h($id) . '&amp;duzenle=1">Bilgileri düzenle</a>';
   if ($tel !== '') $o .= '<a class="bt" href="tel:' . av_h(preg_replace('/[^0-9+]/', '', $tel)) . '">Ara</a>';
   if ($ep !== '') $o .= '<a class="bt" href="mailto:' . av_h($ep) . '">E-posta</a>';
   $o .= '</div><dl>';
@@ -342,7 +345,7 @@ function apy_detay($id) {
     . ($bl ? '<p class="kc">Bildirim: e-posta ' . av_h(strtok((string)($bl['eposta'] ?? '-'), ' ')) . ', başvurana yanıt ' . av_h(strtok((string)($bl['yanit'] ?? '-'), ' ')) . ', WhatsApp ' . av_h(strtok((string)($bl['whatsapp'] ?? '-'), ' ')) . '</p>' : '')
     . '<details class="iz"><summary>İşlem kaydı (' . count((array)($r['islemler'] ?? array())) . ')</summary><div class="tw"><table><thead><tr><th scope="col">Tarih</th><th scope="col">İşlem</th><th scope="col">Eski</th><th scope="col">Yeni</th></tr></thead><tbody>'
     . implode('', array_map(function ($x) { return '<tr><td>' . av_h(apy_tarih($x['t'] ?? '')) . '</td><td>' . av_h($x['islem'] ?? '') . '</td><td>' . av_h($x['eski'] ?? '') . '</td><td>' . av_h($x['yeni'] ?? '') . '</td></tr>'; }, array_reverse((array)($r['islemler'] ?? array())))) . '</tbody></table></div></details>'
-    . '<p class="kc">Partner hesabı: ' . (empty($r['hesap']) ? 'henüz yok (onaylanan partnerlerin uygulama bağlantısı ve giriş bilgileri sonraki aşamada buradan verilecek).' : 'var') . '</p></section>'
+    . '<p class="kc">Partner hesabı: ' . (empty($r['hesap']) ? ($tip === 'acenta' ? 'henüz yok. Durumu “Onaylandı” yapınca “Partner hesapları” bölümünde “Hesap oluştur” düğmesi çıkar.' : 'henüz yok (onaylanan partnerlerin uygulama bağlantısı ve giriş bilgileri sonraki aşamada buradan verilecek).') : ($tip === 'acenta' ? 'var · <a href="partner-yonetim.php?s=hesaplar#h-' . av_h((string)$r['hesap']) . '">giriş bilgileri ve şifre yenileme</a>' : 'var')) . '</p></section>'
     . (apa_silinebilir($r)
       ? '<form class="kart tehlike" method="post" action="partner-yonetim.php" data-onay="Bu başvuru ve tüm belgeleri kalıcı olarak silinsin mi? (Yalnız spam / geçersiz başvurular için.)">' . $c . '<input type="hidden" name="islem" value="sil"><input type="hidden" name="b" value="' . av_h($id) . '"><p class="kc">Yalnız yeni ya da reddedilmiş (hiç onaylanmamış) başvurular silinebilir – spam/geçersiz başvurular için.</p><button class="bt sil" type="submit">Başvuruyu sil</button></form>'
       : '<p class="kart kc">Bu kayıt silinemez: onaylanmış partnerlerin bilgi ve belgeleri denetimde istenebileceği için saklanır. Çalışmayacaksanız durumu “Pasif / Arşiv” yapın.</p>');

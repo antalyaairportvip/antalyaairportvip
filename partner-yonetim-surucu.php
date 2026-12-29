@@ -234,6 +234,7 @@ function apy_bolum_surucu_muhasebe() {
   $css = '<style>.eksi{color:#a3261b}.arti{color:#14532d}td.n{text-align:right;white-space:nowrap}tr.ip td{color:#8a8091;text-decoration:line-through}.tf{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.tf>div{flex:1 1 140px}.ak{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pf{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:end;margin-top:8px}.pf>div{flex:1 1 130px}.pf>.gn{flex:3 1 220px}h2.ab{margin:18px 0 8px}</style>';
   if ($h === '') {
     $L = aph_liste('surucu'); $o = $css . '<section class="kart"><h2>Sürücü Muhasebe</h2><p class="kc">Yalnız Sürücü Partner hesapları; ana muhasebeden ayrıdır. Bakiye <b class="arti">artı</b>: biz sürücüye borçluyuz · <b class="eksi">eksi</b>: sürücü bize borçlu (araçta aldığı ödemeler).</p></section>';
+    if (function_exists('pe_dugme')) $o .= pe_dugme(array('surucu')); // panelden sürücü ekleme (partner-yonetim-ekle.php)
     if (!$L) return $o . '<p class="bos">Henüz Sürücü Partner hesabı yok (Hesaplar bölümünden onaylı başvuruya hesap açılır).</p>';
     $o .= apys_haftaListe($L) . '<h2 class="ab">Sürücüler</h2><ul class="ls">';
     foreach ($L as $x) { $hid = (string)($x['hid'] ?? ''); if (!ahv_hidOk($hid)) continue; $s = ahv_surucu($hid);

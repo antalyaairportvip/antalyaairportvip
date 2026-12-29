@@ -1,8 +1,8 @@
 /* Acenta Partner (/acenta-app/) uygulama calisani. Kapsam YALNIZ /acenta-app/; sitenin /app/ uygulamasini ve sw'sini etkilemez.
    Yalniz uygulama kabugu (giris gerektirmeyen statik dosyalar) onbellege alinir. /acenta-api.php ve /harita.php istekleri (girisli veri, fiyat)
    HIC yakalanmaz ve HIC onbellege alinmaz: tarayicinin kendi yoluyla agdan gelir. Kabuk once agdan, ag yoksa onbellekten verilir. */
-var SURUM = 'aav-acenta-v10';
-var KABUK = ['/acenta-app/', '/acenta-app/app.css?v=10', '/acenta-app/diller.js?v=10', '/acenta-app/yer.js?v=10', '/acenta-app/app.js?v=10', '/acenta-app/manifest.webmanifest', '/acenta-app/icons/icon-108.png', '/acenta-app/icons/icon-192.png'];
+var SURUM = 'aav-acenta-v11';
+var KABUK = ['/acenta-app/', '/acenta-app/app.css?v=11', '/acenta-app/diller.js?v=11', '/acenta-app/yer.js?v=11', '/acenta-app/app.js?v=11', '/acenta-app/manifest.webmanifest', '/acenta-app/icons/icon-108.png', '/acenta-app/icons/icon-192.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(SURUM).then(function (c) { return c.addAll(KABUK); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('aav-acenta-') === 0 && n !== SURUM; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));

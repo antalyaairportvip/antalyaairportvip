@@ -72,3 +72,6 @@ details.deg{margin:8px 0}
 details.deg summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;list-style:none}
 details.deg summary::-webkit-details-marker{display:none}
 details.deg form{margin-top:8px}
+.alts{border-top:1px solid #e1d5ee;margin:8px 0 0;padding:6px 0 0 34px}
+.alts p{font-weight:700;margin:6px 0 0}
+#gbSu{font-weight:700;word-break:break-word}

@@ -14,7 +14,7 @@
 <link rel="icon" href="/acenta-app/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/acenta-app/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acenta Partner">
-<link rel="stylesheet" href="/acenta-app/app.css?v=10">
+<link rel="stylesheet" href="/acenta-app/app.css?v=11">
 </head>
 <body>
 <header class="ust">
@@ -90,7 +90,12 @@
       <label for="rNot" data-t="not">Not (isteğe bağlı)</label><textarea id="rNot" maxlength="300" rows="2"></textarea>
       <fieldset class="odeme"><legend data-t="odeme">Ödeme</legend>
         <label class="ck"><input type="radio" name="odeme" value="cari" checked> <span><b data-t="cari">Cari hesap</b><br><small data-t="cariAc">İndirimli fiyat hesabınıza borç yazılır; araçta ödeme alınmaz.</small></span></label>
-        <label class="ck"><input type="radio" name="odeme" value="arac"> <span><b data-t="arac">Araçta ödeme</b><br><small data-t="aracAc">Misafir site fiyatını araçta sürücüye öder; indirim payınız hesabınıza alacak yazılır.</small></span></label>
+        <label class="ck"><input type="radio" name="odeme" value="arac"> <span><b data-t="arac">Araçta ödeme</b><br><small data-t="aracAc">Misafir ödemeyi araçta sürücüye yapar.</small></span></label>
+        <div id="kInd" class="alts" role="radiogroup" aria-labelledby="indSor" hidden>
+          <p id="indSor" data-t="indSor">İndirimi nasıl kullanmak istersiniz?</p>
+          <label class="ck"><input type="radio" name="ind" value="misafir"> <span><b data-t="indM">İndirimi misafire ver</b><br><small data-t="indMAc">Misafir araçta indirimli fiyatı öder; hesabınıza ayrıca pay yazılmaz.</small></span></label>
+          <label class="ck"><input type="radio" name="ind" value="acenta" checked> <span><b data-t="indA">Komisyon olarak hesabıma yaz</b><br><small data-t="indAAc">Misafir araçta indirimsiz site fiyatını öder; transfer tamamlanıp ödeme alındığında indirim tutarı hesabınıza alacak yazılır (misafir gelmezse yazılmaz).</small></span></label>
+        </div>
       </fieldset>
       <p class="ac" id="cariNot" aria-live="polite"></p>
       <label for="rPb" data-t="pbL">Ödeme para birimi</label><select id="rPb"><option value="TRY">TL (₺)</option><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option></select>
@@ -123,6 +128,16 @@
       </div>
       <div class="dg"><button class="bt" type="submit" data-t="goster">Göster</button><a class="bt ik" id="pdf" href="/acenta-api.php?islem=pdf" target="_blank" rel="noopener" data-t="pdf">Ekstre (PDF)</a></div>
     </form>
+    <details id="gbD" class="deg"><summary class="bt ik tam" data-t="gbT">Kullanıcı adı ve şifre değiştir</summary>
+      <form id="fGb" class="kart" novalidate>
+        <p id="gbSu"></p><p class="ac" data-t="gbAc">Yalnız değiştirmek istediğinizi doldurun. Şu anki şifrenizi unuttuysanız Antalya Airport VIP’ten yeni şifre isteyin.</p>
+        <label for="gbK" data-t="gbKul">Yeni kullanıcı adı (isteğe bağlı)</label><input id="gbK" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
+        <label for="gbS" data-t="gbSif">Yeni şifre (isteğe bağlı, en az 8 karakter)</label><input id="gbS" type="password" autocomplete="new-password" maxlength="72">
+        <label for="gbE" data-t="gbEski">Şu anki şifreniz</label><input id="gbE" type="password" autocomplete="current-password" maxlength="200">
+        <label class="ck"><input id="gbG" type="checkbox"> <span data-t="gbGoster">Şifreleri göster</span></label>
+        <button class="bt tam" type="submit" id="gbB" data-t="gbKaydet">Kaydet</button>
+      </form>
+    </details>
     <ul id="hareket" class="kartlar"></ul>
   </section>
 </main>
@@ -132,8 +147,8 @@
   <button type="button" data-ek="ekHesap" data-t="hesapK">Hesabım</button>
   <button type="button" id="cikis" data-t="cikis">Çıkış</button>
 </nav>
-<script src="/acenta-app/diller.js?v=10"></script>
-<script src="/acenta-app/yer.js?v=10"></script>
-<script src="/acenta-app/app.js?v=10"></script>
+<script src="/acenta-app/diller.js?v=11"></script>
+<script src="/acenta-app/yer.js?v=11"></script>
+<script src="/acenta-app/app.js?v=11"></script>
 </body>
 </html>

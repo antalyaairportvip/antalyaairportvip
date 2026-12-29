@@ -196,7 +196,7 @@ const APA_AYLIK = array('1-10' => '1–10', '11-50' => '11–50', '51-200' => '5
 function apa_sema($tip) {
   if ($tip === 'acenta') return array(
     'firma' => array('Firma unvanı', 1, 't', 120), 'marka' => array('Ticari / marka adı', 0, 't', 120), 'ulke' => array('Ülke', 1, 't', 60),
-    'sehir' => array('Şehir', 1, 't', 60), 'belge_no' => array('TÜRSAB belge no / lisans no', 1, 't', 40), 'vergi' => array('Vergi dairesi / vergi no', 0, 't', 80),
+    'sehir' => array('Şehir', 1, 't', 60), 'belge_no' => array('TÜRSAB belge no / lisans no', 0, 't', 40), 'vergi' => array('Vergi dairesi / vergi no', 0, 't', 80),
     'yetkili' => array('Yetkili ad soyad', 1, 't', 80), 'tel' => array('Telefon / WhatsApp', 1, 'tel', 24), 'eposta' => array('E-posta', 1, 'e', 120),
     'web' => array('Web sitesi', 0, 'u', 160), 'aylik' => array('Aylık tahmini transfer', 0, 's', 8), 'mesaj' => array('Mesaj', 0, 'm', 2000));
   return array(
@@ -205,15 +205,15 @@ function apa_sema($tip) {
     'arac_sayi' => array('Araç sayısı', 1, 'n', 4), 'deneyim' => array('Deneyim (yıl)', 0, 'n', 3), 'diller' => array('Bildiği diller', 0, 't', 120),
     'mesaj' => array('Mesaj', 0, 'm', 2000));
 }
-// belge alanlari: ad => [etiket, zorunlu, en az, en cok]
+// belge alanlari: ad => [etiket, zorunlu, en az, en cok]; hicbiri zorunlu degil, belgeler onaydan sonra istenir (sahibin istegi 2026-12-29)
 function apa_belgeSema($tip) {
-  if ($tip === 'acenta') return array('f_belge' => array('TÜRSAB belgesi / acenta lisansı', 1, 1, 1), 'f_vergi' => array('Vergi levhası', 0, 0, 1));
-  return array('f_ruhsat' => array('Araç ruhsatı', 1, 1, 1), 'f_ehliyet' => array('Sürücü belgesi (ehliyet)', 1, 1, 1), 'f_src' => array('SRC belgesi', 1, 1, 1),
-    'f_sigorta' => array('Zorunlu trafik + koltuk ferdi kaza sigortası', 1, 1, 1), 'f_d2' => array('D2 yetki belgesi', 0, 0, 1),
-    'f_psiko' => array('Psikoteknik belgesi (varsa, isteğe bağlı)', 0, 0, 1), 'f_foto' => array('Araç fotoğrafları', 1, 2, 6));
+  if ($tip === 'acenta') return array('f_belge' => array('TÜRSAB belgesi / acenta lisansı', 0, 0, 1), 'f_vergi' => array('Vergi levhası', 0, 0, 1));
+  return array('f_ruhsat' => array('Araç ruhsatı', 0, 0, 1), 'f_ehliyet' => array('Sürücü belgesi (ehliyet)', 0, 0, 1), 'f_src' => array('SRC belgesi', 0, 0, 1),
+    'f_sigorta' => array('Zorunlu trafik + koltuk ferdi kaza sigortası', 0, 0, 1), 'f_d2' => array('D2 yetki belgesi', 0, 0, 1),
+    'f_psiko' => array('Psikoteknik belgesi (varsa, isteğe bağlı)', 0, 0, 1), 'f_foto' => array('Araç fotoğrafları', 0, 0, 6));
 }
 const APA_ARAC = array('marka' => 'Marka-model', 'yil' => 'Model yılı', 'koltuk' => 'Koltuk sayısı', 'plaka' => 'Plaka');
-function apa_basvuranAd($r) { $a = $r['alanlar'] ?? array(); return $r['tip'] === 'acenta' ? trim(($a['firma'] ?? '') . (($a['yetkili'] ?? '') !== '' ? ' – ' . $a['yetkili'] : '')) : trim(($a['ad'] ?? '') . (($a['firma'] ?? '') !== '' ? ' – ' . $a['firma'] : '')); }
+function apa_basvuranAd($r) { $a = $r['alanlar'] ?? array(); return $r['tip'] === 'acenta' ? implode(' – ', array_filter(array(trim((string)(($a['firma'] ?? '') !== '' ? $a['firma'] : ($a['marka'] ?? ''))), trim((string)($a['yetkili'] ?? ''))), 'strlen')) : implode(' – ', array_filter(array(trim((string)($a['ad'] ?? '')), trim((string)($a['firma'] ?? ''))), 'strlen')); }
 // bos kayit yapisi (sonraki asamalar icin yer tutucular dahil)
 function apa_yeniKayit($tip, $dil, $ipOzet) {
   return array(

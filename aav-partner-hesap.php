@@ -13,6 +13,7 @@ const APH_OTURUM = array('acenta' => 'AAVPA', 'surucu' => 'AAVPS');
 const APH_APP = array('acenta' => '/acenta-app/', 'surucu' => '/surucu-app/');
 const APH_OMUR = 2592000;  // oturum en cok 30 gun
 const APH_BOSTA = 604800;  // 7 gun hic kullanilmazsa oturum kapanir
+const APH_SIFRE_EN_AZ = 8; // elle yazilan sifre en az bu kadar karakter (sahibin verdigi ya da partnerin degistirdigi)
 
 function aph_tipOk($t) { return is_string($t) && isset(APH_OTURUM[$t]); }
 function aph_hidOk($h) { return is_string($h) && preg_match('/^[A-Za-z0-9_-]{4,64}$/', $h) === 1; } // yeni hesaplar: a|s + yymmdd-8hex
@@ -39,8 +40,22 @@ function aph_ascii($s) {
 }
 function aph_kullaniciVar($k) { foreach (aph_liste() as $h) if (av_lower($h['kullanici'] ?? '') === av_lower($k)) return true; return false; }
 function aph_iz(&$h, $islem, $eski = '', $yeni = '') { apa_iz($h, $islem, $eski, $yeni); }
-// Onaylanmis basvurudan hesap. Doner: array('hid','kullanici','sifre' (duz, YALNIZ bir kez)) ya da hata durumunda array('hata' => metin)
-function aph_olustur($basvuruId) {
+// Elle verilen kullanici adi: 3-30 karakter, a-z 0-9 . _ - (basi ve sonu harf/rakam). aph_kulDuzelt: sahibin yazdigini bu bicime cevirir ("Güneş Tur" -> gunestur)
+function aph_kulOk($k) { return is_string($k) && preg_match('/^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/D', $k) === 1; }
+function aph_kulDuzelt($k) {
+  $o = ''; foreach (preg_split('/([._-])/', trim((string)$k), -1, PREG_SPLIT_DELIM_CAPTURE) as $x) $o .= in_array($x, array('.', '_', '-'), true) ? $x : aph_ascii($x);
+  return trim(substr(trim($o, '._-'), 0, 30), '._-');
+}
+function aph_sifreOk($s) { return is_string($s) && strlen($s) <= 72 && preg_match('/^[^\x00-\x1F\x7F]{' . APH_SIFRE_EN_AZ . ',72}$/Du', $s) === 1; } // bcrypt 72 bayttan sonrasini okumaz
+// Hesapta gorunen ad: acenta marka adi, yoksa unvan, yoksa yetkili; surucu ad soyad, yoksa firma
+function aph_adBul($r) {
+  $a = (array)($r['alanlar'] ?? array());
+  $ad = ($r['tip'] ?? '') === 'acenta' ? trim((string)(($a['marka'] ?? '') !== '' ? $a['marka'] : ($a['firma'] ?? ''))) : trim((string)($a['ad'] ?? ''));
+  return av_kes1($ad !== '' ? $ad : apa_basvuranAd($r), 120);
+}
+// Onaylanmis basvurudan hesap. $kulIste / $sifreIste: sahibin verdigi giris bilgisi (bossa otomatik uretilir).
+// Doner: array('hid','kullanici','sifre' (duz, YALNIZ bir kez)) ya da hata durumunda array('hata' => metin)
+function aph_olustur($basvuruId, $kulIste = '', $sifreIste = '') {
   if (!apa_idOk($basvuruId)) return array('hata' => 'Başvuru bulunamadı.');
   $KH = apa_kilit(apa_kayitYol($basvuruId));
   $r = apa_kayit($basvuruId);
@@ -49,16 +64,18 @@ function aph_olustur($basvuruId) {
   if (!empty($r['hesap'])) { apa_kilitBirak($KH); return array('hata' => 'Bu başvurunun hesabı zaten var.'); }
   $tip = $r['tip'] ?? ''; if (!aph_tipOk($tip)) { apa_kilitBirak($KH); return array('hata' => 'Başvuru türü geçersiz.'); }
   $a = (array)($r['alanlar'] ?? array());
-  $ad = $tip === 'acenta' ? trim((string)(($a['marka'] ?? '') !== '' ? $a['marka'] : ($a['firma'] ?? ''))) : trim((string)($a['ad'] ?? ''));
-  if ($ad === '') $ad = apa_basvuranAd($r);
+  $ad = aph_adBul($r);
+  if ($kulIste !== '' && !aph_kulOk($kulIste)) { apa_kilitBirak($KH); return array('hata' => 'Kullanıcı adı geçersiz.'); }
+  if ($sifreIste !== '' && !aph_sifreOk($sifreIste)) { apa_kilitBirak($KH); return array('hata' => 'Şifre en az ' . APH_SIFRE_EN_AZ . ' karakter olmalı.'); }
   $GK = apa_kilit(apa_dir('hesap') . '/kullanici'); // kullanici adi tekligi icin
   $kok = substr(aph_ascii($ad), 0, 10); if (strlen($kok) < 3) $kok = $tip;
   $kul = '';
+  if ($kulIste !== '') { if (aph_kullaniciVar($kulIste)) { apa_kilitBirak($GK); apa_kilitBirak($KH); return array('hata' => 'Bu kullanıcı adı başka bir partnerde var.'); } $kul = $kulIste; }
   for ($i = 0; $i < 50 && $kul === ''; $i++) { $k = $kok . random_int(100, 999); if (!aph_kullaniciVar($k)) $kul = $k; }
   if ($kul === '') { apa_kilitBirak($GK); apa_kilitBirak($KH); return array('hata' => 'Kullanıcı adı üretilemedi.'); }
-  $sifre = aph_sifreUret();
+  $sifre = $sifreIste !== '' ? $sifreIste : aph_sifreUret();
   $hid = ($tip === 'acenta' ? 'a' : 's') . date('ymd') . '-' . bin2hex(random_bytes(4));
-  $h = array('hid' => $hid, 'tip' => $tip, 'basvuru_id' => $basvuruId, 'ad' => av_kes1($ad, 120), 'yetkili' => av_kes1((string)($a['yetkili'] ?? ''), 80),
+  $h = array('hid' => $hid, 'tip' => $tip, 'basvuru_id' => $basvuruId, 'ad' => $ad, 'yetkili' => av_kes1((string)($a['yetkili'] ?? ''), 80),
     'tel' => (string)($a['tel'] ?? ''), 'eposta' => (string)($a['eposta'] ?? ''), 'dil' => in_array($r['dil'] ?? '', APA_DIL, true) ? $r['dil'] : 'tr',
     'kullanici' => $kul, 'hash' => password_hash($sifre, PASSWORD_DEFAULT), 'aktif' => true, 'surum' => 1,
     'olusturma' => date('Y-m-d H:i:s'), 'son_giris' => '', 'islemler' => array());
@@ -90,6 +107,47 @@ function aph_aktif($hid, $bool) {
   aph_iz($h, 'Hesap durumu', $eski ? 'Aktif' : 'Pasif', $bool ? 'Aktif' : 'Pasif');
   $ok = aph_kaydet($h); apa_kilitBirak($K);
   return $ok;
+}
+// Panelde partnerin bilgisi duzeltilince hesaptaki kopyasi da yenilenir (yalniz bu alanlar). Doner: true/false
+function aph_bilgiEsitle($hid, $yeni) {
+  $y = aph_yol($hid); if ($y === '') return false;
+  $K = apa_kilit($y); $h = aph_hesap($hid); $n = 0;
+  if (!$h) { apa_kilitBirak($K); return false; }
+  foreach (array('ad' => 'Ad', 'yetkili' => 'Yetkili', 'tel' => 'Telefon', 'eposta' => 'E-posta', 'dil' => 'Dil') as $k => $et) {
+    if (!isset($yeni[$k]) || (string)($h[$k] ?? '') === (string)$yeni[$k]) continue;
+    aph_iz($h, $et . ' değişti (panel)', (string)($h[$k] ?? ''), (string)$yeni[$k]); $h[$k] = (string)$yeni[$k]; $n++;
+  }
+  $ok = !$n || aph_kaydet($h); apa_kilitBirak($K);
+  return $ok;
+}
+// Acenta kendi giris bilgisini uygulamadan degistirir (yalniz acenta-api.php cagirir; oturum acik; su anki sifre sorulur, yanlis deneme giris kilidine sayilir).
+// Sifre degisince 'surum' artar: diger cihazlardaki oturumlar kapanir, bu cihaz acik kalir. Unutulursa sahip panelden "Şifre yenile" yapar.
+// Doner: array(kod, kullanici adi); kod: ok | kilit | eski | bos | kul | kulvar | sifre | yazma
+function aph_girisDegistir($hid, $eskiSifre, $yeniKul, $yeniSifre) {
+  $h = aph_hesap($hid); if (!$h || $h['tip'] !== 'acenta') return array('yazma', '');
+  $tip = $h['tip']; $kul = (string)$h['kullanici'];
+  if (aph_kilitKalan($tip, $kul) > 0) return array('kilit', $kul);
+  $yeniKul = strtolower(trim((string)$yeniKul)); if ($yeniKul === strtolower($kul)) $yeniKul = '';
+  if ($yeniKul === '' && (string)$yeniSifre === '') return array('bos', $kul);
+  if ($yeniKul !== '' && !aph_kulOk($yeniKul)) return array('kul', $kul);
+  if ((string)$yeniSifre !== '' && !aph_sifreOk($yeniSifre)) return array('sifre', $kul);
+  if (!is_string($eskiSifre) || !password_verify(substr($eskiSifre, 0, 200), (string)$h['hash'])) {
+    aph_basarisiz1(aph_kilitYol(aph_kulAd($tip, $kul)), 5); aph_basarisiz1(aph_kilitYol('ip-' . aph_ipAd()), 20); usleep(400000);
+    return array('eski', $kul);
+  }
+  $GK = apa_kilit(apa_dir('hesap') . '/kullanici'); // aph_olustur ile ayni kilit: ad tekligi
+  if ($yeniKul !== '' && aph_kullaniciVar($yeniKul)) { apa_kilitBirak($GK); return array('kulvar', $kul); }
+  $K = apa_kilit(aph_yol($hid)); $h = aph_hesap($hid); $ok = false;
+  if ($h) {
+    if ($yeniKul !== '') { aph_iz($h, 'Kullanıcı adı değişti (partner, uygulamadan)', $h['kullanici'], $yeniKul); $h['kullanici'] = $yeniKul; }
+    if ((string)$yeniSifre !== '') { $h['hash'] = password_hash($yeniSifre, PASSWORD_DEFAULT); $h['surum'] = (int)($h['surum'] ?? 1) + 1; aph_iz($h, 'Şifre değişti (partner, uygulamadan; diğer cihazlardaki oturumlar kapandı)'); }
+    $ok = aph_kaydet($h);
+  }
+  apa_kilitBirak($K); apa_kilitBirak($GK);
+  if (!$ok) return array('yazma', $kul);
+  if (session_status() === PHP_SESSION_ACTIVE && ($_SESSION['hid'] ?? '') === $hid) { session_regenerate_id(true); $_SESSION['surum'] = (int)($h['surum'] ?? 1); }
+  apa_log('giris bilgisi partner tarafindan degisti ' . $hid . ($yeniKul !== '' ? ' ad' : '') . ((string)$yeniSifre !== '' ? ' sifre' : ''));
+  return array('ok', (string)$h['kullanici']);
 }
 // Hesap kullanilabilir mi: aktif VE basvurusu hala 'onaylandi' (pasif/arsive alinan partner giremez)
 function aph_gecerli($h) {
@@ -175,12 +233,12 @@ function aph_davetMetni($hid, $sifre, $dil) {
   $tip = $h['tip']; $link = APA_SITE . APH_APP[$tip];
   $dil = in_array($dil, APA_DIL, true) ? $dil : 'tr'; if ($tip === 'surucu' && !in_array($dil, array('tr', 'en'), true)) $dil = 'en';
   $T = array(
-    'tr' => array('acenta' => 'Acenta Partner uygulamanız hazır', 'surucu' => 'Sürücü Partner uygulamanız hazır', 'ac' => 'Uygulamayı açın (telefonunuzda “Ana ekrana ekle” ile uygulama olarak kurabilirsiniz)', 'k' => 'Kullanıcı adı', 's' => 'Şifre', 'n' => 'Şifrenizi kimseyle paylaşmayın.'),
-    'en' => array('acenta' => 'Your Agency Partner app is ready', 'surucu' => 'Your Driver Partner app is ready', 'ac' => 'Open the app (on your phone use “Add to Home screen” to install it)', 'k' => 'Username', 's' => 'Password', 'n' => 'Do not share your password with anyone.'),
-    'de' => array('acenta' => 'Ihre Agentur-Partner-App ist bereit', 'surucu' => 'Ihre Fahrer-Partner-App ist bereit', 'ac' => 'App öffnen (auf dem Handy mit „Zum Startbildschirm hinzufügen“ installieren)', 'k' => 'Benutzername', 's' => 'Passwort', 'n' => 'Geben Sie Ihr Passwort an niemanden weiter.'),
-    'ru' => array('acenta' => 'Ваше приложение «Агентство-партнёр» готово', 'surucu' => 'Ваше приложение «Водитель-партнёр» готово', 'ac' => 'Откройте приложение (на телефоне: «Добавить на главный экран»)', 'k' => 'Логин', 's' => 'Пароль', 'n' => 'Никому не сообщайте свой пароль.'));
+    'tr' => array('acenta' => 'Acenta Partner uygulamanız hazır', 'surucu' => 'Sürücü Partner uygulamanız hazır', 'ac' => 'Uygulamayı açın (telefonunuzda “Ana ekrana ekle” ile uygulama olarak kurabilirsiniz)', 'k' => 'Kullanıcı adı', 's' => 'Şifre', 'd' => 'Kullanıcı adınızı ve şifrenizi isterseniz uygulamada “Hesabım” bölümünden değiştirebilirsiniz. ', 'n' => 'Şifrenizi kimseyle paylaşmayın.'),
+    'en' => array('acenta' => 'Your Agency Partner app is ready', 'surucu' => 'Your Driver Partner app is ready', 'ac' => 'Open the app (on your phone use “Add to Home screen” to install it)', 'k' => 'Username', 's' => 'Password', 'd' => 'You can change your username and password in the app under “Account”. ', 'n' => 'Do not share your password with anyone.'),
+    'de' => array('acenta' => 'Ihre Agentur-Partner-App ist bereit', 'surucu' => 'Ihre Fahrer-Partner-App ist bereit', 'ac' => 'App öffnen (auf dem Handy mit „Zum Startbildschirm hinzufügen“ installieren)', 'k' => 'Benutzername', 's' => 'Passwort', 'd' => 'Benutzernamen und Passwort können Sie in der App unter „Konto“ ändern. ', 'n' => 'Geben Sie Ihr Passwort an niemanden weiter.'),
+    'ru' => array('acenta' => 'Ваше приложение «Агентство-партнёр» готово', 'surucu' => 'Ваше приложение «Водитель-партнёр» готово', 'ac' => 'Откройте приложение (на телефоне: «Добавить на главный экран»)', 'k' => 'Логин', 's' => 'Пароль', 'd' => 'Логин и пароль можно изменить в приложении в разделе «Счёт». ', 'n' => 'Никому не сообщайте свой пароль.'));
   $t = $T[$dil];
-  return 'Antalya Airport VIP – ' . $t[$tip] . "\n\n" . $t['ac'] . ":\n" . $link . "\n\n" . $t['k'] . ': ' . $h['kullanici'] . "\n" . $t['s'] . ': ' . $sifre . "\n\n" . $t['n'];
+  return 'Antalya Airport VIP – ' . $t[$tip] . "\n\n" . $t['ac'] . ":\n" . $link . "\n\n" . $t['k'] . ': ' . $h['kullanici'] . "\n" . $t['s'] . ': ' . $sifre . "\n\n" . ($tip === 'acenta' ? $t['d'] : '') . $t['n']; // giris bilgisini uygulamadan degistirme yalniz Acenta Partner'de var
 }
 
 // ============================================================ Partner sozlesmesi (Acenta + Surucu ortak)
@@ -261,6 +319,41 @@ function aph_sozlesmeKabul($hid, $surum) {
   }
   apa_kilitBirak($K); return $ok;
 }
+// 2026-12-29'da degisen odeme maddeleri (cari icin bakiye sarti kalkti; aracta odemede indirim misafire ya da komisyon acentaya). Eski cumleler yayindaki ya da
+// kayitli taslak metinde duruyorsa panel uyarir; duzeltme yalniz taslaga yazilir, yayinlamak sahibin kararidir. dil => [[eski, yeni], ...]
+const APH_SOZ_ESKI = array(
+  'tr' => array(
+    array('– Cari hesap: Cari rezervasyon yalnız hesabınızda biriken alacak kadar yapılabilir; hesabınız borca düşmez.',
+      '– Cari hesap: Rezervasyonun acenta fiyatı hesabınıza borç yazılır; araçta ödeme alınmaz. Hesabınızda alacak olmasa da cari rezervasyon yapabilirsiniz; borcunuzu Antalya Airport VIP’e ödersiniz.'),
+    array('– Araçta ödeme: Misafir ödemeyi araçta yapar. İndirim payınız yalnız transfer tamamlanıp ödemesi alındığında hesabınıza yazılır. Misafir gelmezse (no-show) pay yazılmaz.',
+      '– Araçta ödeme: Misafir ödemeyi araçta yapar. İndirimi nasıl kullanacağınızı her rezervasyonda siz seçersiniz. İndirimi misafire verirseniz misafir indirimli fiyatı öder ve hesabınıza pay yazılmaz. İndirim payını komisyon olarak alırsanız misafir site fiyatını öder; payınız yalnız transfer tamamlanıp ödemesi alındığında hesabınıza yazılır. Misafir gelmezse (no-show) pay yazılmaz.')),
+  'en' => array(
+    array('– On account: On-account bookings are possible only up to the credit accumulated in your account; your account cannot go into debt.',
+      '– On account: The agency price of the booking is debited to your account; nothing is paid in the vehicle. You can book on account even if your account has no credit; you pay the outstanding balance to Antalya Airport VIP.'),
+    array('– Pay in vehicle: The guest pays in the vehicle. Your discount share is credited to your account only when the transfer is completed and paid. No share is credited for no-shows.',
+      '– Pay in vehicle: The guest pays in the vehicle. For each booking you choose how to use the discount. If you give it to the guest, the guest pays the discounted price and nothing is credited to your account. If you take it as commission, the guest pays the website price and your share is credited to your account only when the transfer is completed and paid. No share is credited for no-shows.')),
+  'de' => array(
+    array('– Auf Rechnung: Buchungen auf Rechnung sind nur bis zur Höhe Ihres angesammelten Guthabens möglich; Ihr Konto kann nicht ins Minus gehen.',
+      '– Auf Rechnung: Der Agenturpreis der Buchung wird Ihrem Konto belastet; im Fahrzeug wird nichts gezahlt. Buchungen auf Rechnung sind auch ohne Guthaben möglich; den offenen Betrag zahlen Sie an Antalya Airport VIP.'),
+    array('– Zahlung im Fahrzeug: Der Gast zahlt im Fahrzeug. Ihr Rabattanteil wird Ihrem Konto nur gutgeschrieben, wenn der Transfer durchgeführt und bezahlt wurde. Bei Nichterscheinen (No-Show) gibt es keinen Anteil.',
+      '– Zahlung im Fahrzeug: Der Gast zahlt im Fahrzeug. Bei jeder Buchung wählen Sie, wie der Rabatt verwendet wird. Geben Sie ihn an den Gast weiter, zahlt der Gast den rabattierten Preis und Ihrem Konto wird nichts gutgeschrieben. Nehmen Sie ihn als Provision, zahlt der Gast den Webpreis und Ihr Anteil wird Ihrem Konto nur gutgeschrieben, wenn der Transfer durchgeführt und bezahlt wurde. Bei Nichterscheinen (No-Show) gibt es keinen Anteil.')),
+  'ru' => array(
+    array('– По счёту: Брони по счёту возможны только в пределах накопленного на вашем счёте остатка; счёт не может уйти в минус.',
+      '– По счёту: Цена брони для агентства записывается в долг на ваш счёт; оплаты в машине нет. Бронировать по счёту можно и без остатка на счёте; задолженность вы оплачиваете Antalya Airport VIP.'),
+    array('– Оплата в машине: Гость платит в машине. Ваша доля скидки зачисляется на ваш счёт только после выполненного и оплаченного трансфера. При неявке гостя (no-show) доля не начисляется.',
+      '– Оплата в машине: Гость платит в машине. Для каждой брони вы выбираете, как использовать скидку. Если вы отдаёте её гостю, гость платит цену со скидкой и на ваш счёт ничего не зачисляется. Если вы берёте её как комиссию, гость платит цену сайта, а ваша доля зачисляется на ваш счёт только после выполненного и оплаченного трансфера. При неявке гостя (no-show) доля не начисляется.')),
+);
+function aph_sozEskiVar($M) { if (is_array($M)) foreach (APH_SOZ_ESKI as $d => $L) foreach ($L as $c) if (strpos((string)($M[$d] ?? ''), $c[0]) !== false) return true; return false; }
+// Doner: '' (eski madde yok) | 'yayin' | 'taslak' | 'taslakhazir' (taslak duzeltildi, yayindaki metin eski)
+function aph_sozlesmeEski() {
+  $D = aph_sozDosya('acenta'); $y = (int)$D['surum'] > 0 && aph_sozEskiVar($D['yayin']); $t = aph_sozEskiVar($D['taslak']);
+  return $y ? (is_array($D['taslak']) && !$t ? 'taslakhazir' : 'yayin') : ($t ? 'taslak' : '');
+}
+function aph_sozlesmeEskiDuzelt() {
+  $D = aph_sozDosya('acenta'); $M = is_array($D['taslak']) ? $D['taslak'] : ((int)$D['surum'] > 0 ? (array)$D['yayin'] : aph_sozlesmeTaslak('acenta'));
+  foreach (APH_SOZ_ESKI as $d => $L) foreach ($L as $c) if (isset($M[$d])) $M[$d] = str_replace($c[0], $c[1], (string)$M[$d]);
+  return aph_sozlesmeTaslakKaydet('acenta', $M);
+}
 // Uygulama API'leri icin ortak uc. $H: aph_oturum() hesabi. Doner: null (sozlesme islemi degil) ya da array(http, yanit)
 // GET islem=sozlesme&dil= -> {ok, gerekli, surum, metin, kabul_surum, kabul_tarih} ; POST islem=sozlesme_kabul (surum) -> {ok} | 409 {hata:'surum', surum}
 // Cagiran POST icin CSRF + kaynak denetimini once yapar. Kabul gerekirken diger islemler: 403 {hata:'sozlesme'} (aph_sozlesmeGerekli).
@@ -302,8 +395,8 @@ function aph_sozlesmeVarsayilan($tip, $dil) {
 3. İndirim: Rezervasyonlarınızda site fiyatı üzerinden, Antalya Airport VIP’in belirlediği tek bir indirim oranı uygulanır.
 
 4. Ödeme: Her rezervasyonda ödeme türünü siz seçersiniz: cari hesap ya da araçta ödeme.
-– Araçta ödeme: Misafir ödemeyi araçta yapar. İndirim payınız yalnız transfer tamamlanıp ödemesi alındığında hesabınıza yazılır. Misafir gelmezse (no-show) pay yazılmaz.
-– Cari hesap: Cari rezervasyon yalnız hesabınızda biriken alacak kadar yapılabilir; hesabınız borca düşmez.
+– Araçta ödeme: Misafir ödemeyi araçta yapar. İndirimi nasıl kullanacağınızı her rezervasyonda siz seçersiniz. İndirimi misafire verirseniz misafir indirimli fiyatı öder ve hesabınıza pay yazılmaz. İndirim payını komisyon olarak alırsanız misafir site fiyatını öder; payınız yalnız transfer tamamlanıp ödemesi alındığında hesabınıza yazılır. Misafir gelmezse (no-show) pay yazılmaz.
+– Cari hesap: Rezervasyonun acenta fiyatı hesabınıza borç yazılır; araçta ödeme alınmaz. Hesabınızda alacak olmasa da cari rezervasyon yapabilirsiniz; borcunuzu Antalya Airport VIP’e ödersiniz.
 
 5. Ücretsiz bekleme: Havalimanında uçağın gerçek iniş saatinden sonra 60 dakika, otel ve adres alışlarında 15 dakika.
 
@@ -337,8 +430,8 @@ function aph_sozlesmeVarsayilan($tip, $dil) {
 3. Discount: A single discount rate set by Antalya Airport VIP is applied to the website price of your bookings.
 
 4. Payment: For each booking you choose the payment type: on account or pay in vehicle.
-– Pay in vehicle: The guest pays in the vehicle. Your discount share is credited to your account only when the transfer is completed and paid. No share is credited for no-shows.
-– On account: On-account bookings are possible only up to the credit accumulated in your account; your account cannot go into debt.
+– Pay in vehicle: The guest pays in the vehicle. For each booking you choose how to use the discount. If you give it to the guest, the guest pays the discounted price and nothing is credited to your account. If you take it as commission, the guest pays the website price and your share is credited to your account only when the transfer is completed and paid. No share is credited for no-shows.
+– On account: The agency price of the booking is debited to your account; nothing is paid in the vehicle. You can book on account even if your account has no credit; you pay the outstanding balance to Antalya Airport VIP.
 
 5. Free waiting time: 60 minutes after the actual landing time at the airport; 15 minutes for hotel and address pick-ups.
 
@@ -372,8 +465,8 @@ Contact: info@antalyaairportvip.com',
 3. Rabatt: Auf den Webpreis Ihrer Buchungen wird ein einheitlicher, von Antalya Airport VIP festgelegter Rabattsatz angewendet.
 
 4. Zahlung: Bei jeder Buchung wählen Sie die Zahlungsart: auf Rechnung oder Zahlung im Fahrzeug.
-– Zahlung im Fahrzeug: Der Gast zahlt im Fahrzeug. Ihr Rabattanteil wird Ihrem Konto nur gutgeschrieben, wenn der Transfer durchgeführt und bezahlt wurde. Bei Nichterscheinen (No-Show) gibt es keinen Anteil.
-– Auf Rechnung: Buchungen auf Rechnung sind nur bis zur Höhe Ihres angesammelten Guthabens möglich; Ihr Konto kann nicht ins Minus gehen.
+– Zahlung im Fahrzeug: Der Gast zahlt im Fahrzeug. Bei jeder Buchung wählen Sie, wie der Rabatt verwendet wird. Geben Sie ihn an den Gast weiter, zahlt der Gast den rabattierten Preis und Ihrem Konto wird nichts gutgeschrieben. Nehmen Sie ihn als Provision, zahlt der Gast den Webpreis und Ihr Anteil wird Ihrem Konto nur gutgeschrieben, wenn der Transfer durchgeführt und bezahlt wurde. Bei Nichterscheinen (No-Show) gibt es keinen Anteil.
+– Auf Rechnung: Der Agenturpreis der Buchung wird Ihrem Konto belastet; im Fahrzeug wird nichts gezahlt. Buchungen auf Rechnung sind auch ohne Guthaben möglich; den offenen Betrag zahlen Sie an Antalya Airport VIP.
 
 5. Kostenlose Wartezeit: Am Flughafen 60 Minuten nach der tatsächlichen Landung; bei Abholung am Hotel oder an einer Adresse 15 Minuten.
 
@@ -407,8 +500,8 @@ Kontakt: info@antalyaairportvip.com',
 3. Скидка: К цене сайта по вашим броням применяется единая ставка скидки, установленная Antalya Airport VIP.
 
 4. Оплата: Для каждой брони вы выбираете способ оплаты: по счёту или оплата в машине.
-– Оплата в машине: Гость платит в машине. Ваша доля скидки зачисляется на ваш счёт только после выполненного и оплаченного трансфера. При неявке гостя (no-show) доля не начисляется.
-– По счёту: Брони по счёту возможны только в пределах накопленного на вашем счёте остатка; счёт не может уйти в минус.
+– Оплата в машине: Гость платит в машине. Для каждой брони вы выбираете, как использовать скидку. Если вы отдаёте её гостю, гость платит цену со скидкой и на ваш счёт ничего не зачисляется. Если вы берёте её как комиссию, гость платит цену сайта, а ваша доля зачисляется на ваш счёт только после выполненного и оплаченного трансфера. При неявке гостя (no-show) доля не начисляется.
+– По счёту: Цена брони для агентства записывается в долг на ваш счёт; оплаты в машине нет. Бронировать по счёту можно и без остатка на счёте; задолженность вы оплачиваете Antalya Airport VIP.
 
 5. Бесплатное ожидание: в аэропорту 60 минут после фактической посадки; при подаче к отелю или по адресу 15 минут.
 

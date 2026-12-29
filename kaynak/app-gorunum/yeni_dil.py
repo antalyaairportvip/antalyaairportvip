@@ -5,6 +5,7 @@ Kullanim: python3 kaynak/app-gorunum/yeni_dil.py   -> app-gorunum/dosya/{gorunum
 Once: yeni-dil/tablo.json'da dilin sayfalari olmali. Sonra: app-gorunum/uygula.php'de $DIL ve app.js capalari (<dil>-*.txt)."""
 import re,json,html,hashlib,os,sys,glob
 B=os.path.dirname(os.path.abspath(__file__)); D=f'{B}/../../app-gorunum/dosya'
+sys.path.insert(0,f'{B}/../sss'); import sss as SSS
 def oku(p): return open(p,encoding='utf-8').read()
 CEV=json.loads(oku(f'{B}/ceviri.json')); FRM=json.loads(oku(f'{B}/form.json')); EK=json.loads(oku(f'{B}/dil-ek.json'))
 YD={l:{r[2]:r[0] for r in x['sayfa']} for l,x in json.loads(oku(f'{B}/../../yeni-dil/tablo.json'))['diller'].items()}
@@ -32,7 +33,8 @@ def cev(s,l,K):
 BEB=re.compile(r'<span data-ex="baby">(\d+ TL)</span>')   # SSS'deki bebek koltugu fiyati: gorunum.js formdaki guncel fiyati yazar; ceviri isaretsiz metinle yapilir, sonra isaret geri konur
 ANAM=re.compile(r'<!--ana-metin-->[\s\S]*?<!--/ana-metin-->')   # ana sayfa metni (kaynak/ana-metin) simdilik yalniz tr en de ru: diger dillere gecmez
 def icerik(l,K):
-    o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),re.sub(r'\b200 TL',r'<span data-ex="baby">\g<0></span>',cev(BEB.sub(r'\1',ANAM.sub('',v)),l,K))) for k,v in json.loads(oku(f'{D}/icerik/en.json')).items() if k!='yr'}
+    o={k:re.sub(r'href="(/en/[^"#]*)"',lambda m:'href="%s"'%YD[l].get(m[1],m[1]),re.sub(r'\b200 TL',r'<span data-ex="baby">\g<0></span>',cev(BEB.sub(r'\1',ANAM.sub('',SSS.sil(v))),l,K))) for k,v in json.loads(oku(f'{D}/icerik/en.json')).items() if k!='yr'}
+    o['g3']=SSS.ek(l,o['g3'])   # sik sorulan sorular: iki ek soru sss/metin.json'dan, cevrilmez
     f=f'{D}/icerik/{l}.json'; o['yr']=json.loads(oku(f)).get('yr','') if os.path.exists(f) else ''   # misafir yorumlari: kaynak/yorumlar/olustur.js yazar, burada cevrilmez
     return json.dumps(o,ensure_ascii=False,separators=(',',':'))+'\n'
 def gmetin(l,G):
