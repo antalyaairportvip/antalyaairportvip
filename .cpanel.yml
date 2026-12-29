@@ -43,6 +43,8 @@ deployment:
     - /bin/cp -R acenta-app/. ${DEPLOYPATH}acenta-app/
     - /bin/cp -R surucu-app/. ${DEPLOYPATH}surucu-app/
     - /bin/cp acenta-partner.html surucu-partner.html ${DEPLOYPATH}
+    # Mesafeli Satis Sozlesmesi (sahibin istegi 2026-12-29); YENI dosya, uretici kaynak/odeme/uret.py. Sozlesme baglantisi asagida odeme-calistir.sh ile eklenir.
+    - /bin/cp mesafeli-satis-sozlesmesi.html ${DEPLOYPATH}
     - /bin/cp en/agency-partner.html en/driver-partner.html ${DEPLOYPATH}en/
     - /bin/cp de/agentur-partner.html de/fahrer-partner.html ${DEPLOYPATH}de/
     - /bin/cp ru/agentstvo-partner.html ru/voditel-partner.html ${DEPLOYPATH}ru/
@@ -279,6 +281,9 @@ deployment:
     # Alt bilgiye TripAdvisor ve Yandex Haritalar simgeleri (sahibin istegi 2026-12-28): Instagram ve Facebook ile ayni sirada, logolarin altinda. Depodaki sayfalar guncel gelir; yalniz canlida duran
     # sayfalar burada yamalanir. HER deploy'da idempotent, yedek ~/yedek-tripadvisor-TARIH. Simge yd/img/tripadvisor.svg. Uygulama karsiligi app-gorunum'da. Tum sayfa betiklerinden SONRA.
     - /bin/bash tripadvisor-calistir.sh
+    # Turkce sayfalarin alt bilgisine "Mesafeli Satis Sozlesmesi" baglantisi, Iletisim sayfasina yasal sirket bilgileri, site haritasi + sitemap.xml
+    # (sahibin istegi 2026-12-29). HER deploy'da idempotent, yedek ~/yedek-odeme-TARIH. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. Uygulama karsiligi app-gorunum'da.
+    - /bin/bash odeme-calistir.sh
     # Misafir yorumlari bolumu (sahibin istegi 2026-12-28): 14 ana sayfada alt bilginin hemen ustune; yalniz gercek 5 yildizli yorumlar. HER deploy'da idempotent, yedek ~/yedek-yorumlar-TARIH.
     # Metinler kaynak/yorumlar/yorumlar.json'dan uretilir. Form, fiyat, app.js/data.js, PHP, paneller DEGISMEZ. Uygulama karsiligi app-gorunum'da.
     - /bin/bash yorumlar-calistir.sh

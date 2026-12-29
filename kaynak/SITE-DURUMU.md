@@ -244,3 +244,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 38. VIP uygulamasında sürücü atama ve Tamamlandı (2026-12-29)
 - `/isler.php` artık kayda iki işlem yazar: **Sürücü ata / değiştir** (rehberden ya da elle; yönetimdeki hızlı atamayla aynı alanlar) ve **✓ Tamamlandı** (`ais_tamamla`: misafir alındı + araçta ödemeliyse ödeme alındı + bırakıldı; sürücü "Ödeme yok" dediyse korunur; `islem_kaynak=vip`). İleri tarihli iş kapatılamaz. Havuzdan sürücü partnerin aldığı işte sürücü buradan değişmez.
 - Son 7 günün kapatılmamış işleri "Kapanmamış" düğmesinde görünür (yalnız varsa). Bildirimler ve zamanlayıcı değişmedi, onlar kayda yazmaz.
+
+## 39. Mesafeli Satış Sözleşmesi ve şirket bilgileri (2026-12-30)
+- Yeni sayfa `/mesafeli-satis-sozlesmesi.html` (index, sitemap'te). Yalnız Türkçe; sahip dillere sonra dönecek.
+- Üretici `kaynak/odeme/uret.py` (şirket bilgisi `kaynak/odeme/firma.json`), deploy `odeme-calistir.sh` (her deploy, idempotent): Türkçe sayfaların alt bilgisine sözleşme bağlantısı, `iletisim.html` "Şirket Bilgileri", site haritası, sitemap.xml. Uygulama alt bilgisi (Türkçe) `kaynak/odeme/uygulama.py` → `app-gorunum/`.
+- **Online ödeme beklemede (sahibin kararı 2026-12-30, KURALLAR 18):** ödeme sayfası siteye konmadı, rezervasyon formu aynı; misafir yalnız rezervasyon yapar.
+- Online ödeme açılırken (sahip isteyince): ödeme sayfası, tutar sunucuda rezervasyon kaydıyla karşılaştırılır (ziyaretçinin yazdığı tutara güvenilmez), kart bilgisi saklanmaz; rezervasyon belgesindeki iptal satırı, "ön ödeme yok" yazıları ve sözleşmenin öteki dilleri birlikte ele alınır.
