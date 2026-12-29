@@ -195,3 +195,11 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Metin `kaynak/ana-metin/metin.json` → `kaynak/ana-metin/olustur.py`, ardından `kaynak/app-gorunum/yeni_dil.py`; deploy `ana-metin-calistir.sh` (idempotent, yedekli). Metne düz yazı fiyat konmaz; bebek koltuğu fiyatı `data-ex` ile kendiliğinden güncellenir. Süreler fiyat kartlarıyla aynı tutulur.
 - Dört kutu telefonda, bilgisayarda ve `/app/` içinde KAPALI gelir, misafir dokununca açılır (sahibin isteği 2026-12-29: "kapalı olarak çıksın"); `open` eklenmez. `sayfa-kisa` kuralı ilk `.y-faq` kutusunu atladığı için telefonda SSS'nin tamamı da kapalı başlar. Başlık, adres, form, fiyat, `app.js`/`data.js`, paneller değişmedi.
 - Karşılama bilgisi sahibindendir (2026-12-29): misafir valizini alıp kapıdan çıktığında sürücü hemen karşıda isim yazılı tabelayla bekler. Sitedeki tabela yazıları doğrudur.
+
+## 31. Yönetim panelinde WhatsApp kullanıcı adı ve yer araması (2026-12-29)
+- Sahibin istekleri: numarası görünmeyen misafire WhatsApp kullanıcı adıyla onay mesajı gönderebilmek; elle transfer girerken "Nereden / Nereye"yi harf harf yazmamak, listede yoksa yazdığının kabul edilmesi.
+- `yonetim.php` transfer ekleme ve düzenleme ekranı, kural dosyası `panel-wa/yonetim.kural.php`, deploy `panel-wa-calistir.sh` (bir kez, yedek `~/yedek-panel-wa-TARIH`, işaret `~/.panel-wa-yonetim-eklendi`), panel-reklam'dan sonra.
+- **Kullanıcı adı:** müşteri telefonu kutusuna `@ad`, `ad` ya da `wa.me/ad` yazılabilir. Kayıtta ayrı alan `wa_ad`, `tel` boş kalır; böylece telefonu okuyan diğer ekranlar kullanıcı adını numara sanmaz. Onay, Tur, Teyit ve Dönüş sor düğmeleri `https://wa.me/<ad>?text=...` açar. Numara yazılırsa kayıt ve mesaj eskisiyle aynıdır.
+- WhatsApp yardım sayfası `wa.me/KullanıcıAdı` bağlantısını yazıyor; hazır mesajın (`?text=`) kullanıcı adıyla da geldiği resmî kaynakta doğrulanamadı. Bu yüzden düğmeye basınca mesaj panoya da kopyalanır.
+- **Yer araması:** `harita.php?islem=ara` + `/assets/komsu-otel.js`, ana sayfadaki formla aynı yazılış ("Otel (Mahalle, İlçe)"). Seçilmezse yazılan aynen kaydedilir; formdaki gibi kendiliğinden seçim YOK.
+- VIP uygulaması (`aav-isler.php`): `wa_ad` olan işte WhatsApp düğmesi kullanıcı adıyla açılır. Form, `rezervasyon.php`, `harita.php`, fiyat ve muhasebe değişmedi.
