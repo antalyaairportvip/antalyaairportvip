@@ -249,6 +249,10 @@ deployment:
     # (No-show yerine "Misafir birakildi", altta "Odeme alindi / Odeme yok"). No-show: is kapanir, panelde zaten var olan "No show" odeme durumu yazilir. Dosya basina bir kez,
     # yedek ~/yedek-panel-noshow-TARIH; metin tam tutmazsa dokunulmaz. yonetim.php'de yalniz iki tahsilat toplami No show isleri saymaz. Muhasebe, form DEGISMEZ. panel-pb, panel-muh ve panel-saat'ten SONRA.
     - /bin/bash panel-noshow-calistir.sh
+    # Muhasebe (sahibin istekleri 2026-12-30): EFT / kredi karti odemesi alinmis sayilir, dis acentalarla hesap ve komisyon, kayitli Acentalar sayfasi, "Odeme durumu" kutusu surucuyle
+    # birlikte degisir, donusu kayitli misafire "Donus sor" cikmaz. YENI dosya aav-cari.php (her deploy'da, degistiyse); aav-ortak, yonetim, surucu, sofor.php'ye bir kez, yedekli
+    # (~/yedek-panel-cari-TARIH) kucuk ekler; metin tam tutmazsa dokunulmaz. Eski kayitlar, form, fiyat, partner hesaplari DEGISMEZ. panel-noshow'dan SONRA, site-tam-yedek'ten ONCE.
+    - /bin/bash panel-cari-calistir.sh
     # HTML pages: browsers ask for a fresh copy each time (Cache-Control: no-cache, 304 if unchanged); owner request 2026-12-24.
     # Adds a BEGIN/END block to the end of .htaccess once, with a backup (~/yedek-htaccess-onbellek-TARIH). No redirect, no URL change.
     # Acenta Partner + Surucu Partner baglantilari (2026-12-24), HER deploy'da, idempotent: tum sayfalarin alt bilgisinde "Uygulamayi Yukle"nin ardina

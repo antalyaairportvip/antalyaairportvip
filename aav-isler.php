@@ -78,7 +78,9 @@ function ais_tamamla($k) {
     $z = date('c'); if (empty($r['alindi_zaman'])) $r['alindi_zaman'] = $z;
     if (in_array($r['odeme'] ?? 'arac', array('arac', ''), true) && empty($r['surucu_odeme'])) { $r['surucu_odeme'] = 'alindi'; $r['surucu_odeme_zaman'] = $z; }
     if (($r['odeme_durum'] ?? '') === 'noshow') { $r['odeme_durum'] = 'bekliyor'; unset($r['noshow_zaman'], $r['partner']['noshow']); } // yönetim yeniden açtıysa eski no-show silinir
+    if (($r['surucu_odeme'] ?? '') === 'alindi') $r['odeme_durum'] = 'tamam'; // yönetim listesindeki "Ödeme durumu" kutusu da değişsin
     $r['durum'] = 'tamam'; $r['tamam_zaman'] = $z; $r['islem_kaynak'] = 'vip';
+    if (function_exists('av_kurSabit')) $r = av_kurSabit($r); // tutar ile hakediş farklı para birimindeyse günün kuru kayda yazılır
     return '';
   });
 }
