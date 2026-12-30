@@ -264,3 +264,7 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - **Acentalar** sayfası (`?a=acentalar`, `aav-veri/acentalar.json`): transfer formunda seçilince ad ve telefon dolar.
 - **Dönüş sor:** aynı misafirin 60 gün içinde ters yönde işi varsa çıkmaz.
 - Yeni kayıt alanları `aav-cari.php`'nin başında yazılı; kullanılmayan kayıtlarda tutarlar ve Excel değişmez.
+
+## 41. VIP uygulamasında uçuş kodu Flightradar24'ü açar (2026-12-30)
+- Sahibin isteği: "uçuş koluna bastığımda fly radar açılabilir mi". `/isler.php` iş kartındaki uçuş kodu düğme oldu (`ucusYaz`): iki harfli kod `flightradar24.com/data/flights/pc7289`, üç harfli kod (PGT7289) `flightradar24.com/PGT7289`. Tanınmayan yazı düz kalır; bir satırda iki uçuş varsa ikisi de düğme olur.
+- Dışarıya yalnız uçuş kodu gider (`noreferrer`). Yalnız `isler.php` değişti; kayıt, bildirim, form, paneller aynı. Flightradar24 çalışma ortamından açılamadı, adres sahibin telefonunda denenir.

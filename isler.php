@@ -93,6 +93,7 @@ summary:after{content:"›";font-size:22px;color:#5a4c79;transform:rotate(90deg)
 .rt{font-weight:600;overflow-wrap:anywhere}.al{font-size:14px;color:#5a4c79}.uy{color:#a61b1b;font-weight:700}.ok{color:#14663a;font-weight:600}
 .et{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:4px;background:#ece6f7;color:#3b2a73}.et.y{background:#d4af37;color:#1a1100}.et.g{background:#d9f2e0;color:#14532d}.et.n{background:#fde8e6;color:#8a1c1c}
 .dt{border-top:1px solid #ece6f7;padding:8px 12px 12px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}dt{color:#5a4c79}dd{margin:0;overflow-wrap:anywhere}
+.uc{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#3b2a73;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.ud{align-self:center}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#ece6f7;color:#3b2a73;font-family:inherit;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer}
 .bt.a{background:#d4af37;color:#1a1100}.bt.w{background:#14663a;color:#fff;max-width:none;margin:0}.bt.s{background:#fde8e6;color:#8a1c1c}.bs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bs .bt{flex:1}.sf{background:#f7f4fd;border:1px solid #d9cff0;border-radius:10px;padding:4px 12px 12px;margin-top:12px}.is .bt.w{color:#fff}
 .kt{background:#fff;border:1px solid #d9cff0;border-radius:12px;padding:14px;margin:12px 0}.kt h2{font-size:17px;margin:0 0 6px}.kt p{margin:0 0 10px;font-size:15px}
@@ -136,6 +137,13 @@ function surucuForm(r,kap,dg){ // sürücü atama: rehberden seç ya da elle yaz
   f.onsubmit=function(e){e.preventDefault();var elle=s.value==="__elle",ad=a.value.trim();if(elle&&!ad){a.focus();return}if(!s.value&&!r.surucu){s.focus();return}
     yolla("surucu",{k:r.k,sid:elle?"":s.value,ad:elle?ad:"",plaka:s.value?p.value.trim():""},k)};
   kap.appendChild(f);dg.hidden=true;duzen=true;s.focus()}
+function ucusYaz(u,saat){ // uçuş kodu (PC7289, XQ 123, TK2410) Flightradar24'te o uçuşun sayfasını açan düğme olur; tanınmayan yazı düz kalır
+  var x=el("dd"),re=/(^|[^A-Za-z0-9ÇĞİÖŞÜçğıöşü])([A-Za-z]{3}|[A-Za-z][A-Za-z0-9]|\d[A-Za-z])([ .\-]?)0*([1-9]\d{0,3})(?![A-Za-z0-9])/g,m,i=0;u=u||"";
+  while((m=re.exec(u))){var b=m.index+m[1].length,h=m[2].toUpperCase();if(/^(AYT|GZP|NO|TC)$/.test(h)&&m[3])continue;
+    if(b>i)x.appendChild(document.createTextNode(u.slice(i,b)));i=re.lastIndex;
+    // iki harfli kod: uçuş numarası sayfası; üç harfli (PGT7289): çağrı kodu, canlı harita
+    var a=el("a","uc",u.slice(b,i)+" ✈");a.href="https://www.flightradar24.com/"+(h.length===2?"data/flights/"+(h+m[4]).toLowerCase():h+m[4]);a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",u.slice(b,i)+" uçuşunu Flightradar24'te aç");x.appendChild(a)}
+  if(i<u.length)x.appendChild(document.createTextNode(u.slice(i)));if(saat)x.appendChild(document.createTextNode((u?" · ":"")+saat));return x}
 function kart(r){
   var bit=r.durum==="tamam",d=el("details","is"+(r.yeni?" yeni":"")+(bit?" bitti":"")),s=el("summary"),a=el("div","st",r.saat||"—"),o=el("div");
   if(r.ucusla)a.appendChild(el("small","","uçuş ✈"));if(!r.saat)a.appendChild(el("small","","saat yok"));
@@ -144,7 +152,7 @@ function kart(r){
   if(r.acenta)al.appendChild(el("span","et","Acenta: "+r.acenta));
   al.appendChild(r.surucusuz?el("span","uy","⚠ Sürücü yok"):el("span","ok",r.surucu||"Sürücü yazılmamış"));o.appendChild(al);s.appendChild(a);s.appendChild(o);d.appendChild(s);
   var t=el("div","dt"),l=el("dl");function sa(k,v){if(!v)return;l.appendChild(el("dt","",k));l.appendChild(el("dd","",v))}
-  sa("Misafir",r.misafir+(r.kisi?" · "+r.kisi+" kişi":""));sa("Telefon",r.tel);sa("2. numara",r.tel2);sa("Araç",[r.arac,r.plaka].filter(Boolean).join(" · "));sa("Uçuş",[r.ucus,r.ucus_saat].filter(Boolean).join(" · "));
+  sa("Misafir",r.misafir+(r.kisi?" · "+r.kisi+" kişi":""));sa("Telefon",r.tel);sa("2. numara",r.tel2);sa("Araç",[r.arac,r.plaka].filter(Boolean).join(" · "));if(r.ucus||r.ucus_saat){l.appendChild(el("dt","ud","Uçuş"));l.appendChild(ucusYaz(r.ucus,r.ucus_saat))}
   sa("Sürücü",[r.surucu,r.surucu_tel].filter(Boolean).join(" · "));sa("Araçta alınacak",r.tahsil||(r.ilk?"Ödeme ilk transferde alındı":""));sa("Konum",r.konum);sa("Not",r.not);sa("Rezervasyon",r.ref+(r.ayak?" ("+r.ayak+")":""));t.appendChild(l);
   var b=el("div","bs");if(r.tel)b.appendChild(bt("Ara","","tel:"+r.tel));if(r.wa){var w=bt("WhatsApp","w","https://wa.me/"+r.wa);w.target="_blank";w.rel="noopener";b.appendChild(w)}
   if(r.tel2){b.appendChild(bt("2. numarayı ara","","tel:"+r.tel2));if(r.wa2){var w2=bt("2. numara WhatsApp","w","https://wa.me/"+r.wa2);w2.target="_blank";w2.rel="noopener";b.appendChild(w2)}}
