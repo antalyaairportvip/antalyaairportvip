@@ -177,7 +177,8 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 27. Misafir yorumları bölümü (2026-12-28)
 - 14 ana sayfada alt bilginin hemen üstünde, `/app/` içinde 15 dilde. Kaynak `kaynak/yorumlar/yorumlar.json`, üretici `kaynak/yorumlar/olustur.js` (yeni yorum ekleme komutları başlığında), deploy `yorumlar-calistir.sh`.
 - Yalnız gerçek, sahibin seçtiği 5 yıldızlı yorum; çeviride "çeviri" yazar; işletme sahibinin adıyla yazılmış yorum konmaz. Yıldız işaretlemesi (schema.org) konmaz.
-- Boş kutular "Lütfen siz de yorum bırakın" der: biri TripAdvisor, biri Yandex (Rusçada Yandex önce). Yeni yorum boş kutunun yerini alır.
+- **Sıra 4 kutu (sahibin isteği 2026-12-30).** Boş kutular "Lütfen siz de yorum bırakın" der: Google, TripAdvisor, Yandex (Rusçada Yandex önce). Yeni yorum boş kutunun yerini alır; yer kalmayan bağlantılar son boş kutuda birlikte durur. Geniş ekranda 4 yan yana, 760–999 px 2+2, telefonda yorum ve ilk kutu tam genişlikte, ikisi altta yan yana.
+- Google yorum bağlantısı (sahibin İşletme Profili): `https://g.page/r/CYUkcLvd3wMxEBM/review`, simge `yd/img/google.svg`. "Tur" WhatsApp mesajındaki Google satırı ayrıdır: Yönetim › Fiyat ve harita › "Google yorum bağlantısı" kutusu doluysa yazılır (sahip doldurur).
 - Başlığın altındaki "5 yıldızlı yorumlardan seçtiklerimiz" cümlesi kaldırıldı (`main` a16361c1, 14 ana sayfa ve `/app/`).
 
 ## 28. Dil şeridi (2026-12-28)
