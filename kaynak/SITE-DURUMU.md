@@ -172,13 +172,14 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - Sahibin doğrulanmış Yandex profili: `/maps/org/antalya_airport_vip/161594202753/` (Türkçe sayfalarda `yandex.com.tr`, Rusça `yandex.ru`, diğer dillerde `yandex.com`). Simge `yd/img/yandex.svg`, TripAdvisor'ın yanında dördüncü sırada; tüm sayfalar ve `/app/`.
 - Sayfaları yine `tripadvisor-calistir.sh` → `tripadvisor/uygula.php` yamalar (iki simge birlikte, idempotent). Uygulama: `kaynak/app-gorunum/yandex.py`, ardından `yeni_dil.py`; `app/sw.js` v43.
 - Aynı telefon ve siteyle Yandex'te üç eski, sahibi doğrulanmamış kayıt daha var: 49723335122 (havalimanı, 4,3 puan, 2 yorum), 93209451977, 61227803644. Kayıtlar birleştirilir ya da numara değişirse bağlantı güncellenir.
-- **Tur mesajı iki seçenekli:** `panel-yandex-calistir.sh` (panel-yorum'dan sonra) "Tur" WhatsApp mesajındaki yorum ricasını "TripAdvisor ya da Yandex, hangisini isterseniz" biçimine çevirir (tr/en/de/ru; Rusçada Yandex üstte). Yandex yorum adresi `/maps/org/161594202753/reviews/`. Panelde Google yorum bağlantısı doluysa o satır ayrıca yazılır.
+- **Tur mesajı iki seçenekli:** `panel-yandex-calistir.sh` (panel-yorum'dan sonra) "Tur" WhatsApp mesajındaki yorum ricasını "TripAdvisor ya da Yandex, hangisini isterseniz" biçimine çevirir (tr/en/de/ru; Rusçada Yandex üstte). Yandex yorum adresi `/maps/org/161594202753/reviews/`. (2026-12-30'dan beri Google da listede: bölüm 27.)
 
 ## 27. Misafir yorumları bölümü (2026-12-28)
 - 14 ana sayfada alt bilginin hemen üstünde, `/app/` içinde 15 dilde. Kaynak `kaynak/yorumlar/yorumlar.json`, üretici `kaynak/yorumlar/olustur.js` (yeni yorum ekleme komutları başlığında), deploy `yorumlar-calistir.sh`.
 - Yalnız gerçek, sahibin seçtiği 5 yıldızlı yorum; çeviride "çeviri" yazar; işletme sahibinin adıyla yazılmış yorum konmaz. Yıldız işaretlemesi (schema.org) konmaz.
 - **Sıra 4 kutu (sahibin isteği 2026-12-30).** Boş kutular "Lütfen siz de yorum bırakın" der: Google, TripAdvisor, Yandex (Rusçada Yandex önce). Yeni yorum boş kutunun yerini alır; yer kalmayan bağlantılar son boş kutuda birlikte durur. Geniş ekranda 4 yan yana, 760–999 px 2+2, telefonda yorum ve ilk kutu tam genişlikte, ikisi altta yan yana.
-- Google yorum bağlantısı (sahibin İşletme Profili): `https://g.page/r/CYUkcLvd3wMxEBM/review`, simge `yd/img/google.svg`. "Tur" WhatsApp mesajındaki Google satırı ayrıdır: Yönetim › Fiyat ve harita › "Google yorum bağlantısı" kutusu doluysa yazılır (sahip doldurur).
+- Google yorum bağlantısı (sahibin İşletme Profili): `https://g.page/r/CYUkcLvd3wMxEBM/review`, simge `yd/img/google.svg`.
+- **"Tur" mesajı üç seçenekli (2026-12-30):** `panel-google-calistir.sh` (panel-cari'den sonra, bir kez, yalnız `yonetim.php`): Google, TripAdvisor, Yandex tek listede (Rusçada Yandex üstte). Yönetim › Fiyat ve harita › "Google yorum bağlantısı" kutusu dolu gelir; başka bağlantı kaydedilirse o geçerlidir, boş kaydedilirse yine işletmenin bağlantısı kullanılır (`ym_googleYorum`). `aav-veri/fiyat-ayar.json` dosyasına betik dokunmaz.
 - Başlığın altındaki "5 yıldızlı yorumlardan seçtiklerimiz" cümlesi kaldırıldı (`main` a16361c1, 14 ana sayfa ve `/app/`).
 
 ## 28. Dil şeridi (2026-12-28)

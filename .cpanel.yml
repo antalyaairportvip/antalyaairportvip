@@ -253,6 +253,9 @@ deployment:
     # birlikte degisir, donusu kayitli misafire "Donus sor" cikmaz. YENI dosya aav-cari.php (her deploy'da, degistiyse); aav-ortak, yonetim, surucu, sofor.php'ye bir kez, yedekli
     # (~/yedek-panel-cari-TARIH) kucuk ekler; metin tam tutmazsa dokunulmaz. Eski kayitlar, form, fiyat, partner hesaplari DEGISMEZ. panel-noshow'dan SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash panel-cari-calistir.sh
+    # "Tur" mesajinda yorum icin uc secenek, Google + TripAdvisor + Yandex; "Google yorum baglantisi" kutusu dolu gelir (sahibin istegi 2026-12-30): yalniz yonetim.php, bir kez,
+    # yedek ~/yedek-panel-google-TARIH. Kayitli ayarlar, fiyat, muhasebe DEGISMEZ. panel-cari'den SONRA, site-tam-yedek'ten ONCE.
+    - /bin/bash panel-google-calistir.sh
     # HTML pages: browsers ask for a fresh copy each time (Cache-Control: no-cache, 304 if unchanged); owner request 2026-12-24.
     # Adds a BEGIN/END block to the end of .htaccess once, with a backup (~/yedek-htaccess-onbellek-TARIH). No redirect, no URL change.
     # Acenta Partner + Surucu Partner baglantilari (2026-12-24), HER deploy'da, idempotent: tum sayfalarin alt bilgisinde "Uygulamayi Yukle"nin ardina
