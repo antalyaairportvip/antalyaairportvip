@@ -268,3 +268,9 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 ## 41. VIP uygulamasında uçuş kodu Flightradar24'ü açar (2026-12-30)
 - Sahibin isteği: "uçuş koluna bastığımda fly radar açılabilir mi". `/isler.php` iş kartındaki uçuş kodu düğme oldu (`ucusYaz`): iki harfli kod `flightradar24.com/data/flights/pc7289`, üç harfli kod (PGT7289) `flightradar24.com/PGT7289`. Tanınmayan yazı düz kalır; bir satırda iki uçuş varsa ikisi de düğme olur.
 - Dışarıya yalnız uçuş kodu gider (`noreferrer`). Yalnız `isler.php` değişti; kayıt, bildirim, form, paneller aynı. Flightradar24 çalışma ortamından açılamadı, adres sahibin telefonunda denenir.
+
+## 42. VIP uygulamasında Ekstralar, Onay / Tur düğmeleri ve Geçmiş (2026-12-31)
+- Sahibin isteği: iş kartında misafirin **Ekstraları** (Not'un üstünde; `ek`, o alan hiç yoksa `ek_detay`), eşit boyda iki sıra düğme (**Ara, WhatsApp, Sürücüyü ara / Panel, Onay, Tur**) ve üstte **Geçmiş** düğmesi: son 10 gün (`AIS_GECMIS_GUN`), en yenisi üstte, iptaller hariç, yalnız dokununca yüklenir.
+- **Onay / Tur** metni yönetim panelindekinin aynısıdır ve tek yerde durur: `vip-mesaj-calistir.sh` her deploy'da canlı `yonetim.php`'deki `ym_waMetin` ve çağırdığı `ym_*` işlevlerini `public_html/aav-mesaj.php`'ye çıkarır (`vip-mesaj/cikar.php`; yonetim.php yalnız okunur, elle düzenlenmez). **Panelde mesaj metnini değiştiren her yeni betik `.cpanel.yml`'de bu satırdan ÖNCE olmalı.** cPanel'den elle değiştirilen metin uygulamaya sonraki deploy'da geçer.
+- Çıkan dosya `php -l` ve dört dilde deneme mesajından geçmezse eskisi kalır; hiç yoksa düğmeler "panelden gönderin" der, uygulamanın kalanı çalışır.
+- Bağlantı kart açılınca gelir (`?islem=mesaj`), dokununca WhatsApp açılır ve kayda paneldekiyle aynı işaret konur (`?islem=gonderildi` → `ais_mesajGitti`: `onay_zaman` + `okundu`, `tur_zaman`); düğme yeşil "✔" olur, panelde de öyle görünür. Telefonsuz misafirde düğmeler soluktur.

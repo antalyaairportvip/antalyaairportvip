@@ -1,6 +1,6 @@
 <?php
 // Antalya Airport VIP – "VIP" iş takip uygulaması (yalnız sahip). Adres: /isler.php (sitede bağlantı verilmez; telefona ana ekran uygulaması olarak eklenir).
-// Bugünün ve yaklaşan günlerin işlerini gösterir, bildirim gönderir. Kayda yalnız iki işlem yazar (sahibin isteği 2026-12-29): sürücü atama ve "Tamamlandı"; diğer her değişiklik yonetim.php'den yapılır.
+// Bugünün ve yaklaşan günlerin işlerini gösterir, bildirim gönderir. Kayda yalnız üç işlem yazar (sahibin isteği 2026-12-29 ve 31): sürücü atama, "Tamamlandı" ve "Onay/Tur mesajı gönderildi" işareti; diğer her değişiklik yonetim.php'den yapılır.
 // Giriş: yönetim panelinin kullanıcı adı/şifresi (av_girisDene, aynı deneme sınırı). Oturum çerezi 30 gün; telefonlar Ayarlar'dan tek tek kapatılabilir.
 require __DIR__ . '/aav-ortak.php';
 require __DIR__ . '/aav-isler.php';
@@ -39,9 +39,20 @@ if (isset($_GET['islem'])) {
   if (!$cihaz) $yaz(array('ok' => false, 'hata' => 'giris', 'kod' => $kod === '' ? 'G1' : 'G2'), 401); // G1: telefon giriş kaydını göndermedi, G2: kayıt sunucuda yok/süresi doldu
   if ($islem === 'liste') {
     if ((int)$cihaz['son'] < time() - 3600) { ais_degistir($kod, function ($c) { $c['son'] = time(); return $c; }); is_cerez($t, time() + AIS_OMUR); }
-    $s = ais_simdi(); $b = date('Y-m-d', $s);
-    $yaz(array('ok' => true, 'bugun' => $b, 'yarin' => date('Y-m-d', strtotime($b . ' +1 day')), 'saat' => date('H:i', $s), 'bildirim' => !empty($cihaz['push']), 'cron_ok' => ais_zamanSon() > time() - 900, 'isler' => array_map('ais_ozet', ais_yaklasan()),
-      'eski' => array_map('ais_ozet', ais_kapanmamis()), 'suruculer' => is_suruculer()));
+    $s = ais_simdi(); $b = date('Y-m-d', $s); $T = av_tumu(); $G = ais_gecmis($T);
+    $yaz(array('ok' => true, 'bugun' => $b, 'yarin' => date('Y-m-d', strtotime($b . ' +1 day')), 'saat' => date('H:i', $s), 'bildirim' => !empty($cihaz['push']), 'cron_ok' => ais_zamanSon() > time() - 900, 'isler' => array_map('ais_ozet', ais_yaklasan($T)),
+      'eski' => array_map('ais_ozet', ais_kapanmamis($G)), 'gecmis_n' => count($G), 'suruculer' => is_suruculer()));
+  }
+  if ($islem === 'gecmis') $yaz(array('ok' => true, 'isler' => array_map('ais_ozet', ais_gecmis()))); // son 10 gün
+  if ($islem === 'mesaj') { // Onay ve Tur düğmelerinin WhatsApp bağlantıları: yönetim panelindeki metnin aynısı (aav-mesaj.php'yi kurulum yonetim.php'den çıkarır). Telefon yoksa boş gelir.
+    $k = $v['k'] ?? ''; $r = av_tokenOk($k) ? av_transfer($k) : null; if (!$r) $yaz(array('ok' => false, 'mesaj' => 'Kayıt bulunamadı. Listeyi yenileyin.'), 404);
+    foreach (array('aav-harita.php', 'aav-mesaj.php') as $f) if (is_file(__DIR__ . '/' . $f)) require_once __DIR__ . '/' . $f;
+    if (!function_exists('ym_waMetin')) $yaz(array('ok' => false, 'mesaj' => 'Mesaj hazırlanamadı. Bu mesajı panelden gönderebilirsiniz.'), 409);
+    $yaz(array('ok' => true, 'onay' => (string)ym_waMetin($r, 'onay'), 'tur' => (string)ym_waMetin($r, 'tur')));
+  }
+  if ($islem === 'gonderildi') {
+    $k = is_string($v['k'] ?? null) ? $v['k'] : ''; $m = $v['t'] ?? ''; if (!in_array($m, array('onay', 'tur'), true)) $yaz(array('ok' => false, 'hata' => 'istek'), 400);
+    $h = ais_mesajGitti($k, $m); $r = av_tokenOk($k) ? av_transfer($k) : null; av_iz('ISLER ' . $m . ' mesaji ' . ($r['ref'] ?? '') . ' ' . ($h === '' ? 'ok' : 'RED: ' . $h)); $yaz(array('ok' => $h === '', 'mesaj' => $h), $h === '' ? 200 : 409);
   }
   if ($islem === 'surucu' || $islem === 'tamamla') { // sahibin işlemleri
     $m = function ($a, $n) use ($v) { return is_string($v[$a] ?? null) ? av_kes1($v[$a], $n) : ''; }; $k = $m('k', 40);
@@ -95,7 +106,7 @@ summary:after{content:"›";font-size:22px;color:#5a4c79;transform:rotate(90deg)
 .dt{border-top:1px solid #ece6f7;padding:8px 12px 12px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}dt{color:#5a4c79}dd{margin:0;overflow-wrap:anywhere}
 .uc{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#3b2a73;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.ud{align-self:center}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#ece6f7;color:#3b2a73;font-family:inherit;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer}
-.bt.a{background:#d4af37;color:#1a1100}.bt.w{background:#14663a;color:#fff;max-width:none;margin:0}.bt.s{background:#fde8e6;color:#8a1c1c}.bs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bs .bt{flex:1}.sf{background:#f7f4fd;border:1px solid #d9cff0;border-radius:10px;padding:4px 12px 12px;margin-top:12px}.is .bt.w{color:#fff}
+.bt.a{background:#d4af37;color:#1a1100}.bt.w{background:#14663a;color:#fff;max-width:none;margin:0}.bt.s{background:#fde8e6;color:#8a1c1c}.bs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bs .bt{flex:1}.b3{display:flex;gap:8px;margin-top:8px}dl+.b3{margin-top:12px}.b3 .bt{flex:1 1 0;min-width:0;min-height:48px;padding:4px 6px;line-height:1.15;white-space:normal;text-align:center}.bt.g{background:#d9f2e0;color:#14532d}.bt[aria-disabled=true]{opacity:.45}.sf{background:#f7f4fd;border:1px solid #d9cff0;border-radius:10px;padding:4px 12px 12px;margin-top:12px}.is .bt.w{color:#fff}
 .kt{background:#fff;border:1px solid #d9cff0;border-radius:12px;padding:14px;margin:12px 0}.kt h2{font-size:17px;margin:0 0 6px}.kt p{margin:0 0 10px;font-size:15px}
 .dv{border-color:#d4af37;background:#fffaf0}.ht{background:#fde8e6;color:#8a1c1c;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
 label{display:block;font-size:14px;margin:10px 0 4px}input,select{width:100%;background:#fff;color:#1f1536;font-family:inherit;font-size:16px;padding:12px;border:1px solid #9a86c8;border-radius:10px}
@@ -115,7 +126,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 <script nonce="<?= $nonce ?>">
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)};
-function api(i,v){return fetch("/isler.php?islem="+i,{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"X-Isler":"1","Content-Type":"application/json"},body:JSON.stringify(v||{})}).then(function(r){return r.json().then(function(j){if(r.status===401&&j.hata==="giris")girisGoster(j.kod);return j})})}
+function api(i,v,kal){return fetch("/isler.php?islem="+i,{method:"POST",credentials:"same-origin",cache:"no-store",keepalive:!!kal,headers:{"X-Isler":"1","Content-Type":"application/json"},body:JSON.stringify(v||{})}).then(function(r){return r.json().then(function(j){if(r.status===401&&j.hata==="giris")girisGoster(j.kod);return j})})}
 var sw="serviceWorker"in navigator?navigator.serviceWorker.register("/isler-sw.js",{scope:"/isler.php"}).catch(function(){return null}):Promise.resolve(null);
 function girisGoster(k){$("U").hidden=true;$("B").hidden=true;$("G").hidden=false;$("gk").textContent=k==="G2"?"Oturum kapanmış ("+k+").":""}
 $("gf").addEventListener("submit",function(e){e.preventDefault();var b=e.target.querySelector("button");b.disabled=true;$("gh").hidden=true;
@@ -124,7 +135,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function bt(x,c,h){var e=el(h?"a":"button","bt "+(c||""),x);if(h)e.href=h;return e}
 var D=null,F="hepsi",acik={},duzen=false,GN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 function gun(s){var p=s.split("-"),d=new Date(+p[0],p[1]-1,+p[2]);return +p[2]+" "+AY[p[1]-1]+" "+GN[d.getDay()]}
-var SZ=[["hepsi","Yaklaşan",function(r){return !r.eski}],["eski","Kapanmamış",function(r){return r.eski}],["bugun","Bugün",function(r){return r.tarih===D.bugun}],["yarin","Yarın",function(r){return r.tarih===D.yarin}],["yeni","Yeni",function(r){return r.yeni&&!r.eski}],["bos","Sürücüsüz",function(r){return r.surucusuz&&!r.eski}]];
+var SZ=[["hepsi","Yaklaşan",function(r){return !r.eski}],["gecmis","Geçmiş",function(){return false}],["eski","Kapanmamış",function(r){return r.eski}],["bugun","Bugün",function(r){return r.tarih===D.bugun}],["yarin","Yarın",function(r){return r.tarih===D.yarin}],["yeni","Yeni",function(r){return r.yeni&&!r.eski}],["bos","Sürücüsüz",function(r){return r.surucusuz&&!r.eski}]];
 function yolla(i,v,b){b.disabled=true;return api(i,v).then(function(j){if(j.hata==="giris")return;if(!j.ok){alert(j.mesaj||"Kaydedilemedi, tekrar deneyin.");b.disabled=false;return}duzen=false;son="";(function y(){if(mesgul)setTimeout(y,250);else yukle(true)})()}).catch(function(){alert("Bağlantı kurulamadı, kaydedilemedi. Tekrar deneyin.");b.disabled=false})}
 function surucuForm(r,kap,dg){ // sürücü atama: rehberden seç ya da elle yaz
   var f=el("form","sf"),i="s"+r.k.slice(0,8),l1=el("label","","Sürücü"),s=el("select"),l2=el("label","","Sürücü adı soyadı"),a=el("input"),l3=el("label","","Plaka"),p=el("input"),sec="";
@@ -144,6 +155,15 @@ function ucusYaz(u,saat){ // uçuş kodu (PC7289, XQ 123, TK2410) Flightradar24'
     // iki harfli kod: uçuş numarası sayfası; üç harfli (PGT7289): çağrı kodu, canlı harita
     var a=el("a","uc",u.slice(b,i)+" ✈");a.href="https://www.flightradar24.com/"+(h.length===2?"data/flights/"+(h+m[4]).toLowerCase():h+m[4]);a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",u.slice(b,i)+" uçuşunu Flightradar24'te aç");x.appendChild(a)}
   if(i<u.length)x.appendChild(document.createTextNode(u.slice(i)));if(saat)x.appendChild(document.createTextNode((u?" · ":"")+saat));return x}
+// Onay ve Tur düğmeleri: metin yönetim panelindekiyle aynıdır, kart açılınca sunucudan gelir; dokununca WhatsApp açılır ve kayda "gönderildi" işareti konur
+function mesajlar(r,kap){var L={},yuk=false,ht="";["onay","tur"].forEach(function(t){var ad=t==="onay"?"Onay":"Tur",a=el("a","bt");L[t]=a;
+    a.isaret=function(){a.textContent=(r[t]?"✔ ":"")+ad;a.classList.toggle("g",r[t])};a.isaret();a.setAttribute("role","button");a.setAttribute("aria-disabled","true");
+    a.onclick=function(){if(!a.href){if(ht)alert(ht);yukle();return}
+      if(!r[t])api("gonderildi",{k:r.k,t:t},true).then(function(j){if(j.ok){r[t]=true;a.isaret()}}).catch(function(){})};kap.appendChild(a)});
+  function yukle(){if(yuk)return;yuk=true;ht="";api("mesaj",{k:r.k}).then(function(j){if(j.hata==="giris")return;yuk=false;if(!j.ok){ht=j.mesaj||"Mesaj hazırlanamadı.";return}
+    ["onay","tur"].forEach(function(t){var a=L[t];if(!j[t]){ht="Misafirin telefonu kayıtlı değil, mesaj gönderilemez.";return}a.href=j[t];a.target="_blank";a.rel="noopener noreferrer";a.removeAttribute("role");a.removeAttribute("aria-disabled")})
+  }).catch(function(){yuk=false;ht="Bağlantı kurulamadı. Tekrar deneyin."})}
+  return yukle}
 function kart(r){
   var bit=r.durum==="tamam",d=el("details","is"+(r.yeni?" yeni":"")+(bit?" bitti":"")),s=el("summary"),a=el("div","st",r.saat||"—"),o=el("div");
   if(r.ucusla)a.appendChild(el("small","","uçuş ✈"));if(!r.saat)a.appendChild(el("small","","saat yok"));
@@ -153,27 +173,32 @@ function kart(r){
   al.appendChild(r.surucusuz?el("span","uy","⚠ Sürücü yok"):el("span","ok",r.surucu||"Sürücü yazılmamış"));o.appendChild(al);s.appendChild(a);s.appendChild(o);d.appendChild(s);
   var t=el("div","dt"),l=el("dl");function sa(k,v){if(!v)return;l.appendChild(el("dt","",k));l.appendChild(el("dd","",v))}
   sa("Misafir",r.misafir+(r.kisi?" · "+r.kisi+" kişi":""));sa("Telefon",r.tel);sa("2. numara",r.tel2);sa("Araç",[r.arac,r.plaka].filter(Boolean).join(" · "));if(r.ucus||r.ucus_saat){l.appendChild(el("dt","ud","Uçuş"));l.appendChild(ucusYaz(r.ucus,r.ucus_saat))}
-  sa("Sürücü",[r.surucu,r.surucu_tel].filter(Boolean).join(" · "));sa("Araçta alınacak",r.tahsil||(r.ilk?"Ödeme ilk transferde alındı":""));sa("Konum",r.konum);sa("Not",r.not);sa("Rezervasyon",r.ref+(r.ayak?" ("+r.ayak+")":""));t.appendChild(l);
-  var b=el("div","bs");if(r.tel)b.appendChild(bt("Ara","","tel:"+r.tel));if(r.wa){var w=bt("WhatsApp","w","https://wa.me/"+r.wa);w.target="_blank";w.rel="noopener";b.appendChild(w)}
-  if(r.tel2){b.appendChild(bt("2. numarayı ara","","tel:"+r.tel2));if(r.wa2){var w2=bt("2. numara WhatsApp","w","https://wa.me/"+r.wa2);w2.target="_blank";w2.rel="noopener";b.appendChild(w2)}}
-  if(r.surucu_tel)b.appendChild(bt("Sürücüyü ara","","tel:"+r.surucu_tel));var p=bt("Panel","a","/yonetim.php?a=duzenle&k="+encodeURIComponent(r.k));p.target="_blank";p.rel="noopener";b.appendChild(p);t.appendChild(b);
-  if(!bit){var c=el("div","bs");if(r.havuz)t.appendChild(el("p","al","Bu işi havuzdan bir sürücü partner aldı; sürücü Partner Yönetim › Havuz bölümünden değişir."));
+  sa("Sürücü",[r.surucu,r.surucu_tel].filter(Boolean).join(" · "));sa("Araçta alınacak",r.tahsil||(r.ilk?"Ödeme ilk transferde alındı":""));sa("Konum",r.konum);if(r.ek&&r.ek.length){var ek=el("dd","ek");r.ek.forEach(function(x){ek.appendChild(el("div","",x))});l.appendChild(el("dt","","Ekstralar"));l.appendChild(ek)}sa("Not",r.not);sa("Rezervasyon",r.ref+(r.ayak?" ("+r.ayak+")":""));t.appendChild(l);
+  var b=el("div","b3");if(r.tel)b.appendChild(bt("Ara","","tel:"+r.tel));if(r.wa){var w=bt("WhatsApp","w","https://wa.me/"+r.wa);w.target="_blank";w.rel="noopener";b.appendChild(w)}
+  if(r.surucu_tel)b.appendChild(bt("Sürücüyü ara","","tel:"+r.surucu_tel));if(b.firstChild)t.appendChild(b);
+  if(r.tel2){b=el("div","b3");b.appendChild(bt("2. numarayı ara","","tel:"+r.tel2));if(r.wa2){var w2=bt("2. numara WhatsApp","w","https://wa.me/"+r.wa2);w2.target="_blank";w2.rel="noopener";b.appendChild(w2)}t.appendChild(b)}
+  b=el("div","b3");var p=bt("Panel","a","/yonetim.php?a=duzenle&k="+encodeURIComponent(r.k));p.target="_blank";p.rel="noopener";b.appendChild(p);var my=mesajlar(r,b);t.appendChild(b);
+  if(!bit){var c=el("div","b3");if(r.havuz)t.appendChild(el("p","al","Bu işi havuzdan bir sürücü partner aldı; sürücü Partner Yönetim › Havuz bölümünden değişir."));
     else{var sd=bt(r.surucu?"Sürücüyü değiştir":"Sürücü ata",r.surucu?"":"a");sd.type="button";sd.onclick=function(){surucuForm(r,t,sd)};c.appendChild(sd)}
     if(r.bitir){var tm=bt("✓ Tamamlandı","w");tm.type="button";tm.onclick=function(){if(confirm("İş tamamlandı olarak kapatılsın mı?"+(r.surucu?"":"\n\n⚠ Bu işte sürücü yazılı değil.")+"\n\nMisafir alındı"+(r.tahsil&&!r.sodeme?", ödeme alındı ("+r.tahsil+")":"")+" ve misafir bırakıldı sayılır. Sürücünün düğmelere basmasına gerek kalmaz."))yolla("tamamla",{k:r.k},tm)};c.appendChild(tm)}
     if(c.firstChild)t.insertBefore(c,b.nextSibling)}
   d.appendChild(t);
-  if(acik[r.k])d.open=true;d.addEventListener("toggle",function(){acik[r.k]=d.open});return d}
+  if(acik[r.k]){d.open=true;my();my=null}d.addEventListener("toggle",function(){acik[r.k]=d.open;if(d.open&&my){my();my=null}});return d}
 function ciz(){
-  duzen=false;var I=D.isler.concat((D.eski||[]).map(function(r){r.eski=true;return r})),n={};SZ.forEach(function(z){n[z[0]]=I.filter(z[2]).length});
+  duzen=false;var I=D.isler.concat((D.eski||[]).map(function(r){r.eski=true;return r})),n={};SZ.forEach(function(z){n[z[0]]=I.filter(z[2]).length});n.gecmis=D.gecmis_n||0;
   $("oz").textContent="Bugün "+n.bugun+" iş · Yarın "+n.yarin+" iş";$("oz2").textContent=(n.bos?"⚠ "+n.bos+" işte sürücü yok · ":"")+"Saat "+D.saat;
-  if(!n[F]&&F==="eski")F="hepsi";var S=$("sek");S.textContent="";SZ.forEach(function(z){if(z[0]==="eski"&&!n.eski)return;var b=el("button","",z[1]+" "+n[z[0]]);b.setAttribute("aria-pressed",z[0]===F);b.onclick=function(){F=z[0];ciz()};S.appendChild(b)});
-  var L=$("li"),f=SZ.filter(function(z){return z[0]===F})[0][2],G=I.filter(f),y=window.scrollY,gs=[];L.textContent="";
+  if(!n[F]&&F==="eski")F="hepsi";var S=$("sek");S.textContent="";SZ.forEach(function(z){if(z[0]==="eski"&&!n.eski)return;var b=el("button","",z[1]+" "+n[z[0]]);b.setAttribute("aria-pressed",z[0]===F);b.onclick=function(){F=z[0];if(F==="gecmis"){GC={l:[],h:""};gecmis()}ciz()};S.appendChild(b)});
+  var L=$("li"),f=SZ.filter(function(z){return z[0]===F})[0][2],G=F==="gecmis"?GC.l:I.filter(f),y=window.scrollY,gs=[];L.textContent="";
   if(F==="hepsi")gs=[D.bugun,D.yarin];if(F==="bugun")gs=[D.bugun];if(F==="yarin")gs=[D.yarin];G.forEach(function(r){if(gs.indexOf(r.tarih)<0)gs.push(r.tarih)});
   gs.forEach(function(t){var R=G.filter(function(r){return r.tarih===t}),h=el("h2","gun"),ad=t===D.bugun?"BUGÜN":t===D.yarin?"YARIN":"";h.appendChild(document.createTextNode((ad?ad+" · ":"")+gun(t)));h.appendChild(el("span","",R.length?R.length+" iş":"iş yok"));L.appendChild(h);R.forEach(function(r){L.appendChild(kart(r))})});
-  if(!gs.length)L.appendChild(el("p","bos",F==="yeni"?"Yeni rezervasyon yok.":"Sürücüsüz iş yok."));
+  if(F==="gecmis"){if(GC.h)L.appendChild(el("p","ht",GC.h));if(GC.y&&!GC.l.length)L.appendChild(el("p","bos","Yükleniyor…"));else if(GC.h){var dh=bt("Tekrar dene","a");dh.type="button";dh.onclick=function(){dh.disabled=true;gecmis()};L.appendChild(dh)}else if(!GC.l.length)L.appendChild(el("p","bos","Son 10 günde iş yok."))}
+  else if(!gs.length)L.appendChild(el("p","bos",F==="yeni"?"Yeni rezervasyon yok.":"Sürücüsüz iş yok."));
   window.scrollTo(0,y);if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){})}
-var son="",mesgul=false;
-function yukle(zorla){if(mesgul||(duzen&&!zorla))return Promise.resolve();mesgul=true;return api("liste").then(function(j){mesgul=false;if(j.hata==="giris")return;if(!j.ok)throw 0;$("G").hidden=true;$("B").hidden=true;$("U").hidden=false;$("ht").hidden=true;var k=JSON.stringify([j.bugun,j.isler,j.eski,j.suruculer]);if(duzen){return}D=j;if(k!==son){son=k;ciz()}else $("oz2").textContent=$("oz2").textContent.replace(/\d\d:\d\d$/,j.saat);dav()}).catch(function(){mesgul=false;$("B").textContent="Bağlantı kurulamadı. İnternetinizi kontrol edin, birazdan yeniden denenecek.";$("ht").textContent="Liste yenilenemedi. İnternet bağlantınızı kontrol edin."+(D?" Görünen liste "+D.saat+" saatine ait.":"");$("ht").hidden=false})}
+var son="",mesgul=false,GC={l:[],h:""};
+function gecmis(){ // son 10 günün işleri yalnız "Geçmiş" düğmesine dokununca gelir
+  if(GC.y)return;var g=GC;g.y=true;function bit(h){g.y=false;g.h=h;if(g===GC&&F==="gecmis"&&!duzen)ciz()}
+  api("gecmis").then(function(j){if(j.hata==="giris"){g.y=false;return}if(!j.ok)throw 0;g.l=j.isler;bit("")}).catch(function(){bit("Geçmiş işler alınamadı. İnternet bağlantınızı kontrol edin.")})}
+function yukle(zorla){if(mesgul||(duzen&&!zorla))return Promise.resolve();mesgul=true;return api("liste").then(function(j){mesgul=false;if(j.hata==="giris")return;if(!j.ok)throw 0;$("G").hidden=true;$("B").hidden=true;$("U").hidden=false;$("ht").hidden=true;var k=JSON.stringify([j.bugun,j.isler,j.eski,j.suruculer,j.gecmis_n]);if(duzen){return}D=j;if(k!==son){son=k;if(F==="gecmis")gecmis();ciz()}else $("oz2").textContent=$("oz2").textContent.replace(/\d\d:\d\d$/,j.saat);dav()}).catch(function(){mesgul=false;$("B").textContent="Bağlantı kurulamadı. İnternetinizi kontrol edin, birazdan yeniden denenecek.";$("ht").textContent="Liste yenilenemedi. İnternet bağlantınızı kontrol edin."+(D?" Görünen liste "+D.saat+" saatine ait.":"");$("ht").hidden=false})}
 var P="PushManager"in window&&"Notification"in window&&"serviceWorker"in navigator,EV=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function dav(){var g=!D.bildirim,z=!g&&!D.cron_ok;$("dv").hidden=!g&&!z;if(z){$("dvm").textContent="Zamanlayıcı şu an çalışmıyor, bu yüzden bildirim gelmez. cPanel’e eklenecek satır ⚙ Ayarlar’da yazıyor. Eklenince bu kutu kaybolur.";$("dvb").hidden=true;$("dvh").textContent="Bildirim izni tamam ✓ – son adım kaldı";return}if(!g)return;$("dvh").textContent="Bildirimleri açın";
   if(IOS&&!EV){$("dvm").textContent="Önce uygulamayı ana ekrana ekleyin: Safari'de Paylaş düğmesi › Ana Ekrana Ekle. Sonra VIP simgesinden açıp bildirimleri açın.";$("dvb").hidden=true}

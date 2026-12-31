@@ -51,7 +51,7 @@ deployment:
     # yonetim.php: muhasebe ekrani/Excel'i partner islerini, Hesaplar ekrani havuz (surucu partner) islerini atlar (normal kayitlarda cikti ayni)
     # + listede "Acenta: <ad>" rozeti. Bir kez, yedekli (~/yedek-panel-partner-TARIH); tekrar icin ~/.panel-partner-yonetim-eklendi silinir. panel-pb/panel-saat'ten bagimsiz.
     - /bin/bash panel-partner-calistir.sh
-    # "VIP" is takip uygulamasi (sahibin istegi 2026-12-24): /isler.php, telefona eklenir; bugunun + yaklasan isler + bildirim; 2026-12-29'dan beri surucu atama ve "Tamamlandi" (kayda yalniz bu ikisi yazar). Hepsi YENI dosya.
+    # "VIP" is takip uygulamasi (sahibin istegi 2026-12-24): /isler.php, telefona eklenir; bugunun + yaklasan isler + bildirim; 2026-12-29'dan beri surucu atama ve "Tamamlandi", 2026-12-31'den beri Onay/Tur mesaji isareti (kayda yalniz bu ucu yazar). Hepsi YENI dosya.
     # Veri aav-veri/isler/ (public_html disinda). Form, rezervasyon.php, yonetim, muhasebe, aav-ortak DEGISMEZ. Simge img/logo/ kopyasiyla gelir.
     # Bildirim icin cPanel Cron (dakikada bir) isler-zamanli.php; satir uygulamada Ayarlar'da yazar. aav-partner-push.php'den SONRA kopyalanir.
     - /bin/cp aav-isler.php ${DEPLOYPATH}
@@ -256,6 +256,9 @@ deployment:
     # "Tur" mesajinda yorum icin uc secenek, Google + TripAdvisor + Yandex; "Google yorum baglantisi" kutusu dolu gelir (sahibin istegi 2026-12-30): yalniz yonetim.php, bir kez,
     # yedek ~/yedek-panel-google-TARIH. Kayitli ayarlar, fiyat, muhasebe DEGISMEZ. panel-cari'den SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash panel-google-calistir.sh
+    # VIP uygulamasinda (/isler.php) "Onay" ve "Tur" dugmeleri (sahibin istegi 2026-12-31): mesaj metni canli yonetim.php'den aynen alinip aav-mesaj.php yapilir; yonetim.php yalniz OKUNUR.
+    # HER deploy'da, yonetim.php'yi degistiren TUM betiklerden SONRA. Denemeden gecmezse eski dosya kalir.
+    - /bin/bash vip-mesaj-calistir.sh
     # HTML pages: browsers ask for a fresh copy each time (Cache-Control: no-cache, 304 if unchanged); owner request 2026-12-24.
     # Adds a BEGIN/END block to the end of .htaccess once, with a backup (~/yedek-htaccess-onbellek-TARIH). No redirect, no URL change.
     # Acenta Partner + Surucu Partner baglantilari (2026-12-24), HER deploy'da, idempotent: tum sayfalarin alt bilgisinde "Uygulamayi Yukle"nin ardina
