@@ -6,7 +6,8 @@
 // Ayar: aav-veri/takas-ayar.json. Sayim: aav-veri/takas-isler.json - transfer kayitlari AV_SAKLAMA_GUN sonra silindigi icin ayri tutulur (misafir adi, adres YAZILMAZ).
 // Kayittaki YENI alanlar (yalniz elle duzeltilince): takas_yon = ver | al | yok,  takas_bolge = ATK_BOLGE anahtari,  takas_para = biz | ortak (para kimde),  takas_iki = 1 (isi yapan, oteki tarafin yaptigi yonun parasini da aldi; yonler ayri ayri kayitliysa).  takas_kapandi = 1: "Hesap goruldu" damgasini takas koydu (geri alinabilir).
 // takas_iz: elle secimin yapildigi andaki durum (surucu / acenta ortak mi, odeme durumu, adres). Bunlar sonradan degisirse elle secim GECERSIZ olur, sistem yeniden kendi hesaplar.
-// Ayar yapilmamissa hicbir sey DEGISMEZ.
+// Ayar yapilmamissa hicbir sey DEGISMEZ. Iki paneli baglayan kopru: aav-kopru.php (kayitta 'kopru' alani).
+if (is_file(__DIR__ . '/aav-kopru.php')) require_once __DIR__ . '/aav-kopru.php';
 const ATK_BOLGE = array( // yakindan uzaga (iki adres arasi islerde uzak olan sayilir)
   'merkez' => 'Antalya merkez', 'lara' => 'Lara - Kundu', 'konyaalti' => 'Konyaaltı', 'dosemealti' => 'Döşemealtı', 'belek' => 'Belek', 'kemer' => 'Kemer', 'side' => 'Side', 'korkuteli' => 'Korkuteli - Elmalı',
   'olimpos' => 'Çıralı - Olimpos', 'kumluca' => 'Kumluca - Finike', 'akseki' => 'Akseki', 'alanya' => 'Alanya', 'demre' => 'Demre', 'gazipasa' => 'Gazipaşa', 'kas' => 'Kaş - Kalkan', 'fethiye' => 'Fethiye', 'diger' => 'Diğer');
@@ -89,7 +90,7 @@ function atk_otoPara($r) { // misafirin parasi kimde kaldi, sistemin buldugu: bi
   $yapan = $y === 'al' ? 'biz' : 'ortak'; $sahip = $y === 'ver' ? 'biz' : 'ortak'; $bas = atk_ayar()['bas'];
   if ($d === 'alindi') return $yapan; if ($d === '') return $o || ($bas !== '' && (string)($r['tarih'] ?? '') < $bas) ? $yapan : '?'; // sayim baslamadan onceki isler sorulmaz: isi yapan almistir
   if ($d === 'eft' || $d === 'kart') return 'biz'; // bizim hesaba geldi
-  $b = atk_esYon($r);
+  $b = atk_esYon($r); $pk = $y === 'al' && ($d === 'ilk' || $d === 'yok') ? ($r['kopru']['pk'] ?? '') : ''; if ($pk !== '') return $pk === '?' ? '?' : ($pk === 'yapan' ? $yapan : $sahip); // kopruden gelen is: oteki yonu isi veren bilir, karar ondan gelir
   if ($d === 'yok' && !$don && $b && ($b['durum'] ?? '') !== 'iptal') { // donuste toplu odenebilir
     if (($b['durum'] ?? '') !== 'tamam') return $o ? $sahip : '?'; return mh_odemeDurum($b) === 'alindi' ? atk_para($b) : $sahip; }
   if (($d === 'ilk' || $d === 'yok') && $don && $b && ($d === 'ilk' || in_array(mh_odemeDurum($b), array('alindi', 'eft', 'kart', 'once', 'acenta'), true))) { $p = atk_para($b); return $o && $p === '?' ? $sahip : $p; } // donus odemesi 1. yonde alindiysa para onu alandadir
@@ -109,6 +110,10 @@ function atk_tutar($r) { // mh_alinan: null = eski hesap | false = para ortakta,
 }
 function atk_bitti($r) { return ($r['durum'] ?? '') === 'tamam' && ($r['odeme_durum'] ?? '') !== 'noshow' && empty($r['partner']['noshow']); } // tamamlanan is; iptal ve No-show sayilmaz
 function atk_sayilir($r) { $b = atk_ayar()['bas']; return atk_bitti($r) && ($b === '' || (string)($r['tarih'] ?? '') >= $b); }
+function atk_iki($r) { // isi yapan, oteki tarafin yaptigi yonun parasini da aldi: elle secildi ya da kopruden geldi
+  $e = atk_esYon($r); if ($e && atk_toplu($e)) return false; // oteki yon bizde ve zaten ayrica sayiliyor
+  return atk_elle($r, 'para') !== '' ? !empty($r['takas_iki']) : !empty($r['kopru']['iki']) && atk_al($r);
+}
 
 // ------------------------------------------------------------ bolge
 function atk_duz($s) { // kucuk harf, Turkce harfler sade, yalniz harf ve bosluk
@@ -170,13 +175,13 @@ function atk_esitle($T = null) { // sayimi transferlerle esitler; doner: token =
     if (!is_array($r) || !is_string($r['token'] ?? null)) continue; $t = $r['token']; $var[$t] = 1; $y = atk_yon($r);
     if ($y !== '?' && atk_bitti($r) && ($p = atk_para($r)) !== '?') {
       $e = array('ref' => (string)($r['ref'] ?? ''), 'ayak' => (int)($r['ayak'] ?? 1), 'tarih' => (string)($r['tarih'] ?? ''), 'yon' => $y, 'bolge' => '', 'odemesiz' => atk_odemesiz($r), 'kim' => $kim);
-      if ($y !== '') $Y[$t] = $e + (atk_elle($r, 'para') !== '' && !empty($r['takas_iki']) && !$e['odemesiz'] ? array('iki' => true) : array());
+      if ($y !== '') $Y[$t] = $e + (!$e['odemesiz'] && atk_iki($r) ? array('iki' => true) : array());
       elseif (atk_toplu($r)) $Y[$t] = array('yon' => 'al', 'odemesiz' => $p === 'ortak') + $e + array('toplu' => true);
       elseif ($p === 'biz' && atk_onun($r)) $Y[$t] = array('yon' => 'ver', 'odemesiz' => true) + $e + array('onun' => true); // onun isi, kendi yapti ama parasi bize geldi
       if (isset($Y[$t])) $Y[$t]['bolge'] = atk_bolge($r);
     }
     if (!isset($Y[$t]) && !empty($E[$t]['toplu']) && $y === '' && atk_elle($r, 'yon') !== 'yok' && atk_bitti($r) && in_array(mh_odemeDurum($r), array('ilk', 'yok'), true) && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t] = $E[$t]; // ortagin yaptigi 1. yonun kaydi silindi: "para onda" isi sayimda kalir
-    if (isset($Y[$t], $E[$t]['odemesiz']) && atk_elle($r, 'para') === '' && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t]['odemesiz'] = $E[$t]['odemesiz']; // 1. yonun kaydi saklama suresi dolup silindiyse karar degismez
+    if (isset($Y[$t], $E[$t]['odemesiz']) && atk_elle($r, 'para') === '' && in_array(mh_odemeDurum($r), array('ilk', 'yok'), true) && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t]['odemesiz'] = $E[$t]['odemesiz']; // 1. yonun kaydi saklama suresi dolup silindiyse karar degismez
     if (atk_gizli($r) && ($r['durum'] ?? '') === 'tamam') atk_kapat($r); elseif (!empty($r['takas_kapandi'])) atk_damgaAl($t); // ayar, yon ya da durum degisti: bizim koydugumuz damga geri alinir, hesap yeniden acilir
   }
   $sinir = date('Y-m-d', time() - (max(2, (int)AV_SAKLAMA_GUN) - 1) * 86400); // bundan eski kayitlar sistemce silinmis olabilir: sayimda KALIR
@@ -222,6 +227,7 @@ function atk_sec($gz, $t, $ne, $sec, $secili, $elle, $stil = '') { // listedeki 
   return $o . ($elle ? '<option value="oto">↺ Kendiliğinden</option>' : '') . '</select></form>';
 }
 function atk_post($islem) { // takas_ayar | takas_is
+  if (isset($_POST['kopru']) && function_exists('kpr_post')) { kpr_post(); return; } // iki paneli baglayan kopru (aav-kopru.php)
   $git = 'yonetim.php?a=takas';
   if ($islem === 'takas_is') { // bir isin bolgesi, yonu ya da parasinin kimde oldugu elle duzeltilir
     $k = isset($_POST['k']) && is_string($_POST['k']) ? $_POST['k'] : ''; $b = ym_in('bolge', 12); $y = ym_in('yon', 4); $p = ym_in('para', 5); $iki = $p === 'iki'; $r = av_tokenOk($k) ? av_transfer($k) : null; // oto = elle secimi kaldir, sistem bulsun
@@ -317,6 +323,7 @@ function atk_sayfa($csrf) {
       echo '</details>';
     }
   }
+  if ($acik && function_exists('kpr_kart')) kpr_kart($csrf);
   $ts = $_SESSION['takas_taslak'] ?? null; unset($_SESSION['takas_taslak']); if (is_array($ts)) $A = $ts + $A; // hatali gonderilen form geri dolar
   echo '<details class="kart" style="margin-top:14px"' . ($acik && !is_array($ts) ? '' : ' open') . '><summary><b>Takas ayarı</b> <small class="gri">(kiminle, ne zamandan beri, eski işler, kapatma)</small></summary><form class="form" method="post" action="yonetim.php">' . $gz . '<input type="hidden" name="islem" value="takas_ayar">';
   echo '<div class="iki">' . ym_fld('ad', 'Kiminle takas yapıyorsunuz? (adı)', $A['ad'], 'text', 'required maxlength="40"') . ym_fld('bas', 'Sayım hangi günden başlasın?', $A['bas'] !== '' ? $A['bas'] : date('Y-m-d'), 'date', 'required') . '</div>';
