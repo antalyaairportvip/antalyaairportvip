@@ -79,7 +79,14 @@ function acr_listeYaz($a) {
   uasort($a, function ($x, $y) { return strcmp(av_adN($x['ad'] ?? ''), av_adN($y['ad'] ?? '')); });
   return av_yaz($d . '/acentalar.json', $a);
 }
-function acr_kayitli($ad) { $n = av_adN($ad); if ($n !== '') foreach (acr_liste() as $a) if (av_adN($a['ad'] ?? '') === $n) return $a; return null; }
+function acr_sade($s) { // "GAFFİ-X" = "gaffi x": buyuk/kucuk harf, Turkce harf, bosluk ve isaret farki yok sayilir
+  return (string)preg_replace('/[^\p{L}\p{N}]+/u', '', strtr(av_adN($s), array('ı' => 'i', 'ş' => 's', 'ğ' => 'g', 'ü' => 'u', 'ö' => 'o', 'ç' => 'c', 'â' => 'a', 'î' => 'i')));
+}
+function acr_kayitli($ad) { // kayitli acenta; ad elle biraz farkli yazildiysa da (tek aday varsa) bulunur
+  $n = av_adN($ad); if ($n === '') return null; $L = acr_liste(); foreach ($L as $a) if (av_adN($a['ad'] ?? '') === $n) return $a;
+  $s = acr_sade($ad); $b = array(); if ($s !== '') foreach ($L as $a) if (acr_sade($a['ad'] ?? '') === $s) $b[] = $a;
+  return count($b) === 1 ? $b[0] : null;
+}
 function acr_adlar() { // yazarken onerilecek adlar: kayitli acentalar + islerde gecenler
   $o = array(); foreach (av_tumu() as $x) { if (!empty($x['partner'])) continue; foreach (array($x['tedarikci'] ?? '', $x['veren_ad'] ?? '') as $a) { $a = trim((string)$a); if ($a !== '') $o[av_adN($a)] = $a; } }
   foreach (acr_liste() as $a) if (($a['ad'] ?? '') !== '') $o[av_adN($a['ad'])] = $a['ad'];
@@ -284,10 +291,15 @@ function acr_kapat($gv) { // POST muh_acenta: va = bizim verdigimiz isler (hesap
 }
 
 // ------------------------------------------------------------ muhasebe satirindaki "Isi veren acenta" kutusu
+function acr_satirSec($a, $f) { // elle yazmak yok: kayitli acentalardan secilir (sahibin istegi 2027-01-01)
+  $L = acr_liste(); if (!$L) return '<input type="text" name="veren_ad" form="' . $f . '" value="' . av_h($a) . '" maxlength="80" autocomplete="off" placeholder="Acenta adı" aria-label="İşi veren acenta">';
+  $v = false; $o = ''; foreach ($L as $k) { $n = (string)($k['ad'] ?? ''); if ($n === '') continue; $s = $a !== '' && av_adN($n) === av_adN($a); $v = $v || $s; $o .= '<option value="' . av_h($n) . '"' . ($s ? ' selected' : '') . '>' . av_h($n) . '</option>'; }
+  return '<select name="veren_ad" form="' . $f . '" aria-label="İşi veren acenta"><option value="">— acenta vermedi —</option>' . ($a !== '' && !$v ? '<option value="' . av_h($a) . '" selected>' . av_h($a) . ' (listede yok)</option>' : '') . $o . '</select>';
+}
 function acr_satirVeren($x, $pbSel) {
   $a = acr_veren($x); $f = 't-' . av_h($x['token']); $m = acr_masrafMetin($x); $e = $a !== '' ? acr_verenEksik($x) : '';
   return '<details class="acv"><summary>' . ($a === '' ? '<small>+ İşi veren acenta</small>' : '<small class="acvd">İşi veren: <b>' . av_h($a) . '</b>' . ($e !== '' ? '<br><span class="kirmizi">' . $e . '</span>' : '') . '</small>') . '</summary>'
-    . '<input type="text" name="veren_ad" form="' . $f . '" value="' . av_h($a) . '" list="dflist" maxlength="80" autocomplete="off" placeholder="Acenta adı" aria-label="İşi veren acenta">'
+    . acr_satirSec($a, $f)
     . ($a !== '' && acr_alan($x) !== '' ? '<small>Bizim hak edişimiz:</small><div class="tutar"><input type="text" inputmode="decimal" name="veren_hak" form="' . $f . '" value="' . av_h($x['veren_hak'] ?? '') . '" placeholder="0" aria-label="Bizim hak edişimiz">' . $pbSel('veren_hak_pb', mh_pb($x['veren_hak_pb'] ?? AV_PB_VARSAYILAN), $f) . '</div>'
       : '<small class="gri acn2">“Hak ediş” kutusuna bizim alacağımızı yazın; aradaki fark acentanın komisyonudur.</small>') . '</details>';
 }
@@ -304,23 +316,27 @@ function acr_kalanTL($x, $h) { // muhasebe satirinda kalan birden cok para birim
 }
 
 // ------------------------------------------------------------ transfer formu
-function acr_sec($hedefAd, $hedefTel, $secili) { // kayitli acentadan sec -> ad ve telefon kutusu dolar
-  $L = acr_liste(); $n = av_adN($secili);
-  $o = '<label class="f"><span>Kayıtlı acentadan seç</span><select class="acrsec" data-ad="' . $hedefAd . '" data-tel="' . $hedefTel . '"><option value="">' . ($L ? '— seçin ya da aşağıya elle yazın —' : '— henüz kayıtlı acenta yok (üst menü: Acentalar) —') . '</option>';
+function acr_sec($hedefAd, $hedefTel, $secili) { // kayitli acentadan sec -> ad ve telefon dolar; elle yazma kutulari yalniz "Listede yok" secilince acilir (yonetim.php betigi)
+  $L = acr_liste(); $k = acr_kayitli($secili); $n = av_adN($k ? $k['ad'] : $secili); $elle = $n !== '' && !$k;
+  $o = '<label class="f"><span>Kayıtlı acentadan seç</span><select class="acrsec" data-ad="' . $hedefAd . '" data-tel="' . $hedefTel . '"><option value="">' . ($L ? '— yok —' : '— henüz kayıtlı acenta yok (üst menü: Acentalar) —') . '</option>';
   foreach ($L as $id => $a) $o .= '<option value="' . av_h($id) . '" data-ad="' . av_h($a['ad'] ?? '') . '" data-tel="' . av_h($a['tel'] ?? '') . '"' . ($n !== '' && av_adN($a['ad'] ?? '') === $n ? ' selected' : '') . '>' . av_h($a['ad'] ?? '') . '</option>';
-  return $o . '</select></label>';
+  return $o . '<option value="elle"' . ($elle ? ' selected' : '') . '>Listede yok, elle yazacağım</option></select></label>';
 }
-function acr_formVeren($r) {
+function acr_formVerenUst($r = null) { // "Isi bize kim verdi": formun en ustunde. Argumansiz: yukarida gosterildi mi
+  static $v = false; if ($r === null) return $v; $v = true;
+  return '<h2>Bu işi bize bir dış acenta mı verdi? <small>(yalnız siz görürsünüz; işi kendimiz aldıysak “yok” kalsın)</small></h2>' . acr_sec('v_ad', 'v_tel', $r['veren_ad'] ?? '')
+    . '<div class="iki">' . ym_fld('veren_ad', 'İşi veren acentanın adı', $r['veren_ad'] ?? '', 'text', 'id="v_ad" maxlength="80" autocomplete="off"') . ym_fld('veren_tel', 'Acentanın telefonu', $r['veren_tel'] ?? '', 'tel', 'id="v_tel" maxlength="24"') . '</div>';
+}
+function acr_formVeren($r) { // odeme bolumundeki aciklama ve ikinci hakedis kutusu
   $PB = array(); foreach (AV_PB as $k => $v) $PB[$k] = $k . ' ' . $v;
-  return '<h2>Bu işi bize bir dış acenta mı verdi? <small>(yalnız siz görürsünüz; işi kendimiz aldıysak boş bırakın)</small></h2>'
-    . acr_sec('v_ad', 'v_tel', $r['veren_ad'] ?? '')
-    . '<div class="iki">' . ym_fld('veren_ad', 'İşi veren acentanın adı', $r['veren_ad'] ?? '', 'text', 'id="v_ad" maxlength="80" autocomplete="off"') . ym_fld('veren_tel', 'Acentanın telefonu', $r['veren_tel'] ?? '', 'tel', 'id="v_tel" maxlength="24"') . '</div>'
-    . '<p class="ipucu">Komisyon yazmanız gerekmez: ödeme tutarını ve hakedişi yazın, aradaki fark acentanın komisyonudur. Örnek: 2.000 TL − 1.250 TL = 750 TL. Biri € diğeri TL ise (50 € satış, 1.500 TL hakediş) sistem kuru kullanıp farkı TL yazar. Bu durumda yukarıdaki hakediş <b>bizim alacağımızdır</b>; kendi sürücünüz görmez.</p>'
+  return (acr_formVerenUst() ? '' : acr_formVerenUst($r))
+    . '<p class="ipucu">Komisyon yazmanız gerekmez: ödeme tutarını ve hakedişi yazın, aradaki fark acentanın komisyonudur. Örnek: 2.000 TL − 1.250 TL = 750 TL. Biri € diğeri TL ise (50 € satış, 1.500 TL hakediş) sistem kuru kullanıp farkı TL yazar. İşi bize acenta verdiyse yukarıdaki hakediş <b>bizim alacağımızdır</b>; kendi sürücünüz görmez.</p>'
     . '<div id="v_hak"' . (acr_veren($r) !== '' && acr_alan($r) !== '' ? '' : ' hidden') . '><div class="tutar">' . ym_fld('veren_hak', 'Bizim hakedişimiz (bu işi ayrıca başka bir acentaya verdiğimiz için)', $r['veren_hak'] ?? '', 'text', 'inputmode="decimal" maxlength="12"') . ym_sel('veren_hak_pb', 'Para birimi', mh_pb($r['veren_hak_pb'] ?? AV_PB_VARSAYILAN), $PB) . '</div></div>'
     . '<p id="komHesap" class="ipucu acrh" data-kur="' . av_h(json_encode(array_intersect_key(av_kurIs($r) ?: array(), AV_PB))) . '" hidden></p>'
     . '<p class="ipucu">Misafir parayı acentaya ödediyse yukarıda ödeme tipini “Önceden ödendi” seçin; muhasebe acentanın bize ne vereceğini hesaplar.</p>';
 }
 function acr_formOku($r, &$hata) { // yeni / kaydet
+  if (($k = acr_kayitli($r['tedarikci'] ?? '')) !== null) $r['tedarikci'] = $k['ad']; // ad kayittaki gibi yazilir
   if (!isset($_POST['veren_ad'])) return $r;
   $h = mh_tutarHata(ym_in('veren_hak', 20), mh_pb(ym_in('veren_hak_pb', 3)), 'Bizim hakedişimiz'); if ($h !== '') $hata[] = $h;
   $tel = ym_in('veren_tel', 24); if ($tel !== '' && !av_telOk($tel)) $hata[] = 'İşi veren acentanın telefon numarası geçersiz.';

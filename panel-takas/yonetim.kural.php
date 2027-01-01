@@ -96,4 +96,27 @@ KURAL,
   $tk = $d === 'noshow' ? null : atk_tutar($r); if ($tk !== null) return array($tk ? $t : 0.0, $pb, ''); // iş takası: para ortakta kaldıysa 0
   if ($d === 'yok' || $d === 'noshow') return array(0.0, $pb, '');
 KURAL),
+array('eski' => <<<'KURAL'
+    <h2>İşi bir dış acentaya mı verdik? <small>
+KURAL,
+'yeni' => <<<'KURAL'
+    <?= acr_formVerenUst($r) ?>
+    <h2>İşi bir dış acentaya mı verdik? <small>
+KURAL),
+array('eski' => <<<'KURAL'
+bizim alacağımızı yazın ve aşağıdan acentayı seçin.
+KURAL,
+'yeni' => <<<'KURAL'
+bizim alacağımızı yazın ve yukarıdan acentayı seçin.
+KURAL),
+array('eski' => <<<'KURAL'
+  [].forEach.call(document.querySelectorAll('.acrsec'),function(q){q.addEventListener('change',function(){var o=q.options[q.selectedIndex],a=document.getElementById(q.getAttribute('data-ad')),t=document.getElementById(q.getAttribute('data-tel'));if(a)a.value=o.getAttribute('data-ad')||'';if(t)t.value=o.getAttribute('data-tel')||'';if(a)a.dispatchEvent(new Event('input',{bubbles:true}))})});
+KURAL,
+'yeni' => <<<'KURAL'
+  // kayıtlı acenta listeden seçilir; ad / telefon kutuları yalnız "Listede yok" seçilince görünür (panel-takas 2027-01-01)
+  [].forEach.call(document.querySelectorAll('.acrsec'),function(q){var a=document.getElementById(q.getAttribute('data-ad')),t=document.getElementById(q.getAttribute('data-tel')),k=a&&a.closest('.iki');
+    function gor(){if(k)k.style.display=q.value==='elle'?'':'none'}
+    q.addEventListener('change',function(){var o=q.options[q.selectedIndex];if(a)a.value=o.getAttribute('data-ad')||'';if(t)t.value=o.getAttribute('data-tel')||'';gor();if(a){a.dispatchEvent(new Event('input',{bubbles:true}));if(q.value==='elle')a.focus()}});
+    gor();window.addEventListener('pageshow',gor)});
+KURAL),
 );
