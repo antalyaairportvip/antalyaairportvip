@@ -78,10 +78,10 @@ function atk_esYon($r, $tazele = false) { // gidis-donusun oteki yonu (ayni reze
 }
 function atk_toplu($r) { // TAKAS OLMAYAN kendi isimiz (biz yaptik), misafir bu yonde odemedi; oteki yonu ortak yapti ve iki yonun parasini birden aldi: bu yon "ben yaptim, para onda" sayilir
   $don = (int)($r['ayak'] ?? 1) > 1; if (atk_yon($r) !== '' || atk_elle($r, 'yon') === 'yok' || atk_havuz($r) || !atk_bitti($r) || !in_array(mh_odemeDurum($r), $don ? array('ilk', 'yok') : array('yok', ''), true)) return false;
-  $b = atk_esYon($r); return $b && ($b['durum'] ?? '') === 'tamam' && atk_yon($b) === 'ver' && mh_odemeDurum($b) === 'alindi' && atk_para($b) === 'ortak';
+  $b = atk_esYon($r); return $b && ($b['durum'] ?? '') === 'tamam' && atk_yon($b) === 'ver' && mh_odemeDurum($b) === 'alindi' && (atk_para($b) === 'ortak' || atk_elle($r, 'para') === 'ortak'); // ortak yalniz KENDI yonunun parasini bize verdiyse (bu yon elle "ortakta") bu yon yine sayilir
 }
 function atk_topluAldi($r) { $b = (int)($r['ayak'] ?? 1) > 1 ? atk_esYon($r) : null; return $b && mh_odemeDurum($b) === 'yok' && atk_tutar($b) !== true; } // donuste iki yonun parasi birden alindi; 1. yonun tutari ayrica sayilmadi
-function atk_ayriOrtak($r) { $b = (int)($r['ayak'] ?? 1) > 1 ? atk_esYon($r) : null; return $b && atk_yon($b) !== '' && atk_elle($b, 'para') === 'ortak'; } // 1. yonun parasi elle "ortakta" secildi (payi verildi): donuste toplam degil yalniz bu yonun tutari bizim
+function atk_ayriOrtak($r) { $b = (int)($r['ayak'] ?? 1) > 1 ? atk_esYon($r) : null; return $b && (atk_yon($b) !== '' || atk_toplu($b)) && atk_elle($b, 'para') === 'ortak'; } // 1. yonun parasi elle "ortakta" secildi (payi verildi): donuste toplam degil yalniz bu yonun tutari bizim
 function atk_otoPara($r) { // misafirin parasi kimde kaldi, sistemin buldugu: biz | ortak | ? (belli degil: sahibe sorulur)
   $y = atk_yon($r); $o = $y === '' && atk_onun($r); $don = (int)($r['ayak'] ?? 1) > 1; $d = mh_odemeDurum($r); if ($y === '?') return '?';
   if ($y === '' && !$o) { // kendi isimiz: para bizde; oteki yonde ortak toplu aldiysa onda
