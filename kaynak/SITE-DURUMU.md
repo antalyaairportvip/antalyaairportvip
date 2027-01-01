@@ -301,3 +301,13 @@ Sahibin isteği: ortağı sürücü seçince iş onun panelinde "dış acentadan
 - **Ayrılıkta işi yapanın dediği geçer:** onun bitirdiği iş ve aldığı ödeme karşıdan geri alınamaz, uyarı çıkar. Atama geri çekilince iş silinir; bitmiş ya da parası alınmışsa silinmez. Alan iptal eder ya da silerse verende iptal olmaz, "işi kabul etmedi" uyarısı çıkar.
 - **Köprü kurulmadan önce atanmış işler gönderilmez.** İki panelin sayıları her dakika karşılaştırılır, uzun süre farklı kalırsa Köprü kartında yazar.
 - Kayıtta alan: `kopru`. Gelen kaydı kopyalayan bir şey yazılırsa bu alan silinmeli. Geri almadan ÖNCE panelden "Köprüyü kapat" (sıra `panel-takas-calistir.sh` başında).
+
+## 45. "Dönüş ekle" ve "Araç hazır" (2027-01-01; canlıya çıkışı günlükten doğrulanacak)
+
+Sahibin isteği: biten tek yön işten dönüş yalnız tarih ve saatle açılsın; şoför linkinde aracın otele vardığını bildiren düğme olsun.
+
+- **Dönüş ekle** (`aav-donus.php`, `?a=donus`): geçmiş ya da tamamlanmış tek yön işte ve işin kendi sayfasında. YENİ kayıt açılır (kendi numarası, 1/1, `kaynak` manuel, `donus_kaynak` = eski işin no'su); eski kayda hiçbir şey yazılmaz. Yalnız `ADN_AYNEN` listesindeki alanlar kopyalanır; kayda yeni alan eklenirse ve dönüşe de geçmesi isteniyorsa bu listeye yazılır. Tutar gidişten gelir, değiştirilebilir.
+- Düğme çıkmaz: iptal, No-show, gidiş-dönüşlü iş, dönüşün kendisi, partner acentanın ya da köprüden ortağın açtığı iş (dönüşü kendi panellerinden açarlar). Aynı güne ikinci basış yeni kayıt açmaz.
+- **Araç hazır** (`aav-hazir.php`): `sofor.php` ve `surucu.php`'de "Misafir alındı"nın üstünde, transfer günü (ya da 6 saat kala) açılır. Kayda yalnız `hazir_zaman` ve `hazir_kim` yazılır; `durum` ve ödeme değişmez, basılmadan da "Misafir alındı" çalışır. Sürücü değişir ya da iş ileri güne alınırsa işaret geçersiz olur.
+- Yönetim listesinde "🚐 Araç hazır 13:42"; VIP uygulamasında aynı rozet ve bir kez bildirim (misafir adı yazmaz). Köprüyle ortağa verilen işte bu işaret gelmez.
+- Deploy `panel-donus-calistir.sh` (panel-takas'tan sonra, vip-mesaj'dan önce), yedek `~/yedek-panel-donus-TARIH`.

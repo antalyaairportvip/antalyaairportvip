@@ -9,6 +9,7 @@
 if (defined('AAV_ISLER')) return;
 define('AAV_ISLER', 1);
 require_once __DIR__ . '/aav-partner-push.php';
+if (is_file(__DIR__ . '/aav-hazir.php')) require_once __DIR__ . '/aav-hazir.php'; // sürücünün "Araç hazır" işareti (2027-01-01)
 date_default_timezone_set('Europe/Istanbul');
 
 const AIS_CEREZ = 'aavisler';
@@ -111,7 +112,8 @@ function ais_ozet($r) { // uygulamaya giden alanlar
     'ucus' => (string)($r['ucus_no'] ?? ''), 'ucus_saat' => (string)($r['ucus_saat'] ?? ''), 'surucu' => (string)($r['surucu_ad'] ?? ''), 'surucu_tel' => $st,
     'plaka' => (string)($r['plaka'] ?? ''), 'tahsil' => $para, 'ilk' => ($r['odeme'] ?? '') === 'ilk', 'not' => (string)($r['not'] ?? ''), 'ek' => ais_ekler($r), 'onay' => !empty($r['onay_zaman']), 'tur' => !empty($r['tur_zaman']), 'konum' => (string)($r['konum_notu'] ?? ''), 'acenta' => ais_acenta($r),
     'durum' => (string)($r['durum'] ?? ''), 'yeni' => array_key_exists('okundu', $r) && $r['okundu'] === false, 'surucusuz' => ais_surucusuz($r),
-    'sid' => (string)($r['surucu_id'] ?? ''), 'havuz' => ais_havuzda($r), 'sodeme' => (string)($r['surucu_odeme'] ?? ''), 'bitir' => ais_bitebilir($r), 'noshow' => ($r['durum'] ?? '') === 'tamam' && ($r['odeme_durum'] ?? '') === 'noshow');
+    'sid' => (string)($r['surucu_id'] ?? ''), 'havuz' => ais_havuzda($r), 'sodeme' => (string)($r['surucu_odeme'] ?? ''), 'bitir' => ais_bitebilir($r), 'noshow' => ($r['durum'] ?? '') === 'tamam' && ($r['odeme_durum'] ?? '') === 'noshow',
+    'hazir' => function_exists('ahz_saat') && ahz_bekler($r) ? ahz_saat($r) : '');
 }
 
 // ------------------------------------------------------------ giriş yapılan telefonlar
@@ -262,6 +264,9 @@ function ais_calistir() {
   $D['kayit'] = array_slice(array_filter(array_merge((array)($D['kayit'] ?? array()), array_map(function ($e) use ($s) { return $e + array('z' => $s); }, $L)), function ($k) use ($s) { return is_array($k) && (int)($k['z'] ?? 0) > $s - 3 * 86400; }), -10);
   $Y = ais_yaklasan();
   foreach ($Y as $r) {
+    if (function_exists('ahz_zaman') && ahz_bekler($r) && ($hz = ahz_zaman($r)) && $hz > $s - 1800 && !isset($D['giden']['r' . $r['token'] . $hz])) { // sürücü "Araç hazır"a bastı (sahibin isteği 2027-01-01)
+      $D['giden']['r' . $r['token'] . $hz] = $s; $L[] = ais_olay('r' . $r['token'] . $hz, '🚐 Araç hazır ' . date('H:i', $hz), ais_satir($r) . (trim((string)($r['surucu_ad'] ?? '')) !== '' ? "\nSürücü: " . av_kes1((string)$r['surucu_ad'], 40) : ''), $hz + 10800);
+    }
     if (in_array($r['durum'] ?? '', array('tamam', 'alindi'), true) || ais_saat($r) === '') continue;
     $z = ais_zaman($r); $kalan = $z - $s; if ($kalan <= 0) continue;
     $an = $r['token'] . $z; $bos = ais_surucusuz($r); $taze = isset($tazeler[$r['token']]);

@@ -102,7 +102,7 @@ summary{list-style:none;display:grid;grid-template-columns:58px 1fr 14px;gap:8px
 summary:after{content:"›";font-size:22px;color:#5a4c79;transform:rotate(90deg);line-height:1}details[open]>summary:after{transform:rotate(-90deg)}
 .st{font-weight:700;font-size:20px;line-height:1.1}.st small{display:block;font-size:11px;font-weight:600;color:#5a4c79}
 .rt{font-weight:600;overflow-wrap:anywhere}.al{font-size:14px;color:#5a4c79}.uy{color:#a61b1b;font-weight:700}.ok{color:#14663a;font-weight:600}
-.et{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:4px;background:#ece6f7;color:#3b2a73}.et.y{background:#d4af37;color:#1a1100}.et.g{background:#d9f2e0;color:#14532d}.et.n{background:#fde8e6;color:#8a1c1c}
+.et{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:4px;background:#ece6f7;color:#3b2a73}.et.y{background:#d4af37;color:#1a1100}.et.g{background:#d9f2e0;color:#14532d}.et.n{background:#fde8e6;color:#8a1c1c}.et.h{background:#cfe3fa;color:#0b4a8f}
 .dt{border-top:1px solid #ece6f7;padding:8px 12px 12px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}dt{color:#5a4c79}dd{margin:0;overflow-wrap:anywhere}
 .uc{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#3b2a73;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.ud{align-self:center}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#ece6f7;color:#3b2a73;font-family:inherit;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer}
@@ -168,7 +168,7 @@ function kart(r){
   var bit=r.durum==="tamam",d=el("details","is"+(r.yeni?" yeni":"")+(bit?" bitti":"")),s=el("summary"),a=el("div","st",r.saat||"—"),o=el("div");
   if(r.ucusla)a.appendChild(el("small","","uçuş ✈"));if(!r.saat)a.appendChild(el("small","","saat yok"));
   o.appendChild(el("div","rt",r.nereden+" → "+r.nereye));var al=el("div","al");
-  if(r.yeni)al.appendChild(el("span","et y","YENİ"));if(r.noshow)al.appendChild(el("span","et n","No-show"));else if(bit)al.appendChild(el("span","et g","Tamamlandı"));else if(r.durum==="alindi")al.appendChild(el("span","et g","Misafir alındı"));
+  if(r.yeni)al.appendChild(el("span","et y","YENİ"));if(r.noshow)al.appendChild(el("span","et n","No-show"));else if(bit)al.appendChild(el("span","et g","Tamamlandı"));else if(r.durum==="alindi")al.appendChild(el("span","et g","Misafir alındı"));else if(r.hazir)al.appendChild(el("span","et h","🚐 Araç hazır "+r.hazir));
   if(r.acenta)al.appendChild(el("span","et","Acenta: "+r.acenta));
   al.appendChild(r.surucusuz?el("span","uy","⚠ Sürücü yok"):el("span","ok",r.surucu||"Sürücü yazılmamış"));o.appendChild(al);s.appendChild(a);s.appendChild(o);d.appendChild(s);
   var t=el("div","dt"),l=el("dl");function sa(k,v){if(!v)return;l.appendChild(el("dt","",k));l.appendChild(el("dd","",v))}
