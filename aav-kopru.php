@@ -6,7 +6,7 @@
 //  - Misafirin TELEFONU ve E-POSTASI hic gonderilmez; not, ek, ad ve adres icine yazilmissa gizlenir (gonderirken de alirken de).
 // Nasil: dakikada bir (isler-zamanli.php) tek POST ile kopru.php'ye kendi durumumuz gider, cevabinda karsinin durumu gelir; tek tarafta Cron olmasi yeter. Karsi site kapaliysa sonraki dakikada yeniden denenir.
 // Guvenlik: her ileti ortak anahtarla imzali (HMAC-SHA256), zaman damgali, eskisi kabul edilmez. Anahtar tek kullanimlik, 60 dakikalik bir kodla panelden kurulur; aav-veri/kopru-ayar.json icinde durur, EKRANA YAZILMAZ.
-// Kayittaki alan: kopru = [id, yon: giden | gelen, b: son anlasilan durum, v: karsidan son gelen alanlar, kref: karsinin rezervasyon no'su, iki, pk, bo, uy, sofor, plaka, ret, geri, eid]. Kopru kurulmadikca hicbir sey DEGISMEZ.
+// Kayittaki alan: kopru = [id, yon: giden | gelen, b: son anlasilan durum, v: karsidan son gelen alanlar, kref: karsinin rezervasyon no'su, iki, pk, bo, uy, dk, sofor, plaka, ret, geri, eid]. Kopru kurulmadikca hicbir sey DEGISMEZ.
 const KPR_GUN = 35;      // bu kadar gun geriye kadar durum esitlenir
 const KPR_KOD_SURE = 3600;
 const KPR_ALAN = array('ayak', 'ayak_toplam', 'tarih', 'saat', 'ucus_saat', 'ucus_no', 'nereden', 'nereye', 'yon', 'kisi', 'arac_turu', 'karsilama', 'karsilama_tip', 'kaptan', 'misafir', 'yolcular', 'ek', 'dil', 'not', 'odeme', 'tahsil', 'tahsil_pb');
@@ -14,7 +14,7 @@ const KPR_ALAN = array('ayak', 'ayak_toplam', 'tarih', 'saat', 'ucus_saat', 'ucu
 // ------------------------------------------------------------ dosyalar
 function kpr_yol($ne) { $d = av_kok(); return $d === '' ? '' : $d . '/kopru-' . $ne . '.json'; }
 function kpr_oku($ne) { $y = kpr_yol($ne); $a = $y !== '' && is_file($y) ? av_oku($y) : null; return is_array($a) ? $a : array(); }
-function kpr_yaz($ne, $a) { $y = kpr_yol($ne); if ($y === '') return false; $ok = av_yaz($y, $a); @chmod($y, 0600); return (bool)$ok; }
+function kpr_yaz($ne, $a) { $y = kpr_yol($ne); if ($y === '') return false; $ok = av_yaz($y, $a); @chmod($y, 0600); if (!$a) @unlink($y . '.bak'); elseif (is_file($y . '.bak')) @chmod($y . '.bak', 0600); return (bool)$ok; } // kapatinca eski anahtarin kopyasi da kalmaz
 function kpr_kilit() { $y = kpr_yol('durum'); $h = $y !== '' ? @fopen($y . '.kilit', 'c') : false; if (!$h) return null; for ($i = 0; $i < 60; $i++) { if (@flock($h, LOCK_EX | LOCK_NB)) return $h; usleep(100000); } fclose($h); return null; }
 function kpr_kilitAc($h) { if ($h) { @flock($h, LOCK_UN); @fclose($h); } }
 function kpr_bagli() { $a = kpr_oku('ayar'); return is_string($a['anahtar'] ?? null) && strlen($a['anahtar']) === 64 && is_string($a['adres'] ?? null) && $a['adres'] !== ''; }
@@ -31,16 +31,20 @@ function kpr_kayit($t, $fn) { // kilit altinda oku-degistir-yaz; $fn($r) degisen
 }
 
 // ------------------------------------------------------------ bir kaydin ozeti
-function kpr_gizle($s, $n = 160) { // telefon, e-posta ve @kullanici gizlenir
-  $s = preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/u', ' ', (string)$s); $s = preg_replace('/\S*@\S+/u', '[gizli]', (string)$s);
-  $s = preg_replace_callback('/\+?\(?\d(?:[\s().\-\/]{0,3}\d){7,}/u', function ($m) {
-    $k = preg_replace('~(?<!\d)\d{1,2}[.\-/]\d{1,2}[.\-/](?:20)?\d{2}(?!\d)|(?<!\d)20\d{2}-\d{2}-\d{2}(?!\d)~', '', $m[0]); return strlen(preg_replace('/\D/', '', $k)) >= 8 ? '[gizli]' : $m[0]; // tarih telefon degildir
-  }, (string)$s);
+function kpr_gizle($s, $n = 160) { // telefon, e-posta ve @kullanici gizlenir; tarih, saat, fiyat, oda ve ucus no okunur kalir. Kuskuda GIZLENIR
+  $s = preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/u', ' ', (string)$s); $s = (string)preg_replace('/\p{Cf}+/u', '', (string)$s); // gorunmez karakterler
+  $s = (string)preg_replace_callback('/[\x{0660}-\x{0669}\x{06F0}-\x{06F9}\x{FF10}-\x{FF19}]/u', function ($m) { return (string)(ord(substr($m[0], -1)) % 16); }, $s); // Arap ve tam genislikte rakamlar
+  $s = (string)preg_replace('/\S*\s?(?:@|＠|[(\[]\s?at\s?[)\]])\s?\S+/iu', '[gizli]', $s);
+  $s = preg_replace_callback('/\+?\(?\d(?:(?:[\s().\-\/_*\x{2010}-\x{2015}\x{2212}]{0,5}|[,:;])\d){7,}/u', function ($m) {
+    $k = preg_replace(array('~(?<![\d.\-/])(?:0?[1-9]|[12]\d|3[01])([.\-/])(?:0?[1-9]|1[0-2])\1(?:20)?\d{2}(?![.\-/]?\d)|(?<!\d)20\d{2}-\d{2}-\d{2}(?!\d)~', '~(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])~'), ' ', $m[0]); // tarih ve saat telefon degildir
+    if (!preg_match('/^\(?(?:\+|0)/', $k)) $k = preg_replace('/(?<!\d)07\d{3}(?!\d)/', ' ', $k); // posta kodu (Antalya 07xxx)
+    $q = strlen(preg_replace('/\D/', '', $k)); return $q >= 9 || ($q === 8 && preg_match('/^\(?(?:\+|00)|\d{8}/', $k)) ? '[gizli]' : $m[0];
+  }, $s);
   return av_kes((string)$s, $n);
 }
 function kpr_yonu($r) { $y = is_array($r['kopru'] ?? null) ? ($r['kopru']['yon'] ?? '') : ''; return $y === 'giden' || $y === 'gelen' ? $y : ''; }
 function kpr_kid($r) { $i = is_array($r['kopru'] ?? null) ? ($r['kopru']['id'] ?? '') : ''; return kpr_idOk($i) ? $i : ''; }
-function kpr_idOk($i) { return is_string($i) && preg_match('/^[a-f0-9]{24}$/', $i) === 1; }
+function kpr_idOk($i) { return is_string($i) && preg_match('/^[a-f0-9]{24}$/D', $i) === 1; }
 function kpr_giderMi($r) { // bu isi ortak mi yapacak (ve karsidan gelmis bir is degil mi)
   if (!is_array($r) || kpr_yonu($r) === 'gelen' || atk_havuz($r)) return false; if (atk_ver($r)) return true;
   $k = atk_kimler($r); return $k[0] && !$k[1]; // "Takas degil" denmis ama surucu hala o
@@ -96,7 +100,10 @@ function kpr_birles(&$r, $R, $B) { // uc yonlu birlestirme. R: karsinin durumu, 
   $ben = kpr_yonu($r) === 'gelen';
   foreach (array('d', 'p', 'y', 'b', 'e') as $k) { // sirayla: elle secimin izi odeme durumuna bagli
     $L = kpr_hal($r)[$k]; $v = $R[$k]; $b = is_array($B) ? ($B[$k] ?? null) : null;
+    if ($ben && $v !== $L && $b === $L && ($r['kopru']['dk'][$k] ?? null) !== $L && (($k === 'd' && ($L === 'tamam' || $L === 'noshow' || ($L === 'alindi' && ($v === '' || $v === 'iptal')))) || ($k === 'p' && $L !== '' && $v !== 'alindi' && $v !== 'o'))) { // BIZIM yaptigimiz ve bildirdigimiz is / odeme karsidan geri alinamaz (eski acik form, gec iptal); kendi dedigini geri alabilir
+      if ($k === 'd') $r['kopru']['red'] = $v; $r['kopru']['b'][$k] = $v; continue; }
     if ($v !== $L && ($b === $L || ($b !== $v && !$ben)) && !kpr_uygula($r, $k, $v) && !$ben) continue; // uygulanamayan: isi biz yapiyorsak "gordum" deriz, bizimki gecerli kalir; karsi yapiyorsa onunki onda kalir (uyari cikar)
+    if ($v !== $L && kpr_hal($r)[$k] === $v && ($k === 'd' || $k === 'p')) $r['kopru']['dk'][$k] = $v; // bu degeri karsi soyledi
     $r['kopru']['b'][$k] = $v;
   }
 }
@@ -146,19 +153,19 @@ function kpr_dogrula($M) { // tur ve sinir kontrolu; gecersiz parca atlanir. Don
   foreach (array_slice($l($M['is'] ?? null), 0, 500, true) as $i => $x) if (kpr_idOk($i) && is_array($x) && ($h = $H($x['h'] ?? null)) && ($v = kpr_alanlar($x['v'] ?? null))) $O['is'][$i] = array('v' => $v, 'h' => $h, 'b' => $B($x['b'] ?? null));
   foreach (array_slice($l($M['sil'] ?? null), 0, 2000) as $i) if (kpr_idOk($i)) $O['sil'][] = $i;
   foreach (array_slice($l($M['du'] ?? null), 0, 500, true) as $i => $x) if (kpr_idOk($i) && is_array($x)) { if (!empty($x['ret'])) $O['du'][$i] = array('ret' => 1); elseif ($h = $H($x['h'] ?? null)) $O['du'][$i] = array('h' => $h, 'b' => $B($x['b'] ?? null), 's' => kpr_gizle(is_string($x['s'] ?? null) ? $x['s'] : '', 60), 'pl' => kpr_gizle(is_string($x['pl'] ?? null) ? $x['pl'] : '', 16)); }
-  if (is_array($M['say'] ?? null)) { $s = array('bas' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($M['say']['bas'] ?? '')) ? $M['say']['bas'] : '', 'o' => array(), 'z' => array()); foreach (array('o', 'z') as $t) foreach ($l($M['say'][$t] ?? null) as $b => $v) if (isset(ATK_BOLGE[$b]) && is_array($v)) $s[$t][$b] = array('ver' => (int)($v['ver'] ?? 0), 'al' => (int)($v['al'] ?? 0)); $O['say'] = $s; }
+  if (is_array($M['say'] ?? null)) { $s = array('bas' => preg_match('/^\d{4}-\d{2}-\d{2}$/D', (string)($M['say']['bas'] ?? '')) ? $M['say']['bas'] : '', 'o' => array(), 'z' => array()); foreach (array('o', 'z') as $t) foreach ($l($M['say'][$t] ?? null) as $b => $v) if (isset(ATK_BOLGE[$b]) && is_array($v)) $s[$t][$b] = array('ver' => (int)($v['ver'] ?? 0), 'al' => (int)($v['al'] ?? 0)); $O['say'] = $s; }
   return $O;
 }
 function kpr_alanlar($v) {
   if (!is_array($v)) return null; $o = array(); $m = function ($k, $n) use ($v) { $s = is_string($v[$k] ?? null) || is_int($v[$k] ?? null) ? (string)$v[$k] : ''; return kpr_gizle($k === 'not' ? $s : str_replace(array("\r", "\n"), ' ', $s), $n); };
-  $sa = function ($s) { return is_string($s) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $s) ? $s : ''; }; $t = (string)(is_string($v['tarih'] ?? null) ? $v['tarih'] : ''); if (!preg_match('/^(20\d{2})-(\d{2})-(\d{2})$/', $t, $x) || !checkdate((int)$x[2], (int)$x[3], (int)$x[1])) return null;
+  $sa = function ($s) { return is_string($s) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $s) ? $s : ''; }; $t = (string)(is_string($v['tarih'] ?? null) ? $v['tarih'] : ''); if (!preg_match('/^(20\d{2})-(\d{2})-(\d{2})$/D', $t, $x) || !checkdate((int)$x[2], (int)$x[3], (int)$x[1])) return null;
   $o['ref'] = substr(preg_replace('/[^A-Za-z0-9\-]/', '', is_string($v['ref'] ?? null) ? $v['ref'] : ''), 0, 24); $o['ayak'] = ($v['ayak'] ?? 1) === 2 ? 2 : 1; $o['ayak_toplam'] = ($v['ayak_toplam'] ?? 1) === 2 ? 2 : 1;
   $o['tarih'] = $t; $o['saat'] = $sa($v['saat'] ?? ''); $o['ucus_saat'] = $sa($v['ucus_saat'] ?? ''); $o['ucus_no'] = $m('ucus_no', 20); $o['nereden'] = $m('nereden', 160); $o['nereye'] = $m('nereye', 160); if ($o['nereden'] === '' && $o['nereye'] === '') return null;
   $o['yon'] = in_array($v['yon'] ?? '', array('gelis', 'gidis', 'tur', 'ara'), true) ? $v['yon'] : 'gelis'; $o['kisi'] = max(1, min(30, (int)($v['kisi'] ?? 1))); $o['arac_turu'] = is_string($v['arac_turu'] ?? null) && isset(AV_ARAC[$v['arac_turu']]) ? $v['arac_turu'] : 'vito';
   $o['karsilama'] = !empty($v['karsilama']); $o['kaptan'] = !empty($v['kaptan']); $o['karsilama_tip'] = in_array($v['karsilama_tip'] ?? '', array('var', 'sizde', 'kaptan'), true) ? $v['karsilama_tip'] : ''; $o['misafir'] = $m('misafir', 80); if ($o['misafir'] === '') $o['misafir'] = 'Misafir';
   foreach (array('yolcular', 'ek') as $a) { $o[$a] = array(); foreach (array_slice(is_array($v[$a] ?? null) ? $v[$a] : array(), 0, 30) as $s) if (is_string($s) && ($s = kpr_gizle($s, 80)) !== '') $o[$a][] = $s; }
-  $o['dil'] = is_string($v['dil'] ?? null) && preg_match('/^[a-z]{2}$/', $v['dil']) ? $v['dil'] : 'tr'; $o['not'] = $m('not', 600); $o['odeme'] = in_array($v['odeme'] ?? '', array('arac', 'odendi', 'ilk'), true) ? $v['odeme'] : 'arac';
-  $o['tahsil'] = is_string($v['tahsil'] ?? null) && preg_match('/^\d{1,7}([.,]\d{1,2})?$/', $v['tahsil']) ? $v['tahsil'] : ''; $o['tahsil_pb'] = is_string($v['tahsil_pb'] ?? null) && isset(AV_PB[$v['tahsil_pb']]) ? $v['tahsil_pb'] : AV_PB_VARSAYILAN;
+  $o['dil'] = is_string($v['dil'] ?? null) && preg_match('/^[a-z]{2}$/D', $v['dil']) ? $v['dil'] : 'tr'; $o['not'] = $m('not', 600); $o['odeme'] = in_array($v['odeme'] ?? '', array('arac', 'odendi', 'ilk'), true) ? $v['odeme'] : 'arac';
+  $o['tahsil'] = is_string($v['tahsil'] ?? null) && preg_match('/^\d{1,7}([.,]\d{1,2})?$/D', $v['tahsil']) ? $v['tahsil'] : ''; $o['tahsil_pb'] = is_string($v['tahsil_pb'] ?? null) && isset(AV_PB[$v['tahsil_pb']]) ? $v['tahsil_pb'] : AV_PB_VARSAYILAN;
   $o['iki'] = !empty($v['iki']) ? 1 : 0; $o['pk'] = in_array($v['pk'] ?? '', array('?', 'yapan', 'sahip'), true) ? $v['pk'] : ''; $o['bo'] = is_string($v['bo'] ?? null) && isset(ATK_BOLGE[$v['bo']]) ? $v['bo'] : ''; $o['iptal'] = !empty($v['iptal']) ? 1 : 0; return $o;
 }
 function kpr_veren($r) { // isi bize veren acenta = ortak (iki panelin kayit bicimi farkli)
@@ -179,18 +186,19 @@ function kpr_sil($t) { @unlink(av_trYol($t)); @unlink(av_trYol($t) . '.bak'); @u
 function kpr_kisa($r) { return $r['ref'] . ', ' . av_tarih($r['tarih']) . ' ' . ($r['saat'] ?? '') . ' ' . $r['nereden'] . ' → ' . $r['nereye']; }
 function kpr_haberVer($r) { $s = trim((string)($r['surucu_ad'] ?? '')); return $s !== '' ? '. Sürücünüze haber verin: ' . $s : ''; }
 function kpr_degisti($e, &$r, $v, &$K) { // gelen iste karsinin yaptigi degisiklik bildirilir; bizde saat baska yazilmissa bir kez uyarilir
-  $h = function ($b, $m) use (&$K) { $K['haber'][] = array('z' => time(), 'b' => $b, 'm' => $m); }; $ip = ($r['durum'] ?? '') === 'iptal'; if ($ip && ($e['durum'] ?? '') !== 'iptal') { $h('⚠ İş iptal edildi', kpr_kisa($r) . kpr_haberVer($r)); return; } if ($ip || ($r['durum'] ?? '') === 'tamam') return;
+  $h = function ($b, $m) use (&$K) { $K['haber'][] = array('z' => time(), 'b' => $b, 'm' => $m); }; if (isset($r['kopru']['red'])) { $h('⚠ Biten iş değiştirilmedi', $r['ref'] . ': ' . atk_ad() . ($r['kopru']['red'] === 'iptal' ? ' işi iptal etti' : ' işin durumunu geri aldı') . ', ama işi siz yaptınız; sizdeki kayıt geçerli kaldı.'); unset($r['kopru']['red']); }
+  if (($e['durum'] ?? '') === 'tamam' && !in_array($r['durum'] ?? '', array('tamam', 'iptal'), true)) $h('⚠ İş yeniden açıldı', kpr_kisa($r)); $ip = ($r['durum'] ?? '') === 'iptal'; if ($ip && ($e['durum'] ?? '') !== 'iptal') { $h('⚠ İş iptal edildi', kpr_kisa($r) . kpr_haberVer($r)); return; } if ($ip || ($r['durum'] ?? '') === 'tamam') return;
   $d = array(); foreach (array('tarih' => 'tarih', 'saat' => 'saat', 'ucus_no' => 'uçuş', 'nereden' => 'alınış', 'nereye' => 'varış', 'kisi' => 'kişi') as $a => $ad) if ((string)($e[$a] ?? '') !== (string)($r[$a] ?? '')) $d[] = $ad . ': ' . ($a === 'tarih' ? av_tarih($r[$a]) : ((string)$r[$a] !== '' ? $r[$a] : '-'));
   if ($d) $h('⚠ İş değişti', $r['ref'] . ' ' . implode(', ', $d) . kpr_haberVer($r));
   $z = ($r['tarih'] ?? '') . ' ' . ($r['saat'] ?? ''); $o = $v['tarih'] . ' ' . $v['saat']; if ($z === $o) unset($r['kopru']['uy']); elseif (($r['kopru']['uy'] ?? '') !== $z . $o) { $r['kopru']['uy'] = $z . $o; $h('⚠ Saat iki panelde farklı', $r['ref'] . ' sizde ' . av_tarih($r['tarih']) . ' ' . $r['saat'] . ', işi verende ' . av_tarih($v['tarih']) . ' ' . $v['saat'] . '.'); }
 }
 function kpr_isle($M, &$K) { // kilit altinda: karsinin iletisini uygular
   foreach (array('alinan', 'haber', 'giden') as $x) if (!is_array($K[$x] ?? null)) $K[$x] = array();
-  $T = av_tumu(); atk_esYon(array(), true); $I = array(); foreach ($T as $r) if (($i = kpr_kid($r)) !== '') $I[$i] = $r; $sinir = date('Y-m-d', time() - (KPR_GUN + 2) * 86400); $sil = array_flip($M['sil']);
+  $T = av_tumu(); atk_esYon(array(), true); $I = array(); $yeni = 0; $acik = 0; $ileri = date('Y-m-d', time() + 550 * 86400); foreach ($T as $r) if (($i = kpr_kid($r)) !== '') { $I[$i] = $r; if (kpr_yonu($r) === 'gelen' && !in_array($r['durum'] ?? '', array('tamam', 'iptal'), true)) $acik++; } $sinir = date('Y-m-d', time() - (KPR_GUN + 2) * 86400); $sil = array_flip($M['sil']);
   foreach ($M['is'] as $i => $x) {
     if (isset($sil[$i])) continue; $v = $x['v'];
     if (!isset($I[$i])) {
-      if (isset($K['alinan'][$i]) || $v['iptal'] || $v['tarih'] < $sinir) continue; // biz sildik: yeniden acilmaz
+      if (isset($K['alinan'][$i]) || $v['iptal'] || $v['tarih'] < $sinir || $v['tarih'] > $ileri || $yeni >= 50 || $acik >= 300) continue; $yeni++; $acik++; // biz sildik: yeniden acilmaz
       $r = kpr_yeniIs($i, $x, $T); if ($r) { $K['alinan'][$i] = $r['token']; $T[] = $r; $K['haber'][] = array('z' => time(), 'b' => 'Yeni iş geldi', 'm' => kpr_kisa($r), 'g' => 1); } continue; // g: bildirimi panelin kendi "yeni rezervasyon"u verir
     }
     $r = $I[$i]; if (kpr_yonu($r) !== 'gelen') continue;
@@ -211,7 +219,8 @@ function kpr_isle($M, &$K) { // kilit altinda: karsinin iletisini uygular
     kpr_kayit((string)$r['token'], function ($r) use ($i, $x, &$K) {
       if (kpr_kid($r) !== $i) return null; $ret = !empty($x['ret']) || $x['h']['d'] === 'iptal';
       if ($ret && empty($r['kopru']['ret'])) { $r['kopru']['ret'] = date('c'); $K['haber'][] = array('z' => time(), 'b' => '⚠ ' . atk_ad() . ' işi kabul etmedi', 'm' => $r['ref'] . ', ' . av_tarih($r['tarih']) . ' ' . ($r['saat'] ?? '') . '. Başka sürücü atayın.'); } elseif (!$ret) unset($r['kopru']['ret']);
-      if (!empty($x['ret'])) return $r; $r['kopru']['sofor'] = $x['s']; $r['kopru']['plaka'] = $x['pl']; kpr_birles($r, $x['h'], $x['b']); return $r;
+      if (!empty($x['ret'])) return $r; $r['kopru']['sofor'] = $x['s']; $r['kopru']['plaka'] = $x['pl']; $e = (string)($r['durum'] ?? ''); kpr_birles($r, $x['h'], $x['b']);
+      if ($e === 'iptal' && ($r['durum'] ?? '') !== 'iptal') $K['haber'][] = array('z' => time(), 'b' => '⚠ İptal geçerli olmadı', 'm' => kpr_kisa($r) . ': ' . atk_ad() . ' bu işi yapmış.'); return $r;
     });
   }
   if ($M['say']) { $K['karsi'] = $M['say']; $K['benim'] = kpr_sayim(); if (kpr_fark($K)) $K['farkz'] = (int)($K['farkz'] ?? 0) ?: time(); else unset($K['farkz']); } // bir dakikalik gecikme fark sayilmaz: kalici olursa uyarilir
@@ -224,7 +233,7 @@ function kpr_haberler() { // bildirim icin bekleyenler (isler-zamanli.php gonder
 
 // ------------------------------------------------------------ konusma
 function kpr_paket($d) { $j = (string)json_encode($d, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE); if (function_exists('gzdeflate')) $j = (string)gzdeflate($j, 9); return rtrim(strtr(base64_encode($j), '+/', '-_'), '='); } // sikistirilir: sunucularin istek boyu siniri (128 KB) asilmasin
-function kpr_ac($v) { $j = is_string($v) && strlen($v) < 3000000 && preg_match('/^[A-Za-z0-9_\-]+$/', $v) ? base64_decode(strtr($v, '-_', '+/'), true) : false; if ($j !== false && $j !== '' && $j[0] !== '{') $j = function_exists('gzinflate') ? @gzinflate($j, 20000000) : false; $a = is_string($j) ? json_decode($j, true) : null; return is_array($a) ? $a : null; }
+function kpr_ac($v, $en = 2000000) { $j = is_string($v) && strlen($v) < 3000000 && preg_match('/^[A-Za-z0-9_\-]+$/D', $v) ? base64_decode(strtr($v, '-_', '+/'), true) : false; if ($j !== false && $j !== '' && $j[0] !== '{') $j = function_exists('gzinflate') ? @gzinflate($j, $en) : false; $a = is_string($j) ? json_decode($j, true, 12) : null; return is_array($a) ? $a : null; }
 function kpr_imza($v, $ne, $anahtar) { return hash_hmac('sha256', $ne . '|' . $v, $anahtar); } // ne: istek | cevap:<istegin imzasi>
 function kpr_gonder($adres, $alan) { // [http kodu, cevap, hata]
   if (!function_exists('curl_init')) return array(0, null, 'curl yok'); $u = (kpr_deneme() ? 'http://' : 'https://') . $adres . '/kopru.php'; $h = curl_init($u); $b = '';
@@ -241,6 +250,7 @@ function kpr_calis() { // dakikada bir. Donus: '' = kopru yok, yoksa gunluk sati
   if (!kpr_bagli() || !atk_acik()) return ''; $A = kpr_oku('ayar'); $h = kpr_kilit(); if (!$h) return 'mesgul'; $K = kpr_oku('durum'); $M = kpr_mesaj($K); kpr_yaz('durum', $K); kpr_kilitAc($h); // karsi konusurken kilit TUTULMAZ
   $v = kpr_paket($M); $i = kpr_imza($v, 'istek', $A['anahtar']); list($kod, $C, $hata, $adr) = kpr_konus($A['adres'], array('v' => $v, 'i' => $i)); $R = null;
   if ($kod === 200 && is_array($C) && is_string($C['v'] ?? null) && is_string($C['i'] ?? null) && hash_equals(kpr_imza($C['v'], 'cevap:' . $i, $A['anahtar']), $C['i'])) $R = kpr_dogrula(kpr_ac($C['v']));
+  if ($R && abs($R['z'] / 1000 - time()) > 600) { $R = null; $C = array('hata' => 'saat'); }
   $s = $R ? '' : (is_array($C) && is_string($C['hata'] ?? null) && isset(KPR_HATA[$C['hata']]) ? KPR_HATA[$C['hata']] : 'Karşı siteye ulaşılamadı (' . ($kod ?: 'bağlantı yok') . ($hata !== '' ? ', ' . av_kes($hata, 80) : '') . ').');
   $h = kpr_kilit(); if (!$h) return 'mesgul'; $Ay = kpr_oku('ayar'); if (($Ay['anahtar'] ?? '') !== $A['anahtar']) { kpr_kilitAc($h); return 'kapandi'; } // bu arada kapatildi
   if ($R && $adr !== $Ay['adres']) { $Ay['adres'] = $adr; kpr_yaz('ayar', $Ay); }
@@ -252,7 +262,8 @@ function kpr_kapi() { // kopru.php: karsi panelin istegi
   $v = $_POST['v'] ?? null; if (!is_string($v)) { http_response_code(404); exit; } if (isset($_POST['es'])) kpr_esKapi($v);
   $i = $_POST['i'] ?? null; $A = kpr_oku('ayar'); if (!kpr_bagli() || !is_string($i) || !hash_equals(kpr_imza($v, 'istek', $A['anahtar']), $i)) kpr_cevap(403, array('hata' => 'imza'));
   if (!atk_acik()) kpr_cevap(409, array('hata' => 'kapali')); $M = kpr_dogrula(kpr_ac($v)); if (!$M) kpr_cevap(400, array('hata' => 'bozuk')); if (abs($M['z'] / 1000 - time()) > 600) kpr_cevap(409, array('hata' => 'saat'));
-  $h = kpr_kilit(); if (!$h) kpr_cevap(503, array('hata' => 'mesgul')); $K = kpr_oku('durum'); if ($M['z'] <= (int)($K['z'] ?? 0)) { kpr_kilitAc($h); kpr_cevap(409, array('hata' => 'eski')); } // ayni ileti ikinci kez islenmez
+  $h = kpr_kilit(); if (!$h) kpr_cevap(503, array('hata' => 'mesgul')); if ((kpr_oku('ayar')['anahtar'] ?? '') !== $A['anahtar']) { kpr_kilitAc($h); kpr_cevap(403, array('hata' => 'imza')); } // kilidi beklerken kapatildi
+  $K = kpr_oku('durum'); if ($M['z'] <= (int)($K['z'] ?? 0)) { kpr_kilitAc($h); kpr_cevap(409, array('hata' => 'eski')); } // ayni ileti ikinci kez islenmez
   kpr_isle($M, $K); $K['z'] = $M['z']; $K['son'] = time(); $K['hata'] = ''; $C = kpr_paket(kpr_mesaj($K)); kpr_yaz('durum', $K); kpr_kilitAc($h); kpr_cevap(200, array('v' => $C, 'i' => kpr_imza($C, 'cevap:' . $i, $A['anahtar'])));
 }
 
@@ -263,8 +274,8 @@ function kpr_eskiler() { $e = array(); foreach (av_tumu() as $r) if (kpr_giderMi
 function kpr_no($r) { return ($r['ref'] ?? '') . '-' . (int)($r['ayak'] ?? 1); }
 function kpr_kur($anahtar, $adres) { kpr_yaz('durum', array()); return kpr_yaz('ayar', array('anahtar' => $anahtar, 'adres' => $adres, 'acildi' => date('c'), 'eski' => kpr_eskiler())); }
 function kpr_esKapi($v) { // karsi panel bizim urettigimiz kodu girdi
-  $h = kpr_kilit(); if (!$h) kpr_cevap(503, array('hata' => 'mesgul')); $A = kpr_oku('ayar'); $k = is_array($A['kod'] ?? null) ? $A['kod'] : null; $M = kpr_ac($v);
-  if (!$k || (int)($k['son'] ?? 0) < time() || (int)($k['dene'] ?? 0) >= 5 || !is_array($M)) { kpr_kilitAc($h); kpr_cevap(403, array('hata' => 'kod')); }
+  $h = kpr_kilit(); if (!$h) kpr_cevap(503, array('hata' => 'mesgul')); $A = kpr_oku('ayar'); $k = is_array($A['kod'] ?? null) ? $A['kod'] : null; $M = $k && strlen($v) < 2000 ? kpr_ac($v, 4000) : null; // kod uretilmemisse icerik hic acilmaz
+  if (!$k || (int)($k['son'] ?? 0) < time() || (int)($k['dene'] ?? 0) >= 1000 || !is_array($M)) { kpr_kilitAc($h); kpr_cevap(403, array('hata' => 'kod')); }
   if (!is_string($M['kod'] ?? null) || !hash_equals((string)$k['h'], hash('sha256', kpr_kodSade($M['kod'])))) { $A['kod']['dene'] = (int)($k['dene'] ?? 0) + 1; kpr_yaz('ayar', $A); kpr_kilitAc($h); kpr_cevap(403, array('hata' => 'kod')); }
   $ad = kpr_adres(is_string($M['adres'] ?? null) ? $M['adres'] : ''); if ($ad === '' || !atk_acik()) { kpr_kilitAc($h); kpr_cevap(409, array('hata' => $ad === '' ? 'adres' : 'kapali')); }
   $an = bin2hex(random_bytes(32)); $ok = kpr_kur($an, $ad); kpr_kilitAc($h); if (!$ok) kpr_cevap(500, array('hata' => 'yazma')); kpr_cevap(200, array('anahtar' => $an));
@@ -272,7 +283,7 @@ function kpr_esKapi($v) { // karsi panel bizim urettigimiz kodu girdi
 function kpr_baglan($adres, $kod, $benim) { // bizde kod girildi; donus: '' = oldu, yoksa hata
   $ad = kpr_adres($adres); $be = kpr_adres($benim); if ($ad === '') return 'Site adresi geçersiz (ör. ornek.com).'; if ($be === '') return 'Kendi site adresimiz okunamadı.'; if ($ad === $be) return 'Bu sizin kendi siteniz; karşı tarafın adresini yazın.'; if (strlen(kpr_kodSade($kod)) !== 16) return 'Bağlantı kodu 16 harf ve rakamdan oluşur.';
   list($k, $C, $e, $ad) = kpr_konus($ad, array('es' => '1', 'v' => kpr_paket(array('kod' => kpr_kodSade($kod), 'adres' => $be))));
-  if ($k === 200 && is_string($C['anahtar'] ?? null) && preg_match('/^[a-f0-9]{64}$/', $C['anahtar'])) { $h = kpr_kilit(); if (!$h) return 'Meşgul, tekrar deneyin.'; $ok = kpr_kur($C['anahtar'], $ad); kpr_kilitAc($h); return $ok ? '' : 'Kaydedilemedi.'; }
+  if ($k === 200 && is_string($C['anahtar'] ?? null) && preg_match('/^[a-f0-9]{64}$/D', $C['anahtar'])) { $h = kpr_kilit(); if (!$h) return 'Meşgul, tekrar deneyin.'; $ok = kpr_kur($C['anahtar'], $ad); kpr_kilitAc($h); return $ok ? '' : 'Kaydedilemedi.'; }
   $q = is_array($C) ? ($C['hata'] ?? '') : ''; if ($q === 'kod') return 'Kod yanlış ya da süresi dolmuş. Karşı taraf yeni kod üretsin.'; if ($q === 'kapali') return 'Karşı panelde önce Takas ayarı kaydedilmeli.'; if ($k === 404) return 'Karşı sitede köprü dosyası yok (kopru.php).';
   return 'Karşı siteye ulaşılamadı (' . ($k ?: 'bağlantı yok') . ($e !== '' ? ', ' . av_kes($e, 80) : '') . ').';
 }
