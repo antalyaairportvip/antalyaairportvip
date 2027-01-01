@@ -146,12 +146,16 @@ function atk_bolge($r) {
 function atk_kilit() { $y = atk_yol('isler'); if ($y === '') return null; $h = @fopen($y . '.kilit', 'c'); if (!$h) return null; if (!@flock($h, LOCK_EX)) { fclose($h); return null; } return $h; }
 function atk_kilitAc($h) { if ($h) { @flock($h, LOCK_UN); @fclose($h); } }
 function atk_isler() { $y = atk_yol('isler'); $a = $y !== '' && is_file($y) ? av_oku($y) : null; return is_array($a) ? $a : array(); }
+function atk_kopya($ne) { // okunamayan dosyanin kopyasi (takas-isler.json.bozuk-TARIH); ayni icerik iki kez alinmaz; donus: kopya var
+  $y = atk_yol($ne); $k = glob($y . '.bozuk-*') ?: array(); $m = @md5_file($y); if ($m !== false && $k && $m === @md5_file(end($k))) return true;
+  return @copy($y, $y . '.bozuk-' . date('Ymd-His'));
+}
 function atk_bozuk() { clearstatcache(); $y = atk_yol('isler'); return $y !== '' && is_file($y) && !is_array(av_oku($y)); } // sayim dosyasi var ama okunamiyor
 function atk_suz($Y) { $b = atk_ayar()['bas']; $k = (string)(atk_ayar()['acenta']['id'] ?? ''); return array_filter($Y, function ($e) use ($b, $k) { return is_array($e) && ($b === '' || (string)($e['tarih'] ?? '') >= $b) && (string)($e['kim'] ?? $k) === $k; }); } // dosyada hepsi durur; ekranda bu ortagin, baslangic gununden sonraki isleri
 function atk_esitle($T = null) { // sayimi transferlerle esitler; doner: token => [ref, ayak, tarih, yon, bolge, odemesiz, kim, iki, toplu]
-  if (!atk_acik()) return array();
+  if (!atk_acik()) { if (atk_ayar()['kapali']) foreach ($T === null ? av_tumu() : $T as $r) if (is_array($r) && !empty($r['takas_kapandi'])) atk_damgaAl((string)($r['token'] ?? '')); return array(); } // kapatma yarida kesildiyse tamamlanir
   if ($T === null) $T = av_tumu(); $h = atk_kilit(); if (!$h) return atk_suz(atk_isler());
-  $yz = !atk_bozuk() || @copy(atk_yol('isler'), atk_yol('isler') . '.bozuk-' . date('Ymd-His')); // okunamayan dosyanin ustune kopyasi alinmadan yazilmaz
+  $bz = atk_bozuk(); $yz = !$bz || atk_kopya('isler'); // okunamayan dosyanin ustune kopyasi alinmadan yazilmaz
   $E = atk_isler(); $Y = array(); $var = array(); $kim = (string)(atk_ayar()['acenta']['id'] ?? ''); atk_esYon(array(), true);
   foreach ($T as $r) {
     if (!is_array($r) || !is_string($r['token'] ?? null)) continue; $t = $r['token']; $var[$t] = 1; $y = atk_yon($r);
@@ -168,7 +172,7 @@ function atk_esitle($T = null) { // sayimi transferlerle esitler; doner: token =
   $sinir = date('Y-m-d', time() - (max(2, (int)AV_SAKLAMA_GUN) - 1) * 86400); // bundan eski kayitlar sistemce silinmis olabilir: sayimda KALIR
   foreach ($E as $t => $e) if (is_array($e) && !isset($Y[$t]) && ((string)($e['kim'] ?? $kim) !== $kim || (!isset($var[$t]) && (!$var || (string)($e['tarih'] ?? '') <= $sinir)))) $Y[$t] = $e; // baska ortagin sayimi ve kayitlar hic okunamadiysa da silinmez
   uasort($Y, function ($a, $b) { return strcmp($b['tarih'] . $b['ref'] . $b['ayak'], $a['tarih'] . $a['ref'] . $a['ayak']); });
-  if ($yz && $Y !== $E) av_yaz(atk_yol('isler'), $Y);
+  if ($yz && ($bz || $Y !== $E)) av_yaz(atk_yol('isler'), $Y);
   atk_kilitAc($h); return atk_suz($Y);
 }
 function atk_damgaAl($t) { $r = av_transfer($t); if (!$r || empty($r['takas_kapandi'])) return; unset($r['hesap_goruldu'], $r['takas_kapandi']); $r['guncelleme'] = date('c'); av_kaydet($r); } // kayit yeniden okunur: sayfa acilirken degismis olabilir
@@ -233,6 +237,7 @@ function atk_post($islem) { // takas_ayar | takas_is
   $ac = !isset($L[$a]) ? array() : array('id' => $a, 'adlar' => array_values(array_unique(array_merge(($E['acenta']['id'] ?? '') === $a ? (array)($E['acenta']['adlar'] ?? array()) : array(), array((string)($L[$a]['ad'] ?? ''))))));
   if (!$s || !$ac) { ym_flash('Hem sürücüyü hem acentayı seçin. Listede yoksa önce Sürücüler ya da Acentalar sayfasından ekleyin.', 'hata'); ym_git($git); }
   $dv = atk_devirOku();
+  if (atk_ayar()['bozuk']) atk_kopya('ayar'); // okunamayan ayarin kopyasi kalsin (baslangic sayilari)
   $ok = av_yaz(atk_yol('ayar'), array('ad' => ym_in('ad', 40), 'surucu' => $s, 'acenta' => $ac, 'bas' => $bas, 'devir' => $dv));
   if ($ok) unset($_SESSION['takas_taslak']); atk_ayar(true); ym_flash($ok ? 'Takas ayarı kaydedildi.' : 'Kaydedilemedi, tekrar deneyin.', $ok ? 'ok' : 'hata'); ym_git($git);
 }
@@ -241,9 +246,11 @@ function atk_sayfa($csrf) {
   echo '<h1>İş Takası' . ($acik ? ' – ' . $ad : '') . ' <small class="gri">– para değil, iş sayılır</small></h1>';
   if ($A['bozuk']) echo '<p class="kart kirmizi"><b>⚠ Takas ayarı okunamıyor.</b> Aşağıdan yeniden kaydedin; kaydedene kadar takas hesaba katılmaz.</p>';
   if ($A['kapali']) echo '<p class="kart"><b>Takas kapalı.</b> Muhasebe eski kuralla hesaplanıyor; sayılan işler duruyor. Yeniden açmak için aşağıdaki ayarda “Kaydet”e basın.</p>';
-  $bz = glob(atk_yol('isler') . '.bozuk-*'); if ($bz) echo '<p class="kart kirmizi"><b>⚠ Sayım dosyası ' . av_h(date('d.m.Y H:i', (int)@filemtime(end($bz)))) . ' tarihinde bozulmuştu.</b> Sayım, kayıtlı transferlerden yeniden kuruldu; transferi silinmiş çok eski işler eksik olabilir. Bozuk dosyanın kopyası sunucuda duruyor (takas-isler.json.bozuk).</p>';
+  $T = av_tumu(); $Y = atk_esitle($T); // kapaliyken yalniz kalan damgalari geri alir
+  $bz = array_filter(glob(atk_yol('isler') . '.bozuk-*') ?: array(), function ($f) { return (int)@filemtime($f) > time() - 30 * 86400; }); // uyari 30 gun durur
+  if (atk_bozuk()) echo '<p class="kart kirmizi"><b>⚠ Sayım dosyası okunamıyor ve yenilenemiyor.</b> Aşağıdaki sayılar eksik olabilir; eski işler dosyada duruyor.</p>'; elseif ($bz) echo '<p class="kart kirmizi"><b>⚠ Sayım dosyası ' . av_h(date('d.m.Y H:i', (int)@filemtime(end($bz)))) . ' tarihinde bozulmuştu.</b> Sayım, kayıtlı transferlerden yeniden kuruldu; transferi silinmiş çok eski işler eksik olabilir. Bozuk dosyanın kopyası sunucuda duruyor (takas-isler.json.bozuk).</p>';
   if ($acik) {
-    $T = av_tumu(); $Y = atk_esitle($T); $O = atk_ozet($Y); $OZ = atk_ozet($Y, true); $K = array(); $sor = array(); $haric = array();
+    $O = atk_ozet($Y); $OZ = atk_ozet($Y, true); $K = array(); $sor = array(); $haric = array();
     foreach ($T as $r) { $K[$r['token']] = $r; $q = atk_yon($r); if (($q === '?' && ($r['durum'] ?? '') !== 'iptal' && ($A['bas'] === '' || $r['tarih'] >= $A['bas'])) || ($q !== '?' && atk_sayilir($r) && atk_para($r) === '?')) $sor[] = $r; elseif ($q === '' && !isset($Y[$r['token']]) && atk_elle($r, 'yon') === 'yok' && ($A['bas'] === '' || $r['tarih'] >= $A['bas'])) $haric[] = $r; }
     echo '<div class="kart"><h2>Ödemeli işler <small class="gri">(işi yapan parasını aldı)</small></h2>';
     if (!$O) echo '<p class="gri">Henüz tamamlanan takas işi yok. İş tamamlanınca burada kendiliğinden sayılır.</p>';

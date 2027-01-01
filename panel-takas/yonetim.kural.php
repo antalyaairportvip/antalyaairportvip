@@ -116,7 +116,7 @@ KURAL,
   // kayıtlı acenta listeden seçilir; ad / telefon kutuları yalnız "Listede yok" seçilince görünür (panel-takas 2027-01-01)
   [].forEach.call(document.querySelectorAll('.acrsec'),function(q){var a=document.getElementById(q.getAttribute('data-ad')),t=document.getElementById(q.getAttribute('data-tel')),k=a&&a.closest('.iki');
     // liste ne diyorsa kutular da o: geri tusundan sonra da gizli kutuda eski / bos ad kalmaz
-    function gor(){var e=q.value==='elle',o=q.options[q.selectedIndex],d=o&&o.getAttribute('data-ad')||'',x=a?a.value:'';
+    function gor(){if(!q.querySelector('option[value="elle"]'))return;var e=q.value==='elle',o=q.options[q.selectedIndex],d=o&&o.getAttribute('data-ad')||'',x=a?a.value:'';
       if(!e){if(a)a.value=d;if(t&&!d)t.value='';if(t&&d&&!x&&!t.value)t.value=o.getAttribute('data-tel')||''}
       if(a){a.required=e;if(a.value!==x)a.dispatchEvent(new Event('input',{bubbles:true}))}if(k)k.style.display=e?'':'none'}
     q.addEventListener('change',function(){var o=q.options[q.selectedIndex];if(a)a.value=o.getAttribute('data-ad')||'';if(t)t.value=o.getAttribute('data-tel')||'';gor();if(a){a.dispatchEvent(new Event('input',{bubbles:true}));if(q.value==='elle')a.focus()}});

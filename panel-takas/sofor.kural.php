@@ -5,7 +5,7 @@ array('eski' => <<<'KURAL'
 if (!$iptal && $odeme === 'arac' && ($tg['tutar'] ?? '') !== '' && sf_sayi($tg['tutar']) > 0) {
 KURAL,
 'yeni' => <<<'KURAL'
-if (is_file(__DIR__ . '/aav-takas.php')) require_once __DIR__ . '/aav-takas.php';
+if (is_file(__DIR__ . '/aav-cari.php')) require_once __DIR__ . '/aav-cari.php'; // takasi da o yukler; acentanin yeni adi ve farkli yazimi icin gerekli
 $takas = function_exists('atk_yapanOrtak') && atk_yapanOrtak($r); // iş takası (panel-takas 2027-01-01): parayı işi yapan alır, bize gönderilecek tutar yok
 if (!$takas && !$iptal && $odeme === 'arac' && ($tg['tutar'] ?? '') !== '' && sf_sayi($tg['tutar']) > 0) {
 KURAL),

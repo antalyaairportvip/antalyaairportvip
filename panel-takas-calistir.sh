@@ -18,7 +18,8 @@ for f in panel-partner/degistir.php aav-takas.php panel-takas/yonetim.kural.php 
 BAK="$HOME/yedek-panel-takas-$(date +%Y%m%d-%H%M%S)-$$"
 yama() { # $1 = dosya adi; donus 0 = canlida yamali
   local AD="$1" MARK="$HOME/.panel-takas-$1-eklendi" F="$HOME/public_html/$1.php" K="panel-takas/$1.kural.php" T out rc lint sum
-  if [ -f "$MARK" ]; then echo "panel-takas $AD zaten yapildi, atlandi."; return 0; fi
+  if [ -f "$MARK" ]; then echo "panel-takas $AD zaten yapildi, atlandi."
+    grep -q atk_yapanOrtak "$F" 2>/dev/null || say "UYARI: canli $AD.php'de guncel takas yamasi yok (geri alinmis ya da eski surum yamali); dokunulmadi"; return 0; fi
   [ -f "$F" ] && [ ! -L "$F" ] && [ -r "$F" ] && [ -w "$F" ] || { say "HATA: $F yok/okunamiyor/yazilamiyor/symlink; dokunulmadi"; return 1; }
   "$PHP" -l "$F" >/dev/null 2>&1 || { say "HATA: mevcut $AD.php zaten php -l hatasi veriyor; dokunulmadi"; return 1; }
   rm -f "$HOME/.panel-takas-yeni.$AD."* 2>/dev/null; T="$HOME/.panel-takas-yeni.$AD.$$"
