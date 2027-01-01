@@ -274,3 +274,11 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - **Onay / Tur** metni yönetim panelindekinin aynısıdır ve tek yerde durur: `vip-mesaj-calistir.sh` her deploy'da canlı `yonetim.php`'deki `ym_waMetin` ve çağırdığı `ym_*` işlevlerini `public_html/aav-mesaj.php`'ye çıkarır (`vip-mesaj/cikar.php`; yonetim.php yalnız okunur, elle düzenlenmez). **Panelde mesaj metnini değiştiren her yeni betik `.cpanel.yml`'de bu satırdan ÖNCE olmalı.** cPanel'den elle değiştirilen metin uygulamaya sonraki deploy'da geçer.
 - Çıkan dosya `php -l` ve dört dilde deneme mesajından geçmezse eskisi kalır; hiç yoksa düğmeler "panelden gönderin" der, uygulamanın kalanı çalışır.
 - Bağlantı kart açılınca gelir (`?islem=mesaj`), dokununca WhatsApp açılır ve kayda paneldekiyle aynı işaret konur (`?islem=gonderildi` → `ais_mesajGitti`: `onay_zaman` + `okundu`, `tur_zaman`); düğme yeşil "✔" olur, panelde de öyle görünür. Telefonsuz misafirde düğmeler soluktur.
+
+## 43. İş takası (2027-01-01; canlıya çıkışı günlükten doğrulanacak)
+- Sahibin isteği: bir iş ortağıyla para hesabı yapılmaz, **iş sayılır**: bir Side'ye bir Side, bir Belek'e bir Belek. Yönetimde yeni sayfa **İş Takası** (`?a=takas`): bölge, ben verdim, ben aldım, durum. Kiminle olduğu sayfada seçilir, koda isim yazılmaz.
+- **Yön:** kayıtlı sürücü ortaksa işi biz verdik; işi veren acenta ortağın acentasıysa biz aldık. İkisi birden ya da ortak yalnız `tedarikci` kutusundaysa belirsizdir: "Kontrol edin" listesinde sorulur, seçilene kadar sayılmaz. Elle seçim kayda `takas_yon`, bölge düzeltmesi `takas_bolge` yazar.
+- **Para (sahibin kararı): işi yapan alır.** Verilen iş muhasebe, muhasebe Excel'i ve Hesaplar'a girmez, sürücü linkinde "hesaba gönderin" + IBAN çıkmaz. Alınan işte tutarın tamamı bizim kazancımızdır, komisyon ve acenta borcu hesaplanmaz.
+- Yalnız tamamlanan işler sayılır; iptal ve No-show sayılmaz; gidiş ve dönüş ayrı iştir. Eski işler ayardaki başlangıç sayılarıyla eklenir.
+- Kitaplık `aav-takas.php` (`atk_*`), ayar `aav-veri/takas-ayar.json`, sayım `aav-veri/takas-isler.json` (kayıtlar saklama süresi sonunda silindiği için ayrı; misafir bilgisi yazılmaz). Deploy `panel-takas-calistir.sh`, yedek `~/yedek-panel-takas-TARIH`.
+- Ayar yapılmadıkça tutarlar, Excel ve sürücü sayfası aynen kalır. Sırada: ortağın paneliyle köprü (ayrı çalışma).

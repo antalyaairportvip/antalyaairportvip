@@ -1,0 +1,12 @@
+<?php
+// Is takasi (2027-01-01): takasla verilen iste surucu sayfasinda "kalan bakiyeyi hesaba gonderin" + IBAN notu cikmaz (parayi isi yapan alir). Diger islerde hicbir sey DEGISMEZ.
+return array(
+array('eski' => <<<'KURAL'
+if (!$iptal && $odeme === 'arac' && ($tg['tutar'] ?? '') !== '' && sf_sayi($tg['tutar']) > 0) {
+KURAL,
+'yeni' => <<<'KURAL'
+if (is_file(__DIR__ . '/aav-takas.php')) require_once __DIR__ . '/aav-takas.php';
+$takas = function_exists('atk_ver') && atk_ver($r); // iş takası (panel-takas 2027-01-01): parayı işi yapan alır, bize gönderilecek tutar yok
+if (!$takas && !$iptal && $odeme === 'arac' && ($tg['tutar'] ?? '') !== '' && sf_sayi($tg['tutar']) > 0) {
+KURAL),
+);

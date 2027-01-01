@@ -256,6 +256,9 @@ deployment:
     # "Tur" mesajinda yorum icin uc secenek, Google + TripAdvisor + Yandex; "Google yorum baglantisi" kutusu dolu gelir (sahibin istegi 2026-12-30): yalniz yonetim.php, bir kez,
     # yedek ~/yedek-panel-google-TARIH. Kayitli ayarlar, fiyat, muhasebe DEGISMEZ. panel-cari'den SONRA, site-tam-yedek'ten ONCE.
     - /bin/bash panel-google-calistir.sh
+    # Is takasi (sahibin istegi 2027-01-01): yeni aav-takas.php + yonetim.php (?a=takas) ve sofor.php'ye kucuk ekler, bir kez, yedek ~/yedek-panel-takas-TARIH; metin tam tutmazsa dokunulmaz.
+    # Takas ayari yapilmadikca muhasebe, kayitlar, surucu sayfasi DEGISMEZ. Form, fiyat DEGISMEZ. panel-cari ve panel-google'dan SONRA, vip-mesaj'dan ONCE.
+    - /bin/bash panel-takas-calistir.sh
     # VIP uygulamasinda (/isler.php) "Onay" ve "Tur" dugmeleri (sahibin istegi 2026-12-31): mesaj metni canli yonetim.php'den aynen alinip aav-mesaj.php yapilir; yonetim.php yalniz OKUNUR.
     # HER deploy'da, yonetim.php'yi degistiren TUM betiklerden SONRA. Denemeden gecmezse eski dosya kalir.
     - /bin/bash vip-mesaj-calistir.sh

@@ -1,0 +1,45 @@
+#!/bin/bash
+# Is takasi (sahibin istegi 2027-01-01): bir is ortagiyla para yerine IS sayilir ("bir Side'ye bir Side"). Yonetim panelinde yeni sayfa ?a=takas; kiminle oldugu orada secilir.
+#  0) aav-takas.php (yeni kutuphane) -> public_html (her deploy'da; php -l temizse ve degistiyse). aav-cari.php'nin takas eki panel-cari-calistir.sh ile gider.
+#  1) yonetim.php: panel-takas/yonetim.kural.php (sayfa, menu; takasla VERILEN isin parasi muhasebe, Excel ve Hesaplar'a girmez)
+#  2) sofor.php: takasla verilen iste "hesaba gonderin" + IBAN notu cikmaz. YALNIZ 1) canlida ise.
+# Takas ayari yapilmadikca tutarlar, Excel ve surucu sayfasi AYNEN kalir. Dosya basina bir kez; isaret ~/.panel-takas-AD-eklendi, yedek ~/yedek-panel-takas-TARIH/AD.php.
+# Beklenen metin TAM 1 kez bulunmazsa DOKUNULMAZ. Her durumda cikis 0. Gunluk ~/blog-menu-gunluk.txt.
+# Geri alma: yedekteki dosyalari public_html/ altina geri koyun (isaretleri silmeyin). panel-cari ve panel-google'dan SONRA, vip-mesaj'dan ONCE calisir.
+export LC_ALL=C
+LOG="$HOME/blog-menu-gunluk.txt"
+say() { echo "panel-takas: $1"; echo "$(date '+%F %T') panel-takas: $1" >> "$LOG" 2>/dev/null; }
+cd "$(dirname "$0")" || exit 0
+PHP=""; for p in "$(command -v php 2>/dev/null)" /usr/local/bin/php /usr/bin/php $(ls -d /opt/cpanel/ea-php*/root/usr/bin/php 2>/dev/null | sort -r); do
+  [ -n "$p" ] && [ -x "$p" ] && "$p" -r 'exit(0);' >/dev/null 2>&1 && { PHP="$p"; break; }; done
+[ -n "$PHP" ] || { say "HATA: php komutu bulunamadi; dokunulmadi"; exit 0; }
+for f in panel-partner/degistir.php aav-takas.php panel-takas/yonetim.kural.php panel-takas/sofor.kural.php; do [ -f "$f" ] || { say "HATA: $f yok; dokunulmadi"; exit 0; }; done
+BAK="$HOME/yedek-panel-takas-$(date +%Y%m%d-%H%M%S)-$$"
+yama() { # $1 = dosya adi; donus 0 = canlida yamali
+  local AD="$1" MARK="$HOME/.panel-takas-$1-eklendi" F="$HOME/public_html/$1.php" K="panel-takas/$1.kural.php" T out rc lint sum
+  if [ -f "$MARK" ]; then echo "panel-takas $AD zaten yapildi, atlandi."; return 0; fi
+  [ -f "$F" ] && [ ! -L "$F" ] && [ -r "$F" ] && [ -w "$F" ] || { say "HATA: $F yok/okunamiyor/yazilamiyor/symlink; dokunulmadi"; return 1; }
+  "$PHP" -l "$F" >/dev/null 2>&1 || { say "HATA: mevcut $AD.php zaten php -l hatasi veriyor; dokunulmadi"; return 1; }
+  rm -f "$HOME/.panel-takas-yeni.$AD."* 2>/dev/null; T="$HOME/.panel-takas-yeni.$AD.$$"
+  out=$("$PHP" panel-partner/degistir.php "$K" "$F" "$T" 2>&1); rc=$?
+  if [ $rc -eq 1 ]; then date > "$MARK"; say "$AD zaten yamali; isaret kondu"; rm -f "$T"; return 0; fi
+  [ $rc -eq 0 ] && [ -s "$T" ] || { rm -f "$T"; say "HATA: $AD yamasi uygulanamadi ($out); dokunulmadi"; return 1; }
+  lint=$("$PHP" -l "$T" 2>&1) || { rm -f "$T"; say "HATA: yeni $AD.php php -l gecmedi ($lint); dokunulmadi"; return 1; }
+  mkdir -p "$BAK" && cp -p "$F" "$BAK/$AD.php" && cmp -s "$F" "$BAK/$AD.php" || { rm -f "$T"; say "HATA: $AD yedegi alinamadi; dokunulmadi"; return 1; }
+  chmod "$(stat -c %a "$F")" "$T" 2>/dev/null; sum=$(cksum < "$T")
+  if { mv -f "$T" "$F" || cp "$T" "$F"; } && [ "$(cksum < "$F")" = "$sum" ] && "$PHP" -l "$F" >/dev/null 2>&1; then
+    rm -f "$T"; date > "$MARK"; say "tamam: $AD.php yamalandi; php -l temiz (yedek: $BAK/$AD.php)"; return 0; fi
+  cp -p "$BAK/$AD.php" "$F"; rm -f "$T"; say "HATA: $AD yerine koyma dogrulanamadi; yedek geri kondu"; return 1
+}
+kitaplik() { # aav-takas.php; donus 0 = canlida guncel
+  local F="$HOME/public_html/aav-takas.php" T="$HOME/.panel-takas-yeni.lib.$$"
+  if [ -f "$F" ] && cmp -s aav-takas.php "$F"; then return 0; fi
+  "$PHP" -l aav-takas.php >/dev/null 2>&1 || { say "HATA: aav-takas.php php -l gecmedi; dokunulmadi"; return 1; }
+  if [ -f "$F" ]; then mkdir -p "$BAK" && cp -p "$F" "$BAK/aav-takas.php" || { say "HATA: aav-takas.php yedegi alinamadi; dokunulmadi"; return 1; }; fi
+  if cp aav-takas.php "$T" && cmp -s aav-takas.php "$T" && chmod 644 "$T" && mv -f "$T" "$F" && cmp -s aav-takas.php "$F"; then say "aav-takas.php kondu"; return 0; fi
+  rm -f "$T"; [ -f "$BAK/aav-takas.php" ] && cp -p "$BAK/aav-takas.php" "$F"; say "HATA: aav-takas.php kopyalanamadi"; return 1
+}
+[ -f "$HOME/public_html/aav-cari.php" ] && cmp -s aav-cari.php "$HOME/public_html/aav-cari.php" || { say "aav-cari.php canlida guncel degil (once panel-cari); dokunulmadi"; exit 0; }
+kitaplik || { say "yonetim.php ve sofor.php'ye dokunulmadi"; exit 0; }
+if yama yonetim; then yama sofor; else say "yonetim.php yamalanmadigi icin sofor.php'ye dokunulmadi"; fi
+exit 0

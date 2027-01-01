@@ -1,0 +1,92 @@
+<?php
+// Is takasi (sahibin istegi 2027-01-01): ?a=takas sayfasi, menu, takasla VERILEN islerin parasi muhasebe / Hesaplar / Excel / surucu raporu toplamlarina girmez. Islevler aav-takas.php'de.
+// Takas ayari yapilmamissa muhasebe, Hesaplar ve Excel ciktisi DEGISMEZ. panel-cari ve panel-google'dan SONRA.
+return array(
+array('eski' => <<<'KURAL'
+require_once __DIR__ . '/aav-cari.php'; // dış acentalar, EFT / kart ödemesi (panel-cari 2026-12-30)
+KURAL,
+'yeni' => <<<'KURAL'
+require_once __DIR__ . '/aav-takas.php'; // iş takası (panel-takas 2027-01-01)
+require_once __DIR__ . '/aav-cari.php'; // dış acentalar, EFT / kart ödemesi (panel-cari 2026-12-30)
+KURAL),
+array('eski' => <<<'KURAL'
+      av_temizlik();
+KURAL,
+'yeni' => <<<'KURAL'
+      try { atk_esitle(); } catch (Throwable $e) {} // iş takası sayımı, eski kayıtlar silinmeden ÖNCE
+      av_temizlik();
+KURAL),
+array('eski' => <<<'KURAL'
+  if ($islem === 'acentakaydet' || $islem === 'acentasil') acr_post($islem); // kayıtlı dış acentalar
+KURAL,
+'yeni' => <<<'KURAL'
+  if ($islem === 'acentakaydet' || $islem === 'acentasil') acr_post($islem); // kayıtlı dış acentalar
+  if ($islem === 'takas_ayar' || $islem === 'takas_is') atk_post($islem); // iş takası
+KURAL),
+array('eski' => <<<'KURAL'
+      if (ym_havuzIs($x)) continue; // havuz isi: Hesaplar'da yok, damgalanmaz
+KURAL,
+'yeni' => <<<'KURAL'
+      if (ym_havuzIs($x)) continue; // havuz isi: Hesaplar'da yok, damgalanmaz
+      if (atk_ver($x)) continue; // takasla verilen iş: parası bizim değil
+KURAL),
+array('eski' => <<<'KURAL'
+    if (!empty($x['partner'])) continue; // partner isi: muhasebe Excel'ine girmez (Partner Yonetim'de ayri)
+KURAL,
+'yeni' => <<<'KURAL'
+    if (!empty($x['partner'])) continue; // partner isi: muhasebe Excel'ine girmez (Partner Yonetim'de ayri)
+    if (atk_ver($x)) continue; // takasla verilen iş: parası bizim değil (Excel)
+KURAL),
+array('eski' => <<<'KURAL'
+    if (ym_havuzIs($x)) continue; // havuz isi (surucu partner): hesabi Partner Yonetim > Surucu Muhasebe'de
+KURAL,
+'yeni' => <<<'KURAL'
+    if (ym_havuzIs($x)) continue; // havuz isi (surucu partner): hesabi Partner Yonetim > Surucu Muhasebe'de
+    if (atk_ver($x)) continue; // takasla verilen iş: Hesaplar'da yok
+KURAL),
+array('eski' => <<<'KURAL'
+    if (!empty($x['partner'])) continue; // partner isi: hesabi Partner Yonetim'de ayri (bu muhasebeye girmez)
+KURAL,
+'yeni' => <<<'KURAL'
+    if (!empty($x['partner'])) continue; // partner isi: hesabi Partner Yonetim'de ayri (bu muhasebeye girmez)
+    if (atk_ver($x)) continue; // takasla verilen iş: parasını yapan alır, bu muhasebeye girmez
+KURAL),
+array('eski' => <<<'KURAL'
+  <form class="kart" method="get" action="yonetim.php" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+    <label class="f"><span>Başlangıç</span><input type="date" name="d1"
+KURAL,
+'yeni' => <<<'KURAL'
+  <?= atk_muhNot() ?>
+  <form class="kart" method="get" action="yonetim.php" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+    <label class="f"><span>Başlangıç</span><input type="date" name="d1"
+KURAL),
+array('eski' => <<<'KURAL'
+array_filter($s['liste'], function ($x) { return ($x['odeme_durum'] ?? '') !== 'noshow' && acr_ofis($x) === ''; })
+KURAL,
+'yeni' => <<<'KURAL'
+array_filter($s['liste'], function ($x) { return ($x['odeme_durum'] ?? '') !== 'noshow' && acr_ofis($x) === '' && !atk_ver($x); })
+KURAL),
+array('eski' => <<<'KURAL'
+} elseif ($sayfa === 'acentalar') { // kayıtlı dış acentalar (aav-cari.php)
+  acr_sayfa($csrf);
+KURAL,
+'yeni' => <<<'KURAL'
+} elseif ($sayfa === 'acentalar') { // kayıtlı dış acentalar (aav-cari.php)
+  acr_sayfa($csrf);
+} elseif ($sayfa === 'takas') { // iş takası (aav-takas.php)
+  atk_sayfa($csrf);
+KURAL),
+array('eski' => <<<'KURAL'
+      <a href="yonetim.php?a=acentalar"<?= $sayfa === 'acentalar' ? ' class="on"' : '' ?>>Acentalar</a>
+KURAL,
+'yeni' => <<<'KURAL'
+      <a href="yonetim.php?a=acentalar"<?= $sayfa === 'acentalar' ? ' class="on"' : '' ?>>Acentalar</a>
+      <a href="yonetim.php?a=takas"<?= $sayfa === 'takas' ? ' class="on"' : '' ?>>İş Takası</a>
+KURAL),
+array('eski' => <<<'KURAL'
+bekle=/[?&]a=(duzenle|yeni|ayar|suruculer|analiz)/
+KURAL,
+'yeni' => <<<'KURAL'
+bekle=/[?&]a=(duzenle|yeni|ayar|suruculer|analiz|takas)/
+KURAL),
+);
