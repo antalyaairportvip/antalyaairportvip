@@ -112,7 +112,7 @@ function atk_bitti($r) { return ($r['durum'] ?? '') === 'tamam' && ($r['odeme_du
 function atk_sayilir($r) { $b = atk_ayar()['bas']; return atk_bitti($r) && ($b === '' || (string)($r['tarih'] ?? '') >= $b); }
 function atk_iki($r) { // isi yapan, oteki tarafin yaptigi yonun parasini da aldi: elle secildi ya da kopruden geldi
   $e = atk_esYon($r); if ($e && atk_toplu($e)) return false; // oteki yon bizde ve zaten ayrica sayiliyor
-  return atk_elle($r, 'para') !== '' ? !empty($r['takas_iki']) : !empty($r['kopru']['iki']) && atk_al($r);
+  return (!empty($r['takas_iki']) && atk_elle($r, 'para') !== '') || (!empty($r['kopru']['iki']) && atk_al($r));
 }
 
 // ------------------------------------------------------------ bolge
@@ -149,6 +149,7 @@ function atk_yerBolge($s) { // bir adresin bolgesi ('' = bulunamadi)
 }
 function atk_bolge($r) {
   $e = atk_elle($r, 'bolge'); if (isset(ATK_BOLGE[$e])) return $e; // elle duzeltildi
+  $e = $r['kopru']['bo'] ?? ''; if (is_string($e) && isset(ATK_BOLGE[$e])) return $e; // kopruden gelen is: bolgeyi isi veren belirler
   $sira = array_flip(array_keys(ATK_BOLGE)); $en = '';
   foreach (array('nereden', 'nereye') as $k) { if (atk_havalimani($r[$k] ?? '')) continue; $b = atk_yerBolge($r[$k] ?? ''); if ($b !== '' && ($en === '' || $sira[$b] > $sira[$en])) $en = $b; }
   if ($en === '') foreach (array('bolge', 'otel', 'adres') as $k) if (is_string($r[$k] ?? null) && ($en = atk_yerBolge($r[$k])) !== '') break;
