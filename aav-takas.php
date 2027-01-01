@@ -176,7 +176,7 @@ function atk_esitle($T = null) { // sayimi transferlerle esitler; doner: token =
     if (!is_array($r) || !is_string($r['token'] ?? null)) continue; $t = $r['token']; $var[$t] = 1; $y = atk_yon($r);
     if ($y !== '?' && atk_bitti($r) && ($p = atk_para($r)) !== '?') {
       $e = array('ref' => (string)($r['ref'] ?? ''), 'ayak' => (int)($r['ayak'] ?? 1), 'tarih' => (string)($r['tarih'] ?? ''), 'yon' => $y, 'bolge' => '', 'odemesiz' => atk_odemesiz($r), 'kim' => $kim);
-      if ($y !== '') $Y[$t] = $e + (!$e['odemesiz'] && atk_iki($r) ? array('iki' => true) : array());
+      if ($y !== '') $Y[$t] = $e + (!$e['odemesiz'] && atk_iki($r) ? array('iki' => true) + (isset(ATK_BOLGE[$r['kopru']['ib'] ?? '']) ? array('ikib' => $r['kopru']['ib']) : array()) : array());
       elseif (atk_toplu($r)) $Y[$t] = array('yon' => 'al', 'odemesiz' => $p === 'ortak') + $e + array('toplu' => true);
       elseif ($p === 'biz' && atk_onun($r)) $Y[$t] = array('yon' => 'ver', 'odemesiz' => true) + $e + array('onun' => true); // onun isi, kendi yapti ama parasi bize geldi
       if (isset($Y[$t])) $Y[$t]['bolge'] = atk_bolge($r);
@@ -202,7 +202,7 @@ function atk_ozet($Y, $odemesiz = false) { // bolge => [ver, al]; odemeli islerd
   $o = array(); if (!$odemesiz) foreach (atk_ayar()['devir'] as $b => $d) if (isset(ATK_BOLGE[$b]) && is_array($d)) $o[$b] = array('ver' => max(0, (int)($d['ver'] ?? 0)), 'al' => max(0, (int)($d['al'] ?? 0)));
   foreach ($Y as $e) {
     if (!empty($e['toplu']) && empty($e['odemesiz'])) continue; // kendi isimizin parasi sonradan bize verildi: sayilacak bir sey kalmadi
-    if (!empty($e['iki']) && $odemesiz) $e = array('yon' => $e['yon'] === 'ver' ? 'al' : 'ver', 'odemesiz' => true) + $e; // oteki yonu oteki taraf yapti, parasi bunda: 1 odemesiz is
+    if (!empty($e['iki']) && $odemesiz) $e = array('yon' => $e['yon'] === 'ver' ? 'al' : 'ver', 'odemesiz' => true) + (isset($e['ikib']) ? array('bolge' => $e['ikib']) : array()) + $e; // oteki yonu oteki taraf yapti, parasi bunda: 1 odemesiz is
     if (!empty($e['odemesiz']) !== $odemesiz) continue; $b = isset(ATK_BOLGE[$e['bolge'] ?? '']) ? $e['bolge'] : 'diger'; if (!isset($o[$b])) $o[$b] = array('ver' => 0, 'al' => 0); $o[$b][$e['yon'] === 'al' ? 'al' : 'ver']++; }
   $s = array(); foreach (ATK_BOLGE as $b => $_) if (isset($o[$b]) && ($o[$b]['ver'] || $o[$b]['al'])) $s[$b] = $o[$b];
   return $s;
