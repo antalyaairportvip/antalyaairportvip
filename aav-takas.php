@@ -18,9 +18,9 @@ const ATK_KELIME = array( // ilce yazmiyorsa adresin icinde aranir (tam kelime)
   'belek' => 'belek|kadriye|bogazkent|serik|белек|кадрие|богазкент',
   'side' => 'side|manavgat|kumkoy|colakli|evrenseki|gundogdu|sorgun|titreyengol|titreyen gol|kizilagac|kizilot|ilica|сиде|манавгат|чолаклы|эвренсеки|кумкей|кызылагач',
   'alanya' => 'alanya|mahmutlar|avsallar|incekum|okurcalar|turkler|konakli|payallar|kestel|tosmur|oba|cikcilli|kargicak|demirtas|аланья|алания|аланию|махмутлар|авсаллар|конаклы|окурджалар',
-  'kemer' => 'kemer|goynuk|beldibi|camyuva|tekirova|kiris|кемер|гейнюк|бельдиби|чамьюва|текирова|кириш',
+  'kemer' => 'kemer|goynuk|beldibi|camyuva|tekirova|kiris|кемер|гейнюк|гёйнюк|бельдиби|чамьюва|текирова|кириш',
   'konyaalti' => 'konyaalti|коньяалты', 'dosemealti' => 'dosemealti', 'korkuteli' => 'korkuteli|elmali', 'kumluca' => 'kumluca|finike|mavikent', 'akseki' => 'akseki', 'demre' => 'demre|kekova', 'gazipasa' => 'gazipasa',
-  'kas' => 'kas|kalkan|patara|каш|калкан', 'fethiye' => 'fethiye|oludeniz|hisaronu|gocek|фетхие', 'merkez' => 'muratpasa|kepez|kaleici');
+  'kas' => 'kas|kalkan|patara|каш|калкан', 'fethiye' => 'fethiye|oludeniz|hisaronu|gocek|фетхие|олюдениз|олудениз', 'merkez' => 'muratpasa|kepez|kaleici');
 const ATK_ZAYIF = array('merkez' => 'antalya|анталья|анталия', // baska hicbir yer adi yoksa
   'diger' => 'pamukkale|denizli|bodrum|marmaris|dalaman|dalyan|koycegiz|mugla|isparta|burdur|konya|kapadokya|cappadocia|nevsehir|goreme|urgup|izmir|cesme|kusadasi|ankara|istanbul|mersin|anamur|adana|памуккале|каппадокия|стамбул');
 
@@ -49,11 +49,16 @@ function atk_acentasi($ad) { $a = atk_ayar(); $n = av_adN((string)$ad); return $
 function atk_kimler($r) { return array(atk_surucusu($r['surucu_ad'] ?? ''), atk_acentasi($r['veren_ad'] ?? ''), atk_acentasi($r['tedarikci'] ?? '')); } // ortak mi: [surucu, isi veren, isi verdigimiz]
 function atk_iz($r, $ne) { // elle secimin dayandigi bilgi (ne: yon | para | bolge)
   if ($ne === 'bolge') return substr(md5(av_adN($r['nereden'] ?? '') . '|' . av_adN($r['nereye'] ?? '')), 0, 12);
-  $k = atk_kimler($r); return ($k[0] ? '1' : '0') . ($k[1] ? '1' : '0') . ($k[2] ? '1' : '0') . ($ne === 'para' ? '|' . mh_odemeDurum($r) : '');
+  $k = atk_kimler($r); return ($k[0] ? '1' : '0') . ($k[1] ? '1' : '0') . ($k[2] ? '1' : '0') . ($ne === 'para' ? '|' . atk_izOdeme($r) : '');
+}
+function atk_izOdeme($r) { // EFT = kart (ikisi de bizim hesap). Bu yonde odenmediyse para oteki yonde alinmis olabilir: o yon bitince secim yeniden sorulur
+  $n = function ($x) { $d = mh_odemeDurum($x); return $d === 'kart' ? 'eft' : $d; }; $d = $n($r); $b = $d === 'yok' || $d === 'ilk' ? atk_esYon($r) : null;
+  return $d . ($b && ($b['durum'] ?? '') === 'tamam' ? '|' . implode('', array_map('intval', atk_kimler($b))) . $n($b) : '');
 }
 function atk_elle($r, $ne) { // elle secilen deger ('' = yok ya da is sonradan degisti)
   $v = (string)($r['takas_' . $ne] ?? ''); if ($v === '') return ''; $i = is_array($r['takas_iz'] ?? null) ? ($r['takas_iz'][$ne] ?? null) : null;
-  return $i === null || $i === atk_iz($r, $ne) ? $v : '';
+  if ($i === null || $i === ($z = atk_iz($r, $ne))) return $v;
+  return $ne === 'para' && strpos((string)$i, $z . '|') === 0 && !atk_esYon($r) ? $v : ''; // oteki yonun kaydi saklama suresi dolup silinmis: secim durur
 }
 function atk_havuz($r) { return is_array($r['partner'] ?? null) && ($r['partner']['havuz'] ?? '') === 'alindi'; } // surucu partnerin havuzdan aldigi is: hesabi Partner Yonetim'de
 function atk_yon($r) { // '' takas degil | ver | al | ? (belirsiz: sahibe sorulur, sayilmaz, muhasebede eskisi gibi kalir)
@@ -75,6 +80,7 @@ function atk_toplu($r) { // TAKAS OLMAYAN kendi isimiz (biz yaptik), misafir bu 
   $don = (int)($r['ayak'] ?? 1) > 1; if (atk_yon($r) !== '' || atk_elle($r, 'yon') === 'yok' || atk_havuz($r) || !atk_bitti($r) || !in_array(mh_odemeDurum($r), $don ? array('ilk', 'yok') : array('yok', ''), true)) return false;
   $b = atk_esYon($r); return $b && ($b['durum'] ?? '') === 'tamam' && atk_yon($b) === 'ver' && mh_odemeDurum($b) === 'alindi' && atk_para($b) === 'ortak';
 }
+function atk_topluAldi($r) { $b = (int)($r['ayak'] ?? 1) > 1 ? atk_esYon($r) : null; return $b && mh_odemeDurum($b) === 'yok' && atk_tutar($b) !== true; } // donuste iki yonun parasi birden alindi; 1. yonun tutari ayrica sayilmadi
 function atk_otoPara($r) { // misafirin parasi kimde kaldi, sistemin buldugu: biz | ortak | ? (belli degil: sahibe sorulur)
   $y = atk_yon($r); $o = $y === '' && atk_onun($r); $don = (int)($r['ayak'] ?? 1) > 1; $d = mh_odemeDurum($r); if ($y === '?') return '?';
   if ($y === '' && !$o) { // kendi isimiz: para bizde; oteki yonde ortak toplu aldiysa onda
@@ -94,7 +100,7 @@ function atk_para($r) { // para kimde: elle secildiyse o, yoksa sistemin buldugu
 }
 function atk_odemesiz($r) { $y = atk_yon($r); $p = atk_para($r); return ($y === 'ver' && $p === 'biz') || ($y === 'al' && $p === 'ortak'); } // isi yapan para almadi
 function atk_disi($r) { return atk_yapanOrtak($r) && atk_para($r) !== 'biz'; } // isi ortak yapti, parasi bize gelmedi
-function atk_gizli($r) { return atk_disi($r) && empty($r['masraflar']); } // muhasebeye hic girmez; bizim odedigimiz masraf varsa is 0 tutarla gorunur, masraf duser
+function atk_gizli($r) { $v = (string)($r['veren_ad'] ?? ''); return atk_disi($r) && empty($r['masraflar']) && (av_adN($v) === '' || atk_acentasi($v)); } // muhasebeye hic girmez; bizim odedigimiz masraf ya da isi bize veren BASKA acentaya komisyon varsa is 0 tutarla gorunur, onlar duser
 function atk_tutar($r) { // mh_alinan: null = eski hesap | false = para ortakta, 0 say | true = "para bizde" diye elle secildi, tutari say
   $y = atk_yon($r); if ($y === '?' || ($y === '' && !atk_onun($r) && !atk_toplu($r))) return null;
   $p = atk_para($r); if ($p === 'ortak') return false; if ($p === '?') return $y === 'ver' ? false : null;
@@ -109,8 +115,10 @@ function atk_duz($s) { // kucuk harf, Turkce harfler sade, yalniz harf ve bosluk
   $s = function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
   return trim((string)preg_replace('/[^\p{L}]+/u', ' ', $s));
 }
+function atk_yolsuz($q) { return preg_replace('/ \p{L}+ (yolu|cad|cd|caddesi|cadde|bulvari|blv|blvd|bulv|sokak|sokagi|sok|sk|street|road)(?= )/u', ' ', $q); } // "Side, Kemer Caddesi" Side'dedir: yol adindaki yer sayilmaz
 function atk_havalimani($s) {
   if (preg_match('/\((?!\s*(AYT|GZP)\s*\))[^()]+\)\s*$/iu', (string)$s)) return false; // "Airport Pansiyon (Mahalle, Ilce)" bir oteldir
+  $q = ' ' . atk_duz($s) . ' '; $z = atk_yolsuz($q); if ($z !== $q && !preg_match('/hava ?(liman|alan)|airport/u', $z) && !preg_match('/\((AYT|GZP)\)/i', (string)$s)) return false; // "Havaalanı Caddesi, Muratpaşa"
   if (preg_match('/hava ?(liman|alan)/u', atk_duz($s)) && !preg_match('/ (hotel|otel) /u', ' ' . atk_duz($s) . ' ')) return true; // HAVALİMANI, hava alanı, havaalanı
   return preg_match('/havaliman|airport|flughafen|аэропорт|aeroport|lotnisk|luchthaven|\((AYT|GZP)\)/iu', (string)$s) === 1 && !preg_match('/hotel|otel\b|отель/iu', (string)$s);
 }
@@ -125,7 +133,7 @@ function atk_yerBolge($s) { // bir adresin bolgesi ('' = bulunamadi)
       if (($b === 'kemer' || $b === 'kumluca') && preg_match('/ (' . ATK_KELIME['olimpos'] . ') /u', $hep)) return 'olimpos';
       return $b;
     }
-    $son = -1; $en = ''; foreach (ATK_KELIME as $b => $k) if (preg_match_all('/ (' . $k . ')(?= )/u', $hep, $m, PREG_OFFSET_CAPTURE)) { $z = end($m[1])[1]; if ($z > $son) { $son = $z; $en = $b; } } // en SONDAKI yer adi: "Side Hill Hotel Alanya" Alanya'dadir
+    $son = -1; $en = ''; foreach (array_unique(array(atk_yolsuz($hep), $hep)) as $h) if ($en === '') foreach (ATK_KELIME as $b => $k) if (preg_match_all('/ (' . $k . ')(?= )/u', $h, $m, PREG_OFFSET_CAPTURE)) { $z = end($m[1])[1]; if ($z > $son) { $son = $z; $en = $b; } } // en SONDAKI yer adi: "Side Hill Hotel Alanya" Alanya'dadir
     if (($en === 'kemer' || $en === 'kumluca') && preg_match('/ (' . ATK_KELIME['olimpos'] . ') /u', $hep)) return 'olimpos';
     if ($en === 'merkez' && preg_match('/ (' . ATK_KELIME['lara'] . ') /u', $hep)) return 'lara';
     if ($en !== '') return $en;
@@ -166,8 +174,9 @@ function atk_esitle($T = null) { // sayimi transferlerle esitler; doner: token =
       elseif ($p === 'biz' && atk_onun($r)) $Y[$t] = array('yon' => 'ver', 'odemesiz' => true) + $e + array('onun' => true); // onun isi, kendi yapti ama parasi bize geldi
       if (isset($Y[$t])) $Y[$t]['bolge'] = atk_bolge($r);
     }
+    if (!isset($Y[$t]) && !empty($E[$t]['toplu']) && $y === '' && atk_elle($r, 'yon') !== 'yok' && atk_bitti($r) && in_array(mh_odemeDurum($r), array('ilk', 'yok'), true) && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t] = $E[$t]; // ortagin yaptigi 1. yonun kaydi silindi: "para onda" isi sayimda kalir
     if (isset($Y[$t], $E[$t]['odemesiz']) && atk_elle($r, 'para') === '' && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t]['odemesiz'] = $E[$t]['odemesiz']; // 1. yonun kaydi saklama suresi dolup silindiyse karar degismez
-    if (atk_disi($r) && ($r['durum'] ?? '') === 'tamam') atk_kapat($r); elseif (!empty($r['takas_kapandi'])) atk_damgaAl($t); // ayar, yon ya da durum degisti: bizim koydugumuz damga geri alinir, hesap yeniden acilir
+    if (atk_gizli($r) && ($r['durum'] ?? '') === 'tamam') atk_kapat($r); elseif (!empty($r['takas_kapandi'])) atk_damgaAl($t); // ayar, yon ya da durum degisti: bizim koydugumuz damga geri alinir, hesap yeniden acilir
   }
   $sinir = date('Y-m-d', time() - (max(2, (int)AV_SAKLAMA_GUN) - 1) * 86400); // bundan eski kayitlar sistemce silinmis olabilir: sayimda KALIR
   foreach ($E as $t => $e) if (is_array($e) && !isset($Y[$t]) && ((string)($e['kim'] ?? $kim) !== $kim || (!isset($var[$t]) && (!$var || (string)($e['tarih'] ?? '') <= $sinir)))) $Y[$t] = $e; // baska ortagin sayimi ve kayitlar hic okunamadiysa da silinmez
@@ -179,7 +188,7 @@ function atk_damgaAl($t) { $r = av_transfer($t); if (!$r || empty($r['takas_kapa
 function atk_kapat($r) { // verdigimiz ve parasi ortakta kalan is: hesabi yok, bitince 7 gun sonra ortagin surucu sayfasindan kalkar ("Hesap goruldu" damgasi)
   if (($r['durum'] ?? '') !== 'tamam' || !empty($r['hesap_goruldu']) || !empty($r['partner'])) return;
   $z = strtotime((string)($r['tamam_zaman'] ?? '')) ?: strtotime((string)($r['tarih'] ?? '') . ' 23:59'); if (!$z || $z > time() - 7 * 86400 || atk_para($r) === '?') return;
-  $r = av_transfer($r['token'] ?? ''); if (!$r || ($r['durum'] ?? '') !== 'tamam' || !empty($r['hesap_goruldu']) || !atk_disi($r)) return; // kayit yeniden okunur: sayfa acilirken degismis ya da silinmis olabilir
+  $r = av_transfer($r['token'] ?? ''); if (!$r || ($r['durum'] ?? '') !== 'tamam' || !empty($r['hesap_goruldu']) || !atk_gizli($r)) return; // kayit yeniden okunur: sayfa acilirken degismis ya da silinmis olabilir
   $r['hesap_goruldu'] = date('c'); $r['takas_kapandi'] = 1; $r['guncelleme'] = date('c'); av_kaydet($r);
 }
 function atk_ozet($Y, $odemesiz = false) { // bolge => [ver, al]; odemeli islerde baslangic sayilari dahil
@@ -236,10 +245,17 @@ function atk_post($islem) { // takas_ayar | takas_is
   $a = ym_in('acenta', 16); $bas = ym_in('bas', 10); if (!ym_tarihOk($bas)) { ym_flash('Başlangıç tarihi geçersiz.', 'hata'); ym_git($git); }
   $ac = !isset($L[$a]) ? array() : array('id' => $a, 'adlar' => array_values(array_unique(array_merge(($E['acenta']['id'] ?? '') === $a ? (array)($E['acenta']['adlar'] ?? array()) : array(), array((string)($L[$a]['ad'] ?? ''))))));
   if (!$s || !$ac) { ym_flash('Hem sürücüyü hem acentayı seçin. Listede yoksa önce Sürücüler ya da Acentalar sayfasından ekleyin.', 'hata'); ym_git($git); }
-  $dv = atk_devirOku();
+  $dv = atk_devirOku(); $nt = ''; $ei = (string)($E['acenta']['id'] ?? '');
+  if ($ei !== '' && $ei !== $a) { // ortak degisti
+    $ad = array_map('av_adN', array_filter((array)($E['acenta']['adlar'] ?? array()), 'is_string'));
+    if (!isset($L[$ei]) && in_array(av_adN($L[$a]['ad'] ?? ''), $ad, true)) { // ayni acenta silinip yeniden eklenmis: eski isleri de onundur
+      $ac['adlar'] = array_values(array_unique(array_merge($E['acenta']['adlar'], $ac['adlar']))); $h = atk_kilit();
+      if ($h && !atk_bozuk()) { $I = atk_isler(); foreach ($I as $t => $e) if (is_array($e) && (string)($e['kim'] ?? $ei) === $ei) $I[$t]['kim'] = $a; av_yaz(atk_yol('isler'), $I); } atk_kilitAc($h);
+    } elseif ($dv && $dv == $E['devir']) { $dv = array(); $nt = ' Başlangıç sayıları önceki ortağındı, sıfırlandı; yenisininkini yazıp yeniden kaydedin.'; }
+  }
   if (atk_ayar()['bozuk']) atk_kopya('ayar'); // okunamayan ayarin kopyasi kalsin (baslangic sayilari)
   $ok = av_yaz(atk_yol('ayar'), array('ad' => ym_in('ad', 40), 'surucu' => $s, 'acenta' => $ac, 'bas' => $bas, 'devir' => $dv));
-  if ($ok) unset($_SESSION['takas_taslak']); atk_ayar(true); ym_flash($ok ? 'Takas ayarı kaydedildi.' : 'Kaydedilemedi, tekrar deneyin.', $ok ? 'ok' : 'hata'); ym_git($git);
+  if ($ok) unset($_SESSION['takas_taslak']); atk_ayar(true); ym_flash($ok ? 'Takas ayarı kaydedildi.' . $nt : 'Kaydedilemedi, tekrar deneyin.', $ok ? 'ok' : 'hata'); ym_git($git);
 }
 function atk_sayfa($csrf) {
   $gz = '<input type="hidden" name="c" value="' . av_h($csrf) . '">'; $A = atk_ayar(); $acik = atk_acik(); $ad = av_h(atk_ad());
@@ -283,11 +299,13 @@ function atk_sayfa($csrf) {
         $r = $K[$t] ?? null; $oz = !empty($e['odemesiz']); $biz = ($e['yon'] === 'ver') === $oz; // para bizde mi
         $tu = $r ? mh_sayi($r['tahsil'] ?? '') : 0; $tp = !empty($e['toplu']); $on = !empty($e['onun']); $don = $e['ayak'] > 1;
         $n = $oz ? 'Ödemesiz' . ($tu > 0 ? ' (' . av_h(mh_fmt($tu, mh_pb($r['tahsil_pb'] ?? AV_PB_VARSAYILAN))) . ')' : '') . ': ' . ($biz ? 'işi ' . $ad . ' yaptı, para sizde' : 'işi siz yaptınız, para ' . $ad . ' tarafında') . ($tp ? ($don ? ' (gidişte toplu aldı)' : ' (dönüşte toplu aldı)') : '') : ($tp ? 'Parası sizde; sayılmıyor' : (!empty($e['iki']) ? 'İki yönün parası birlikte alındı: öteki yön için 1 ödemesiz iş eklendi' : ''));
-        $yn = $r ? atk_yon($r) : ''; $ye = $r && atk_elle($r, 'yon') !== ''; $kr = $r ? atk_kimler($r) : array(true, true, true); // yon kutusu: yalniz anlamli secenekler
+        $ds = array(); if ($r) foreach (array('yon' => 'İş', 'bolge' => 'Bölge', 'para' => 'Para') as $q => $m) if (($r['takas_' . $q] ?? '') !== '' && atk_elle($r, $q) === '') $ds[] = $m;
+        if ($ds) $n .= ($n !== '' ? '<br>⚠ ' : '') . implode(', ', $ds) . ' seçiminiz kalktı: iş sonradan değişti, doğruysa dokunmayın'; // ↺ ile bu yazi da kalkar
+        $yn = $r ? atk_yon($r) : ''; $ye = $r && ($r['takas_yon'] ?? '') !== ''; $kr = $r ? atk_kimler($r) : array(true, true, true); // yon kutusu: yalniz anlamli secenekler
         $ys = $on || $tp ? array('' => $on ? 'Onun işi' : 'Benim işim') : array(); if (!$on && !$tp) { if ($e['yon'] === 'ver' || $kr[0] + $kr[1] + $kr[2] > 1 || $kr[2]) $ys['ver'] = 'Ben verdim'; if ($e['yon'] === 'al' || $kr[0] + $kr[1] + $kr[2] > 1 || $kr[2]) $ys['al'] = 'Ben aldım'; }
         if (!$on) $ys['yok'] = $tp ? 'Sayma' : ($r && $kr[0] && $kr[1] ? 'Onun işi, kendi yaptı' : 'Takas değil');
-        $pe = $r && atk_elle($r, 'para') !== ''; $ps = array('biz' => 'Bende', 'ortak' => atk_ad()); if (!$tp && !$on && !($r && (int)($r['ayak_toplam'] ?? 1) > 1)) $ps['iki'] = ($e['yon'] === 'ver' ? atk_ad() : 'Bende') . ' (iki yönün parası)';
-        echo '<tr><td><b>' . av_h(av_tarih($e['tarih'])) . '</b></td><td>' . atk_sec($gz, $t, 'yon', $ys, $on || $tp ? '' : $e['yon'], $ye, 'min-width:150px;font-weight:700;color:' . ($e['yon'] === 'ver' ? '#14753c' : '#c0392b')) . '</td><td>' . atk_sec($gz, $t, 'bolge', ATK_BOLGE, $e['bolge'], $r && atk_elle($r, 'bolge') !== '', 'min-width:120px') . '</td>'
+        $pe = $r && ($r['takas_para'] ?? '') !== ''; $ps = array('biz' => 'Bende', 'ortak' => atk_ad()); if (!$tp && !$on && !($r && (int)($r['ayak_toplam'] ?? 1) > 1)) $ps['iki'] = ($e['yon'] === 'ver' ? atk_ad() : 'Bende') . ' (iki yönün parası)';
+        echo '<tr><td><b>' . av_h(av_tarih($e['tarih'])) . '</b></td><td>' . atk_sec($gz, $t, 'yon', $ys, $on || $tp ? '' : $e['yon'], $ye, 'min-width:150px;font-weight:700;color:' . ($e['yon'] === 'ver' ? '#14753c' : '#c0392b')) . '</td><td>' . atk_sec($gz, $t, 'bolge', ATK_BOLGE, $e['bolge'], $r && ($r['takas_bolge'] ?? '') !== '', 'min-width:120px') . '</td>'
           . '<td>' . atk_sec($gz, $t, 'para', $ps, !empty($e['iki']) ? 'iki' : ($biz ? 'biz' : 'ortak'), $pe, 'min-width:110px;max-width:190px') . '</td><td class="wrap">' . ($r ? av_h($r['nereden'] . ' → ' . $r['nereye']) : '<span class="gri">eski kayıt</span>') . ($n !== '' ? '<br><small style="color:#c0392b">⚠ ' . $n . '</small>' : '') . '</td>'
           . '<td>' . ($r ? '<a class="ref" href="yonetim.php?a=duzenle&amp;k=' . av_h($t) . '">' . av_h($e['ref']) . '</a>' : av_h($e['ref'])) . ($don ? ' <small>(dönüş)</small>' : '') . '</td></tr>';
       }

@@ -17,6 +17,9 @@ const ACR_OFIS = array('eft' => 'EFT / havale geldi', 'kart' => 'Kredi kartı il
 // ------------------------------------------------------------ kayit okuma
 function acr_takasAl($r) { return function_exists('atk_onun') && (atk_al($r) || atk_onun($r)); } // is takasiyla ALINAN is: para bizim; komisyon, borc, eksik tutar uyarisi YOK (isi yapan alir). Ortagin kendi yaptigi kendi isi de boyle
 function acr_takasVer($r) { return function_exists('atk_yapanOrtak') && atk_yapanOrtak($r); } // isi takas ortagi yapti: hak edis ve acenta borcu YOK (borc is olarak sayilir)
+function acr_taban($r) { // komisyonun hesaplandigi tutar: misafirden alinan. Isi takas ortagi yapip parayi aldiysa bize gelen 0'dir ama isi veren baska acentaya komisyon yine bizim borcumuz
+  return acr_takasVer($r) && atk_disi($r) ? array(mh_sayi($r['tahsil'] ?? ''), mh_pb($r['tahsil_pb'] ?? AV_PB_VARSAYILAN), '') : mh_alinan($r);
+}
 function acr_veren($r) { return trim((string)($r['veren_ad'] ?? '')); }
 function acr_ofis($r) { // para surucu disinda bir yerdeyse: eft | kart | acenta
   $o = (string)($r['ofis_odeme'] ?? '');
@@ -24,8 +27,9 @@ function acr_ofis($r) { // para surucu disinda bir yerdeyse: eft | kart | acenta
 }
 function acr_ofiste($r) { return in_array(mh_odemeDurum($r), array('eft', 'kart', 'acenta', 'once'), true); } // tutar surucunun elinde degil
 function acr_komisyon($r) { // isi veren acentanin komisyonu = misafirden alinan - bizim hakedisimiz [pb => tutar]; hesaplanamiyorsa bos. Eksi = acentanin bize verecegi
-  if (acr_takasAl($r) || acr_veren($r) === '' || acr_verenEksik($r) !== '' || in_array(mh_odemeDurum($r), array('yok', 'noshow'), true)) return array();
-  return acr_fark($r, mh_alinan($r), acr_bizimHak($r));
+  if (acr_takasAl($r) || acr_veren($r) === '' || acr_verenEksik($r) !== '') return array();
+  $d = mh_odemeDurum($r); if ($d === 'noshow' || ($d === 'yok' && !(acr_takasVer($r) && atk_para($r) === 'ortak'))) return array();
+  return acr_fark($r, acr_taban($r), acr_bizimHak($r));
 }
 function acr_bizimHak($r) { return array(mh_sayi($r['veren_hak'] ?? ''), mh_pb($r['veren_hak_pb'] ?? AV_PB_VARSAYILAN)); }
 function acr_karisik($a, $b) { return round($a[0], 2) != 0 && round($b[0], 2) != 0 && $a[1] !== $b[1]; }
@@ -41,7 +45,7 @@ function acr_kurNot($r, $a, $b) { // "1 € = 50,0000 TL (29.12.2026)"
 function acr_verenEksik($r) { // komisyonun hesaplanmasi icin eksik olan tutar
   $d = mh_odemeDurum($r); if ($d === 'yok' || $d === 'noshow' || acr_takasAl($r)) return '';
   if (($r['veren_hak'] ?? '') === '') return 'hakedişimiz yazılmamış';
-  return mh_alinan($r)[0] <= 0 && $d !== 'acenta' && $d !== 'ilk' ? 'ödeme tutarı yazılmamış' : '';
+  return acr_taban($r)[0] <= 0 && $d !== 'acenta' && $d !== 'ilk' ? 'ödeme tutarı yazılmamış' : '';
 }
 function acr_top($l) { $t = array(); foreach ($l as $e) if (round($e[0], 2) != 0) $t[$e[1]] = round(($t[$e[1]] ?? 0) + $e[0], 2); return array_filter($t, function ($v) { return $v != 0; }); } // [tutar, pb] listesi => pb => toplam
 function acr_satirEkle($o, $r) { // mh_satir: isi veren acentanin komisyonu is masrafi gibi duser; acentanin bize verecegi tutar alinana eklenir
