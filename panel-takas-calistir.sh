@@ -5,7 +5,8 @@
 #  2) sofor.php: takasla verilen iste "hesaba gonderin" + IBAN notu cikmaz. YALNIZ 1) canlida ise.
 # Takas ayari yapilmadikca tutarlar, Excel ve surucu sayfasi AYNEN kalir. Dosya basina bir kez; isaret ~/.panel-takas-AD-eklendi, yedek ~/yedek-panel-takas-TARIH/AD.php.
 # Beklenen metin TAM 1 kez bulunmazsa DOKUNULMAZ. Her durumda cikis 0. Gunluk ~/blog-menu-gunluk.txt.
-# Geri alma: yedekteki dosyalari public_html/ altina geri koyun (isaretleri silmeyin). panel-cari ve panel-google'dan SONRA, vip-mesaj'dan ONCE calisir.
+# Geri alma (bu sirayla): 1) panelde Is Takasi > Takas ayari > "Takasi kapat" (muhasebe eski hesabina doner) 2) yedekteki yonetim.php ve sofor.php'yi public_html/ altina geri koyun (isaretleri silmeyin).
+#   aav-takas.php SILINMEZ; eski aav-cari.php TEK BASINA geri konmaz (once yonetim.php). panel-cari ve panel-google'dan SONRA, vip-mesaj'dan ONCE calisir.
 export LC_ALL=C
 LOG="$HOME/blog-menu-gunluk.txt"
 say() { echo "panel-takas: $1"; echo "$(date '+%F %T') panel-takas: $1" >> "$LOG" 2>/dev/null; }

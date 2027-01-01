@@ -28,28 +28,28 @@ array('eski' => <<<'KURAL'
 KURAL,
 'yeni' => <<<'KURAL'
       if (ym_havuzIs($x)) continue; // havuz isi: Hesaplar'da yok, damgalanmaz
-      if (atk_ver($x)) continue; // takasla verilen iş: parası bizim değil
+      if (atk_yapanOrtak($x)) continue; // takasla verilen iş: parası bizim değil
 KURAL),
 array('eski' => <<<'KURAL'
     if (!empty($x['partner'])) continue; // partner isi: muhasebe Excel'ine girmez (Partner Yonetim'de ayri)
 KURAL,
 'yeni' => <<<'KURAL'
     if (!empty($x['partner'])) continue; // partner isi: muhasebe Excel'ine girmez (Partner Yonetim'de ayri)
-    if (atk_disi($x)) continue; // takasla verilen iş, parası bize gelmedi (Excel)
+    if (atk_gizli($x)) continue; // takasla verilen iş, parası bize gelmedi (Excel)
 KURAL),
 array('eski' => <<<'KURAL'
     if (ym_havuzIs($x)) continue; // havuz isi (surucu partner): hesabi Partner Yonetim > Surucu Muhasebe'de
 KURAL,
 'yeni' => <<<'KURAL'
     if (ym_havuzIs($x)) continue; // havuz isi (surucu partner): hesabi Partner Yonetim > Surucu Muhasebe'de
-    if (atk_ver($x)) continue; // takasla verilen iş: Hesaplar'da yok
+    if (atk_yapanOrtak($x)) continue; // takasla verilen iş: Hesaplar'da yok
 KURAL),
 array('eski' => <<<'KURAL'
     if (!empty($x['partner'])) continue; // partner isi: hesabi Partner Yonetim'de ayri (bu muhasebeye girmez)
 KURAL,
 'yeni' => <<<'KURAL'
     if (!empty($x['partner'])) continue; // partner isi: hesabi Partner Yonetim'de ayri (bu muhasebeye girmez)
-    if (atk_disi($x)) continue; // takasla verilen iş, parası bize gelmedi: bu muhasebeye girmez
+    if (atk_gizli($x)) continue; // takasla verilen iş, parası bize gelmedi: bu muhasebeye girmez
 KURAL),
 array('eski' => <<<'KURAL'
   <form class="kart" method="get" action="yonetim.php" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
@@ -64,7 +64,7 @@ array('eski' => <<<'KURAL'
 array_filter($s['liste'], function ($x) { return ($x['odeme_durum'] ?? '') !== 'noshow' && acr_ofis($x) === ''; })
 KURAL,
 'yeni' => <<<'KURAL'
-array_filter($s['liste'], function ($x) { return ($x['odeme_durum'] ?? '') !== 'noshow' && acr_ofis($x) === '' && !atk_ver($x); })
+array_filter($s['liste'], function ($x) { return ($x['odeme_durum'] ?? '') !== 'noshow' && acr_ofis($x) === '' && !atk_yapanOrtak($x); })
 KURAL),
 array('eski' => <<<'KURAL'
 } elseif ($sayfa === 'acentalar') { // kayıtlı dış acentalar (aav-cari.php)
@@ -100,7 +100,7 @@ array('eski' => <<<'KURAL'
     <h2>İşi bir dış acentaya mı verdik? <small>
 KURAL,
 'yeni' => <<<'KURAL'
-    <?= acr_formVerenUst($r) ?>
+    <?= function_exists('acr_formVerenUst') ? acr_formVerenUst($r) : '' ?>
     <h2>İşi bir dış acentaya mı verdik? <small>
 KURAL),
 array('eski' => <<<'KURAL'
@@ -115,8 +115,17 @@ KURAL,
 'yeni' => <<<'KURAL'
   // kayıtlı acenta listeden seçilir; ad / telefon kutuları yalnız "Listede yok" seçilince görünür (panel-takas 2027-01-01)
   [].forEach.call(document.querySelectorAll('.acrsec'),function(q){var a=document.getElementById(q.getAttribute('data-ad')),t=document.getElementById(q.getAttribute('data-tel')),k=a&&a.closest('.iki');
-    function gor(){if(k)k.style.display=q.value==='elle'?'':'none'}
+    // liste ne diyorsa kutular da o: geri tusundan sonra da gizli kutuda eski / bos ad kalmaz
+    function gor(){var e=q.value==='elle',o=q.options[q.selectedIndex],d=o&&o.getAttribute('data-ad')||'',x=a?a.value:'';
+      if(!e){if(a)a.value=d;if(t&&!d)t.value='';if(t&&d&&!x&&!t.value)t.value=o.getAttribute('data-tel')||''}
+      if(a){a.required=e;if(a.value!==x)a.dispatchEvent(new Event('input',{bubbles:true}))}if(k)k.style.display=e?'':'none'}
     q.addEventListener('change',function(){var o=q.options[q.selectedIndex];if(a)a.value=o.getAttribute('data-ad')||'';if(t)t.value=o.getAttribute('data-tel')||'';gor();if(a){a.dispatchEvent(new Event('input',{bubbles:true}));if(q.value==='elle')a.focus()}});
     gor();window.addEventListener('pageshow',gor)});
+KURAL),
+array('eski' => <<<'KURAL'
+      ym_flash($yeni ? 'Transfer eklendi.' : 'Kaydedildi.'); ym_git(
+KURAL,
+'yeni' => <<<'KURAL'
+      ym_flash(($yeni ? 'Transfer eklendi.' : 'Kaydedildi.') . (function_exists('acr_adNot') ? acr_adNot() : '')); ym_git(
 KURAL),
 );

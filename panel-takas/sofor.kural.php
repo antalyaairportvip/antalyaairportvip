@@ -6,7 +6,7 @@ if (!$iptal && $odeme === 'arac' && ($tg['tutar'] ?? '') !== '' && sf_sayi($tg['
 KURAL,
 'yeni' => <<<'KURAL'
 if (is_file(__DIR__ . '/aav-takas.php')) require_once __DIR__ . '/aav-takas.php';
-$takas = function_exists('atk_ver') && atk_ver($r); // iş takası (panel-takas 2027-01-01): parayı işi yapan alır, bize gönderilecek tutar yok
+$takas = function_exists('atk_yapanOrtak') && atk_yapanOrtak($r); // iş takası (panel-takas 2027-01-01): parayı işi yapan alır, bize gönderilecek tutar yok
 if (!$takas && !$iptal && $odeme === 'arac' && ($tg['tutar'] ?? '') !== '' && sf_sayi($tg['tutar']) > 0) {
 KURAL),
 );
