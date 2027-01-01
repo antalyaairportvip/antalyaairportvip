@@ -93,7 +93,7 @@ array('eski' => <<<'KURAL'
   if ($d === 'yok' || $d === 'noshow') return array(0.0, $pb, '');
 KURAL,
 'yeni' => <<<'KURAL'
-  $tk = $d === 'noshow' ? null : atk_tutar($r); if ($tk === false || ($tk && ($d !== 'alindi' || !atk_topluAldi($r)))) return array($tk ? $t : 0.0, $pb, ''); // iş takası: para ortakta kaldıysa 0; dönüşte toplu alıp bize verdiyse aşağıda ikisi birden
+  $tk = $d === 'noshow' ? null : atk_tutar($r); if ($tk === false || ($tk && ($d !== 'alindi' || !atk_topluAldi($r))) || ($d === 'alindi' && atk_ayriOrtak($r))) return array($tk === false ? 0.0 : $t, $pb, ''); // iş takası: para ortakta kaldıysa 0; dönüşte toplu alıp bize verdiyse aşağıda ikisi birden
   if ($d === 'yok' || $d === 'noshow') return array(0.0, $pb, '');
 KURAL),
 array('eski' => <<<'KURAL'

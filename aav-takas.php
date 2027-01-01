@@ -81,6 +81,7 @@ function atk_toplu($r) { // TAKAS OLMAYAN kendi isimiz (biz yaptik), misafir bu 
   $b = atk_esYon($r); return $b && ($b['durum'] ?? '') === 'tamam' && atk_yon($b) === 'ver' && mh_odemeDurum($b) === 'alindi' && atk_para($b) === 'ortak';
 }
 function atk_topluAldi($r) { $b = (int)($r['ayak'] ?? 1) > 1 ? atk_esYon($r) : null; return $b && mh_odemeDurum($b) === 'yok' && atk_tutar($b) !== true; } // donuste iki yonun parasi birden alindi; 1. yonun tutari ayrica sayilmadi
+function atk_ayriOrtak($r) { $b = (int)($r['ayak'] ?? 1) > 1 ? atk_esYon($r) : null; return $b && atk_yon($b) !== '' && atk_elle($b, 'para') === 'ortak'; } // 1. yonun parasi elle "ortakta" secildi (payi verildi): donuste toplam degil yalniz bu yonun tutari bizim
 function atk_otoPara($r) { // misafirin parasi kimde kaldi, sistemin buldugu: biz | ortak | ? (belli degil: sahibe sorulur)
   $y = atk_yon($r); $o = $y === '' && atk_onun($r); $don = (int)($r['ayak'] ?? 1) > 1; $d = mh_odemeDurum($r); if ($y === '?') return '?';
   if ($y === '' && !$o) { // kendi isimiz: para bizde; oteki yonde ortak toplu aldiysa onda
