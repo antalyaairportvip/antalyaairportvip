@@ -179,10 +179,10 @@ function atk_esitle($T = null) { // sayimi transferlerle esitler; doner: token =
       if ($y !== '') $Y[$t] = $e + (!$e['odemesiz'] && atk_iki($r) ? array('iki' => true) + (isset(ATK_BOLGE[$r['kopru']['ib'] ?? '']) ? array('ikib' => $r['kopru']['ib']) : array()) : array());
       elseif (atk_toplu($r)) $Y[$t] = array('yon' => 'al', 'odemesiz' => $p === 'ortak') + $e + array('toplu' => true);
       elseif ($p === 'biz' && atk_onun($r)) $Y[$t] = array('yon' => 'ver', 'odemesiz' => true) + $e + array('onun' => true); // onun isi, kendi yapti ama parasi bize geldi
-      if (isset($Y[$t])) $Y[$t]['bolge'] = atk_bolge($r);
+      if (isset($Y[$t])) { $Y[$t]['bolge'] = atk_bolge($r); if ($e['ayak'] > 1) $Y[$t]['od'] = mh_odemeDurum($r); } // od: karar hangi odeme durumunda verildi
     }
     if (!isset($Y[$t]) && !empty($E[$t]['toplu']) && $y === '' && atk_elle($r, 'yon') !== 'yok' && atk_bitti($r) && in_array(mh_odemeDurum($r), array('ilk', 'yok'), true) && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t] = $E[$t]; // ortagin yaptigi 1. yonun kaydi silindi: "para onda" isi sayimda kalir
-    if (isset($Y[$t], $E[$t]['odemesiz']) && atk_elle($r, 'para') === '' && in_array(mh_odemeDurum($r), array('ilk', 'yok'), true) && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t]['odemesiz'] = $E[$t]['odemesiz']; // 1. yonun kaydi saklama suresi dolup silindiyse karar degismez
+    if (isset($Y[$t], $E[$t]['odemesiz']) && in_array($E[$t]['od'] ?? 'ilk', array('ilk', 'yok'), true) && atk_elle($r, 'para') === '' && in_array(mh_odemeDurum($r), array('ilk', 'yok'), true) && (int)($r['ayak'] ?? 1) > 1 && !atk_esYon($r)) $Y[$t]['odemesiz'] = $E[$t]['odemesiz']; // 1. yonun kaydi saklama suresi dolup silindiyse karar degismez
     if (atk_gizli($r) && ($r['durum'] ?? '') === 'tamam') atk_kapat($r); elseif (!empty($r['takas_kapandi'])) atk_damgaAl($t); // ayar, yon ya da durum degisti: bizim koydugumuz damga geri alinir, hesap yeniden acilir
   }
   $sinir = date('Y-m-d', time() - (max(2, (int)AV_SAKLAMA_GUN) - 1) * 86400); // bundan eski kayitlar sistemce silinmis olabilir: sayimda KALIR
