@@ -344,7 +344,7 @@ function acr_formVeren($r) { // odeme bolumundeki aciklama ve ikinci hakedis kut
 }
 function acr_adNot($yazilan = null, $kayitli = '') { // elle yazilan ad kayitli bir acentaya baglandiysa kaydet iletisinde soylenir
   static $n = ''; if ($yazilan === null) return $n;
-  if (av_adN($yazilan) !== av_adN($kayitli)) $n .= ' Yazdığınız “' . $yazilan . '”, kayıtlı acenta “' . $kayitli . '” olarak kaydedildi; başka bir acentaysa önce Acentalar sayfasına ekleyin.'; return $n;
+  if (av_adN($yazilan) !== av_adN($kayitli)) $n .= ' Yazdığınız “' . $yazilan . '”, kayıtlı acenta “' . $kayitli . '” olarak yazıldı; başka bir acentaysa önce Acentalar sayfasına ekleyin.'; return $n;
 }
 function acr_formOku($r, &$hata) { // yeni / kaydet
   $a = (string)($r['tedarikci'] ?? ''); if (($k = acr_kayitli($a)) !== null) { acr_adNot($a, $k['ad']); $r['tedarikci'] = $k['ad']; } // ad kayittaki gibi yazilir

@@ -118,9 +118,22 @@ KURAL,
     // liste ne diyorsa kutular da o: geri tusundan sonra da gizli kutuda eski / bos ad kalmaz
     function gor(){if(!q.querySelector('option[value="elle"]'))return;var e=q.value==='elle',o=q.options[q.selectedIndex],d=o&&o.getAttribute('data-ad')||'',x=a?a.value:'';
       if(!e){if(a)a.value=d;if(t&&!d)t.value='';if(t&&d&&!x&&!t.value)t.value=o.getAttribute('data-tel')||''}
-      if(a){a.required=e;if(a.value!==x)a.dispatchEvent(new Event('input',{bubbles:true}))}if(k)k.style.display=e?'':'none'}
+      if(a){a.required=e&&!bos;if(a.value!==x)a.dispatchEvent(new Event('input',{bubbles:true}))}if(k)k.style.display=e?'':'none'}
+    var bos=q.value===''&&a&&!a.value&&t&&t.value;if(bos)q.value='elle'; // eski kayitta ad bos, yalniz telefon varsa o da durur
     q.addEventListener('change',function(){var o=q.options[q.selectedIndex];if(a)a.value=o.getAttribute('data-ad')||'';if(t)t.value=o.getAttribute('data-tel')||'';gor();if(a){a.dispatchEvent(new Event('input',{bubbles:true}));if(q.value==='elle')a.focus()}});
     gor();window.addEventListener('pageshow',gor)});
+KURAL),
+array('eski' => <<<'KURAL'
+ 1/2 ve 2/2).'); ym_git(
+KURAL,
+'yeni' => <<<'KURAL'
+ 1/2 ve 2/2).' . (function_exists('acr_adNot') ? acr_adNot() : '')); ym_git(
+KURAL),
+array('eski' => <<<'KURAL'
+$_SESSION['taslak'] = $r; ym_flash(implode(' ', $hata), 'hata');
+KURAL,
+'yeni' => <<<'KURAL'
+$_SESSION['taslak'] = $r; ym_flash(implode(' ', $hata) . (function_exists('acr_adNot') ? acr_adNot() : ''), 'hata');
 KURAL),
 array('eski' => <<<'KURAL'
       ym_flash($yeni ? 'Transfer eklendi.' : 'Kaydedildi.'); ym_git(

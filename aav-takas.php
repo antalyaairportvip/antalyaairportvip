@@ -216,7 +216,7 @@ function atk_muhNot() { // muhasebe ekraninin ustunde kisa not
 }
 function atk_devirOku() { $d = array(); foreach (ATK_BOLGE as $b => $_) { $v = array('ver' => min(9999, max(0, (int)ym_in('dv_' . $b, 5))), 'al' => min(9999, max(0, (int)ym_in('da_' . $b, 5)))); if ($v['ver'] || $v['al']) $d[$b] = $v; } return $d; }
 function atk_sec($gz, $t, $ne, $sec, $secili, $elle, $stil = '') { // listedeki kutu: secince kaydedilir. Elle secildiyse en altta "Kendiliğinden" (elle secimi kaldirir)
-  $o = '<form method="post" action="yonetim.php" style="margin:0">' . $gz . '<input type="hidden" name="islem" value="takas_is"><input type="hidden" name="k" value="' . av_h($t) . '"><select name="' . $ne . '" data-oto="1" aria-label="' . array('yon' => 'İş', 'bolge' => 'Bölge', 'para' => 'Para kimde')[$ne] . '" style="' . $stil . '">';
+  $o = '<form method="post" action="yonetim.php" style="margin:0">' . $gz . '<input type="hidden" name="islem" value="takas_is"><input type="hidden" name="k" value="' . av_h($t) . '"><select name="' . $ne . '" autocomplete="off" data-oto="1" aria-label="' . array('yon' => 'İş', 'bolge' => 'Bölge', 'para' => 'Para kimde')[$ne] . '" style="' . $stil . '">';
   foreach ($sec as $k => $m) $o .= '<option value="' . av_h($k) . '"' . ((string)$k === $secili ? ' selected' : '') . '>' . av_h($m) . '</option>';
   return $o . ($elle ? '<option value="oto">↺ Kendiliğinden</option>' : '') . '</select></form>';
 }
@@ -294,7 +294,7 @@ function atk_sayfa($csrf) {
       echo '</div>';
     }
     if ($Y) {
-      echo '<h2>Sayılan işler (' . count($Y) . ') <small class="gri">– yanlış olanı kutudan değiştirin</small></h2><div class="tw"><table class="tbl nof"><thead><tr><th>Tarih</th><th>İş</th><th>Bölge</th><th>Para kimde</th><th>Güzergâh</th><th>Rez. no</th></tr></thead><tbody>';
+      echo '<h2>Sayılan işler (' . count($Y) . ') <small class="gri">– yanlış olanı kutudan değiştirin</small></h2><div class="tw"><table class="tbl nof"><thead><tr><th>Tarih</th><th>İş</th><th>Bölge</th><th>Para kimde</th><th>Güzergâh</th></tr></thead><tbody>';
       foreach ($Y as $t => $e) {
         $r = $K[$t] ?? null; $oz = !empty($e['odemesiz']); $biz = ($e['yon'] === 'ver') === $oz; // para bizde mi
         $tu = $r ? mh_sayi($r['tahsil'] ?? '') : 0; $tp = !empty($e['toplu']); $on = !empty($e['onun']); $don = $e['ayak'] > 1;
@@ -305,9 +305,8 @@ function atk_sayfa($csrf) {
         $ys = $on || $tp ? array('' => $on ? 'Onun işi' : 'Benim işim') : array(); if (!$on && !$tp) { if ($e['yon'] === 'ver' || $kr[0] + $kr[1] + $kr[2] > 1 || $kr[2]) $ys['ver'] = 'Ben verdim'; if ($e['yon'] === 'al' || $kr[0] + $kr[1] + $kr[2] > 1 || $kr[2]) $ys['al'] = 'Ben aldım'; }
         if (!$on) $ys['yok'] = $tp ? 'Sayma' : ($r && $kr[0] && $kr[1] ? 'Onun işi, kendi yaptı' : 'Takas değil');
         $pe = $r && ($r['takas_para'] ?? '') !== ''; $ps = array('biz' => 'Bende', 'ortak' => atk_ad()); if (!$tp && !$on && !($r && (int)($r['ayak_toplam'] ?? 1) > 1)) $ps['iki'] = ($e['yon'] === 'ver' ? atk_ad() : 'Bende') . ' (iki yönün parası)';
-        echo '<tr><td><b>' . av_h(av_tarih($e['tarih'])) . '</b></td><td>' . atk_sec($gz, $t, 'yon', $ys, $on || $tp ? '' : $e['yon'], $ye, 'min-width:150px;font-weight:700;color:' . ($e['yon'] === 'ver' ? '#14753c' : '#c0392b')) . '</td><td>' . atk_sec($gz, $t, 'bolge', ATK_BOLGE, $e['bolge'], $r && ($r['takas_bolge'] ?? '') !== '', 'min-width:120px') . '</td>'
-          . '<td>' . atk_sec($gz, $t, 'para', $ps, !empty($e['iki']) ? 'iki' : ($biz ? 'biz' : 'ortak'), $pe, 'min-width:110px;max-width:190px') . '</td><td class="wrap">' . ($r ? av_h($r['nereden'] . ' → ' . $r['nereye']) : '<span class="gri">eski kayıt</span>') . ($n !== '' ? '<br><small style="color:#c0392b">⚠ ' . $n . '</small>' : '') . '</td>'
-          . '<td>' . ($r ? '<a class="ref" href="yonetim.php?a=duzenle&amp;k=' . av_h($t) . '">' . av_h($e['ref']) . '</a>' : av_h($e['ref'])) . ($don ? ' <small>(dönüş)</small>' : '') . '</td></tr>';
+        echo '<tr><td><b>' . av_h(av_tarih($e['tarih'])) . '</b><br>' . ($r ? '<a class="ref" href="yonetim.php?a=duzenle&amp;k=' . av_h($t) . '">' . av_h($e['ref']) . '</a>' : av_h($e['ref'])) . ($don ? ' <small>(dönüş)</small>' : '') . '</td><td>' . atk_sec($gz, $t, 'yon', $ys, $on || $tp ? '' : $e['yon'], $ye, 'min-width:150px;font-weight:700;color:' . ($e['yon'] === 'ver' ? '#14753c' : '#c0392b')) . '</td><td>' . atk_sec($gz, $t, 'bolge', ATK_BOLGE, $e['bolge'], $r && ($r['takas_bolge'] ?? '') !== '', 'min-width:120px') . '</td>'
+          . '<td>' . atk_sec($gz, $t, 'para', $ps, !empty($e['iki']) ? 'iki' : ($biz ? 'biz' : 'ortak'), $pe, 'min-width:110px;max-width:190px') . '</td><td class="wrap">' . ($r ? av_h($r['nereden'] . ' → ' . $r['nereye']) : '<span class="gri">eski kayıt</span>') . ($n !== '' ? '<br><small style="color:#c0392b">⚠ ' . $n . '</small>' : '') . '</td></tr>';
       }
       echo '</tbody></table></div>';
     }
