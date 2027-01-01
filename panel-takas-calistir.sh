@@ -1,7 +1,7 @@
 #!/bin/bash
 # Is takasi (sahibin istegi 2027-01-01): bir is ortagiyla para yerine IS sayilir ("bir Side'ye bir Side"). Yonetim panelinde yeni sayfa ?a=takas; kiminle oldugu orada secilir.
 #  0) aav-takas.php (yeni kutuphane) -> public_html (her deploy'da; php -l temizse ve degistiyse). aav-cari.php'nin takas eki panel-cari-calistir.sh ile gider.
-#  1) yonetim.php: panel-takas/yonetim.kural.php (sayfa, menu; takasla VERILEN isin parasi muhasebe, Excel ve Hesaplar'a girmez)
+#  1) yonetim.php: panel-takas/yonetim.kural.php (sayfa, menu; takas islerinde muhasebeye ve Excel'e yalniz BIZE gelen para girer; verilen isler Hesaplar'a girmez)
 #  2) sofor.php: takasla verilen iste "hesaba gonderin" + IBAN notu cikmaz. YALNIZ 1) canlida ise.
 # Takas ayari yapilmadikca tutarlar, Excel ve surucu sayfasi AYNEN kalir. Dosya basina bir kez; isaret ~/.panel-takas-AD-eklendi, yedek ~/yedek-panel-takas-TARIH/AD.php.
 # Beklenen metin TAM 1 kez bulunmazsa DOKUNULMAZ. Her durumda cikis 0. Gunluk ~/blog-menu-gunluk.txt.

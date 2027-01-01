@@ -1,5 +1,5 @@
 <?php
-// Is takasi (sahibin istegi 2027-01-01): ?a=takas sayfasi, menu, takasla VERILEN islerin parasi muhasebe / Hesaplar / Excel / surucu raporu toplamlarina girmez. Islevler aav-takas.php'de.
+// Is takasi (sahibin istegi 2027-01-01): ?a=takas sayfasi, menu, takas islerinde muhasebeye ve Excel'e yalniz BIZE gelen para girer; verilen isler Hesaplar'a girmez. Islevler aav-takas.php'de.
 // Takas ayari yapilmamissa muhasebe, Hesaplar ve Excel ciktisi DEGISMEZ. panel-cari ve panel-google'dan SONRA.
 return array(
 array('eski' => <<<'KURAL'
@@ -35,7 +35,7 @@ array('eski' => <<<'KURAL'
 KURAL,
 'yeni' => <<<'KURAL'
     if (!empty($x['partner'])) continue; // partner isi: muhasebe Excel'ine girmez (Partner Yonetim'de ayri)
-    if (atk_ver($x)) continue; // takasla verilen iş: parası bizim değil (Excel)
+    if (atk_disi($x)) continue; // takasla verilen iş, parası bize gelmedi (Excel)
 KURAL),
 array('eski' => <<<'KURAL'
     if (ym_havuzIs($x)) continue; // havuz isi (surucu partner): hesabi Partner Yonetim > Surucu Muhasebe'de
@@ -49,7 +49,7 @@ array('eski' => <<<'KURAL'
 KURAL,
 'yeni' => <<<'KURAL'
     if (!empty($x['partner'])) continue; // partner isi: hesabi Partner Yonetim'de ayri (bu muhasebeye girmez)
-    if (atk_ver($x)) continue; // takasla verilen iş: parasını yapan alır, bu muhasebeye girmez
+    if (atk_disi($x)) continue; // takasla verilen iş, parası bize gelmedi: bu muhasebeye girmez
 KURAL),
 array('eski' => <<<'KURAL'
   <form class="kart" method="get" action="yonetim.php" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
@@ -88,5 +88,12 @@ bekle=/[?&]a=(duzenle|yeni|ayar|suruculer|analiz)/
 KURAL,
 'yeni' => <<<'KURAL'
 bekle=/[?&]a=(duzenle|yeni|ayar|suruculer|analiz|takas)/
+KURAL),
+array('eski' => <<<'KURAL'
+  if ($d === 'yok' || $d === 'noshow') return array(0.0, $pb, '');
+KURAL,
+'yeni' => <<<'KURAL'
+  $tk = $d === 'noshow' ? null : atk_tutar($r); if ($tk !== null) return array($tk ? $t : 0.0, $pb, ''); // iş takası: para ortakta kaldıysa 0
+  if ($d === 'yok' || $d === 'noshow') return array(0.0, $pb, '');
 KURAL),
 );
