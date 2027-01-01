@@ -6,7 +6,7 @@
 #  + aav-kopru.php, kopru-yukle.php, kopru.php: ortagin paneliyle kopru (isler, durumlar, sayilar). Dakikalik isi isler-zamanli.php yapar (mevcut Cron); ayar aav-veri/kopru-ayar.json.
 # Takas ayari yapilmadikca tutarlar, Excel ve surucu sayfasi AYNEN kalir. Dosya basina bir kez; isaret ~/.panel-takas-AD-eklendi, yedek ~/yedek-panel-takas-TARIH/AD.php.
 # Beklenen metin TAM 1 kez bulunmazsa DOKUNULMAZ. Her durumda cikis 0. Gunluk ~/blog-menu-gunluk.txt.
-# Geri alma (bu sirayla): 1) panelde Is Takasi > Takas ayari > "Takasi kapat" (muhasebe eski hesabina doner) 2) yedekteki yonetim.php ve sofor.php'yi public_html/ altina geri koyun (isaretleri silmeyin).
+# Geri alma (bu sirayla): 0) panelde Is Takasi > Kopru > "Kopruyu kapat" (yoksa Cron esitlemeyi surdurur; eski surume donulurse public_html/kopru.php de silinir) 1) panelde Is Takasi > Takas ayari > "Takasi kapat" (muhasebe eski hesabina doner) 2) yedekteki yonetim.php ve sofor.php'yi public_html/ altina geri koyun (isaretleri silmeyin).
 #   aav-takas.php SILINMEZ; eski aav-cari.php TEK BASINA geri konmaz (once yonetim.php). panel-cari ve panel-google'dan SONRA, vip-mesaj'dan ONCE calisir.
 export LC_ALL=C
 LOG="$HOME/blog-menu-gunluk.txt"
@@ -40,7 +40,7 @@ kitaplik() { # $1 = dosya (aav-takas.php, kopru dosyalari); donus 0 = canlida gu
   "$PHP" -l "$L" >/dev/null 2>&1 || { say "HATA: $L php -l gecmedi; dokunulmadi"; return 1; }
   if [ -f "$F" ]; then mkdir -p "$BAK" && cp -p "$F" "$BAK/$L" || { say "HATA: $L yedegi alinamadi; dokunulmadi"; return 1; }; fi
   if cp "$L" "$T" && cmp -s "$L" "$T" && chmod 644 "$T" && mv -f "$T" "$F" && cmp -s "$L" "$F"; then say "$L kondu"; return 0; fi
-  rm -f "$T"; [ -f "$BAK/$L" ] && cp -p "$BAK/$L" "$F"; say "HATA: $L kopyalanamadi"; return 1
+  rm -f "$T"; [ -f "$BAK/$L" ] && ! cmp -s "$BAK/$L" "$F" && cp -p "$BAK/$L" "$F"; say "HATA: $L kopyalanamadi"; return 1
 }
 [ -f "$HOME/public_html/aav-cari.php" ] && cmp -s aav-cari.php "$HOME/public_html/aav-cari.php" || { say "aav-cari.php canlida guncel degil (once panel-cari); dokunulmadi"; exit 0; }
 kitaplik aav-takas.php || { say "yonetim.php ve sofor.php'ye dokunulmadi"; exit 0; }

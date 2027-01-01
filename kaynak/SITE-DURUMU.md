@@ -288,4 +288,15 @@ Sahip (Davut Şahin) 2026-12-18'de dedi ki: *"Web sitemiz şu an mükemmel ... b
 - İşi bize **başka** bir acenta verip ortak yaptıysa iş takasta sayılır, o acentaya komisyon borcu muhasebede durur (tutar 0, komisyon düşer). Masraflı verilen iş de gizlenmez, kendiliğinden kapanmaz. "Para kimde" dönüş bitmeden seçildiyse dönüş bitince düşer ve yeniden hesaplanır; düşen seçim listede yazılır. Ortak değişince eskisinin başlangıç sayıları yenisine geçmez.
 - Bilinen sınır: Hesaplar sayfası, sürücünün dönüşte toplu aldığı parada eskiden olduğu gibi yalnız o yönün tutarını gösterir; doğru toplam Muhasebe'dedir.
 - Kitaplık `aav-takas.php` (`atk_*`), ayar `aav-veri/takas-ayar.json`, sayım `aav-veri/takas-isler.json` (kayıtlar saklama süresi sonunda silindiği için ayrı; misafir bilgisi yazılmaz). Deploy `panel-takas-calistir.sh`, yedek `~/yedek-panel-takas-TARIH`.
-- Ayar yapılmadıkça tutarlar, Excel ve sürücü sayfası aynen kalır. Sırada: ortağın paneliyle köprü (ayrı çalışma).
+- Ayar yapılmadıkça tutarlar, Excel ve sürücü sayfası aynen kalır. Ortağın paneliyle köprü: §44.
+
+## 44. İş takası köprüsü (2027-01-01; canlıya çıkışı günlükten doğrulanacak)
+
+Sahibin isteği: ortağı sürücü seçince iş onun panelinde "dış acentadan geldi" gibi görünsün, o kendi sürücüsünü atasın; o bizi seçince bizde görünsün; atama geri çekilirse iş silinsin; misafirin telefonu gizli kalsın.
+
+- **Dosyalar:** `aav-kopru.php` (iki sitede birebir aynı), `kopru.php` (ortağın paneli buraya yazar; imzasız 403, GET 404), `kopru-yukle.php`. Dakikalık işi `isler-zamanli.php` en sonda yapar (mevcut Cron; ortakta Cron gerekmez). Kurulum: `panel-takas-calistir.sh`.
+- **Kurma:** İş Takası > Köprü > "Bağlantı kodu üret"; ortak kendi panelinde adresimizi ve kodu yazar (16 harf, 60 dakika, tek kullanım). Anahtar `aav-veri/kopru-ayar.json` içinde, hiçbir ekranda görünmez. Kurulmadıkça panel, muhasebe ve sayım eskisiyle birebir aynıdır.
+- **Ne gider:** tarih, saat, yer, uçuş, kişi, ad, not, tahsilat yalnız işi verenden alana. Tamamlandı, no-show, ödeme, bölge ve elle seçimler iki yöne. Telefon, e-posta, WhatsApp adı ve sürücü linki gitmez; notun içindeki numara `[gizli]` olur (`kpr_gizle`, hem gönderirken hem alırken).
+- **Ayrılıkta işi yapanın dediği geçer:** onun bitirdiği iş ve aldığı ödeme karşıdan geri alınamaz, uyarı çıkar. Atama geri çekilince iş silinir; bitmiş ya da parası alınmışsa silinmez. Alan iptal eder ya da silerse verende iptal olmaz, "işi kabul etmedi" uyarısı çıkar.
+- **Köprü kurulmadan önce atanmış işler gönderilmez.** İki panelin sayıları her dakika karşılaştırılır, uzun süre farklı kalırsa Köprü kartında yazar.
+- Kayıtta alan: `kopru`. Gelen kaydı kopyalayan bir şey yazılırsa bu alan silinmeli. Geri almadan ÖNCE panelden "Köprüyü kapat" (sıra `panel-takas-calistir.sh` başında).
