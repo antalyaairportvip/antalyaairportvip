@@ -263,6 +263,9 @@ deployment:
     # "Donus ekle" + "Arac hazir" (sahibin istegi 2027-01-01): yeni aav-hazir.php + aav-donus.php; sofor.php, surucu.php ve yonetim.php'ye kucuk ekler, bir kez, yedek ~/yedek-panel-donus-TARIH; metin tam
     # tutmazsa dokunulmaz. Kayitlar, muhasebe, Excel, form, fiyat DEGISMEZ. panel-takas'tan SONRA, vip-mesaj'dan ONCE.
     - /bin/bash panel-donus-calistir.sh
+    # Onay e-postasi (sahibin istegi 2027-01-02): panelde / VIP uygulamasinda "Onay"a basinca WhatsApp metni + PDF misafirin e-postasina da gider, yaninda "E-posta" dugmesi. aav-posta.php canli rezervasyon.php'den
+    # cikarilir (her deploy'da; yalniz OKUNUR), aav-onay-posta.php konur, yonetim.php bir kez yamalanir, yedek ~/yedek-onay-posta-TARIH. Tutar, muhasebe, form, fiyat DEGISMEZ. panel-donus'tan SONRA, vip-mesaj'dan ONCE.
+    - /bin/bash onay-posta-calistir.sh
     # VIP uygulamasinda (/isler.php) "Onay" ve "Tur" dugmeleri (sahibin istegi 2026-12-31): mesaj metni canli yonetim.php'den aynen alinip aav-mesaj.php yapilir; yonetim.php yalniz OKUNUR.
     # HER deploy'da, yonetim.php'yi degistiren TUM betiklerden SONRA. Denemeden gecmezse eski dosya kalir.
     - /bin/bash vip-mesaj-calistir.sh

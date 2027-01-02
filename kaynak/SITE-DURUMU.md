@@ -311,3 +311,11 @@ Sahibin isteği: biten tek yön işten dönüş yalnız tarih ve saatle açıls�
 - **Araç hazır** (`aav-hazir.php`): `sofor.php` ve `surucu.php`'de "Misafir alındı"nın üstünde, transfer günü (ya da 6 saat kala) açılır. Kayda yalnız `hazir_zaman` ve `hazir_kim` yazılır; `durum` ve ödeme değişmez, basılmadan da "Misafir alındı" çalışır. Sürücü değişir ya da iş ileri güne alınırsa işaret geçersiz olur.
 - Yönetim listesinde "🚐 Araç hazır 13:42"; VIP uygulamasında aynı rozet ve bir kez bildirim (misafir adı yazmaz). Köprüyle ortağa verilen işte bu işaret gelmez.
 - Deploy `panel-donus-calistir.sh` (panel-takas'tan sonra, vip-mesaj'dan önce), yedek `~/yedek-panel-donus-TARIH`.
+
+## 46. "Onay" e-postası (2027-01-02; canlıya çıkışı günlükten doğrulanacak)
+Panelden elle açılan rezervasyonda misafire e-posta gitmiyordu (yalnız sitenin formu gönderiyordu). Artık **Onay**'a basınca WhatsApp'taki onay metni, PDF belgesiyle misafirin kayıtlı e-postasına da gider (misafirin dilinde; `aav-onay-posta.php`).
+- Yanında **E-posta** düğmesi: durum gösterir (`✉ E-posta` / yeşil `✔ E-posta` / kırmızı `✉ Gitmedi`), sorup yeniden gönderir. E-postası olmayanda, iptalde ve köprüden gelen işte çıkmaz. VIP uygulamasında da aynı.
+- Aynı bilgi aynı adrese "Onay" ile iki kez gitmez; saat, tutar, dönüş ya da adres değiştiyse Onay yenisini gönderir. Tarihi geçmiş işte kendiliğinden gitmez. Gidiş-dönüşte tek posta, iki yön de işaretlenir.
+- Metin tek yerde: `ym_waMetin`. Belge görünüşü ve SMTP `rezervasyon.php`'den gelir: `onay-posta/cikar.php` her deploy'da `public_html/aav-posta.php`'yi üretir (deneme belgesi yapar, posta göndermez). `mail-ayar.php` olduğu yerde kalır.
+- Kayda yalnız `onay_posta`, `onay_posta_adres`, `onay_posta_iz`, `onay_posta_hata` yazılır. Formda geçersiz e-posta artık sessizce silinmez, söylenir.
+- Deploy `onay-posta-calistir.sh` (panel-donus'tan sonra, vip-mesaj'dan önce), yedek `~/yedek-onay-posta-TARIH`.

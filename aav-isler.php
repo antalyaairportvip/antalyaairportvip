@@ -99,6 +99,7 @@ function ais_mesajGitti($k, $tur) {
   $a = $tur . '_zaman'; $r = av_tokenOk($k) ? av_transfer($k) : null; if ($r && !empty($r[$a])) return '';
   return ais_kayitDegistir($k, function (&$r) use ($a, $tur) { if (empty($r[$a])) $r[$a] = date('c'); if ($tur === 'onay') $r['okundu'] = true; return ''; });
 }
+function ais_posta($r) { return $r && function_exists('aop_var') && aop_var($r) && ($r['durum'] ?? '') !== 'iptal' ? aop_gorunum($r) : null; } // "E-posta" düğmesinin yazısı ve durumu (aav-onay-posta.php)
 function ais_ozet($r) { // uygulamaya giden alanlar
   $tel = preg_replace('/[^\d+]/', '', (string)($r['tel'] ?? '')); $st = preg_replace('/[^\d+]/', '', (string)($r['surucu_tel'] ?? ''));
   $tel2 = preg_replace('/[^\d+]/', '', (string)($r['tel2'] ?? '')); // misafirin ikinci irtibat numarasi (panel-tel2)
@@ -113,7 +114,7 @@ function ais_ozet($r) { // uygulamaya giden alanlar
     'plaka' => (string)($r['plaka'] ?? ''), 'tahsil' => $para, 'ilk' => ($r['odeme'] ?? '') === 'ilk', 'not' => (string)($r['not'] ?? ''), 'ek' => ais_ekler($r), 'onay' => !empty($r['onay_zaman']), 'tur' => !empty($r['tur_zaman']), 'konum' => (string)($r['konum_notu'] ?? ''), 'acenta' => ais_acenta($r),
     'durum' => (string)($r['durum'] ?? ''), 'yeni' => array_key_exists('okundu', $r) && $r['okundu'] === false, 'surucusuz' => ais_surucusuz($r),
     'sid' => (string)($r['surucu_id'] ?? ''), 'havuz' => ais_havuzda($r), 'sodeme' => (string)($r['surucu_odeme'] ?? ''), 'bitir' => ais_bitebilir($r), 'noshow' => ($r['durum'] ?? '') === 'tamam' && ($r['odeme_durum'] ?? '') === 'noshow',
-    'hazir' => function_exists('ahz_saat') && ahz_bekler($r) ? ahz_saat($r) : '');
+    'posta' => ais_posta($r), 'hazir' => function_exists('ahz_saat') && ahz_bekler($r) ? ahz_saat($r) : '');
 }
 
 // ------------------------------------------------------------ giriş yapılan telefonlar

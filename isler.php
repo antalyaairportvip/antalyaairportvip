@@ -4,6 +4,7 @@
 // Giriş: yönetim panelinin kullanıcı adı/şifresi (av_girisDene, aynı deneme sınırı). Oturum çerezi 30 gün; telefonlar Ayarlar'dan tek tek kapatılabilir.
 require __DIR__ . '/aav-ortak.php';
 require __DIR__ . '/aav-isler.php';
+if (is_file(__DIR__ . '/aav-onay-posta.php')) require_once __DIR__ . '/aav-onay-posta.php'; // Onay e-postası (2027-01-02)
 @ini_set('display_errors', '0');
 $nonce = base64_encode(random_bytes(12));
 header('X-Robots-Tag: noindex, nofollow, noarchive'); header('Referrer-Policy: no-referrer'); header('X-Content-Type-Options: nosniff');
@@ -52,7 +53,13 @@ if (isset($_GET['islem'])) {
   }
   if ($islem === 'gonderildi') {
     $k = is_string($v['k'] ?? null) ? $v['k'] : ''; $m = $v['t'] ?? ''; if (!in_array($m, array('onay', 'tur'), true)) $yaz(array('ok' => false, 'hata' => 'istek'), 400);
-    $h = ais_mesajGitti($k, $m); $r = av_tokenOk($k) ? av_transfer($k) : null; av_iz('ISLER ' . $m . ' mesaji ' . ($r['ref'] ?? '') . ' ' . ($h === '' ? 'ok' : 'RED: ' . $h)); $yaz(array('ok' => $h === '', 'mesaj' => $h), $h === '' ? 200 : 409);
+    $h = ais_mesajGitti($k, $m); $r = av_tokenOk($k) ? av_transfer($k) : null; av_iz('ISLER ' . $m . ' mesaji ' . ($r['ref'] ?? '') . ' ' . ($h === '' ? 'ok' : 'RED: ' . $h));
+    $p = null; if ($h === '' && $m === 'onay' && function_exists('aop_gonder')) { $g = aop_gonder($k, false); $p = array('d' => $g[0], 'm' => $g[1], 'g' => ais_posta(av_transfer($k))); } // Onay'la birlikte misafirin e-postasına da gider
+    $yaz(array('ok' => $h === '', 'mesaj' => $h, 'posta' => $p), $h === '' ? 200 : 409);
+  }
+  if ($islem === 'posta') { // "E-posta" düğmesi (telefonda sorulup onaylandı)
+    $k = is_string($v['k'] ?? null) ? $v['k'] : ''; if (!function_exists('aop_gonder')) $yaz(array('ok' => false, 'mesaj' => 'E-posta şu an gönderilemiyor.'), 409);
+    $g = aop_gonder($k, true); $yaz(array('ok' => true, 'posta' => array('d' => $g[0], 'm' => $g[1], 'g' => ais_posta(av_tokenOk($k) ? av_transfer($k) : null))));
   }
   if ($islem === 'surucu' || $islem === 'tamamla') { // sahibin işlemleri
     $m = function ($a, $n) use ($v) { return is_string($v[$a] ?? null) ? av_kes1($v[$a], $n) : ''; }; $k = $m('k', 40);
@@ -159,7 +166,13 @@ function ucusYaz(u,saat){ // uçuş kodu (PC7289, XQ 123, TK2410) Flightradar24'
 function mesajlar(r,kap){var L={},yuk=false,ht="";["onay","tur"].forEach(function(t){var ad=t==="onay"?"Onay":"Tur",a=el("a","bt");L[t]=a;
     a.isaret=function(){a.textContent=(r[t]?"✔ ":"")+ad;a.classList.toggle("g",r[t])};a.isaret();a.setAttribute("role","button");a.setAttribute("aria-disabled","true");
     a.onclick=function(){if(!a.href){if(ht)alert(ht);yukle();return}
-      if(!r[t])api("gonderildi",{k:r.k,t:t},true).then(function(j){if(j.ok){r[t]=true;a.isaret()}}).catch(function(){})};kap.appendChild(a)});
+      var ep=t==="onay"&&r.posta;if(ep)P.bekle();
+      if(!r[t]||ep)api("gonderildi",{k:r.k,t:t},true).then(function(j){if(j.ok){r[t]=true;a.isaret()}if(ep)P.sonuc(j.posta,false)}).catch(function(){if(ep)P.sonuc(null,false)})};kap.appendChild(a)});
+  // Onay e-postası: Onay'a basınca kendiliğinden gider; bu düğme durumu gösterir, sorup yeniden gönderir. E-postası olmayan misafirde çıkmaz.
+  var P={};if(r.posta){var e=el("button","bt");e.type="button";P.yaz=function(){var g=r.posta;e.disabled=false;e.textContent=g.y.replace("-","\u2011");e.title=g.b;e.classList.toggle("g",g.s==="onaylandi");e.classList.toggle("s",g.s==="gitmedi")};P.yaz();
+    P.bekle=function(){e.disabled=true;e.textContent="Gönderiliyor…"};
+    P.sonuc=function(p,elle){if(p&&p.g)r.posta=p.g;P.yaz();if(!p||p.d==="hata"){e.textContent="✉ Gitmedi";e.classList.remove("g");e.classList.add("s")}if(elle&&(!p||p.d!=="gitti"))alert(p&&p.m?p.m:"E-posta gönderilemedi. Tekrar deneyin.")};
+    e.onclick=function(){if(!confirm(r.posta.o))return;P.bekle();api("posta",{k:r.k},true).then(function(j){P.sonuc(j.posta,true)}).catch(function(){P.sonuc(null,true)})};kap.appendChild(e)}
   function yukle(){if(yuk)return;yuk=true;ht="";api("mesaj",{k:r.k}).then(function(j){if(j.hata==="giris")return;yuk=false;if(!j.ok){ht=j.mesaj||"Mesaj hazırlanamadı.";return}
     ["onay","tur"].forEach(function(t){var a=L[t];if(!j[t]){ht="Misafirin telefonu kayıtlı değil, mesaj gönderilemez.";return}a.href=j[t];a.target="_blank";a.rel="noopener noreferrer";a.removeAttribute("role");a.removeAttribute("aria-disabled")})
   }).catch(function(){yuk=false;ht="Bağlantı kurulamadı. Tekrar deneyin."})}
