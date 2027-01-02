@@ -326,3 +326,6 @@ Yönetim panelinin kart görünümünde işlem düğmeleri dar ekranda (560 px v
 
 ## 48. VIP uygulamasında misafir adı (2027-01-02; canlıya çıkışı doğrulanacak)
 `isler.php`: iş kartının kapalı hâlinde misafir adı, sürücü adının hemen üstünde aynı boyda (mor) yazar; Geçmiş listesinde de. Adı olmayan işte satır çıkmaz. Bildirimlerde misafir adı yine yazmaz.
+
+## 49. Muhasebe'den panele dönüş (2027-01-02; canlıya çıkışı günlükten doğrulanacak)
+`muhasebe.php`'de üst menüde yalnız "Muhasebe" ve "Çıkış" vardı; artık her bölümde aynı tam menü var. Uzun sayfada menü görünmez olunca sol altta "‹ Transferler" düğmesi çıkar (liste ve transfer formunda çıkmaz; yazılanlar yanlışlıkla kaybolmasın). Muhasebe yine yalnız `muhasebe.php`'den açılır. `panel-menu/yonetim.kural.php`, `panel-menu-calistir.sh` (bir kez, yedek `~/yedek-panel-menu-TARIH`).
