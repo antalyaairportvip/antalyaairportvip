@@ -323,3 +323,6 @@ Panelden elle açılan rezervasyonda misafire e-posta gitmiyordu (yalnız siteni
 
 ## 47. Telefonda kart görünümü: düğmeler taşmaz (2027-01-02; canlıya çıkışı günlükten doğrulanacak)
 Yönetim panelinin kart görünümünde işlem düğmeleri dar ekranda (560 px ve altı) 3 + 3 eşit boy iki sıradır; eskiden WhatsApp sağdan taşıyordu. Yalnız stil: `panel-kart/yonetim.kural.php`, `panel-kart-calistir.sh` (bir kez, yedek `~/yedek-panel-kart-TARIH`). Tablo görünümü, tablet ve bilgisayar aynı.
+
+## 48. VIP uygulamasında misafir adı (2027-01-02; canlıya çıkışı doğrulanacak)
+`isler.php`: iş kartının kapalı hâlinde misafir adı, sürücü adının hemen üstünde aynı boyda (mor) yazar; Geçmiş listesinde de. Adı olmayan işte satır çıkmaz. Bildirimlerde misafir adı yine yazmaz.
