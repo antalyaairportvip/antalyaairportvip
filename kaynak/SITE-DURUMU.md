@@ -320,3 +320,6 @@ Panelden elle açılan rezervasyonda misafire e-posta gitmiyordu (yalnız siteni
 - Metin tek yerde: `ym_waMetin`. Belge görünüşü ve SMTP `rezervasyon.php`'den gelir: `onay-posta/cikar.php` her deploy'da `public_html/aav-posta.php`'yi üretir (deneme belgesi yapar, posta göndermez). `mail-ayar.php` olduğu yerde kalır.
 - Kayda yalnız `onay_posta`, `onay_posta_adres`, `onay_posta_iz`, `onay_posta_hata` yazılır. Formda geçersiz e-posta artık sessizce silinmez, söylenir.
 - Deploy `onay-posta-calistir.sh` (panel-donus'tan sonra, vip-mesaj'dan önce), yedek `~/yedek-onay-posta-TARIH`.
+
+## 47. Telefonda kart görünümü: düğmeler taşmaz (2027-01-02; canlıya çıkışı günlükten doğrulanacak)
+Yönetim panelinin kart görünümünde işlem düğmeleri dar ekranda (560 px ve altı) 3 + 3 eşit boy iki sıradır; eskiden WhatsApp sağdan taşıyordu. Yalnız stil: `panel-kart/yonetim.kural.php`, `panel-kart-calistir.sh` (bir kez, yedek `~/yedek-panel-kart-TARIH`). Tablo görünümü, tablet ve bilgisayar aynı.

@@ -266,6 +266,8 @@ deployment:
     # Onay e-postasi (sahibin istegi 2027-01-02): panelde / VIP uygulamasinda "Onay"a basinca WhatsApp metni + PDF misafirin e-postasina da gider, yaninda "E-posta" dugmesi. aav-posta.php canli rezervasyon.php'den
     # cikarilir (her deploy'da; yalniz OKUNUR), aav-onay-posta.php konur, yonetim.php bir kez yamalanir, yedek ~/yedek-onay-posta-TARIH. Tutar, muhasebe, form, fiyat DEGISMEZ. panel-donus'tan SONRA, vip-mesaj'dan ONCE.
     - /bin/bash onay-posta-calistir.sh
+    # Telefonda kart gorunumu: islem dugmeleri sagdan tasmaz, 3 + 3 iki sira (sahibin istegi 2027-01-02). yonetim.php'nin dar ekran stili, bir kez, yedek ~/yedek-panel-kart-TARIH. onay-posta'dan SONRA.
+    - /bin/bash panel-kart-calistir.sh
     # VIP uygulamasinda (/isler.php) "Onay" ve "Tur" dugmeleri (sahibin istegi 2026-12-31): mesaj metni canli yonetim.php'den aynen alinip aav-mesaj.php yapilir; yonetim.php yalniz OKUNUR.
     # HER deploy'da, yonetim.php'yi degistiren TUM betiklerden SONRA. Denemeden gecmezse eski dosya kalir.
     - /bin/bash vip-mesaj-calistir.sh
